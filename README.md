@@ -57,6 +57,14 @@ Prescribe, Library, Clients, Resources, References, Security, Ethics, Privacy an
 - `library.js`: 168 standard rehabilitation exercises in our own words, tagged by region, type, level, equipment, position, goals and the conditions they suit
 - `test.js`: sanity checks across regions (`node test.js`)
 
+## The physio decides
+
+Exercise Prescriptor is a supportive tool: it suggests, the physiotherapist decides and prescribes.
+- First use: each user agrees they are a qualified physiotherapist (or supervised student) who reviews and owns every decision.
+- Every output is labelled as a suggestion and is fully editable.
+- Nothing can be copied or sent to a client until the physio confirms the plan in their own name; any later change cancels the confirmation.
+- Shared plans and notes name the physiotherapist as the prescriber, not the app. Saved records show draft or confirmed, by whom and when.
+
 ## Plan features
 
 - Avoid corner: condition- and region-specific advice on what to avoid (for example hip replacement precautions, reactive patellar tendon, ACL early phase, osteoporosis). Exercises on the avoid list are held back from the plan automatically; caution exercises are flagged.

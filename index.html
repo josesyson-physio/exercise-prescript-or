@@ -157,7 +157,7 @@
   <h1>Ethics</h1>
   <p class="lead">The rules Exercise Prescriptor is built to follow, and the conditions for using it with clients.</p>
   <div class="cols">
-    <article class="glass pagecard"><h2>The physio decides</h2><p>Exercise Prescriptor is decision support for qualified physiotherapists. It never diagnoses and never prescribes on its own. Every plan is reviewed, adjusted and owned by the treating physio, and is not given to clients without that review.</p></article>
+    <article class="glass pagecard"><h2>The physio decides</h2><p>Exercise Prescriptor is a supportive tool. It never diagnoses, never contacts clients and never acts on its own. It offers suggestions with its reasoning shown; the physiotherapist assesses the client, decides, and prescribes in their own name.</p></article>
     <article class="glass pagecard"><h2>Safety before everything</h2><p>Any red flag stops the plan. Condition-specific exercises to avoid are held back automatically and shown in the Avoid corner. Precautions for diabetes, heart conditions, blood pressure, osteoporosis and pregnancy appear on every relevant plan.</p></article>
     <article class="glass pagecard"><h2>Within scope</h2><p>Orthopaedic, musculoskeletal and sports injury conditions in adults only. Children under 16, neurological, cardiopulmonary and other specialist rehabilitation are outside scope, and the app says so.</p></article>
     <article class="glass pagecard"><h2>Evidence only</h2><p>Built-in exercises are standard rehabilitation exercises. A physio can add an exercise only with a full clinical template and a reference to a systematic review, randomised trial or clinical guideline. Non-clinical claims such as detox, toning or cure are refused.</p></article>
@@ -166,10 +166,19 @@
     <article class="glass pagecard"><h2>Fair and accessible</h2><p>Plans work with no equipment, plain language and home programmes, so cost is not a barrier. Clinic days, time and support at home shape the plan rather than excluding anyone.</p></article>
     <article class="glass pagecard"><h2>No commercial influence</h2><p>No sponsored exercises, products, advertising or tracking. Recommendations depend only on the client and the evidence.</p></article>
   </div>
+  <div class="glass pagecard"><h2>How the app keeps the physio in control</h2><ol>
+    <li>On first use, every user confirms they are a qualified physiotherapist (or supervised student) who will review and own every decision.</li>
+    <li>Every output is labelled as a suggestion. Each exercise, dose, frequency and level can be changed, swapped or removed.</li>
+    <li>Every suggestion comes with “Why these suggestions”, factor by factor, so the physio can check the reasoning independently rather than rely on it.</li>
+    <li>Nothing can be copied or sent to a client until the physio confirms the plan in their own name. Any later change cancels the confirmation.</li>
+    <li>Shared plans and notes name the physiotherapist as the prescriber, not the app.</li>
+    <li>Saved records show whether a plan is a draft or was confirmed, by whom and when.</li>
+  </ol></div>
+  <div class="glass pagecard"><h2>Intended use</h2><p>Exercise Prescriptor is clinical decision support for qualified physiotherapists treating adults with orthopaedic, musculoskeletal and sports injury conditions. It organises the physio’s own assessment into transparent, editable exercise suggestions drawn from published guidance. It does not diagnose, does not monitor or treat patients directly, is not used by patients, and has no effect on a client without a physiotherapist’s review and confirmation. Keep this intended use unchanged; any future feature that acts without a physio’s decision should be reviewed against it first.</p></div>
   <div class="glass pagecard"><h2>Before clinical use</h2><ol>
     <li>A senior MotionPlus physiotherapist reviews the exercise library, dosing rules and avoid rules, and signs them off.</li>
     <li>A pilot with clinical audit compares plans with physio judgement and records any unsafe suggestion.</li>
-    <li>MotionPlus assesses whether the app counts as medical device software under the Medical Devices Rules, 2017 and the CDSCO software guidance, because it recommends treatment, and registers it if required before wider distribution.</li>
+    <li>The intended use above is kept on record and the app is distributed only to physiotherapists, with this page, as a supportive tool.</li>
     <li>Users are physiotherapists practising lawfully under the NCAHP Act, 2021 framework and any state requirements.</li>
     <li>Clients are given the privacy notice and the grievance contact, josh@findphysio.org, and staff are trained in consent and data handling.</li>
     <li>Changes to rules or exercises are versioned, reviewed and recorded.</li>
@@ -197,7 +206,7 @@
     <h2>Exercise Prescriptor by MotionPlus Physio</h2>
     <p>An evidence-based exercise prescription tool for physiotherapists. It turns the 23 factors that shape clinical reasoning into a dosed, explainable home programme in a few minutes, with a library of 168 standard rehabilitation exercises, safety rules and a strictly evidence-gated custom library.</p>
     <p>Built by MotionPlus Physio Pvt. Ltd., a physiotherapy and rehabilitation clinic and research company, for physios in its clinics and beyond.</p>
-    <p class="mini">Version 1.0, November 2026. Decision support only; clinical judgement makes the final prescription.</p>
+    <p class="mini">Version 1.1, November 2026. A supportive tool: it suggests, the physiotherapist decides and prescribes.</p>
   </div></div>
 </div></section>
 </div>
@@ -218,6 +227,21 @@
     <p class="lockmsg" id="lockMsg" role="alert"></p>
     <button class="btn go" type="submit">Unlock</button>
     <button class="btn linkbtn" type="button" id="wipeBtn">Forgot passcode? Erase all data on this device</button>
+  </form>
+</div>
+<div class="lock" id="ack" hidden role="dialog" aria-modal="true" aria-labelledby="ackTitle">
+  <form class="glass lockcard ackcard" id="ackForm" autocomplete="off">
+    <span class="logo big" aria-hidden="true">Rx</span>
+    <h2 id="ackTitle">Before you start</h2>
+    <p class="mini">Exercise Prescriptor is a supportive tool for physiotherapists. It suggests; you decide.</p>
+    <label class="ql" for="ackName">Your name</label>
+    <input class="field" id="ackName" maxlength="80" placeholder="Dr Syson Jose">
+    <label class="tick"><input type="checkbox" id="ack0"> I am a qualified physiotherapist, or a student working under one.</label>
+    <label class="tick"><input type="checkbox" id="ack1"> I will use its suggestions only to support my own assessment and clinical reasoning.</label>
+    <label class="tick"><input type="checkbox" id="ack2"> I will review and adapt every plan, and I take responsibility for anything I prescribe.</label>
+    <label class="tick"><input type="checkbox" id="ack3"> I will get the client’s consent before saving their details and share plans only after confirming them.</label>
+    <p class="lockmsg" id="ackMsg" role="alert"></p>
+    <button class="btn go" type="submit">Agree and continue</button>
   </form>
 </div>
 <div class="toast glass" id="toast" role="status"></div>

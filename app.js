@@ -199,7 +199,7 @@ function render(animate = true) {
 
 function renderDock() {
   const d = $('#dock');
-  if (step === 5) { d.innerHTML = `<button class="btn" type="button" data-step="4">Edit</button><span class="hint">Saved plans stay on this device.</span><button class="btn" type="button" id="save">Save</button><button class="btn" type="button" id="copyNotes">Notes</button><button class="btn rx" type="button" id="copyWa"><span class="wide">Send on </span>WhatsApp</button>`; return; }
+  if (step === 5) { const ok = reviewed(); d.innerHTML = `<button class="btn" type="button" data-step="4">Edit</button><span class="hint">${ok ? `Confirmed by ${esc(review.by)}.` : 'Review and confirm the plan to share it.'}</span><button class="btn" type="button" id="save">${ok ? 'Save' : 'Save draft'}</button><button class="btn" type="button" id="copyNotes" ${ok ? '' : 'disabled'}>Notes</button><button class="btn rx" type="button" id="copyWa" ${ok ? '' : 'disabled'}><span class="wide">Send on </span>WhatsApp</button>`; return; }
   const last = step === 4, need = !f.region;
   d.innerHTML = `${step > 0 ? `<button class="btn" type="button" data-step="${step - 1}">Back</button>` : ''}<span class="hint">${need ? 'Choose a body region to begin.' : `${23 - touched.size} factors on typical defaults. You can prescribe any time.`}</span>${f.region && !last ? `<button class="btn" type="button" data-step="5">Prescribe<span class="wide"> now</span></button>` : ''}<button class="btn ${last ? 'rx' : 'go'}" type="button" data-step="${step + 1}" ${need ? 'disabled' : ''}>${last ? 'Prescribe' : 'Next'}</button>`;
 }
@@ -269,8 +269,8 @@ function renderPlan(reveal) {
       <circle class="arc bg" cx="75" cy="75" r="62" stroke-dasharray="${arc} ${C}"/>
       <circle class="arc val" id="dialVal" cx="75" cy="75" r="62" stroke-dasharray="${arc} ${C}" stroke-dashoffset="${reveal ? arc : arc - val}"/></svg>
       <div class="c"><div><b>${p.level}</b><span>${esc(p.levelName)}</span></div></div></div>
-    <div><h2>${esc(f.name || 'Your client')}’s plan is ready</h2>
-      <p class="lead" style="margin:6px 0 0">${p.goalText ? `Built around: ${esc(p.goalText)}.` : 'Add a goal to make it task-specific.'}</p>
+    <div><h2>Suggested plan for ${esc(f.name || 'your client')}</h2>
+      <p class="lead" style="margin:6px 0 0">${p.goalText ? `Built around: ${esc(p.goalText)}. ` : ''}Suggestions for your review; you make every decision.</p>
       <div class="facts"><div><b>${p.exercises.length}</b>exercises</div><div><b>about ${mins} min</b>a day</div><div><b>${esc(p.review)}</b>to review</div></div>
       <div class="lvl"><button class="btn" type="button" id="lvlDown" ${p.level === 1 ? 'disabled' : ''}>Easier</button><button class="btn" type="button" id="lvlUp" ${p.level === 3 ? 'disabled' : ''}>Harder</button><button class="btn go" type="button" id="openLib">${ICON.book} Library</button></div>
     </div>
@@ -294,13 +294,15 @@ function renderPlan(reveal) {
     ${p.checklist.length ? `<section class="glass warn"><h4>Before they leave</h4>${list(p.checklist)}</section>` : ''}
     <section class="glass"><h4>Evidence basis</h4><p>${esc(p.guideline)}</p></section>
   </div>
-  <details class="why glass"><summary>Why this plan</summary><dl>${p.why.map(([k, v]) => `<dt>${esc(k)}</dt><dd>${esc(v)}</dd>`).join('')}</dl></details>
+  ${confirmCard()}
+  <details class="why glass"><summary>Why these suggestions</summary><dl>${p.why.map(([k, v]) => `<dt>${esc(k)}</dt><dd>${esc(v)}</dd>`).join('')}</dl></details>
   <p class="foot">Decision support only; your clinical judgement makes the final prescription. Factors from Cooper et al., JOSPT Open 2026;4(4):395-419. Exercise descriptions are Exercise Prescriptor’s own.</p>`;
   if (reveal) {
     st.classList.remove('enter', 'reveal'); void st.offsetWidth; st.classList.add('reveal');
     requestAnimationFrame(() => setTimeout(() => { const d = $('#dialVal'); if (d) d.style.strokeDashoffset = arc - val; }, 120));
   }
   if (lib.open) renderLib();
+  if (step === 5) renderDock();
 }
 
 /* ---------- Library drawer ---------- */
@@ -496,16 +498,28 @@ function applyCase(k) {
 }
 let tt; function toast(m) { const t = $('#toast'); t.textContent = m; t.classList.add('on'); clearTimeout(tt); tt = setTimeout(() => t.classList.remove('on'), 2400); }
 async function copy(text, msg) { try { await navigator.clipboard.writeText(text); buzz(20); toast(msg); } catch { toast('Copy is blocked here. Long-press the plan to copy it.'); } }
+/* ---------- The physio decides: review, adapt and confirm before anything is shared ---------- */
+const ackInfo = () => { try { return JSON.parse(LS.get('rx-ack') || 'null'); } catch { return null; } };
+let review = { sig: '', by: '', on: '' };
+const planSig = () => JSON.stringify([plan.level, plan.exercises.map(e => [e.id, e.dose, e.freq, e.note || ''])]);
+const reviewed = () => !!plan && review.sig === planSig() && !!review.by;
+function confirmCard() {
+  const ok = reviewed(), name = review.by || (ackInfo() || {}).name || '';
+  return `<section class="glass confirm${ok ? ' done' : ''}" id="confirmCard"><h4>${ok ? '✓ Confirmed by ' + esc(review.by) : 'Your clinical decision'}</h4>
+    <p>${ok ? 'This plan is confirmed and can be shared. Any further change to the plan needs a new confirmation.' : 'Everything above is a suggestion. Check each exercise, dose and precaution against your own assessment, change anything you disagree with, then confirm. Nothing can be shared until you do.'}</p>
+    <div class="confirmrow"><div class="q"><label class="ql" for="rv-physio">Prescribing physiotherapist</label><input class="field" id="rv-physio" maxlength="80" value="${esc(name)}" placeholder="Dr Syson Jose"></div>
+    <label class="tick"><input type="checkbox" id="rv-ok" ${ok ? 'checked' : ''}> I have reviewed this plan with my own clinical judgement, adapted it where needed, and I take responsibility for prescribing it.</label></div></section>`;
+}
 function waText() {
   const p = plan, L = [`*Your exercise plan${f.name ? ', ' + f.name : ''}*`, ''];
   if (p.goalText) L.push(`Goal: ${p.goalText}`, '');
   p.exercises.forEach((e, i) => L.push(`*${i + 1}. ${e.name}*`, e.dose, e.freq, `Tip: ${e.cue}`, ''));
-  L.push('*Daily activity*', p.activity, '', '*Pain rule*', p.painRule, '', `See you for review in ${p.review}.`);
+  L.push('*Daily activity*', p.activity, '', '*Pain rule*', p.painRule, '', `See you for review in ${p.review}.`, '', `Prescribed by ${review.by}, physiotherapist, ${review.on}. Contact your physiotherapist before changing this plan, and stop and call if pain is much worse.`);
   return L.join('\n');
 }
 function notesText() {
   const p = plan;
-  return [`${f.name || 'Client'}, ${new Date().toLocaleDateString('en-IN')}`, `Level ${p.level} (${p.levelName}); review ${p.review}.`, ...p.flags, 'Exercises:', ...p.exercises.map(e => `- ${e.name}: ${e.dose}; ${e.freq}`), `Activity: ${p.activity}`, `Pain rule: ${p.painRule}`, ...(p.precautions.length ? ['Precautions:', ...p.precautions.map(t => '- ' + t)] : []), 'Reasoning:', ...p.why.map(([k, v]) => `- ${k}: ${v}`)].join('\n');
+  return [`${f.name || 'Client'}, ${new Date().toLocaleDateString('en-IN')}`, `Prescribed by ${review.by}, physiotherapist, after clinical review on ${review.on}. Exercise Prescriptor suggestions were used as decision support only; final decisions are the physiotherapist's.`, `Level ${p.level} (${p.levelName}); review ${p.review}.`, ...p.flags, 'Exercises:', ...p.exercises.map(e => `- ${e.name}: ${e.dose}; ${e.freq}`), `Activity: ${p.activity}`, `Pain rule: ${p.painRule}`, ...(p.precautions.length ? ['Precautions:', ...p.precautions.map(t => '- ' + t)] : []), 'Reasoning:', ...p.why.map(([k, v]) => `- ${k}: ${v}`)].join('\n');
 }
 function go(n) {
   n = Math.max(0, Math.min(5, n));
@@ -564,14 +578,24 @@ document.addEventListener('click', e => {
   else if (b.dataset.swap) { opts.pinned = opts.pinned.filter(x => x !== id); opts.removed.push(id); buzz(); renderPlan(false); toast('Swapped for the next best fit.'); }
   else if (b.dataset.remove) { opts.pinned = opts.pinned.filter(x => x !== id); opts.removed.push(id); opts.countShift--; buzz(); renderPlan(false); }
   else if (b.dataset.add) { opts.countShift++; opts.pinned.push(id); opts.removed = opts.removed.filter(x => x !== id); buzz(); renderPlan(false); }
-  else if (b.id === 'copyWa') copy(waText(), 'Plan copied. Paste it into WhatsApp.');
-  else if (b.id === 'copyNotes') copy(notesText(), 'Clinical notes copied.');
+  else if (b.id === 'copyWa') { if (!reviewed()) { toast('Confirm your review first.'); return; } copy(waText(), 'Plan copied. Paste it into WhatsApp.'); }
+  else if (b.id === 'copyNotes') { if (!reviewed()) { toast('Confirm your review first.'); return; } copy(notesText(), 'Clinical notes copied.'); }
   else if (b.id === 'save') {
     if (!f.name.trim()) { toast('Add a client reference on the first step to save.'); return; }
     if (!f.consent) { toast('Tick client consent on the first step before saving.'); return; }
     if (Vault.locked) { showLock(); return; }
-    const all = store.get(); all[f.name.trim()] = { f, touched: [...touched], opts, savedOn: new Date().toISOString().slice(0, 10) };
+    const all = store.get(); all[f.name.trim()] = { f, touched: [...touched], opts, savedOn: new Date().toISOString().slice(0, 10), confirmedBy: reviewed() ? review.by : '', confirmedOn: reviewed() ? review.on : '' };
     toast(store.set(all) ? (Vault.enabled() ? 'Saved, encrypted on this device.' : 'Saved on this device.') : 'Saving is not available in this browser.'); buzz(20);
+  }
+});
+document.addEventListener('change', e => {
+  if (e.target.id === 'rv-ok') {
+    const name = $('#rv-physio').value.trim();
+    if (e.target.checked) {
+      if (name.length < 3) { e.target.checked = false; toast('Add your name as the prescribing physiotherapist.'); $('#rv-physio').focus(); return; }
+      review = { sig: planSig(), by: name, on: new Date().toLocaleDateString('en-IN', { day: 'numeric', month: 'short', year: 'numeric' }) }; buzz([12, 40, 24]); toast('Confirmed. You can now share the plan.');
+    } else review = { sig: '', by: '', on: '' };
+    $('#confirmCard').outerHTML = confirmCard(); renderDock(); return;
   }
 });
 document.addEventListener('change', e => { const m = { libRegion: 'region', libType: 'type', libEq: 'eq' }[e.target.id]; if (m) { lib[m] = e.target.value; renderLib(); } });
@@ -624,7 +648,7 @@ function renderClients() {
   host.innerHTML = `<div class="libhead"><h1>Clients</h1><a class="btn go" href="#prescribe" id="newFromClients">New client</a></div>
    <p class="lead">${names.length} saved on this device${Vault.enabled() ? ', encrypted' : ''}. Records stay here and are never uploaded.</p>
    ${names.length ? `<ul class="liblist">${names.map(n => { const c = all[n]; return `<li class="glass"><div class="li-main"><b>${esc(n)}</b>
-      <span class="meta">${esc(REGION_NAME[c.f.region] || '')}, ${esc(COND_NAME[c.f.condition] || '')}; saved ${esc(c.savedOn || 'before dates were recorded')}${c.f.consent ? '; consent recorded' : ''}</span></div>
+      <span class="meta">${esc(REGION_NAME[c.f.region] || '')}, ${esc(COND_NAME[c.f.condition] || '')}; saved ${esc(c.savedOn || 'before dates were recorded')}${c.f.consent ? '; consent recorded' : ''}; ${c.confirmedBy ? 'confirmed by ' + esc(c.confirmedBy) : 'draft, not yet confirmed'}</span></div>
       <div class="li-act"><button class="btn small" type="button" data-delclient="${esc(n)}">Delete</button><button class="btn small go" type="button" data-open="${esc(n)}">Open</button></div></li>`; }).join('')}</ul>` : '<p>No saved clients yet. Prescribe a plan and tap Save.</p>'}
    <div class="glass pagecard inner"><h2>Retention</h2><p>Delete records you no longer need for care. Match your clinic’s record-keeping policy.</p>
     <div class="row"><select class="field" id="purgeAge" aria-label="Delete records older than"><option value="6">Older than 6 months</option><option value="12" selected>Older than 12 months</option><option value="24">Older than 24 months</option></select>
@@ -706,7 +730,15 @@ if (location.hostname.endsWith('github.io') && window.top !== window.self) {
   document.body.innerHTML = '<p style="padding:24px;font:16px system-ui">Exercise Prescriptor can only be opened directly from its GitHub Pages link.</p>';
   throw new Error('Framed: blocked');
 }
-const boot = d => { start(d); showRoute(); if (Vault.locked) showLock(); else armAutoLock();
+function showAck() { const a = $('#ack'); a.hidden = false; document.body.classList.add('locked'); setTimeout(() => $('#ackName').focus(), 50); }
+$('#ackForm').addEventListener('submit', e => {
+  e.preventDefault(); const name = $('#ackName').value.trim();
+  if (name.length < 3) { $('#ackMsg').textContent = 'Enter your name.'; return; }
+  if (![0, 1, 2, 3].every(i => $('#ack' + i).checked)) { $('#ackMsg').textContent = 'Please confirm all four statements to continue.'; return; }
+  LS.set('rx-ack', JSON.stringify({ name, on: new Date().toISOString().slice(0, 10), v: 1 }));
+  $('#ack').hidden = true; if ($('#lock').hidden) document.body.classList.remove('locked'); buzz([12, 40, 24]); toast(`Welcome, ${name}.`);
+});
+const boot = d => { start(d); showRoute(); if (!ackInfo()) showAck(); if (Vault.locked) showLock(); else armAutoLock();
   if ('serviceWorker' in navigator && location.protocol === 'https:' && window.top === window) { try { navigator.serviceWorker.register('sw.js').catch(() => {}); } catch {} } };
 window.claude?.hot?.ready ? window.claude.hot.ready(boot) : boot(window.claude?.hot?.data ?? {});
 }
