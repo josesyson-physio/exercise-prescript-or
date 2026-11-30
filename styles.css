@@ -253,3 +253,7 @@ body[data-route=prescribe] .foot2{padding-bottom:120px}
 .ackcard{width:min(520px,100%);max-height:calc(100dvh - 32px);overflow-y:auto}.ackcard .tick{font-size:15px}
 .btn:disabled{opacity:.4;cursor:not-allowed}
 @media(max-width:700px){.confirmrow{grid-template-columns:minmax(0,1fr)}}
+
+.iabar{position:sticky;top:66px;z-index:19;padding:12px max(4vw,16px);background:light-dark(#fdf1dc,#3a2c0f);color:light-dark(#5c3d04,#f6dc9c);font-size:15px}
+.iabar .linkbtn{color:inherit;margin-left:8px}
+#copyText{width:100%;min-height:240px;font-size:15px}

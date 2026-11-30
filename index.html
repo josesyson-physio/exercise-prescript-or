@@ -8,7 +8,25 @@
 <meta name="description" content="Exercise Prescriptor by MotionPlus Physio: evidence-based exercise prescription for physiotherapists, built on 23 clinical-reasoning factors.">
 <meta name="theme-color" content="#041419">
 <title>Exercise Prescriptor</title>
+<link rel="canonical" href="https://josesyson-physio.github.io/exercise-prescript-or/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="MotionPlus Physio">
+<meta property="og:title" content="Exercise Prescriptor by MotionPlus Physio">
+<meta property="og:description" content="Evidence-based exercise plans in minutes. 23 clinical factors, 168 exercises, and the physiotherapist decides. Free for physios.">
+<meta property="og:url" content="https://josesyson-physio.github.io/exercise-prescript-or/">
+<meta property="og:image" content="https://josesyson-physio.github.io/exercise-prescript-or/og-image.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Exercise Prescriptor by MotionPlus Physio: evidence-based exercise plans in minutes">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Exercise Prescriptor by MotionPlus Physio">
+<meta name="twitter:description" content="Evidence-based exercise plans in minutes. The physiotherapist decides.">
+<meta name="twitter:image" content="https://josesyson-physio.github.io/exercise-prescript-or/og-image.png">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Prescriptor">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
 <link rel="icon" href="icon.svg" type="image/svg+xml">
+<link rel="icon" href="icon-192.png" type="image/png" sizes="192x192">
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="stylesheet" href="styles.css">
 </head>
@@ -32,6 +50,7 @@
   </div>
 </header>
 
+<div class="iabar" id="iabar" hidden role="note">You are in Instagram’s built-in browser, which may not keep saved clients. For the full app, tap ⋯ and choose <b>Open in browser</b>, then add it to your home screen. <button type="button" class="linkbtn" id="iaClose">Dismiss</button></div>
 <div id="main">
 <!-- Prescribe -->
 <section class="page" data-page="prescribe">
@@ -243,6 +262,12 @@
     <p class="lockmsg" id="ackMsg" role="alert"></p>
     <button class="btn go" type="submit">Agree and continue</button>
   </form>
+</div>
+<div class="lock" id="copyBox" hidden role="dialog" aria-modal="true" aria-labelledby="copyTitle">
+  <div class="glass lockcard ackcard"><h2 id="copyTitle">Copy the plan</h2>
+    <p class="mini">This browser blocked automatic copying. The text is selected below: press and hold, then choose Copy.</p>
+    <textarea class="field" id="copyText" rows="12" readonly></textarea>
+    <button class="btn go" type="button" id="copyDone">Done</button></div>
 </div>
 <div class="toast glass" id="toast" role="status"></div>
 

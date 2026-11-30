@@ -178,7 +178,7 @@ function stepStart() {
   return `<div class="start"><div>
     <div class="q"><label class="ql" for="q-name">Client reference<small>Use initials or your clinic ID, not the full name</small></label><input class="field" id="q-name" data-q="name" type="text" autocomplete="off" maxlength="40" placeholder="LR-0412" value="${esc(f.name)}"></div>
     <label class="tick consent"><input type="checkbox" id="q-consent" ${f.consent ? 'checked' : ''}> The client has agreed to their assessment being stored on this device for their care</label>
-    <div class="q"><span class="ql">Start from a typical case</span><div class="cases">${CASES.map(([k, t, s]) => `<button type="button" class="case" data-case="${k}" aria-pressed="${caseKey === k}"><b>${esc(t)}</b><span>${esc(s)}</span></button>`).join('')}</div></div>
+    <div class="q"><span class="ql">Start from a typical case${caseKey ? '<small>Example case loaded. Change anything that differs, or start blank.</small>' : ''}</span><div class="cases"><button type="button" class="case" data-blank><b>Start blank</b><span>New client, no example</span></button>${CASES.map(([k, t, s]) => `<button type="button" class="case" data-case="${k}" aria-pressed="${caseKey === k}"><b>${esc(t)}</b><span>${esc(s)}</span></button>`).join('')}</div></div>
     ${saved.length ? `<div class="q"><span class="ql">Saved clients</span><div class="saved opts">${saved.map(n => `<button type="button" data-open="${esc(n)}">${esc(n)}</button>`).join('')}</div></div>` : ''}
     <details class="safety glass" ${f.redflags.length ? 'open' : ''}><summary>Red flag screen <span class="${f.redflags.length ? 'bad' : 'ok'}">${f.redflags.length ? f.redflags.length + ' found' : 'None ticked'}</span></summary>${qHTML('redflags')}</details>
   </div>${bodyMap()}</div>`;
@@ -497,7 +497,10 @@ function applyCase(k) {
   opts = { pinned:[], removed:[], levelShift:0, countShift:0 };
 }
 let tt; function toast(m) { const t = $('#toast'); t.textContent = m; t.classList.add('on'); clearTimeout(tt); tt = setTimeout(() => t.classList.remove('on'), 2400); }
-async function copy(text, msg) { try { await navigator.clipboard.writeText(text); buzz(20); toast(msg); } catch { toast('Copy is blocked here. Long-press the plan to copy it.'); } }
+async function copy(text, msg) {
+  try { await navigator.clipboard.writeText(text); buzz(20); toast(msg); }
+  catch { const box = $('#copyBox'), t = $('#copyText'); t.value = text; box.hidden = false; document.body.classList.add('locked'); t.focus(); t.select(); }
+}
 /* ---------- The physio decides: review, adapt and confirm before anything is shared ---------- */
 const ackInfo = () => { try { return JSON.parse(LS.get('rx-ack') || 'null'); } catch { return null; } };
 let review = { sig: '', by: '', on: '' };
@@ -535,6 +538,7 @@ document.addEventListener('click', e => {
   if (b.dataset.unequip) { f.equipCustom = f.equipCustom.filter(x => x !== b.dataset.unequip); buzz(); render(false); return; }
   if (b.classList.contains('spot')) { f.region = b.dataset.region; touched.add(1); opts = { pinned:[], removed:[], levelShift:0, countShift:0 }; buzz(); render(false); return; }
   if (b.dataset.step !== undefined) { go(Number(b.dataset.step)); return; }
+  if (b.dataset.blank !== undefined) { f = { ...DEFAULTS, name: '', consent: false }; touched = new Set(); caseKey = ''; opts = { pinned:[], removed:[], levelShift:0, countShift:0 }; review = { sig: '', by: '', on: '' }; buzz(); render(false); toast('Blank form ready. Tap the body map to begin.'); return; }
   if (b.dataset.case) { applyCase(b.dataset.case); buzz(); render(false); toast('Case loaded. Change only what differs.'); return; }
   if (b.dataset.open) { const s = store.get()[b.dataset.open]; if (s) { f = { ...DEFAULTS, ...s.f }; touched = new Set(s.touched || []); opts = { pinned:[], removed:[], levelShift:0, countShift:0, ...(s.opts || {}) }; caseKey = ''; go(5); } return; }
   if (b.dataset.q && b.dataset.v !== undefined) {
@@ -738,6 +742,9 @@ $('#ackForm').addEventListener('submit', e => {
   LS.set('rx-ack', JSON.stringify({ name, on: new Date().toISOString().slice(0, 10), v: 1 }));
   $('#ack').hidden = true; if ($('#lock').hidden) document.body.classList.remove('locked'); buzz([12, 40, 24]); toast(`Welcome, ${name}.`);
 });
+$('#copyDone').addEventListener('click', () => { $('#copyBox').hidden = true; if ($('#lock').hidden && $('#ack').hidden) document.body.classList.remove('locked'); });
+if (/Instagram|FBAN|FBAV|FB_IAB/i.test(navigator.userAgent) && !LS.get('rx-iabar')) $('#iabar').hidden = false;
+$('#iaClose').addEventListener('click', () => { $('#iabar').hidden = true; LS.set('rx-iabar', '1'); });
 const boot = d => { start(d); showRoute(); if (!ackInfo()) showAck(); if (Vault.locked) showLock(); else armAutoLock();
   if ('serviceWorker' in navigator && location.protocol === 'https:' && window.top === window) { try { navigator.serviceWorker.register('sw.js').catch(() => {}); } catch {} } };
 window.claude?.hot?.ready ? window.claude.hot.ready(boot) : boot(window.claude?.hot?.data ?? {});
