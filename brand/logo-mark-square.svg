@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512">
+  <title>Exercise Prescriptor</title>
+  <defs>
+    <linearGradient id="epBg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#17A898"/><stop offset=".55" stop-color="#0B5E5B"/><stop offset="1" stop-color="#04232B"/></linearGradient>
+    <radialGradient id="epGlow" cx=".22" cy=".12" r=".85"><stop offset="0" stop-color="#fff" stop-opacity=".30"/><stop offset=".55" stop-color="#fff" stop-opacity="0"/></radialGradient>
+    <linearGradient id="epSun" x1="0" y1="1" x2="1" y2="0"><stop offset="0" stop-color="#FF7E5F"/><stop offset="1" stop-color="#FFC4A3"/></linearGradient>
+    <mask id="epCut"><rect width="512" height="512" fill="#fff"/><path d="M240 404 L370 250" stroke="#000" stroke-width="70" stroke-linecap="round"/></mask>
+  </defs>
+  <rect width="512" height="512" rx="0" fill="url(#epBg)"/>
+  <rect width="512" height="512" rx="0" fill="url(#epGlow)"/>
+  <path mask="url(#epCut)" d="M164 380 V136 H262 a62 62 0 0 1 0 124 H204 L352 384" fill="none" stroke="#F4FFFD" stroke-width="44" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M240 404 L370 250" fill="none" stroke="url(#epSun)" stroke-width="44" stroke-linecap="round"/>
+  <circle cx="406" cy="204" r="29" fill="url(#epSun)"/>
+</svg>

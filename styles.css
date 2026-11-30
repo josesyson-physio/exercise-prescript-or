@@ -199,8 +199,8 @@ select.field{appearance:none;cursor:pointer}
 .topin{display:flex;align-items:center;gap:16px;min-height:66px}
 .brand{display:flex;align-items:center;gap:12px;color:inherit;text-decoration:none;margin-right:auto}
 .brand b{display:block;font-size:18px;font-weight:600;letter-spacing:-.01em;line-height:1.1}.brand small{display:block;font-size:13px;color:var(--muted)}
-.logo{width:40px;height:40px;border-radius:13px;display:grid;place-items:center;background:linear-gradient(140deg,var(--aqua),var(--peach));color:#fff;font-weight:700;font-size:17px;flex:none}
-.logo.big{width:64px;height:64px;border-radius:20px;font-size:26px}
+.logo{width:40px;height:40px;border-radius:10px;display:block;flex:none;box-shadow:0 4px 14px rgba(4,35,43,.25)}
+.logo.big{width:64px;height:64px;border-radius:15px}
 .sitenav{display:flex;gap:2px;flex-wrap:wrap}
 .sitenav a{padding:9px 12px;border-radius:14px;color:var(--muted);text-decoration:none;font-size:15px}
 .sitenav a:hover{color:var(--ink);background:var(--glass)}
