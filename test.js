@@ -1,0 +1,33 @@
+// Sanity checks: node test.js
+const assert = require('assert');
+const LIB = require('./library.js');
+const { buildPlan } = require('./engine.js');
+
+const base = { region: 'knee', condition: 'oa', stage: 'chronic', age: 64, comorb: [], redflags: [], cognition: 'normal', impair: ['strength'], pain: 4, irrit: 'moderate', motivation: 'medium', emotion: 'calm', beliefs: 'unsure', timeMin: 20, activity: 'occasional', social: 'family', setting: 'home', dislikes: '', goals: ['stairs'], goalCustom: '', expect: 'realistic', ptExp: 'mid', ptKnow: 'good', ptConf: 'medium', approach: 'mixed', adherence: 'medium', guideMode: 'blend', response: 'first', referral: 'self', restrict: '', relation: 'building', equip: ['band', 'weights', 'step'], visits: 1 };
+
+for (const region of ['neck', 'shoulder', 'elbowhand', 'back', 'hip', 'knee', 'ankle'])
+  for (const irrit of ['high', 'moderate', 'low']) {
+    const p = buildPlan({ ...base, region, irrit }, LIB);
+    assert(p.exercises.length >= 2, `${region}/${irrit}: too few exercises`);
+    assert(p.exercises.every(e => e.r.includes(region)), `${region}: wrong region`);
+    assert(p.exercises.every(e => e.lvl <= p.level), `${region}: exercise above level`);
+  }
+
+assert.strictEqual(buildPlan({ ...base, irrit: 'high' }, LIB).level, 1, 'high irritability starts at level 1');
+assert(buildPlan({ ...base, redflags: ['night'] }, LIB).flags.length === 1, 'red flag stops plan');
+assert(buildPlan({ ...base, equip: [] }, LIB).exercises.every(e => e.eq === 'none'), 'no equipment respected');
+assert(!buildPlan({ ...base, irrit: 'low', region: 'ankle' }, LIB).exercises.some(e => e.id === 'hop'), 'no hops unless sport goal');
+assert(buildPlan({ ...base, cognition: 'significant', timeMin: 45 }, LIB).exercises.length <= 3, 'cognition caps count');
+assert(buildPlan({ ...base, irrit: 'low', response: 'worse' }, LIB).level === 2, 'worse response regresses');
+const thr = buildPlan({ ...base, region: 'hip', condition: 'postop', irrit: 'moderate' }, LIB);
+assert(thr.avoid.length && !thr.exercises.some(e => thr.avoidIds.includes(e.id)), 'hip replacement avoid list respected');
+const pt = buildPlan({ ...base, condition: 'tendon', goals: ['sport'], activity: 'athlete', irrit: 'moderate' }, LIB);
+assert(!pt.exercises.some(e => ['hop', 'jump-land', 'decline-sq'].includes(e.id)), 'reactive patellar tendon avoids jumping');
+const custom = { id: 'my-test', name: 'Custom press', r: ['knee'], type: 'iso', lvl: 1, eq: 'none', pos: 'sit', goals: [], cond: ['*'], cue: '', customDose: '5 × 10 s', src: 'mine' };
+const withMine = buildPlan(base, LIB.concat(custom), { pinned: ['my-test'] });
+assert(withMine.exercises.find(e => e.id === 'my-test').dose === '5 × 10 s', 'custom exercise and dose used');
+const far = buildPlan(base, LIB, { pinned: ['oh-press'] });
+assert(far.exercises.some(e => e.id === 'oh-press'), 'exercise added from another region stays in plan');
+assert(LIB.length >= 160 && new Set(LIB.map(e => e.id)).size === LIB.length, 'library size and unique ids');
+assert(buildPlan({ ...base, age: 12 }, LIB).flags.some(x => x.includes('under 16')), 'under-16 flagged as out of scope');
+console.log('All checks passed');

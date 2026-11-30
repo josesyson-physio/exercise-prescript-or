@@ -1,1 +1,80 @@
-# exercise-prescript-or
+# Exercise Prescriptor by MotionPlus Physio
+
+A decision-support tool for physiotherapists. The physio taps through the 23 factors that shape exercise prescription, and the engine builds a dosed, explainable home exercise plan they can edit, copy to WhatsApp, or paste into clinical notes.
+
+The factor framework comes from Cooper S, Ghanem C, Yamali M, Anderson J, Gillis H, Wong JJ, Kowalski K. *Factors That Inform Clinical Reasoning for Therapeutic Exercise and Physical Activity Prescription in Musculoskeletal Physical Therapy: A Scoping Review of Qualitative Studies.* JOSPT Open 2026;4(4):395-419. doi:10.2519/josptopen.2026.0240
+
+## How a physio uses it
+
+1. Tap the body region on the body map, or pick a typical case. Every factor already has a sensible default.
+2. Move through five short steps (Client, Body, Mind & life, Goals, You & care), changing only what differs. The ring shows how many of the 23 factors you have set; you can prescribe at any step.
+3. The plan updates live: level (Protect, Build, Load), exercises with sets, reps, holds and frequency, daily activity, pain rule, progression, precautions, patient education and review date.
+4. Adjust: Easier or Harder, Keep, Swap (next best option), Remove, or add from the suggestions.
+5. Copy for WhatsApp, copy clinical notes, or save the client on this device.
+
+## The 23 factors and how the engine uses them
+
+| Category | Factor | Effect on the plan |
+|---|---|---|
+| Patient: health status | 1. Health and injury profile (region, condition, stage, age, comorbidities, red flags) | Exercise pool, level caps, precautions, guideline basis; red flags stop the plan |
+| | 2. Cognitive factors | Fewer exercises, seated options, carer involvement |
+| | 3. Examination impairments | Weights mobility, strength, balance, control and endurance work |
+| | 4. Pain and symptoms (pain score, irritability) | Starting level and pain rule |
+| Patient: psychological | 5. Motivation | Number of exercises, adherence tactics |
+| | 6. Emotional state | Education and reassurance points |
+| | 7. Beliefs about exercise* | Graded exposure, functional bias |
+| Patient: lifestyle | 8. Time available | Number of exercises |
+| | 9. Current activity | Daily activity prescription |
+| | 10. Social context | Family or group involvement |
+| Patient: preferences | 11. Preferences and dislikes | Equipment, setting, excluded exercises |
+| | 12. Goals and functional demands | Ranks task-specific exercises, wording of the plan |
+| | 13. Expectations of recovery* | Timeline education |
+| Physio | 14. Clinical experience | Safety checklist for juniors |
+| | 15. Knowledge of the condition | Checklist when basic |
+| | 16. Confidence | Caps level at 2 when low |
+| | 17. Preferred approach | Weights loading, motor control or graded activity |
+| | 18. Expected adherence | Fewer exercises, sooner review |
+| Exercise | 19. Classifications and guidelines | Dosing mode and evidence note |
+| | 20. Response-based prescription | Progress or regress one level from last response |
+| Care context | 21. Interprofessional factors | Referral restrictions shown as precautions |
+| | 22. Patient–provider relationship | First visit keeps the plan short |
+| | 23. Access to resources | Equipment filter, clinic visits per week |
+
+\* The paper's full factor table could not be retrieved; factors 7 and 13 are the closest reading of the published abstract and partial tables. Check them against Table 2 of the paper and rename if needed.
+
+## Web app pages
+
+Prescribe, Library, Clients, Resources, References, Security, Ethics, Privacy and About, routed by URL hash (for example `#security`). Installable as a web app (manifest and offline service worker) when served over HTTPS.
+
+## Files
+
+- `index.html`: the app shell and the static pages
+- `styles.css`, `app.js`: interface and behaviour (no inline scripts, so a strict Content-Security-Policy works)
+- `sw.js`, `manifest.webmanifest`, `icon.svg`: installable, offline-capable web app
+- `_headers`: production security headers (Netlify or Cloudflare Pages format)
+- `SECURITY.md`: security review, controls and launch requirements
+- `engine.js`: the rules engine (`buildPlan(factors, library, options)`), works in the browser and Node
+- `library.js`: 168 standard rehabilitation exercises in our own words, tagged by region, type, level, equipment, position, goals and the conditions they suit
+- `test.js`: sanity checks across regions (`node test.js`)
+
+## Plan features
+
+- Avoid corner: condition- and region-specific advice on what to avoid (for example hip replacement precautions, reactive patellar tendon, ACL early phase, osteoporosis). Exercises on the avoid list are held back from the plan automatically; caution exercises are flagged.
+- Library: search and filter all exercises by region, type and equipment, with a switch to show only exercises that suit this client's condition. Badges show "For this condition", "Caution", "Avoid" and "Harder level".
+- My library, evidence-gated: physios add their own exercises only through a full template: target structure, clinical purpose, step-by-step technique, sets, reps or hold, rest, days a week, progression, regression, contraindications, evidence level (systematic review, RCT or clinical guideline only) and a reference with a DOI, PMID or a link to PubMed, a journal or a guideline body, plus the physio's name. A live checklist shows 18 checks; the exercise is approved instantly when all pass. Non-clinical claims (detox, toning, cure, fat burn and similar) and duplicates of built-in exercises are rejected. Imports go through the same checks; failures are listed with reasons. Stored on the device.
+- Favourites, reorder (up and down), tap a dose to edit dose, frequency and a patient note.
+
+The exercise descriptions are written for Exercise Prescriptor. Commercial libraries (Physitrack, Rehab Guru, MedBridge, TherEx Anywhere) were used only as a benchmark for features; none of their text, images or videos are copied.
+
+## Sharing: GitHub Pages only
+
+1. Push this repository to GitHub.
+2. In the repository, open Settings, then Pages. Under Build and deployment choose "Deploy from a branch", branch `main`, folder `/ (root)`, and save.
+3. Keep "Enforce HTTPS" ticked.
+4. Share the address GitHub shows, `https://<owner>.github.io/<repository>/`. That is the only link physios need; it installs on phones and works offline.
+
+Contact: josh@findphysio.org
+
+## Safety
+
+This is decision support, not a substitute for clinical judgement. Dosing rules are general musculoskeletal principles and should be reviewed by your clinical lead before use with patients.

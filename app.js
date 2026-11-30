@@ -1,0 +1,712 @@
+{
+const LIB = window.EX_LIBRARY, Rx = window.RxEngine;
+const $ = s => document.querySelector(s);
+const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({ '&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;' }[c]));
+const buzz = (ms = 8) => { try { navigator.vibrate && navigator.vibrate(ms); } catch {} };
+
+/* Questions. n = factor number from Cooper et al., JOSPT Open 2026 (23 factors, 4 categories). */
+const Q = {
+  condition:{ n:1, label:'Condition', t:'one', o:[['nonspecific','Non-specific pain'],['tendon','Tendinopathy'],['oa','Osteoarthritis'],['sprain','Ligament sprain'],['ligament','Ligament tear (ACL, MCL)'],['strain','Muscle strain'],['frozen','Frozen or stiff joint'],['radicular','Disc or nerve root pain'],['postop','Post-surgery'],['fracture','Healed fracture'],['other','Other']] },
+  conditionCat:{ n:1, label:'Type of condition', hint:'Exercise Prescriptor covers these three areas only', t:'one', o:[['orthopaedic','Orthopaedic'],['musculoskeletal','Musculoskeletal'],['sports','Sports injury']] },
+  conditionOther:{ n:1, label:'Name the condition', t:'text', ph:'Plantar fasciitis' },
+  stage:{ n:1, label:'Stage', t:'one', o:[['acute','Acute, under 2 wk'],['subacute','Subacute, 2–12 wk'],['chronic','Chronic, 12 wk+']] },
+  age:{ n:1, label:'Age', t:'num' },
+  comorb:{ n:1, label:'Other health conditions', t:'many', o:[['diabetes','Diabetes'],['bp','High BP'],['cardiac','Heart condition'],['osteoporosis','Osteoporosis'],['obesity','High body weight'],['pregnancy','Pregnancy']] },
+  redflags:{ n:1, label:'Red flags', t:'many', stop:true, o:[['night','Unrelenting night pain'],['weight','Unexplained weight loss'],['cauda','Bladder, bowel or saddle numbness'],['fever','Fever or unwell'],['neuro','Worsening weakness or numbness'],['fracture','Suspected fracture']] },
+  cognition:{ n:2, label:'Understanding and memory', t:'one', o:[['normal','No concerns'],['mild','Some difficulty'],['significant','Needs carer support']] },
+  impair:{ n:3, label:'Found on examination', t:'many', o:[['mobility','Reduced mobility'],['strength','Weakness'],['balance','Poor balance'],['control','Poor movement control'],['endurance','Low endurance']] },
+  pain:{ n:4, label:'Pain today', t:'slider' },
+  irrit:{ n:4, label:'Irritability', hint:'How easily it flares and how long it takes to settle', t:'one', o:[['low','Low'],['moderate','Moderate'],['high','High']] },
+  motivation:{ n:5, label:'Motivation', t:'one', o:[['low','Low'],['medium','Medium'],['high','High']] },
+  emotion:{ n:6, label:'How they are feeling', t:'one', o:[['calm','Settled'],['anxious','Anxious'],['low','Low mood'],['frustrated','Frustrated']] },
+  beliefs:{ n:7, label:'Beliefs about exercise', t:'one', o:[['confident','Sure it helps'],['unsure','Unsure'],['fearful','Afraid of harm']] },
+  timeMin:{ n:8, label:'Time they can give each day', t:'one', o:[['10','10 min'],['20','20 min'],['30','30 min'],['45','45 min+']] },
+  activity:{ n:9, label:'Current activity', t:'one', o:[['sedentary','Mostly sitting'],['occasional','Sometimes active'],['regular','Regularly active'],['athlete','Trains for sport']] },
+  social:{ n:10, label:'Support at home', t:'one', o:[['alone','Lives alone'],['family','Family support'],['group','Enjoys a group']] },
+  expect:{ n:13, label:'Expectations of recovery', t:'one', o:[['realistic','Realistic'],['quick','Wants a quick fix'],['pessimistic','Pessimistic']] },
+  goals:{ n:12, label:'What they want to get back to', t:'many', o:[['walk','Walk longer'],['stairs','Stairs'],['sit2stand','Rise from a chair'],['lift','Lift and carry'],['reach','Reach overhead'],['desk','Desk work'],['sport','Sport'],['sleep','Sleep'],['balance','Balance']] },
+  goalCustom:{ n:12, label:'Their goal in their words', hint:'Optional; it appears on their plan', t:'text', ph:'Walk to the temple without stopping' },
+  setting:{ n:11, label:'Where they like to exercise', t:'one', o:[['home','Home'],['gym','Gym'],['clinic','Clinic, supervised'],['group','Group class']] },
+  dislikes:{ n:11, label:'Anything they dislike', hint:'For example floor exercises, bands, squats', t:'text', ph:'Floor exercises' },
+  equip:{ n:23, label:'Equipment at home', hint:'Tap all they have; add anything missing below', t:'many', o:[['band','Resistance band'],['loop','Loop band'],['weights','Dumbbells or water bottles'],['kettlebell','Kettlebell'],['step','Step or stair'],['ball','Swiss ball'],['roller','Foam roller'],['cushion','Balance cushion'],['mat','Exercise mat'],['chair','Sturdy chair'],['wall','Clear wall space'],['gym','Gym access']] },
+  visitDays:{ n:23, label:'Clinic visit days', hint:'Tap the days they will come in; leave all off for a home-only plan', t:'many', o:[['mon','Mon'],['tue','Tue'],['wed','Wed'],['thu','Thu'],['fri','Fri'],['sat','Sat'],['sun','Sun']] },
+  ptExp:{ n:14, label:'Your experience', t:'one', o:[['junior','Under 2 yr'],['mid','2–5 yr'],['senior','5 yr+']] },
+  ptKnow:{ n:15, label:'Your knowledge of this condition', t:'one', o:[['basic','Basic'],['good','Good'],['specialist','Specialist']] },
+  ptConf:{ n:16, label:'Your confidence with this case', t:'one', o:[['low','Low'],['medium','Medium'],['high','High']] },
+  approach:{ n:17, label:'Your preferred approach', t:'one', o:[['mixed','Mixed'],['load','Loading'],['control','Motor control'],['graded','Graded activity']] },
+  adherence:{ n:18, label:'Will they stick to it?', t:'one', o:[['low','Unlikely'],['medium','Partly'],['high','Very likely']] },
+  guideMode:{ n:19, label:'Guidelines', t:'one', o:[['guideline','Follow guideline dosing'],['blend','Blend with my judgement']] },
+  response:{ n:20, label:'Since the last session', t:'one', o:[['first','First session'],['better','Better'],['same','Same'],['worse','Worse']] },
+  referral:{ n:21, label:'Referral', t:'one', o:[['self','Self-referred'],['doctor','Doctor'],['surgeon','Surgeon protocol']] },
+  restrict:{ n:21, label:'Restrictions from the referrer', t:'text', ph:'No weight-bearing until week 6' },
+  relation:{ n:22, label:'Your relationship', t:'one', o:[['first','First visit'],['building','A few visits'],['established','Well established']] },
+};
+
+const STEPS = [
+  { key:'start', label:'Client', title:'Who are we treating?', lead:'Tap the area on the body, or start from a typical case and change only what differs.' },
+  { key:'body', label:'Body', title:'Condition and symptoms', lead:'What you found today. Red flags are checked first.', qs:['condition','conditionCat','conditionOther','stage','age','irrit','pain','impair','comorb','cognition'] },
+  { key:'mind', label:'Mind & life', title:'Mind and daily life', lead:'These decide how much they will actually do at home.', qs:['motivation','emotion','beliefs','expect','timeMin','activity','social'] },
+  { key:'goals', label:'Goals', title:'Goals and preferences', lead:'Exercises that train these goals are ranked first.', qs:['goals','goalCustom','setting','dislikes','equip','visitDays'] },
+  { key:'you', label:'You & care', title:'You and the care context', lead:'Your experience and setting shape how bold the plan is.', qs:['ptExp','ptKnow','ptConf','approach','adherence','guideMode','response','referral','restrict','relation'] },
+];
+
+const REGIONS = [['neck','Neck'],['shoulder','Shoulder'],['elbowhand','Elbow & hand'],['back','Low back'],['hip','Hip'],['knee','Knee'],['ankle','Ankle & foot']];
+
+const DEFAULTS = { name:'', region:'', condition:'nonspecific', stage:'subacute', age:45, comorb:[], redflags:[], cognition:'normal', impair:[], pain:4, irrit:'moderate', motivation:'medium', emotion:'calm', beliefs:'unsure', timeMin:'20', activity:'occasional', social:'family', setting:'home', dislikes:'', goals:[], goalCustom:'', expect:'realistic', ptExp:'mid', ptKnow:'good', ptConf:'medium', approach:'mixed', adherence:'medium', guideMode:'blend', response:'first', referral:'self', restrict:'', relation:'first', equip:[], equipCustom:[], visitDays:['mon'], conditionCat:'', conditionOther:'', consent:false };
+
+const CASES = [
+  ['knee-oa','Knee osteoarthritis','Older adult, stairs', { region:'knee', condition:'oa', stage:'chronic', age:66, comorb:['diabetes'], impair:['strength','balance'], pain:5, activity:'sedentary', goals:['stairs','walk','sit2stand'], expect:'quick', equip:['band'] }],
+  ['lbp','Low back pain','Desk worker, fearful', { region:'back', stage:'chronic', age:34, impair:['control','endurance'], irrit:'low', activity:'sedentary', beliefs:'fearful', emotion:'anxious', goals:['desk','lift','sleep'], timeMin:'10' }],
+  ['shoulder','Shoulder tendinopathy','Overhead athlete', { region:'shoulder', condition:'tendon', age:27, impair:['strength','control'], pain:3, activity:'athlete', motivation:'high', goals:['sport','reach'], setting:'gym', timeMin:'45', equip:['band','weights','gym'] }],
+  ['ankle','Ankle sprain','Recreational runner', { region:'ankle', condition:'sprain', age:29, impair:['balance','mobility','strength'], pain:3, irrit:'low', activity:'regular', goals:['sport','walk'], equip:['band','step'] }],
+  ['elbow','Tennis elbow','Office worker', { region:'elbowhand', condition:'tendon', stage:'chronic', age:42, impair:['strength'], pain:5, goals:['desk','lift'], equip:['weights','band'] }],
+  ['neck','Neck pain','IT professional', { region:'neck', stage:'chronic', age:31, impair:['mobility','control'], irrit:'low', activity:'sedentary', goals:['desk','sleep'], timeMin:'10', equip:['band'] }],
+  ['tkr','Knee replacement','Week 3 after surgery', { region:'knee', condition:'postop', age:68, impair:['mobility','strength','balance'], pain:5, activity:'sedentary', goals:['walk','stairs','sit2stand'], referral:'surgeon', restrict:'Follow surgeon protocol; walker until cleared.', visitDays:['mon','wed','fri'] }],
+];
+
+let f = { ...DEFAULTS }, touched = new Set(), step = 0, opts = { pinned:[], removed:[], levelShift:0, countShift:0 }, plan = null, caseKey = '';
+/* ---------- Secure storage. Health data never leaves this device.
+   Without a passcode: browser storage. With a passcode: one AES-GCM 256 encrypted blob,
+   key derived with PBKDF2-SHA-256 (310,000 iterations, random salt); the key is never stored. ---------- */
+const enc = new TextEncoder(), dec = new TextDecoder();
+const b64 = buf => btoa(String.fromCharCode(...new Uint8Array(buf)));
+const unb64 = s => Uint8Array.from(atob(s), c => c.charCodeAt(0));
+const LS = { get(k) { try { return localStorage.getItem(k); } catch { return null; } }, set(k, v) { try { localStorage.setItem(k, v); return true; } catch { return false; } }, del(k) { try { localStorage.removeItem(k); } catch {} } };
+const Vault = {
+  db: { clients: {}, mylib: [], favs: [] }, key: null, locked: false, autoMin: 5,
+  enabled() { return !!LS.get('rx-vault'); },
+  readPlain() {
+    const p = (k, d) => { try { return JSON.parse(LS.get(k) || d); } catch { return JSON.parse(d); } };
+    this.db = { clients: p('rx-clients', '{}'), mylib: p('rx-mylib', '[]'), favs: p('rx-favs', '[]') };
+  },
+  async derive(pin, salt) {
+    const base = await crypto.subtle.importKey('raw', enc.encode(pin), 'PBKDF2', false, ['deriveKey']);
+    return crypto.subtle.deriveKey({ name: 'PBKDF2', salt, iterations: 310000, hash: 'SHA-256' }, base, { name: 'AES-GCM', length: 256 }, false, ['encrypt', 'decrypt']);
+  },
+  async writeVault(salt) {
+    const iv = crypto.getRandomValues(new Uint8Array(12));
+    const ct = await crypto.subtle.encrypt({ name: 'AES-GCM', iv }, this.key, enc.encode(JSON.stringify(this.db)));
+    return LS.set('rx-vault', JSON.stringify({ v: 1, salt: b64(salt), iv: b64(iv), ct: b64(ct), auto: this.autoMin }));
+  },
+  save() {
+    if (this.enabled()) { if (!this.key) return false; const v = JSON.parse(LS.get('rx-vault')); this.writeVault(unb64(v.salt)); return true; }
+    return LS.set('rx-clients', JSON.stringify(this.db.clients)) && LS.set('rx-mylib', JSON.stringify(this.db.mylib)) && LS.set('rx-favs', JSON.stringify(this.db.favs));
+  },
+  async unlock(pin) {
+    const wait = Number(LS.get('rx-vault-wait') || 0);
+    if (Date.now() < wait) throw new Error(`Too many attempts. Try again in ${Math.ceil((wait - Date.now()) / 1000)} s.`);
+    const v = JSON.parse(LS.get('rx-vault'));
+    const key = await this.derive(pin, unb64(v.salt));
+    try {
+      const pt = await crypto.subtle.decrypt({ name: 'AES-GCM', iv: unb64(v.iv) }, key, unb64(v.ct));
+      this.db = JSON.parse(dec.decode(pt)); this.key = key; this.locked = false; this.autoMin = v.auto || 5;
+      LS.del('rx-vault-fails'); LS.del('rx-vault-wait'); return true;
+    } catch {
+      const fails = Number(LS.get('rx-vault-fails') || 0) + 1; LS.set('rx-vault-fails', String(fails));
+      if (fails >= 5) LS.set('rx-vault-wait', String(Date.now() + Math.min(300, 30 * 2 ** (fails - 5)) * 1000));
+      throw new Error('Wrong passcode.');
+    }
+  },
+  async enable(pin) {
+    const salt = crypto.getRandomValues(new Uint8Array(16));
+    this.key = await this.derive(pin, salt);
+    if (!(await this.writeVault(salt))) throw new Error('This browser blocks storage.');
+    ['rx-clients', 'rx-mylib', 'rx-favs'].forEach(k => LS.del(k));
+  },
+  async disable(pin) { await this.unlock(pin); LS.del('rx-vault'); this.key = null; this.save(); },
+  lock() { if (!this.enabled()) return; this.db = { clients: {}, mylib: [], favs: [] }; this.key = null; this.locked = true; },
+  wipe() { ['rx-vault', 'rx-vault-fails', 'rx-vault-wait', 'rx-clients', 'rx-mylib', 'rx-favs'].forEach(k => LS.del(k)); this.db = { clients: {}, mylib: [], favs: [] }; this.key = null; this.locked = false; },
+};
+if (Vault.enabled()) Vault.locked = true; else Vault.readPlain();
+const store = { get() { return Vault.db.clients; }, set(v) { Vault.db.clients = v; return Vault.save(); } };
+
+const ICON = {
+  up:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 15l6-6 6 6"/></svg>',
+  down:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9l6 6 6-6"/></svg>',
+  edit:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 20h4L19 9l-4-4L4 16z"/></svg>',
+  book:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 5a2 2 0 012-2h13v16H6a2 2 0 00-2 2zM4 5v16"/></svg>',
+  alert:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l10 18H2zM12 10v4M12 17.5v.5"/></svg>',
+  star:'<svg viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"><path d="M12 3l2.8 5.8 6.2.9-4.5 4.4 1.1 6.2L12 17.4 6.4 20.3l1.1-6.2L3 9.7l6.2-.9z"/></svg>',
+  keep:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 17v5M5 9l7-7 7 7-3 1-2 6H10L8 10z"/></svg>',
+  swap:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 8h14l-4-4M20 16H6l4 4"/></svg>',
+  remove:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"/></svg>',
+};
+
+function qHTML(id) {
+  const q = Q[id], v = f[id];
+  const lab = `<span class="ql" id="l-${id}">${esc(q.label)}${q.hint ? `<small>${esc(q.hint)}</small>` : ''}</span>`;
+  if (q.t === 'one' || q.t === 'many') return `<div class="q" role="group" aria-labelledby="l-${id}">${lab}<div class="opts${q.stop ? ' stop' : ''}">${q.o.map(([k, t]) => `<button type="button" data-q="${id}" data-v="${k}" ${q.t === 'many' ? 'data-multi' : ''} aria-pressed="${Array.isArray(v) ? v.includes(k) : String(v) === k}">${esc(t)}</button>`).join('')}</div></div>`;
+  if (q.t === 'slider') return `<div class="q"><label class="ql" for="q-${id}">${esc(q.label)}</label><div class="slider"><input id="q-${id}" data-q="${id}" type="range" min="0" max="10" value="${v}"><output id="o-${id}">${v}/10</output></div></div>`;
+  if (q.t === 'num') return `<div class="q"><label class="ql" for="q-${id}">${esc(q.label)}</label><input class="field" id="q-${id}" data-q="${id}" type="number" min="5" max="105" inputmode="numeric" value="${v}" style="max-width:140px"></div>`;
+  return `<div class="q"><label class="ql" for="q-${id}">${esc(q.label)}${q.hint ? `<small>${esc(q.hint)}</small>` : ''}</label><textarea class="field" id="q-${id}" data-q="${id}" rows="1" placeholder="${esc(q.ph || '')}">${esc(v)}</textarea></div>`;
+}
+
+function equipExtra() {
+  return `<div class="q"><label class="ql" for="q-equipAdd">Add other equipment</label><div class="addrow"><input class="field" id="q-equipAdd" type="text" placeholder="Pull-up bar" autocomplete="off"><button class="btn" type="button" id="equipAddBtn">Add</button></div>
+  ${f.equipCustom.length ? `<div class="opts" style="margin-top:10px">${f.equipCustom.map(x => `<button type="button" data-unequip="${esc(x)}" aria-pressed="true" aria-label="Remove ${esc(x)}">${esc(x)} ✕</button>`).join('')}</div>` : ''}</div>`;
+}
+function addEquip() {
+  const i = $('#q-equipAdd'); const v = i && i.value.trim(); if (!v) return;
+  if (!f.equipCustom.includes(v)) f.equipCustom = [...f.equipCustom, v];
+  touched.add(23); buzz(); render(false); setTimeout(() => $('#q-equipAdd')?.focus(), 0);
+}
+
+
+const BODY_D = "M100 52 L109 53 C109 59 110 63 112 67 C121 72 133 73 141 79 C149 84 153 93 154 104 C156 120 158 136 160 150 C163 168 166 186 168 204 L169 211 C173 219 175 231 171 241 C168 248 162 248 160 242 C158 234 158 224 160 214 C157 196 153 176 150 158 C147 140 145 124 140 110 L136 112 C136 126 132 140 130 152 C130 166 136 178 138 196 C140 214 138 236 134 258 C132 272 130 282 130 292 C132 308 134 326 130 346 C128 362 124 378 122 394 C124 402 131 410 129 417 C121 421 111 420 108 414 C107 404 110 396 110 390 C110 372 107 352 109 336 C111 318 108 302 108 292 C108 270 106 240 102 216 L100 214 L98 216 C94 240 92 270 92 292 C92 302 89 318 91 336 C93 352 90 372 90 390 C90 396 93 404 92 414 C89 420 79 421 71 417 C69 410 76 402 78 394 C76 378 72 362 70 346 C66 326 68 308 70 292 C70 282 68 272 66 258 C62 236 60 214 62 196 C64 178 70 166 70 152 C68 140 64 126 64 112 L60 110 C55 124 53 140 50 158 C47 176 43 196 40 214 C42 224 42 234 40 242 C38 248 32 248 29 241 C25 231 27 219 31 211 L32 204 C34 186 37 168 40 150 C42 136 44 120 46 104 C47 93 51 84 59 79 C67 73 79 72 88 67 C90 63 91 59 91 53 L100 52 Z";
+let mapView = 'front';
+const SPOTS2 = {
+  front: [['neck',100,64,'Neck'],['shoulder',54,88,'Shoulder'],['shoulder',146,88,'Shoulder'],['elbowhand',47,152,'Elbow'],['elbowhand',153,152,'Elbow'],['elbowhand',33,226,'Wrist and hand'],['elbowhand',167,226,'Wrist and hand'],['hip',74,202,'Hip'],['hip',126,202,'Hip'],['knee',81,292,'Knee'],['knee',119,292,'Knee'],['ankle',84,394,'Ankle and foot'],['ankle',116,394,'Ankle and foot']],
+  back: [['neck',100,62,'Neck'],['shoulder',56,92,'Shoulder'],['shoulder',144,92,'Shoulder'],['elbowhand',47,152,'Elbow'],['elbowhand',153,152,'Elbow'],['back',100,172,'Low back'],['hip',80,212,'Hip and buttock'],['hip',120,212,'Hip and buttock'],['knee',81,292,'Back of knee'],['knee',119,292,'Back of knee'],['ankle',84,396,'Heel and Achilles'],['ankle',116,396,'Heel and Achilles']],
+};
+function bodyMap() {
+  const sel = f.region, v = mapView;
+  const hints = v === 'front'
+    ? '<path d="M80 77 Q91 82 100 80 Q109 82 120 77"/><path d="M100 86 V136"/><circle cx="100" cy="170" r="1.6"/><path d="M76 286 q5 -8 10 0 M114 286 q5 -8 10 0"/>'
+    : '<path d="M100 66 V204" stroke-dasharray="2 4"/><path d="M84 92 Q76 110 86 126 M116 92 Q124 110 114 126"/><path d="M100 206 Q88 224 72 220 M100 206 Q112 224 128 220"/>';
+  const spots = SPOTS2[v].map(([k, x, y, lab]) => `<g class="spot${sel === k ? ' on' : ''}" data-region="${k}" role="button" tabindex="0" aria-label="${esc(lab)}" aria-pressed="${sel === k}"><title>${esc(lab)}</title>${sel === k ? `<circle class="halo" cx="${x}" cy="${y}" r="15"/>` : ''}<circle class="hit" cx="${x}" cy="${y}" r="16"/><circle class="dot" cx="${x}" cy="${y}" r="7"/></g>`).join('');
+  const lowBackNote = v === 'front' ? '<p class="mapnote">Low back is on the back view.</p>' : '';
+  return `<div class="bodymap"><div class="views opts" role="group" aria-label="Body view"><button type="button" data-view="front" aria-pressed="${v === 'front'}">Front</button><button type="button" data-view="back" aria-pressed="${v === 'back'}">Back</button></div>
+  <svg viewBox="0 0 200 432" role="group" aria-label="Tap the painful area">
+    <defs><linearGradient id="skin" x1="0" x2="1"><stop offset="0" class="s1"/><stop offset=".5" class="s2"/><stop offset="1" class="s1"/></linearGradient></defs>
+    <g class="figure"><ellipse cx="100" cy="31" rx="16" ry="20"/><path d="${BODY_D}"/></g>
+    <g class="hints">${hints}</g>${spots}</svg>
+  <div class="picked">${sel ? esc(REGIONS.find(r => r[0] === sel)[1]) : 'Tap where it hurts'}</div>${lowBackNote}</div>`;
+}
+
+function stepStart() {
+  const saved = Object.keys(store.get()).sort();
+  return `<div class="start"><div>
+    <div class="q"><label class="ql" for="q-name">Client reference<small>Use initials or your clinic ID, not the full name</small></label><input class="field" id="q-name" data-q="name" type="text" autocomplete="off" maxlength="40" placeholder="LR-0412" value="${esc(f.name)}"></div>
+    <label class="tick consent"><input type="checkbox" id="q-consent" ${f.consent ? 'checked' : ''}> The client has agreed to their assessment being stored on this device for their care</label>
+    <div class="q"><span class="ql">Start from a typical case</span><div class="cases">${CASES.map(([k, t, s]) => `<button type="button" class="case" data-case="${k}" aria-pressed="${caseKey === k}"><b>${esc(t)}</b><span>${esc(s)}</span></button>`).join('')}</div></div>
+    ${saved.length ? `<div class="q"><span class="ql">Saved clients</span><div class="saved opts">${saved.map(n => `<button type="button" data-open="${esc(n)}">${esc(n)}</button>`).join('')}</div></div>` : ''}
+    <details class="safety glass" ${f.redflags.length ? 'open' : ''}><summary>Red flag screen <span class="${f.redflags.length ? 'bad' : 'ok'}">${f.redflags.length ? f.redflags.length + ' found' : 'None ticked'}</span></summary>${qHTML('redflags')}</details>
+  </div>${bodyMap()}</div>`;
+}
+
+function render(animate = true) {
+  const st = $('#stage');
+  $('#rail').innerHTML = STEPS.map((s, i) => `<button type="button" data-step="${i}" class="${i < step || (i === 0 && f.region) ? 'done' : ''}" ${i === step ? 'aria-current="step"' : ''}><i>${i < step ? '✓' : i + 1}</i><span>${esc(s.label)}</span></button>`).join('') + `<button type="button" data-step="5" ${step === 5 ? 'aria-current="step"' : ''} ${f.region ? '' : 'disabled'}><i>Rx</i><span>Plan</span></button>`;
+  st.classList.toggle('plain', step === 5);
+  if (step === 5) { renderPlan(true); renderDock(); updateRing(); return; }
+  const s = STEPS[step];
+  const qs = s.qs ? s.qs.filter(id => f.condition === 'other' || (id !== 'conditionCat' && id !== 'conditionOther')) : [];
+  const body = step === 0 ? stepStart() : `<div class="grid2">${qs.map(id => id === 'equip' ? qHTML(id) + equipExtra() : qHTML(id)).join('')}</div>`;
+  st.innerHTML = `<h2>${esc(s.title)}</h2><p class="lead">${esc(s.lead)}</p>${body}`;
+  if (animate) { st.classList.remove('enter', 'reveal'); void st.offsetWidth; st.classList.add('enter'); }
+  renderDock(); updateRing();
+}
+
+function renderDock() {
+  const d = $('#dock');
+  if (step === 5) { d.innerHTML = `<button class="btn" type="button" data-step="4">Edit</button><span class="hint">Saved plans stay on this device.</span><button class="btn" type="button" id="save">Save</button><button class="btn" type="button" id="copyNotes">Notes</button><button class="btn rx" type="button" id="copyWa"><span class="wide">Send on </span>WhatsApp</button>`; return; }
+  const last = step === 4, need = !f.region;
+  d.innerHTML = `${step > 0 ? `<button class="btn" type="button" data-step="${step - 1}">Back</button>` : ''}<span class="hint">${need ? 'Choose a body region to begin.' : `${23 - touched.size} factors on typical defaults. You can prescribe any time.`}</span>${f.region && !last ? `<button class="btn" type="button" data-step="5">Prescribe<span class="wide"> now</span></button>` : ''}<button class="btn ${last ? 'rx' : 'go'}" type="button" data-step="${step + 1}" ${need ? 'disabled' : ''}>${last ? 'Prescribe' : 'Next'}</button>`;
+}
+
+function updateRing() {
+  const n = touched.size, c = 131.9;
+  $('#ring').style.strokeDashoffset = c - c * n / 23;
+  $('#ringNum').textContent = `${n}/23`;
+}
+
+/* ---------- Libraries: built-in, my library, favourites ---------- */
+const libStore = {
+  mine() { return Vault.db.mylib; }, setMine(v) { Vault.db.mylib = v; return Vault.save(); },
+  favs() { return Vault.db.favs; }, setFavs(v) { Vault.db.favs = v; Vault.save(); },
+};
+let myLib = libStore.mine(), favs = libStore.favs();
+const approvedMine = () => myLib.filter(e => e.status === 'approved');
+const allLib = () => LIB.concat(approvedMine());
+const REGION_NAME = Object.fromEntries(REGIONS);
+const TYPE_NAME = { mob:'Mobility', iso:'Isometric', str:'Strength', mc:'Motor control', bal:'Balance', func:'Functional', aer:'Aerobic' };
+const EQ_NAME = { none:'No equipment', band:'Band', weights:'Weights', step:'Step', ball:'Swiss ball', roller:'Foam roller', cushion:'Balance cushion', gym:'Gym' };
+const COND_NAME = Object.fromEntries(Q.condition.o);
+let lib = { open:false, tab:'all', q:'', region:'', type:'', eq:'', fit:true, form:null };
+
+function compute() {
+  plan = Rx.buildPlan({ ...f, timeMin: Number(f.timeMin), visits: f.visitDays.length }, allLib(), opts);
+  const ed = opts.edits || {};
+  plan.exercises = plan.exercises.map(e => ed[e.id] ? { ...e, ...ed[e.id] } : e);
+  const ord = opts.order || [];
+  plan.exercises.sort((a, b) => { const i = ord.indexOf(a.id), j = ord.indexOf(b.id); return (i < 0 ? 999 : i) - (j < 0 ? 999 : j); });
+}
+
+function exCard(e, i, reveal) {
+  const p = plan, editing = opts.editing === e.id, caution = p.cautionIds.includes(e.id);
+  const head = `<div class="top"><span class="pill">${esc(e.typeLabel || TYPE_NAME[e.type])}</span>${e.src === 'mine' ? '<span class="pill mine">My library</span>' : ''}<div class="icons">
+      <button type="button" data-move="${e.id}" data-dir="-1" ${i === 0 ? 'disabled' : ''} aria-label="Move ${esc(e.name)} up">${ICON.up}</button>
+      <button type="button" data-move="${e.id}" data-dir="1" ${i === p.exercises.length - 1 ? 'disabled' : ''} aria-label="Move ${esc(e.name)} down">${ICON.down}</button>
+      <button type="button" data-pin="${e.id}" aria-pressed="${opts.pinned.includes(e.id)}" title="Keep" aria-label="Keep ${esc(e.name)}">${ICON.keep}</button>
+      <button type="button" data-swap="${e.id}" title="Swap" aria-label="Swap ${esc(e.name)}">${ICON.swap}</button>
+      <button type="button" data-remove="${e.id}" title="Remove" aria-label="Remove ${esc(e.name)}">${ICON.remove}</button></div></div>`;
+  const body = editing
+    ? `<h3>${esc(e.name)}</h3>
+       <label class="mini" for="ed-dose">Dose</label><input class="field" id="ed-dose" value="${esc(e.dose)}">
+       <label class="mini" for="ed-freq">How often</label><input class="field" id="ed-freq" value="${esc(e.freq)}">
+       <label class="mini" for="ed-note">Note for the patient</label><input class="field" id="ed-note" value="${esc(e.note || '')}" placeholder="Use the kitchen counter for support">
+       <div class="row"><button class="btn go" type="button" data-saveedit="${e.id}">Save</button><button class="btn" type="button" data-canceledit>Cancel</button>${(opts.edits || {})[e.id] ? `<button class="btn" type="button" data-resetedit="${e.id}">Reset</button>` : ''}</div>`
+    : `<h3>${esc(e.name)}</h3>
+       <button type="button" class="dose" data-edit="${e.id}" title="Tap to edit dose">${esc(e.dose)} ${ICON.edit}</button>
+       <div class="freq">${esc(e.freq)}</div><div class="cue">${esc(e.cue)}</div>
+       ${e.note ? `<div class="note">${esc(e.note)}</div>` : ''}
+       ${caution ? '<div class="caution">Use with caution for this client; see Avoid.</div>' : ''}
+       ${(e.forGoal || []).length ? `<div class="for">Helps them ${esc(e.forGoal.join(', '))}</div>` : ''}`;
+  return `<article class="ex glass" style="animation-delay:${reveal ? 0.25 + i * 0.08 : 0}s">${head}${body}</article>`;
+}
+
+function renderPlan(reveal) {
+  compute();
+  const p = plan, st = $('#stage');
+  const mins = Math.max(5, Math.round(p.exercises.reduce((a, e) => a + (e.type === 'iso' || e.type === 'bal' ? 4 : 3), 0)));
+  const C = 2 * Math.PI * 62, arc = C * 0.75, val = arc * (p.level / 3);
+  const list = a => `<ul>${a.map(t => `<li>${esc(t)}</li>`).join('')}</ul>`;
+  st.innerHTML = `
+  ${p.flags.map(t => `<div class="flag" role="alert">${esc(t)}</div>`).join('')}
+  <div class="planhead">
+  <section class="hero glass">
+    <div class="dial"><svg viewBox="0 0 150 150" aria-hidden="true"><defs><linearGradient id="dialGrad" x1="0" x2="1"><stop offset="0" stop-color="var(--aqua)"/><stop offset="1" stop-color="var(--peach)"/></linearGradient></defs>
+      <circle class="arc bg" cx="75" cy="75" r="62" stroke-dasharray="${arc} ${C}"/>
+      <circle class="arc val" id="dialVal" cx="75" cy="75" r="62" stroke-dasharray="${arc} ${C}" stroke-dashoffset="${reveal ? arc : arc - val}"/></svg>
+      <div class="c"><div><b>${p.level}</b><span>${esc(p.levelName)}</span></div></div></div>
+    <div><h2>${esc(f.name || 'Your client')}’s plan is ready</h2>
+      <p class="lead" style="margin:6px 0 0">${p.goalText ? `Built around: ${esc(p.goalText)}.` : 'Add a goal to make it task-specific.'}</p>
+      <div class="facts"><div><b>${p.exercises.length}</b>exercises</div><div><b>about ${mins} min</b>a day</div><div><b>${esc(p.review)}</b>to review</div></div>
+      <div class="lvl"><button class="btn" type="button" id="lvlDown" ${p.level === 1 ? 'disabled' : ''}>Easier</button><button class="btn" type="button" id="lvlUp" ${p.level === 3 ? 'disabled' : ''}>Harder</button><button class="btn go" type="button" id="openLib">${ICON.book} Library</button></div>
+    </div>
+  </section>
+  <aside class="avoid glass" aria-label="Exercises to avoid">
+    <h4>${ICON.alert} Avoid</h4>
+    ${p.avoid.length ? `<ul>${p.avoid.map(t => `<li>${esc(t)}</li>`).join('')}</ul>` : '<p>No condition-specific restrictions. Stay within the pain rule.</p>'}
+    ${p.avoidIds.length ? `<p class="mini">${p.avoidIds.length} exercise${p.avoidIds.length > 1 ? 's' : ''} held back from this plan.</p>` : ''}
+  </aside>
+  </div>
+  <div class="cards">${p.exercises.map((e, i) => exCard(e, i, reveal)).join('') || '<p>No exercise fits this equipment and level. Open the library or make it harder.</p>'}</div>
+  ${p.alternatives.length ? `<div class="add"><span class="mini">Quick add</span>${p.alternatives.map(e => `<button type="button" data-add="${e.id}">+ ${esc(e.name)}</button>`).join('')}<button type="button" data-openlib>Browse all ${allLib().length}</button></div>` : ''}
+  <div class="info">
+    ${p.precautions.length ? `<section class="glass warn"><h4>Precautions</h4>${list(p.precautions)}</section>` : ''}
+    <section class="glass"><h4>Daily activity</h4><p>${esc(p.activity)}</p></section>
+    <section class="glass"><h4>Pain rule</h4><p>${esc(p.painRule)}</p></section>
+    <section class="glass"><h4>Progress or ease off</h4><p>${esc(p.progress)}</p><p>${esc(p.regress)}</p></section>
+    ${p.education.length ? `<section class="glass"><h4>What to tell them</h4>${list(p.education)}</section>` : ''}
+    ${p.adherence.length ? `<section class="glass"><h4>Help them stick to it</h4>${list(p.adherence)}</section>` : ''}
+    <section class="glass"><h4>Sessions</h4><p>${esc(p.visitsNote)} Review in ${esc(p.review)}.</p></section>
+    ${p.checklist.length ? `<section class="glass warn"><h4>Before they leave</h4>${list(p.checklist)}</section>` : ''}
+    <section class="glass"><h4>Evidence basis</h4><p>${esc(p.guideline)}</p></section>
+  </div>
+  <details class="why glass"><summary>Why this plan</summary><dl>${p.why.map(([k, v]) => `<dt>${esc(k)}</dt><dd>${esc(v)}</dd>`).join('')}</dl></details>
+  <p class="foot">Decision support only; your clinical judgement makes the final prescription. Factors from Cooper et al., JOSPT Open 2026;4(4):395-419. Exercise descriptions are Exercise Prescriptor’s own.</p>`;
+  if (reveal) {
+    st.classList.remove('enter', 'reveal'); void st.offsetWidth; st.classList.add('reveal');
+    requestAnimationFrame(() => setTimeout(() => { const d = $('#dialVal'); if (d) d.style.strokeDashoffset = arc - val; }, 120));
+  }
+  if (lib.open) renderLib();
+}
+
+/* ---------- Library drawer ---------- */
+function libItems() {
+  const src = lib.tab === 'mine' ? myLib : lib.tab === 'favs' ? allLib().filter(e => favs.includes(e.id)) : lib.tab === 'ours' ? LIB : allLib();
+  const q = lib.q.trim().toLowerCase();
+  return src.filter(e => {
+    if (q && !(e.name.toLowerCase().includes(q) || (e.cue || '').toLowerCase().includes(q))) return false;
+    if (lib.region && !e.r.includes(lib.region)) return false;
+    if (lib.type && e.type !== lib.type) return false;
+    if (lib.eq && e.eq !== lib.eq) return false;
+    if (lib.fit && lib.tab !== 'mine') { const s = Rx.suitability(e, f, plan); if (s === 'avoid' || s === 'other') return false; const c = e.cond || ['*']; if (!c.includes('*') && !c.includes(f.condition) && f.condition !== 'other') return false; }
+    return true;
+  }).sort((a, b) => Number(b.cond?.includes(f.condition)) - Number(a.cond?.includes(f.condition)) || a.lvl - b.lvl || a.name.localeCompare(b.name));
+}
+const sel = (id, label, cur, opts2) => `<label class="mini" for="${id}">${label}</label><select class="field" id="${id}">${opts2.map(([k, t]) => `<option value="${k}" ${cur === k ? 'selected' : ''}>${esc(t)}</option>`).join('')}</select>`;
+
+function renderLib() {
+  const d = $('#libDrawer'), pageMode = route === 'library';
+  d.hidden = pageMode || !lib.open; document.body.classList.toggle('locked', !pageMode && lib.open);
+  if (!lib.open && !pageMode) return;
+  if (!plan) compute();
+  const host = pageMode ? $('#libPage') : d.querySelector('.panel');
+  const inPlan = new Set(plan.exercises.map(e => e.id));
+  if (lib.form) { host.innerHTML = libForm(); return; }
+  const items = libItems();
+  const badge = e => { const s = Rx.suitability(e, f, plan); return s === 'avoid' ? '<span class="tagb bad">Avoid</span>' : s === 'caution' ? '<span class="tagb warnb">Caution</span>' : s === 'harder' ? '<span class="tagb">Harder level</span>' : s === 'fits' && (e.cond || []).includes(f.condition) ? '<span class="tagb good">For this condition</span>' : ''; };
+  host.innerHTML = `
+   <div class="libhead"><h2>Exercise library</h2><button class="btn" type="button" data-closelib aria-label="Close library">${ICON.remove}</button></div>
+   <div class="tabs2 opts" role="tablist">${[['all', `All (${allLib().length})`], ['ours', 'Prescriptor'], ['mine', `My library (${myLib.length})`], ['favs', `Favourites (${favs.length})`]].map(([k, t]) => `<button type="button" role="tab" data-libtab="${k}" aria-pressed="${lib.tab === k}">${esc(t)}</button>`).join('')}</div>
+   <div class="libfilters">
+     <div class="grow"><label class="mini" for="libQ">Search</label><input class="field" id="libQ" type="search" value="${esc(lib.q)}" placeholder="Bridge, calf, nerve slider"></div>
+     <div>${sel('libRegion', 'Region', lib.region, [['', 'All regions'], ...REGIONS])}</div>
+     <div>${sel('libType', 'Type', lib.type, [['', 'All types'], ...Object.entries(TYPE_NAME)])}</div>
+     <div>${sel('libEq', 'Equipment', lib.eq, [['', 'Any'], ...Object.entries(EQ_NAME)])}</div>
+   </div>
+   <div class="row"><button type="button" class="toggle" data-libfit aria-pressed="${lib.fit}"><i></i>Only exercises that suit ${esc(f.name || 'this client')} (${esc(COND_NAME[f.condition] || '')}, ${esc(REGION_NAME[f.region] || '')})</button></div>
+   <p class="mini">${items.length} exercise${items.length === 1 ? '' : 's'}</p>
+   <ul class="liblist">${items.map(e => `<li class="glass">
+      <div class="li-main"><b>${esc(e.name)}</b>${badge(e)}${e.src === 'mine' ? `<span class="tagb good">Evidence-approved, ${esc((EVIDENCE.find(v => v[0] === e.evidence) || [, 'reference'])[1].toLowerCase())}</span>` : ''}
+        <span class="meta">${esc(e.r.map(r => REGION_NAME[r]).join(', '))}; ${esc(TYPE_NAME[e.type])}; level ${e.lvl}; ${esc(EQ_NAME[e.eq] || e.eq)}</span>
+        <span class="cue">${esc(e.cue)}</span></div>
+      <div class="li-act">
+        <button type="button" class="star" data-fav="${esc(e.id)}" aria-pressed="${favs.includes(e.id)}" aria-label="Favourite ${esc(e.name)}">${ICON.star}</button>
+        ${e.src === 'mine' ? `<button type="button" class="btn small" data-editmine="${esc(e.id)}">Edit</button>` : ''}
+        ${`<button type="button" class="btn small ${inPlan.has(e.id) ? '' : 'go'}" data-libadd="${esc(e.id)}" ${inPlan.has(e.id) ? 'disabled' : ''}>${inPlan.has(e.id) ? 'In plan' : 'Add'}</button>`}</div></li>`).join('') || '<li class="empty">Nothing matches. Clear a filter or turn off “Only exercises that suit”.</li>'}</ul>
+   <div class="libfoot glass">
+     <button class="btn go" type="button" data-newmine>Add a proven exercise</button>
+     <button class="btn" type="button" data-exportmine ${myLib.length ? '' : 'disabled'}>Copy my library</button>
+     <button class="btn" type="button" data-importmine>Import</button>
+   </div>`;
+}
+
+/* ---------- Strict entry for custom exercises: evidence check + second-physio approval ---------- */
+const REF_HOSTS = ['pubmed.ncbi.nlm.nih.gov','ncbi.nlm.nih.gov','doi.org','jospt.org','bjsm.bmj.com','bmj.com','cochranelibrary.com','nice.org.uk','pedro.org.au','academic.oup.com','journals.lww.com','sciencedirect.com','link.springer.com','tandfonline.com','thelancet.com','nejm.org','journals.sagepub.com','onlinelibrary.wiley.com','orthopt.org','apta.org','jamanetwork.com','mdpi.com','frontiersin.org','journals.plos.org'];
+const LAYMAN = /\b(detox|miracle|cure[sd]?|fat ?burn\w*|toning|tone up|magic|secret|guaranteed|instant|crack\w*|realign\w*|hack\w*|quick fix|spot reduc\w*|viral|trending|melt|slim)\b/i;
+const EVIDENCE = [['sr', 'Systematic review or meta-analysis'], ['rct', 'Randomised controlled trial'], ['cpg', 'Clinical practice guideline']];
+const blankForm = () => ({ name:'', r:[f.region], type:'str', lvl:2, eq:'none', pos:'stand', cond:[], goals:[], target:'', purpose:'', steps:'', sets:'', reps:'', hold:'', rest:'', perWeek:'', progression:'', regression:'', contra:'', evidence:'', ref:'', author:'' });
+
+function refOk(ref) {
+  if (/\b10\.\d{4,9}\/\S+/.test(ref) || /\bPMID:?\s*\d{6,9}\b/i.test(ref)) return true;
+  const m = ref.match(/https?:\/\/([^\/\s]+)/i);
+  return !!m && REF_HOSTS.some(h => m[1].toLowerCase() === h || m[1].toLowerCase().endsWith('.' + h));
+}
+function validateEx(x) {
+  const n = v => Number(v), lines = String(x.steps || '').split('\n').map(s => s.trim()).filter(Boolean);
+  const dupe = LIB.find(e => e.name.toLowerCase() === String(x.name).trim().toLowerCase());
+  const words = [x.name, x.purpose, x.steps].join(' ');
+  return [
+    ['Clear name (4–60 characters)', String(x.name).trim().length >= 4 && String(x.name).trim().length <= 60],
+    ['Not already in the Prescriptor library', !dupe],
+    ['No non-clinical claims (detox, toning, cure, fat burn…)', !LAYMAN.test(words)],
+    ['Body region chosen', (x.r || []).length > 0],
+    ['At least one condition it is proven for', (x.cond || []).length > 0],
+    ['Target muscle or structure named', String(x.target).trim().length >= 3],
+    ['Clinical purpose explained (40+ characters)', String(x.purpose).trim().length >= 40],
+    ['At least 2 technique steps', lines.length >= 2 && lines.every(l => l.length >= 8)],
+    ['Sets 1–6', n(x.sets) >= 1 && n(x.sets) <= 6],
+    ['Reps 1–30 or hold 5–120 s', (n(x.reps) >= 1 && n(x.reps) <= 30) || (n(x.hold) >= 5 && n(x.hold) <= 120)],
+    ['Rest 0–300 s', x.rest !== '' && n(x.rest) >= 0 && n(x.rest) <= 300],
+    ['Days a week 1–7', n(x.perWeek) >= 1 && n(x.perWeek) <= 7],
+    ['Progression described', String(x.progression).trim().length >= 15],
+    ['Regression described', String(x.regression).trim().length >= 15],
+    ['Contraindications or precautions listed', String(x.contra).trim().length >= 10],
+    ['Evidence level: review, trial or guideline', EVIDENCE.some(e => e[0] === x.evidence)],
+    ['Reference with DOI, PMID or journal link', refOk(String(x.ref))],
+    ['Your name as the submitting physio', String(x.author).trim().length >= 3],
+  ];
+}
+function checksHTML(x) {
+  const v = validateEx(x), ok = v.filter(c => c[1]).length;
+  return `<div class="checkhead"><b>${ok}/${v.length}</b> evidence checks passed<div class="bar"><i style="width:${ok / v.length * 100}%"></i></div></div>
+   <ul class="checks">${v.map(([t, pass]) => `<li class="${pass ? 'pass' : ''}">${pass ? '✓' : '○'} ${esc(t)}</li>`).join('')}</ul>`;
+}
+
+function libForm() {
+  const x = lib.form;
+  const chips = (id, o, vals) => `<div class="opts" data-formmulti="${id}">${o.map(([k, t]) => `<button type="button" data-fv="${k}" aria-pressed="${vals.includes(k)}">${esc(t)}</button>`).join('')}</div>`;
+  const one = (id, o, v) => `<div class="opts" data-formone="${id}">${o.map(([k, t]) => `<button type="button" data-fv="${k}" aria-pressed="${String(v) === String(k)}">${esc(t)}</button>`).join('')}</div>`;
+  const inp = (id, label, ph, type = 'text', hint = '') => `<div class="q"><label class="ql" for="mf-${id}">${label}${hint ? `<small>${hint}</small>` : ''}</label><input class="field" id="mf-${id}" data-mf="${id}" type="${type}" maxlength="300" ${type === 'number' ? 'inputmode="numeric"' : ''} value="${esc(x[id])}" placeholder="${esc(ph)}"></div>`;
+  const area = (id, label, ph, hint = '') => `<div class="q"><label class="ql" for="mf-${id}">${label}${hint ? `<small>${hint}</small>` : ''}</label><textarea class="field" id="mf-${id}" data-mf="${id}" rows="3" maxlength="1200" placeholder="${esc(ph)}">${esc(x[id])}</textarea></div>`;
+
+  if (x.import) return `<div class="libhead"><h2>Import exercises</h2><button class="btn" type="button" data-cancelform aria-label="Close">${ICON.remove}</button></div>
+    <p class="lead">Paste a library copied from another Exercise Prescriptor. Each exercise that passes every evidence check is approved straight away; the rest are rejected with the reasons.</p>
+    <textarea class="field" id="importText" rows="8" placeholder='[{"name":"..."}]'></textarea>
+    <div class="row"><button class="btn go" type="button" data-doimport>Check and import</button><button class="btn" type="button" data-cancelform>Cancel</button></div>
+    <div id="importReport"></div>`;
+
+  return `<div class="libhead"><h2>${x.id ? 'Edit exercise' : 'New proven exercise'}</h2><button class="btn" type="button" data-cancelform aria-label="Close">${ICON.remove}</button></div>
+   <p class="lead">Fill in the template and attach the article. When every evidence check passes, the exercise is approved straight away and can be prescribed.</p>
+   <div class="formwrap"><div>
+    <h4 class="fsec">The exercise</h4>
+    <div class="grid2">${inp('name', 'Name', 'Copenhagen adduction, long lever')}${inp('target', 'Target muscle or structure', 'Hip adductors')}</div>
+    <div class="q"><span class="ql">Body regions</span>${chips('r', REGIONS, x.r)}</div>
+    <div class="grid2"><div class="q"><span class="ql">Type</span>${one('type', Object.entries(TYPE_NAME), x.type)}</div><div class="q"><span class="ql">Level</span>${one('lvl', [[1, '1 Protect'], [2, '2 Build'], [3, '3 Load']], x.lvl)}</div>
+    <div class="q"><span class="ql">Equipment</span>${one('eq', Object.entries(EQ_NAME), x.eq)}</div><div class="q"><span class="ql">Position</span>${one('pos', [['lie', 'Lying'], ['sit', 'Sitting'], ['stand', 'Standing']], x.pos)}</div></div>
+    <div class="q"><span class="ql">Proven for these conditions</span>${chips('cond', Q.condition.o.filter(o => o[0] !== 'other'), x.cond)}</div>
+    <div class="q"><span class="ql">Goals it trains</span>${chips('goals', Q.goals.o, x.goals)}</div>
+    ${area('purpose', 'Clinical purpose', 'Why this exercise, for which impairment, and what change it produces', '40 characters or more')}
+    ${area('steps', 'Technique, one step per line', 'Lie on your side with the top leg supported on a bench\nLift the body into a side plank and hold', 'At least 2 steps')}
+    <h4 class="fsec">Dose</h4>
+    <div class="dosegrid">${inp('sets', 'Sets', '3', 'number')}${inp('reps', 'Reps', '10', 'number')}${inp('hold', 'or hold, s', '30', 'number')}${inp('rest', 'Rest, s', '60', 'number')}${inp('perWeek', 'Days a week', '3', 'number')}</div>
+    <div class="grid2">${area('progression', 'Progression', 'Lengthen the lever to the ankle; add 10 s hold')}${area('regression', 'Regression', 'Short lever with the knee on the bench')}</div>
+    ${area('contra', 'Contraindications and precautions', 'Acute adductor tear in the first week; pubic symphysis pain')}
+    <h4 class="fsec">Evidence</h4>
+    <div class="q"><span class="ql">Evidence level</span>${one('evidence', EVIDENCE, x.evidence)}</div>
+    ${inp('ref', 'Reference', 'doi:10.xxxx/… or PMID 12345678 or a journal link', 'text', 'DOI, PMID, or a link to PubMed, a journal or a guideline body')}
+    ${inp('author', 'Your name', 'Dr Syson Jose')}
+   </div>
+   <aside class="checkbox glass" id="mfChecks">${checksHTML(x)}</aside></div>
+   <div class="row"><button class="btn go" type="button" data-saveform id="mfSave" ${validateEx(x).every(c => c[1]) ? '' : 'disabled'}>Submit article and approve</button>${x.id ? '<button class="btn" type="button" data-deletemine>Delete</button>' : ''}<button class="btn" type="button" data-cancelform>Cancel</button></div>`;
+}
+function readForm() {
+  const x = lib.form; if (!x || x.import || x.review) return;
+  document.querySelectorAll('[data-mf]').forEach(el => { x[el.dataset.mf] = el.value; });
+}
+function refreshChecks() {
+  readForm(); const c = $('#mfChecks'); if (c) c.innerHTML = checksHTML(lib.form);
+  const s = $('#mfSave'); if (s) s.disabled = !validateEx(lib.form).every(c => c[1]);
+}
+function toRecord(x, id) {
+  const reps = Number(x.reps), hold = Number(x.hold);
+  return { id, name: String(x.name).trim(), r: x.r, type: x.type, lvl: Number(x.lvl), eq: x.eq, pos: x.pos, goals: x.goals || [], cond: x.cond,
+    target: String(x.target).trim(), purpose: String(x.purpose).trim(), steps: String(x.steps).trim(),
+    sets: Number(x.sets), reps: reps || '', hold: hold || '', rest: Number(x.rest), perWeek: Number(x.perWeek),
+    progression: String(x.progression).trim(), regression: String(x.regression).trim(), contra: String(x.contra).trim(),
+    evidence: x.evidence, ref: String(x.ref).trim(), author: String(x.author).trim(),
+    cue: String(x.steps).split('\n').map(s => s.trim()).filter(Boolean).join(' '),
+    customDose: `${x.sets} × ${reps ? reps + ' reps' : hold + ' s hold'}, rest ${x.rest} s`, customFreq: `${x.perWeek} day${Number(x.perWeek) > 1 ? 's' : ''} a week`,
+    src: 'mine', status: 'approved', approvedOn: new Date().toISOString().slice(0, 10), sportOnly: false };
+}
+function saveMine() {
+  if (Vault.locked) { showLock(); return; }
+  readForm(); const x = lib.form;
+  if (!validateEx(x).every(c => c[1])) { toast('Every evidence check must pass first.'); return; }
+  const rec = toRecord(x, x.id || 'my-' + Date.now().toString(36));
+  myLib = x.id ? myLib.map(e => e.id === x.id ? rec : e) : [...myLib, rec];
+  opts.pinned = opts.pinned.filter(id => id !== rec.id);
+  toast(libStore.setMine(myLib) ? 'Evidence checks passed. Approved and ready to prescribe.' : 'Approved for this session only; this browser blocks storage.');
+  lib.form = null; lib.tab = 'mine'; buzz([12, 40, 24]); renderPlan(false);
+}
+function doImport() {
+  let arr; try { arr = JSON.parse($('#importText').value); } catch { arr = null; }
+  if (!Array.isArray(arr)) { toast('That text is not a valid exercise library.'); return; }
+  if (arr.length > 200) { toast('Import at most 200 exercises at a time.'); return; }
+  const KEYS = Object.keys(blankForm());
+  arr = arr.map(raw => { const o = {}; if (raw && typeof raw === 'object') KEYS.forEach(k => { if (k in raw) o[k] = Array.isArray(raw[k]) ? raw[k].slice(0, 20).map(v => String(v).slice(0, 40)) : String(raw[k]).slice(0, 1200); }); return o; });
+  const ok = [], bad = [];
+  arr.forEach((raw, i) => {
+    const x = { ...blankForm(), ...(raw || {}) };
+    x.r = Array.isArray(x.r) ? x.r.filter(r => REGION_NAME[r]) : []; x.cond = Array.isArray(x.cond) ? x.cond.filter(c => COND_NAME[c] && c !== 'other') : [];
+    x.goals = Array.isArray(x.goals) ? x.goals.filter(g => Q.goals.o.some(o => o[0] === g)) : [];
+    if (!TYPE_NAME[x.type]) x.type = 'str'; if (!EQ_NAME[x.eq]) x.eq = 'none'; if (!['lie', 'sit', 'stand'].includes(x.pos)) x.pos = 'stand';
+    const fails = validateEx(x).filter(c => !c[1]).map(c => c[0]);
+    fails.length ? bad.push([x.name || `Item ${i + 1}`, fails]) : ok.push(toRecord(x, 'my-' + Math.random().toString(36).slice(2, 9)));
+  });
+  if (ok.length) { myLib = [...myLib, ...ok]; libStore.setMine(myLib); }
+  $('#importReport').innerHTML = `<div class="glass reviewcard"><p><b>${ok.length} approved</b> and ready to prescribe. <b>${bad.length} rejected.</b></p>${bad.map(([n, fl]) => `<p class="mini"><b>${esc(n)}</b>: ${esc(fl.join('; '))}</p>`).join('')}</div>`;
+  buzz(); if (ok.length) { toast(`${ok.length} approved and added.`); setTimeout(() => renderPlan(false), 1800); }
+}
+
+function setVal(id, v, multi) {
+  if (multi) { const s = new Set(f[id]); s.has(v) ? s.delete(v) : s.add(v); f[id] = [...s]; }
+  else f[id] = (id === 'age' || id === 'pain') ? Number(v) : v;
+  if (Q[id]) touched.add(Q[id].n);
+  opts.removed = [];
+}
+function applyCase(k) {
+  const c = CASES.find(x => x[0] === k); if (!c) return;
+  caseKey = k; f = { ...DEFAULTS, name: f.name, ...c[3] };
+  touched = new Set(Object.keys(c[3]).filter(id => Q[id]).map(id => Q[id].n)); touched.add(1);
+  opts = { pinned:[], removed:[], levelShift:0, countShift:0 };
+}
+let tt; function toast(m) { const t = $('#toast'); t.textContent = m; t.classList.add('on'); clearTimeout(tt); tt = setTimeout(() => t.classList.remove('on'), 2400); }
+async function copy(text, msg) { try { await navigator.clipboard.writeText(text); buzz(20); toast(msg); } catch { toast('Copy is blocked here. Long-press the plan to copy it.'); } }
+function waText() {
+  const p = plan, L = [`*Your exercise plan${f.name ? ', ' + f.name : ''}*`, ''];
+  if (p.goalText) L.push(`Goal: ${p.goalText}`, '');
+  p.exercises.forEach((e, i) => L.push(`*${i + 1}. ${e.name}*`, e.dose, e.freq, `Tip: ${e.cue}`, ''));
+  L.push('*Daily activity*', p.activity, '', '*Pain rule*', p.painRule, '', `See you for review in ${p.review}.`);
+  return L.join('\n');
+}
+function notesText() {
+  const p = plan;
+  return [`${f.name || 'Client'}, ${new Date().toLocaleDateString('en-IN')}`, `Level ${p.level} (${p.levelName}); review ${p.review}.`, ...p.flags, 'Exercises:', ...p.exercises.map(e => `- ${e.name}: ${e.dose}; ${e.freq}`), `Activity: ${p.activity}`, `Pain rule: ${p.painRule}`, ...(p.precautions.length ? ['Precautions:', ...p.precautions.map(t => '- ' + t)] : []), 'Reasoning:', ...p.why.map(([k, v]) => `- ${k}: ${v}`)].join('\n');
+}
+function go(n) {
+  n = Math.max(0, Math.min(5, n));
+  if (n > 0 && !f.region) { toast('Tap a body region first.'); return; }
+  if (n > 1 && f.condition === 'other' && !f.conditionCat) { toast('Choose orthopaedic, musculoskeletal or sports injury first.'); step = 1; render(false); return; }
+  step = n; buzz(n === 5 ? [12, 40, 24] : 8); render(); window.scrollTo({ top: 0, behavior: 'smooth' });
+}
+
+document.addEventListener('click', e => {
+  const b = e.target.closest('button, .spot, .scrim'); if (!b) return;
+  if (b.dataset.view) { mapView = b.dataset.view; buzz(); render(false); return; }
+  if (b.id === 'equipAddBtn') { addEquip(); return; }
+  if (b.dataset.unequip) { f.equipCustom = f.equipCustom.filter(x => x !== b.dataset.unequip); buzz(); render(false); return; }
+  if (b.classList.contains('spot')) { f.region = b.dataset.region; touched.add(1); opts = { pinned:[], removed:[], levelShift:0, countShift:0 }; buzz(); render(false); return; }
+  if (b.dataset.step !== undefined) { go(Number(b.dataset.step)); return; }
+  if (b.dataset.case) { applyCase(b.dataset.case); buzz(); render(false); toast('Case loaded. Change only what differs.'); return; }
+  if (b.dataset.open) { const s = store.get()[b.dataset.open]; if (s) { f = { ...DEFAULTS, ...s.f }; touched = new Set(s.touched || []); opts = { pinned:[], removed:[], levelShift:0, countShift:0, ...(s.opts || {}) }; caseKey = ''; go(5); } return; }
+  if (b.dataset.q && b.dataset.v !== undefined) {
+    setVal(b.dataset.q, b.dataset.v, b.hasAttribute('data-multi')); buzz();
+    const v = f[b.dataset.q];
+    b.parentElement.querySelectorAll('button').forEach(x => x.setAttribute('aria-pressed', Array.isArray(v) ? v.includes(x.dataset.v) : String(v) === x.dataset.v));
+    if (b.dataset.q === 'redflags' || b.dataset.q === 'condition') render(false);
+    updateRing(); renderDock(); return;
+  }
+
+  /* library drawer and plan editing */
+  if (b.id === 'openLib' || b.dataset.openlib !== undefined) { if (route === 'library') return; lib.open = true; lib.region = f.region; lib.form = null; buzz(); renderLib(); setTimeout(() => $('#libQ')?.focus(), 50); return; }
+  if (b.dataset.closelib !== undefined) { if (route === 'library') { location.hash = 'prescribe'; return; } lib.open = false; renderLib(); return; }
+  if (b.dataset.libtab) { lib.tab = b.dataset.libtab; buzz(); renderLib(); return; }
+  if (b.dataset.libfit !== undefined) { lib.fit = !lib.fit; buzz(); renderLib(); return; }
+  if (b.dataset.fav) { const id = b.dataset.fav; favs = favs.includes(id) ? favs.filter(x => x !== id) : [...favs, id]; libStore.setFavs(favs); buzz(); renderLib(); return; }
+  if (b.dataset.libadd) { const id = b.dataset.libadd; if (!opts.pinned.includes(id)) opts.pinned.push(id); opts.removed = opts.removed.filter(x => x !== id); opts.countShift++; buzz(20); renderPlan(false); toast('Added to the plan.'); return; }
+  if (b.dataset.newmine !== undefined) { lib.form = blankForm(); renderLib(); return; }
+  if (b.dataset.editmine) { const x = myLib.find(e => e.id === b.dataset.editmine); if (x) { lib.form = { ...blankForm(), ...JSON.parse(JSON.stringify(x)), reps: x.reps || '', hold: x.hold || '' }; renderLib(); } return; }
+  if (b.dataset.importmine !== undefined) { lib.form = { import: true }; renderLib(); return; }
+  if (b.dataset.exportmine !== undefined) { copy(JSON.stringify(myLib.map(({ id, src, status, reviewer, reviewerReg, approvedOn, ...rest }) => rest)), 'Copied. Each exercise is re-checked against the evidence rules when imported.'); return; }
+  if (b.dataset.doimport !== undefined) { doImport(); return; }
+  if (b.dataset.cancelform !== undefined) { lib.form = null; renderLib(); return; }
+  if (b.dataset.saveform !== undefined) { saveMine(); return; }
+  if (b.dataset.deletemine !== undefined) { const id = lib.form.id; myLib = myLib.filter(e => e.id !== id); libStore.setMine(myLib); opts.pinned = opts.pinned.filter(x => x !== id); lib.form = null; toast('Exercise deleted.'); renderPlan(false); return; }
+  if (b.dataset.fv !== undefined && lib.form) {
+    readForm(); const g = b.parentElement, v = b.dataset.fv;
+    if (g.dataset.formmulti) { const k = g.dataset.formmulti, a = new Set(lib.form[k]); a.has(v) ? a.delete(v) : a.add(v); lib.form[k] = [...a]; }
+    else lib.form[g.dataset.formone] = g.dataset.formone === 'lvl' ? Number(v) : v;
+    const sc = document.querySelector('.panel').scrollTop; buzz(); renderLib(); document.querySelector('.panel').scrollTop = sc; return;
+  }
+  if (b.dataset.move) { const ids = plan.exercises.map(e => e.id), i = ids.indexOf(b.dataset.move), j = i + Number(b.dataset.dir); if (j < 0 || j >= ids.length) return; [ids[i], ids[j]] = [ids[j], ids[i]]; opts.order = ids; buzz(); renderPlan(false); return; }
+  if (b.dataset.edit) { opts.editing = b.dataset.edit; renderPlan(false); setTimeout(() => $('#ed-dose')?.focus(), 0); return; }
+  if (b.dataset.saveedit) { opts.edits = opts.edits || {}; opts.edits[b.dataset.saveedit] = { dose: $('#ed-dose').value.trim(), freq: $('#ed-freq').value.trim(), note: $('#ed-note').value.trim() }; if (!opts.pinned.includes(b.dataset.saveedit)) opts.pinned.push(b.dataset.saveedit); opts.editing = null; buzz(20); renderPlan(false); toast('Dose updated and exercise kept.'); return; }
+  if (b.dataset.resetedit) { delete opts.edits[b.dataset.resetedit]; opts.editing = null; renderPlan(false); return; }
+  if (b.dataset.canceledit !== undefined) { opts.editing = null; renderPlan(false); return; }
+  if (step !== 5) return;
+  const id = b.dataset.pin || b.dataset.swap || b.dataset.remove || b.dataset.add;
+  if (b.id === 'lvlUp' || b.id === 'lvlDown') { opts.levelShift += b.id === 'lvlUp' ? 1 : -1; opts.removed = []; buzz(); renderPlan(false); }
+  else if (b.dataset.pin) { opts.pinned = opts.pinned.includes(id) ? opts.pinned.filter(x => x !== id) : [...opts.pinned, id]; buzz(); renderPlan(false); }
+  else if (b.dataset.swap) { opts.pinned = opts.pinned.filter(x => x !== id); opts.removed.push(id); buzz(); renderPlan(false); toast('Swapped for the next best fit.'); }
+  else if (b.dataset.remove) { opts.pinned = opts.pinned.filter(x => x !== id); opts.removed.push(id); opts.countShift--; buzz(); renderPlan(false); }
+  else if (b.dataset.add) { opts.countShift++; opts.pinned.push(id); opts.removed = opts.removed.filter(x => x !== id); buzz(); renderPlan(false); }
+  else if (b.id === 'copyWa') copy(waText(), 'Plan copied. Paste it into WhatsApp.');
+  else if (b.id === 'copyNotes') copy(notesText(), 'Clinical notes copied.');
+  else if (b.id === 'save') {
+    if (!f.name.trim()) { toast('Add a client reference on the first step to save.'); return; }
+    if (!f.consent) { toast('Tick client consent on the first step before saving.'); return; }
+    if (Vault.locked) { showLock(); return; }
+    const all = store.get(); all[f.name.trim()] = { f, touched: [...touched], opts, savedOn: new Date().toISOString().slice(0, 10) };
+    toast(store.set(all) ? (Vault.enabled() ? 'Saved, encrypted on this device.' : 'Saved on this device.') : 'Saving is not available in this browser.'); buzz(20);
+  }
+});
+document.addEventListener('change', e => { const m = { libRegion: 'region', libType: 'type', libEq: 'eq' }[e.target.id]; if (m) { lib[m] = e.target.value; renderLib(); } });
+document.addEventListener('keydown', e => { if (e.key === 'Escape' && lib.open) { lib.form ? (lib.form = null) : (lib.open = false); renderLib(); } });
+document.addEventListener('keydown', e => { if (e.target.id === 'q-equipAdd' && e.key === 'Enter') { e.preventDefault(); addEquip(); } });
+document.addEventListener('keydown', e => { const s = e.target.closest && e.target.closest('.spot'); if (s && (e.key === 'Enter' || e.key === ' ')) { e.preventDefault(); s.dispatchEvent(new MouseEvent('click', { bubbles: true })); } });
+document.addEventListener('input', e => {
+  const el = e.target;
+  if (el.dataset && el.dataset.mf) { refreshChecks(); return; }
+  if (el.id === 'q-consent') { f.consent = el.checked; return; }
+  if (el.id === 'libQ') { lib.q = el.value; clearTimeout(window._lq); window._lq = setTimeout(() => { renderLib(); const i = $('#libQ'); i.focus(); i.setSelectionRange(i.value.length, i.value.length); }, 200); return; } if (!el.dataset || !el.dataset.q) return;
+  if (el.dataset.q === 'name') { f.name = el.value; return; }
+  if (el.type === 'range') { setVal('pain', el.value); $('#o-pain').textContent = el.value + '/10'; }
+  else { f[el.dataset.q] = el.type === 'number' ? Number(el.value) : el.value; touched.add(Q[el.dataset.q].n); }
+  updateRing(); renderDock();
+});
+
+window.claude?.hot?.snapshot?.(() => ({ f, touched: [...touched], step, opts, caseKey }));
+const start = d => {
+  if (d && d.f) { f = { ...DEFAULTS, ...d.f }; touched = new Set(d.touched || []); step = d.step || 0; opts = { ...opts, ...(d.opts || {}) }; caseKey = d.caseKey || ''; }
+  else { applyCase('knee-oa'); f.name = 'LR-0412'; }
+  render();
+};
+
+/* ---------- Web app: pages, clients, security controls, lock screen ---------- */
+const ROUTES = ['prescribe', 'library', 'clients', 'resources', 'references', 'security', 'ethics', 'privacy', 'about'];
+let route = 'prescribe';
+function showRoute() {
+  const h = (location.hash || '').slice(1);
+  route = ROUTES.includes(h) ? h : 'prescribe';
+  document.querySelectorAll('.page').forEach(p => { p.hidden = p.dataset.page !== route; });
+  document.querySelectorAll('.sitenav a').forEach(a => a.toggleAttribute('aria-current', a.dataset.route === route));
+  document.body.dataset.route = route;
+  $('#siteNav').classList.remove('open'); $('#menuBtn').setAttribute('aria-expanded', 'false');
+  lib.open = route === 'library'; lib.form = route === 'library' ? lib.form : null;
+  if (!plan) compute();
+  if (route === 'prescribe') render(false);
+  if (route === 'library') { lib.region = lib.region || f.region; renderLib(); }
+  if (route === 'clients') renderClients();
+  if (route === 'security') renderVault();
+  window.scrollTo(0, 0);
+}
+window.addEventListener('hashchange', showRoute);
+$('#menuBtn').addEventListener('click', () => { const n = $('#siteNav'), o = n.classList.toggle('open'); $('#menuBtn').setAttribute('aria-expanded', String(o)); });
+
+function renderClients() {
+  const host = $('#clientsPage');
+  if (Vault.locked) { host.innerHTML = '<h1>Clients</h1><p class="lead">Unlock to see saved clients.</p><button class="btn go" type="button" id="unlockNow">Unlock</button>'; return; }
+  const all = store.get(), names = Object.keys(all).sort();
+  host.innerHTML = `<div class="libhead"><h1>Clients</h1><a class="btn go" href="#prescribe" id="newFromClients">New client</a></div>
+   <p class="lead">${names.length} saved on this device${Vault.enabled() ? ', encrypted' : ''}. Records stay here and are never uploaded.</p>
+   ${names.length ? `<ul class="liblist">${names.map(n => { const c = all[n]; return `<li class="glass"><div class="li-main"><b>${esc(n)}</b>
+      <span class="meta">${esc(REGION_NAME[c.f.region] || '')}, ${esc(COND_NAME[c.f.condition] || '')}; saved ${esc(c.savedOn || 'before dates were recorded')}${c.f.consent ? '; consent recorded' : ''}</span></div>
+      <div class="li-act"><button class="btn small" type="button" data-delclient="${esc(n)}">Delete</button><button class="btn small go" type="button" data-open="${esc(n)}">Open</button></div></li>`; }).join('')}</ul>` : '<p>No saved clients yet. Prescribe a plan and tap Save.</p>'}
+   <div class="glass pagecard inner"><h2>Retention</h2><p>Delete records you no longer need for care. Match your clinic’s record-keeping policy.</p>
+    <div class="row"><select class="field" id="purgeAge" aria-label="Delete records older than"><option value="6">Older than 6 months</option><option value="12" selected>Older than 12 months</option><option value="24">Older than 24 months</option></select>
+    <button class="btn" type="button" id="purgeBtn">Delete older records</button><button class="btn danger" type="button" id="eraseAll">Erase all data on this device</button></div></div>`;
+}
+
+function renderVault() {
+  const on = Vault.enabled(), host = $('#vaultCard');
+  host.innerHTML = `<h2>Passcode protection on this device</h2>
+   <p class="statusline"><span class="sev ${on ? 'ok' : 'hi'}">${on ? 'On' : 'Off'}</span> ${on ? `Client data is encrypted. The app locks after ${Vault.autoMin} minutes without use.` : 'Client data is stored unencrypted in this browser. Turn this on for any shared or clinic device.'}</p>
+   ${on ? `<div class="row"><button class="btn go" type="button" id="lockNow">Lock now</button>
+      <label class="mini" for="autoMin">Auto-lock</label><select class="field" id="autoMin" style="max-width:180px">${[1, 5, 15].map(m => `<option value="${m}" ${Vault.autoMin === m ? 'selected' : ''}>After ${m} minute${m > 1 ? 's' : ''}</option>`).join('')}</select>
+      <button class="btn" type="button" id="vaultOff">Turn off</button></div>`
+   : `<div class="grid2"><div class="q"><label class="ql" for="pin1">New passcode<small>At least 8 characters; letters and numbers are stronger</small></label><input class="field" id="pin1" type="password" autocomplete="new-password" maxlength="64"></div>
+      <div class="q"><label class="ql" for="pin2">Repeat passcode</label><input class="field" id="pin2" type="password" autocomplete="new-password" maxlength="64"></div></div>
+      <p class="mini">There is no recovery. If the passcode is forgotten, the data on this device must be erased.</p>
+      <button class="btn go" type="button" id="vaultOn">Turn on encryption</button>`}`;
+}
+
+function showLock(msg = '') {
+  const l = $('#lock'); l.hidden = false; document.body.classList.add('locked');
+  $('#lockMsg').textContent = msg; $('#lockPin').value = ''; setTimeout(() => $('#lockPin').focus(), 50);
+}
+function afterUnlock() {
+  $('#lock').hidden = true; document.body.classList.remove('locked');
+  myLib = libStore.mine(); favs = libStore.favs(); armAutoLock(); showRoute(); toast('Unlocked.');
+}
+$('#lockForm').addEventListener('submit', async e => {
+  e.preventDefault(); const pin = $('#lockPin').value; if (!pin) return;
+  $('#lockMsg').textContent = 'Checking…';
+  try { await Vault.unlock(pin); afterUnlock(); } catch (err) { $('#lockMsg').textContent = err.message; buzz([30, 40, 30]); }
+});
+let wipeArmed = false;
+$('#wipeBtn').addEventListener('click', () => {
+  if (!wipeArmed) { wipeArmed = true; $('#wipeBtn').textContent = 'Tap again to permanently erase all client data here'; return; }
+  Vault.wipe(); myLib = []; favs = []; wipeArmed = false; $('#wipeBtn').textContent = 'Forgot passcode? Erase all data on this device';
+  $('#lock').hidden = true; document.body.classList.remove('locked'); showRoute(); toast('All data on this device was erased.');
+});
+let idleT;
+function armAutoLock() {
+  clearTimeout(idleT); if (!Vault.enabled() || Vault.locked) return;
+  idleT = setTimeout(() => { Vault.lock(); myLib = []; favs = []; showLock('Locked after inactivity.'); }, Vault.autoMin * 60000);
+}
+['pointerdown', 'keydown', 'scroll'].forEach(ev => document.addEventListener(ev, () => { if (!Vault.locked) armAutoLock(); }, { passive: true }));
+
+document.addEventListener('click', async e => {
+  const b = e.target.closest('button'); if (!b) return;
+  if (b.id === 'unlockNow') { showLock(); return; }
+  if (b.id === 'lockNow') { Vault.lock(); myLib = []; favs = []; showLock(); return; }
+  if (b.id === 'vaultOn') {
+    const a = $('#pin1').value, c = $('#pin2').value;
+    if (a.length < 8) { toast('Use at least 8 characters.'); return; }
+    if (a !== c) { toast('The passcodes do not match.'); return; }
+    if (!window.crypto?.subtle) { toast('This browser cannot encrypt. Use a current browser over HTTPS.'); return; }
+    b.disabled = true; b.textContent = 'Encrypting…';
+    try { await Vault.enable(a); renderVault(); armAutoLock(); buzz([12, 40, 24]); toast('Encryption is on.'); } catch (err) { toast(err.message); renderVault(); }
+    return;
+  }
+  if (b.id === 'vaultOff') { $('#vaultCard').insertAdjacentHTML('beforeend', `<div class="q"><label class="ql" for="pinOff">Enter the passcode to turn encryption off</label><div class="addrow"><input class="field" id="pinOff" type="password" maxlength="64"><button class="btn danger" type="button" id="vaultOffGo">Turn off</button></div></div>`); b.remove(); return; }
+  if (b.id === 'vaultOffGo') { try { await Vault.disable($('#pinOff').value); clearTimeout(idleT); renderVault(); toast('Encryption is off. Data is now stored unencrypted.'); } catch (err) { toast(err.message); } return; }
+  if (b.dataset.delclient) {
+    if (b.dataset.armed !== '1') { b.dataset.armed = '1'; b.textContent = 'Tap to confirm'; return; }
+    const all = store.get(); delete all[b.dataset.delclient]; store.set(all); toast('Client deleted.'); renderClients(); return;
+  }
+  if (b.id === 'purgeBtn') {
+    const months = Number($('#purgeAge').value), cut = new Date(); cut.setMonth(cut.getMonth() - months);
+    const all = store.get(); let n = 0;
+    Object.keys(all).forEach(k => { const d = all[k].savedOn ? new Date(all[k].savedOn) : null; if (d && d < cut) { delete all[k]; n++; } });
+    store.set(all); toast(`${n} record${n === 1 ? '' : 's'} deleted.`); renderClients(); return;
+  }
+  if (b.id === 'eraseAll') {
+    if (b.dataset.armed !== '1') { b.dataset.armed = '1'; b.textContent = 'Tap again to erase everything'; return; }
+    Vault.wipe(); myLib = []; favs = []; toast('All data on this device was erased.'); renderClients(); return;
+  }
+});
+document.addEventListener('change', e => { if (e.target.id === 'autoMin') { Vault.autoMin = Number(e.target.value); Vault.save(); armAutoLock(); toast(`Auto-lock set to ${Vault.autoMin} minute${Vault.autoMin > 1 ? 's' : ''}.`); } });
+
+if (location.hostname.endsWith('github.io') && window.top !== window.self) {
+  document.body.innerHTML = '<p style="padding:24px;font:16px system-ui">Exercise Prescriptor can only be opened directly from its GitHub Pages link.</p>';
+  throw new Error('Framed: blocked');
+}
+const boot = d => { start(d); showRoute(); if (Vault.locked) showLock(); else armAutoLock();
+  if ('serviceWorker' in navigator && location.protocol === 'https:' && window.top === window) { try { navigator.serviceWorker.register('sw.js').catch(() => {}); } catch {} } };
+window.claude?.hot?.ready ? window.claude.hot.ready(boot) : boot(window.claude?.hot?.data ?? {});
+}
