@@ -174,14 +174,37 @@ tandem|Tandem stance|hip,knee,ankle,back|bal|2|none|stand|balance,walk|*|Heel to
 cushion-stance|Two-leg stance on balance cushion|ankle,knee,hip|bal|2|cushion|stand|balance,sport|*|Stand on the cushion near a counter, knees soft.
 bal-ec|Single-leg balance on a pillow|ankle,knee,hip|bal|3|none|stand|sport,balance|*|On a pillow; progress to eyes closed with support nearby.
 star-reach|Star excursion reaches|ankle,knee,hip|bal|3|none|stand|sport|sprain,ligament|On one leg, reach the other foot forward, side and back.
+ham-bridge-long|Long-lever bridge|hip,knee,back|str|2|none|lie|sport,walk|hamstring,strain|Heels far from the buttocks, lift the hips and hold; feel the back of the thighs.
+ham-slider|Hamstring sliders|hip,knee|str|3|none|lie|sport|hamstring,strain,sportonly|In a bridge with heels on a towel, slide the heels out slowly and pull them back.
+hip-thrust|Single-leg hip thrust from a chair|hip,back|str|3|none|lie|sport,stairs|hamstring,groin,fai|Upper back on a chair edge, drive one heel down and lift the hips level.
+tib-raise|Tibialis wall raises|ankle|str|2|none|stand|walk,sport|mtss|Back against a wall, feet forward, lift the toes and forefoot up and lower slowly.
+soleus-raise|Bent-knee calf raise|ankle,knee|str|2|none|stand|walk,sport|mtss,tendon|Knees bent about 30 degrees, rise up on the toes and lower over 3 s.
+rathleff|High-load plantar fascia raise|ankle|str|3|step|stand|walk,sport|plantar|Towel rolled under the toes on a step edge; rise up 3 s, hold 2 s, lower 3 s.
+shoulder-stab|Rhythmic stabilisation on a ball against the wall|shoulder|mc|2|ball|stand|sport,reach|instability,sapain|Press the ball to the wall at shoulder height and hold steady while you shift your weight.
+er-abd-iso|Isometric rotation at 45 degrees of elevation|shoulder|iso|2|none|stand|sport|instability,sapain|Elbow out to 45 degrees, press the forearm into a door frame without moving.
+copenhagen-short|Short-lever adductor side plank|hip|str|2|none|lie|sport|groin|Side-lying with the top knee on a low step; lift the hips and hold.
+lat-lunge|Lateral lunge|hip,knee|str|3|none|stand|sport|groin,fai,pfp|Step wide to the side, sit back into the hip, keep the other leg straight.
+walk-run|Walk–run return to running programme|knee,ankle,hip|func|3|none|stand|sport|mtss,pfp,itb,plantar,hamstring,tendon,acl,sportonly|Alternate 1 min easy running with 1 min walking; add running time only if pain stays within the rule the next day.
+cutting|Planned change-of-direction drills|knee,ankle,hip|func|3|none|stand|sport|acl,ligament,sprain,groin,hamstring,sportonly|Jog, plant and change direction at 45 degrees, then 90 degrees, staying low and controlled.
+skater|Skater bounds|knee,ankle,hip|func|3|none|stand|sport|acl,ligament,sprain,groin,sportonly|Bound sideways from one leg to the other and stick each landing for 2 s.
 walk|Walking programme|back,hip,knee,ankle|aer|1|none|stand|walk|*|Brisk enough to breathe faster but still talk.
 cycle|Stationary cycling|hip,knee,back|aer|1|gym|sit|walk|oa,postop,nonspecific|Seat high enough for a slight knee bend at the bottom.
 `;
+  /* Extra condition tags for sports injuries, applied to existing exercises. */
+  const TAGS = {
+    nordic: ['hamstring'], 'sl-rdl': ['hamstring'], 'bridge-march': ['hamstring'], 'sl-bridge': ['hamstring', 'pfp', 'itb'], 'ham-curl': ['hamstring'],
+    'adductor-squeeze': ['groin'], 'sl-add': ['groin'], copenhagen: ['groin'], 'hip-flex-str': ['groin', 'fai'], 'side-plank-k': ['groin'],
+    'spanish-sq': ['pfp'], 'wall-sit': ['pfp'], 'step-down': ['pfp', 'itb', 'acl'], clam: ['pfp', 'itb'], 'sl-abd': ['pfp', 'itb'], 'band-walk': ['pfp', 'itb', 'fai'], 'seated-kext': ['pfp'], 'box-squat': ['pfp', 'meniscus'], 'lat-step-up': ['pfp', 'itb'], 'hip-hike': ['itb', 'pfp'],
+    'calf-2': ['mtss', 'plantar'], 'calf-1': ['mtss', 'plantar'], 'short-foot': ['mtss', 'plantar'], 'towel-scrunch': ['plantar'], 'pf-stretch': ['plantar'], 'calf-stretch': ['plantar'], 'soleus-stretch': ['plantar', 'mtss'], 'bal-ec': ['mtss'],
+    'iso-er': ['sapain', 'instability'], 'band-er': ['sapain', 'instability'], 'band-ir': ['instability'], 'sl-er': ['sapain'], scaption: ['sapain'], 'serratus-slide': ['sapain'], 'wall-pushup': ['instability', 'sapain'], 'prone-yt': ['sapain', 'instability'], 'ball-circles': ['instability'], 'band-er90': ['instability'], 'face-pull': ['sapain'],
+    'quad-set': ['acl', 'meniscus'], slr: ['acl', 'meniscus'], 'heel-slide': ['acl', 'meniscus'], tke: ['acl', 'meniscus'], 'mini-squat': ['acl', 'meniscus'], 'leg-press': ['acl', 'meniscus'], 'goblet-sq': ['acl'], 'rev-lunge': ['acl'], 'single-hop': ['acl'], 'jump-land': ['acl'], 'star-reach': ['acl'], 'sls': ['acl', 'meniscus'], 'heel-prop': ['acl'],
+    'glute-set': ['fai'], 'iso-hip-abd': ['fai'], 'stand-ext': ['fai'], 'seat-hip-er': ['fai'], 'dead-bug': ['fai'],
+  };
   const L = ROWS.trim().split('\n').map(line => {
     const [id, name, r, type, lvl, eq, pos, goals, cond, cue] = line.split('|');
     const c = cond.split(',');
     return { id, name, r: r.split(','), type, lvl: Number(lvl), eq, pos, goals: goals.split(','),
-      cond: c.filter(x => x !== 'sportonly'), sportOnly: c.includes('sportonly'), cue, src: 'prescriptor' };
+      cond: c.filter(x => x !== 'sportonly').concat(TAGS[id] || []).filter((x, i, a) => !(x === '*' && (TAGS[id] || []).length && a.length > 1) || i === a.indexOf(x)), sportOnly: c.includes('sportonly'), cue, src: 'prescriptor' };
   });
   if (typeof module !== 'undefined' && module.exports) module.exports = L;
   else root.EX_LIBRARY = L;

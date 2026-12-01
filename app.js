@@ -6,7 +6,8 @@ const buzz = (ms = 8) => { try { navigator.vibrate && navigator.vibrate(ms); } c
 
 /* Questions. n = factor number from Cooper et al., JOSPT Open 2026 (23 factors, 4 categories). */
 const Q = {
-  condition:{ n:1, label:'Condition', t:'one', o:[['nonspecific','Non-specific pain'],['tendon','Tendinopathy'],['oa','Osteoarthritis'],['sprain','Ligament sprain'],['ligament','Ligament tear (ACL, MCL)'],['strain','Muscle strain'],['frozen','Frozen or stiff joint'],['radicular','Disc or nerve root pain'],['postop','Post-surgery'],['fracture','Healed fracture'],['other','Other']] },
+  condition:{ n:1, label:'Condition', t:'one', groups:[['Orthopaedic and musculoskeletal', [['nonspecific','Non-specific pain'],['tendon','Tendinopathy'],['oa','Osteoarthritis'],['sprain','Ligament sprain'],['ligament','Ligament tear (ACL, MCL)'],['strain','Muscle strain'],['frozen','Frozen or stiff joint'],['radicular','Disc or nerve root pain'],['postop','Post-surgery'],['fracture','Healed fracture']]], ['Sports injuries', [['hamstring','Hamstring strain'],['groin','Groin or adductor strain'],['acl','ACL reconstruction rehab'],['meniscus','Meniscus injury'],['pfp','Runner’s knee (patellofemoral pain)'],['itb','IT band pain'],['mtss','Shin splints'],['plantar','Plantar heel pain'],['sapain','Shoulder impingement or cuff pain'],['instability','Shoulder instability or dislocation'],['fai','Hip impingement (FAI)']]], ['Something else', [['other','Other']]]] },
+  rtsPhase:{ n:1, label:'Return-to-sport stage', hint:'Where the athlete is now; it sets how hard the plan can be', t:'one', o:[['protect','1 Protect'],['restore','2 Restore movement'],['strength','3 Strength and control'],['running','4 Running and drills'],['sport','5 Back to sport']] },
   conditionCat:{ n:1, label:'Type of condition', hint:'Exercise Prescriptor covers these three areas only', t:'one', o:[['orthopaedic','Orthopaedic'],['musculoskeletal','Musculoskeletal'],['sports','Sports injury']] },
   conditionOther:{ n:1, label:'Name the condition', t:'text', ph:'Plantar fasciitis' },
   stage:{ n:1, label:'Stage', t:'one', o:[['acute','Acute, under 2 wk'],['subacute','Subacute, 2–12 wk'],['chronic','Chronic, 12 wk+']] },
@@ -42,9 +43,11 @@ const Q = {
   relation:{ n:22, label:'Your relationship', t:'one', o:[['first','First visit'],['building','A few visits'],['established','Well established']] },
 };
 
+Q.condition.o = Q.condition.groups.flatMap(g => g[1]);
+const SPORT_CONDS = Q.condition.groups[1][1].map(o => o[0]);
 const STEPS = [
   { key:'start', label:'Client', title:'Who are we treating?', lead:'Tap the area on the body, or start from a typical case and change only what differs.' },
-  { key:'body', label:'Body', title:'Condition and symptoms', lead:'What you found today. Red flags are checked first.', qs:['condition','conditionCat','conditionOther','stage','age','irrit','pain','impair','comorb','cognition'] },
+  { key:'body', label:'Body', title:'Condition and symptoms', lead:'What you found today. Red flags are checked first.', qs:['condition','conditionCat','conditionOther','rtsPhase','stage','age','irrit','pain','impair','comorb','cognition'] },
   { key:'mind', label:'Mind & life', title:'Mind and daily life', lead:'These decide how much they will actually do at home.', qs:['motivation','emotion','beliefs','expect','timeMin','activity','social'] },
   { key:'goals', label:'Goals', title:'Goals and preferences', lead:'Exercises that train these goals are ranked first.', qs:['goals','goalCustom','setting','dislikes','equip','visitDays'] },
   { key:'you', label:'You & care', title:'You and the care context', lead:'Your experience and setting shape how bold the plan is.', qs:['ptExp','ptKnow','ptConf','approach','adherence','guideMode','response','referral','restrict','relation'] },
@@ -52,9 +55,15 @@ const STEPS = [
 
 const REGIONS = [['neck','Neck'],['shoulder','Shoulder'],['elbowhand','Elbow & hand'],['back','Low back'],['hip','Hip'],['knee','Knee'],['ankle','Ankle & foot']];
 
-const DEFAULTS = { name:'', region:'', condition:'nonspecific', stage:'subacute', age:45, comorb:[], redflags:[], cognition:'normal', impair:[], pain:4, irrit:'moderate', motivation:'medium', emotion:'calm', beliefs:'unsure', timeMin:'20', activity:'occasional', social:'family', setting:'home', dislikes:'', goals:[], goalCustom:'', expect:'realistic', ptExp:'mid', ptKnow:'good', ptConf:'medium', approach:'mixed', adherence:'medium', guideMode:'blend', response:'first', referral:'self', restrict:'', relation:'first', equip:[], equipCustom:[], visitDays:['mon'], conditionCat:'', conditionOther:'', consent:false };
+const DEFAULTS = { name:'', region:'', condition:'nonspecific', stage:'subacute', age:45, comorb:[], redflags:[], cognition:'normal', impair:[], pain:4, irrit:'moderate', motivation:'medium', emotion:'calm', beliefs:'unsure', timeMin:'20', activity:'occasional', social:'family', setting:'home', dislikes:'', goals:[], goalCustom:'', expect:'realistic', ptExp:'mid', ptKnow:'good', ptConf:'medium', approach:'mixed', adherence:'medium', guideMode:'blend', response:'first', referral:'self', restrict:'', relation:'first', equip:[], equipCustom:[], visitDays:['mon'], conditionCat:'', conditionOther:'', rtsPhase:'', consent:false };
 
 const CASES = [
+  ['hamstring','Hamstring strain','Footballer, week 2', { region:'hip', condition:'hamstring', stage:'subacute', age:22, impair:['strength'], pain:3, irrit:'moderate', activity:'athlete', motivation:'high', goals:['sport'], rtsPhase:'strength', setting:'gym', timeMin:'30', equip:['band','weights','step'] }],
+  ['acl','ACL reconstruction','Month 4, wants to play', { region:'knee', condition:'acl', stage:'subacute', age:24, impair:['strength','balance','control'], pain:2, irrit:'low', activity:'athlete', motivation:'high', goals:['sport','stairs'], rtsPhase:'strength', referral:'surgeon', restrict:'Follow surgeon protocol; no pivoting before clearance.', expect:'quick', setting:'gym', timeMin:'45', equip:['band','weights','step','gym'], visitDays:['mon','wed','fri'] }],
+  ['pfp','Runner’s knee','10K runner', { region:'knee', condition:'pfp', stage:'chronic', age:30, impair:['strength','control'], pain:4, irrit:'moderate', activity:'regular', goals:['sport','stairs'], rtsPhase:'strength', equip:['band','step'] }],
+  ['shins','Shin splints','Army aspirant runner', { region:'ankle', condition:'mtss', stage:'subacute', age:20, impair:['strength'], pain:4, irrit:'moderate', activity:'athlete', goals:['sport','walk'], rtsPhase:'restore', equip:['step'] }],
+  ['instab','Shoulder dislocation','Fast bowler, week 6', { region:'shoulder', condition:'instability', stage:'subacute', age:21, impair:['strength','control'], pain:2, irrit:'low', activity:'athlete', motivation:'high', goals:['sport','reach'], rtsPhase:'strength', equip:['band','weights','ball'] }],
+  ['groin','Groin strain','Kabaddi player', { region:'hip', condition:'groin', stage:'subacute', age:23, impair:['strength'], pain:3, irrit:'moderate', activity:'athlete', goals:['sport'], rtsPhase:'restore', timeMin:'30' }],
   ['knee-oa','Knee osteoarthritis','Older adult, stairs', { region:'knee', condition:'oa', stage:'chronic', age:66, comorb:['diabetes'], impair:['strength','balance'], pain:5, activity:'sedentary', goals:['stairs','walk','sit2stand'], expect:'quick', equip:['band'] }],
   ['lbp','Low back pain','Desk worker, fearful', { region:'back', stage:'chronic', age:34, impair:['control','endurance'], irrit:'low', activity:'sedentary', beliefs:'fearful', emotion:'anxious', goals:['desk','lift','sleep'], timeMin:'10' }],
   ['shoulder','Shoulder tendinopathy','Overhead athlete', { region:'shoulder', condition:'tendon', age:27, impair:['strength','control'], pain:3, activity:'athlete', motivation:'high', goals:['sport','reach'], setting:'gym', timeMin:'45', equip:['band','weights','gym'] }],
@@ -135,6 +144,7 @@ const ICON = {
 function qHTML(id) {
   const q = Q[id], v = f[id];
   const lab = `<span class="ql" id="l-${id}">${esc(q.label)}${q.hint ? `<small>${esc(q.hint)}</small>` : ''}</span>`;
+  if (q.groups) return `<div class="q full" role="group" aria-labelledby="l-${id}">${lab}${q.groups.map(([g, o]) => `<p class="optgroup">${esc(g)}</p><div class="opts">${o.map(([k, t]) => `<button type="button" data-q="${id}" data-v="${k}" aria-pressed="${String(v) === k}">${esc(t)}</button>`).join('')}</div>`).join('')}</div>`;
   if (q.t === 'one' || q.t === 'many') return `<div class="q" role="group" aria-labelledby="l-${id}">${lab}<div class="opts${q.stop ? ' stop' : ''}">${q.o.map(([k, t]) => `<button type="button" data-q="${id}" data-v="${k}" ${q.t === 'many' ? 'data-multi' : ''} aria-pressed="${Array.isArray(v) ? v.includes(k) : String(v) === k}">${esc(t)}</button>`).join('')}</div></div>`;
   if (q.t === 'slider') return `<div class="q"><label class="ql" for="q-${id}">${esc(q.label)}</label><div class="slider"><input id="q-${id}" data-q="${id}" type="range" min="0" max="10" value="${v}"><output id="o-${id}">${v}/10</output></div></div>`;
   if (q.t === 'num') return `<div class="q"><label class="ql" for="q-${id}">${esc(q.label)}</label><input class="field" id="q-${id}" data-q="${id}" type="number" min="5" max="105" inputmode="numeric" value="${v}" style="max-width:140px"></div>`;
@@ -190,7 +200,7 @@ function render(animate = true) {
   st.classList.toggle('plain', step === 5);
   if (step === 5) { renderPlan(true); renderDock(); updateRing(); return; }
   const s = STEPS[step];
-  const qs = s.qs ? s.qs.filter(id => f.condition === 'other' || (id !== 'conditionCat' && id !== 'conditionOther')) : [];
+  const qs = s.qs ? s.qs.filter(id => (f.condition === 'other' || (id !== 'conditionCat' && id !== 'conditionOther')) && (id !== 'rtsPhase' || SPORT_CONDS.includes(f.condition) || f.conditionCat === 'sports' || f.goals.includes('sport'))) : [];
   const body = step === 0 ? stepStart() : `<div class="grid2">${qs.map(id => id === 'equip' ? qHTML(id) + equipExtra() : qHTML(id)).join('')}</div>`;
   st.innerHTML = `<h2>${esc(s.title)}</h2><p class="lead">${esc(s.lead)}</p>${body}`;
   if (animate) { st.classList.remove('enter', 'reveal'); void st.offsetWidth; st.classList.add('enter'); }
@@ -488,6 +498,8 @@ function setVal(id, v, multi) {
   if (multi) { const s = new Set(f[id]); s.has(v) ? s.delete(v) : s.add(v); f[id] = [...s]; }
   else f[id] = (id === 'age' || id === 'pain') ? Number(v) : v;
   if (Q[id]) touched.add(Q[id].n);
+  if (id === 'condition' && !SPORT_CONDS.includes(v) && !f.goals.includes('sport')) f.rtsPhase = '';
+  if (id === 'condition' && SPORT_CONDS.includes(v) && !f.rtsPhase) f.rtsPhase = 'strength';
   opts.removed = [];
 }
 function applyCase(k) {
@@ -545,7 +557,7 @@ document.addEventListener('click', e => {
     setVal(b.dataset.q, b.dataset.v, b.hasAttribute('data-multi')); buzz();
     const v = f[b.dataset.q];
     b.parentElement.querySelectorAll('button').forEach(x => x.setAttribute('aria-pressed', Array.isArray(v) ? v.includes(x.dataset.v) : String(v) === x.dataset.v));
-    if (b.dataset.q === 'redflags' || b.dataset.q === 'condition') render(false);
+    if (['redflags', 'condition', 'conditionCat'].includes(b.dataset.q)) render(false);
     updateRing(); renderDock(); return;
   }
 

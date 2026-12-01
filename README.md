@@ -54,8 +54,12 @@ Prescribe, Library, Clients, Resources, References, Security, Ethics, Privacy an
 - `_headers`: production security headers (Netlify or Cloudflare Pages format)
 - `SECURITY.md`: security review, controls and launch requirements
 - `engine.js`: the rules engine (`buildPlan(factors, library, options)`), works in the browser and Node
-- `library.js`: 168 standard rehabilitation exercises in our own words, tagged by region, type, level, equipment, position, goals and the conditions they suit
+- `library.js`: 181 standard rehabilitation exercises in our own words, tagged by region, type, level, equipment, position, goals and the conditions they suit
 - `test.js`: sanity checks across regions (`node test.js`)
+
+## Sports injuries
+
+A dedicated sports injuries group: hamstring strain, groin or adductor strain, ACL reconstruction rehab, meniscus injury, runner's knee (patellofemoral pain), IT band pain, shin splints, plantar heel pain, shoulder impingement or cuff pain, shoulder instability or dislocation, and hip impingement (FAI). Each has its own guidance, avoid rules and tagged exercises (13 new sports exercises, including Nordic progressions, Copenhagen planks, high-load plantar fascia raises, walk–run and change-of-direction drills). A return-to-sport stage (Protect, Restore movement, Strength and control, Running and drills, Back to sport) caps plan intensity and unlocks running and agility drills only in the later stages.
 
 ## The physio decides
 

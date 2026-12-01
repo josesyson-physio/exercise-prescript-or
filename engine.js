@@ -14,6 +14,17 @@
     ligament: 'Ligament injury: protect early, restore range and quadriceps or stabiliser strength, then balance and sport-specific loading before return to play.',
     strain: 'Muscle strain: early pain-free movement, then progressive loading of the muscle including lengthened positions; return to speed work last.',
     frozen: 'Stiff or frozen joint: gentle range work within comfort in the painful phase, then progressive stretching and strengthening as stiffness eases.',
+    hamstring: 'Hamstring strain: early pain-free loading, then progressive eccentric and lengthened-position strength (such as Nordic lowers and long-lever bridges), then graded running and sprinting. Return to sport on criteria, not days.',
+    groin: 'Groin (adductor) strain or groin pain: progressive adductor strengthening from isometric squeezes to Copenhagen planks, plus trunk and hip control, before kicking, sprinting and change of direction.',
+    pfp: 'Patellofemoral (front of knee) pain: combined hip and knee strengthening with load modified to symptoms, plus education on load management. Avoid long rest.',
+    mtss: 'Shin splints (medial tibial stress syndrome): reduce impact load, strengthen calf, soleus and foot, then return to running gradually. Rule out stress fracture if pain is focal or at rest.',
+    sapain: 'Shoulder impingement or rotator cuff related pain: progressive rotator cuff and scapular loading, with overhead work reintroduced as symptoms allow.',
+    instability: 'Shoulder instability or dislocation: rotator cuff and scapular strength and control, progressing into the at-risk position of the arm out and turned back, before contact or throwing.',
+    itb: 'IT band (lateral knee) pain in runners: hip abductor and lateral chain strength, load management and gradual return to running volume and downhill running.',
+    plantar: 'Plantar heel pain: calf and foot strengthening including high-load plantar fascia raises, stretching, footwear and load advice.',
+    meniscus: 'Meniscus injury: exercise therapy first for most degenerative tears; restore range and quadriceps strength, avoid deep loaded twisting early.',
+    fai: 'Hip impingement (FAI) or hip-related groin pain: hip and trunk strengthening and movement control, avoiding painful end-range flexion and rotation.',
+    acl: 'ACL reconstruction rehabilitation: follow the surgeon protocol; restore full extension and quadriceps strength, then neuromuscular, running and change-of-direction training. Return to sport on criteria (strength and hop tests) and not before about 9 months in most guidance.',
     radicular: 'Disc or nerve root pain: stay active, find directions and positions that ease leg or arm symptoms, and progress loading as symptoms centralise. Refer if weakness or numbness worsens.',
   };
 
@@ -35,6 +46,17 @@
     { when: f => f.condition === 'postop' && f.region === 'hip', text: 'Hip replacement: follow surgeon precautions; after a posterior approach, commonly avoid bending past 90 degrees, crossing the legs and turning the knee inward.', avoid: () => ['knee-chest', 'figure4', 'sl-add', 'copenhagen', 'goblet-sq', 'child-pose', 'rock-back'] },
     { when: f => f.condition === 'postop' && f.region === 'shoulder', text: 'Shoulder repair: no active lifting or resisted arm exercise until the surgeon allows; assisted range only early.', avoid: f => f.irrit === 'low' && f.stage === 'chronic' ? [] : ['oh-press', 'side-raise', 'scaption', 'knee-pushup', 'wall-pushup', 'band-er', 'band-ir', 'sl-er', 'prone-yt', 'lat-pull'] },
     { when: f => f.condition === 'postop' && f.region === 'knee', text: 'Knee replacement: avoid kneeling and twisting on the operated knee early; prioritise getting it fully straight.', avoid: () => ['rev-lunge', 'jump-land', 'single-hop', 'hop', 'lat-hop', 'nordic'] },
+    { when: f => f.condition === 'hamstring', text: 'Hamstring strain: avoid fast or forceful stretching, sprinting and kicking until resisted testing is pain-free; add Nordic lowers only once walking and jogging are comfortable.', avoid: f => ['protect', 'restore'].includes(f.rtsPhase) || f.irrit === 'high' ? ['nordic', 'ham-slider', 'cutting', 'hop', 'single-hop'] : [], caution: ['ham-stretch'] },
+    { when: f => f.condition === 'groin', text: 'Groin strain: avoid kicking, sprinting and sharp change of direction early; progress from adductor squeezes to short-lever then long-lever Copenhagen planks.', avoid: f => ['protect', 'restore'].includes(f.rtsPhase) || f.irrit === 'high' ? ['copenhagen', 'cutting', 'skater', 'lat-lunge'] : [] },
+    { when: f => f.condition === 'pfp', text: 'Front of knee pain: limit deep loaded knee bending, long stair descents and jumping while sore; keep pain within the rule rather than resting completely.', avoid: f => f.irrit === 'high' ? ['decline-sq', 'jump-land', 'hop'] : [], caution: ['goblet-sq', 'rev-lunge', 'step-down', 'lat-lunge'] },
+    { when: f => f.condition === 'mtss', text: 'Shin splints: avoid impact (running, hopping, jumping) while it hurts to walk; increase running volume gradually. Focal bone pain or pain at rest needs a stress fracture check.', avoid: f => ['protect', 'restore'].includes(f.rtsPhase) || f.irrit !== 'low' ? ['hop', 'lat-hop', 'jump-land', 'single-hop', 'skater', 'walk-run'] : [] },
+    { when: f => f.condition === 'sapain', text: 'Shoulder impingement: avoid repeated painful overhead lifting and sleeping on the sore side while irritable; reintroduce overhead work gradually.', avoid: f => f.irrit === 'high' ? ['oh-press', 'band-er90', 'lat-pull'] : [], caution: ['oh-press', 'sleeper', 'triceps-ext'] },
+    { when: f => f.condition === 'instability', text: 'Shoulder instability: avoid the arm out to the side and turned back (the apprehension position), contact and throwing until control and strength return.', avoid: f => f.irrit === 'low' && ['running', 'sport'].includes(f.rtsPhase) ? [] : ['band-er90', 'sleeper', 'oh-press', 'triceps-ext'], caution: ['cross-body', 'knee-pushup'] },
+    { when: f => f.condition === 'itb', text: 'IT band pain: avoid downhill running and sudden mileage increases; aggressive foam rolling of the IT band is not needed.' },
+    { when: f => f.condition === 'plantar', text: 'Plantar heel pain: avoid long periods barefoot on hard floors and sudden increases in walking or running early on.', avoid: f => f.irrit === 'high' ? ['hop', 'lat-hop', 'jump-land'] : [] },
+    { when: f => f.condition === 'meniscus', text: 'Meniscus injury: avoid deep squatting, kneeling, and twisting or pivoting on a bent knee early. A locked knee needs urgent review.', avoid: () => ['goblet-sq', 'rev-lunge', 'jump-land', 'single-hop', 'lat-hop', 'cutting', 'skater', 'decline-sq'], caution: ['split-squat', 'prone-kflex'] },
+    { when: f => f.condition === 'fai', text: 'Hip impingement: avoid deep hip bending combined with turning the knee inward, such as deep squats and pulling the knee to the chest, while it provokes pain.', avoid: () => ['knee-chest', 'figure4'], caution: ['goblet-sq', 'child-pose', 'rock-back', 'hip-march'] },
+    { when: f => f.condition === 'acl', text: 'ACL reconstruction: follow the surgeon protocol; limit open-chain knee extension to 90–45 degrees early, and no running, jumping, pivoting or cutting until cleared on criteria.', caution: ['seated-kext', 'kext-weight', 'short-arc'], avoid: f => ['running', 'sport'].includes(f.rtsPhase) ? [] : ['jump-land', 'single-hop', 'lat-hop', 'hop', 'cutting', 'skater', 'walk-run'] },
     { when: f => f.condition === 'oa', text: 'Osteoarthritis: during flares avoid deep squatting and jumping; pain-monitored loading is safe and helpful.', avoid: f => f.irrit === 'high' ? ['hop', 'jump-land', 'decline-sq'] : [], caution: ['goblet-sq', 'rev-lunge'] },
     { when: f => f.condition === 'fracture', text: 'Healed fracture: do not load beyond what the treating doctor has cleared.' },
     { when: f => (f.comorb || []).includes('osteoporosis'), text: 'Osteoporosis: avoid loaded spinal bending and twisting such as sit-ups, toe touches and deep rotation stretches.', avoid: () => ['mcgill-curl'], caution: ['knee-chest', 'open-book', 'child-pose'] },
@@ -62,6 +84,12 @@
     if (f.stage === 'acute' && lvl > 1) { lvl = 1; why.push(['Health & injury profile', 'Acute stage, so the plan starts at level 1 (protect).']); }
     if (f.condition === 'postop' && f.stage !== 'chronic' && lvl > 1) { lvl = 1; why.push(['Health & injury profile', 'Recent surgery, so loading is held at level 1 until the protocol allows more.']); }
     if (f.pain >= 7 && lvl > 1) { lvl -= 1; why.push(['Pain & symptoms', 'Pain 7/10 or more, so one level lower.']); }
+    const PHASE = { protect: 1, restore: 2, strength: 2, running: 3, sport: 3 };
+    if (f.rtsPhase && PHASE[f.rtsPhase] && lvl !== PHASE[f.rtsPhase]) {
+      const p = PHASE[f.rtsPhase];
+      if (p < lvl) { lvl = p; why.push(['Return-to-sport stage', `Stage "${f.rtsPhase}" caps the level at ${p}.`]); }
+      else if (f.irrit === 'low') { lvl = p; why.push(['Return-to-sport stage', `Stage "${f.rtsPhase}" with low irritability raises the level to ${p}.`]); }
+    }
     if (f.response === 'better') { lvl += 1; why.push(['Response to last session', 'Better since last session, so progress one level.']); }
     if (f.response === 'worse') { lvl -= 1; why.push(['Response to last session', 'Worse since last session, so regress one level.']); }
     if (f.cognition === 'significant' && lvl > 2) { lvl = 2; why.push(['Cognitive factors', 'Significant cognitive difficulty, so the level is capped at 2 for safety.']); }
@@ -108,7 +136,12 @@
     if (f.condition === 'frozen') w.mob += 3;
     if (f.condition === 'radicular') { w.mc += 2; w.mob += 1; }
     if (f.condition === 'ligament') { w.str += 1; w.bal += 2; w.func += 1; }
-    if (f.condition === 'strain') w.str += 1;
+    if (f.condition === 'strain' || f.condition === 'hamstring' || f.condition === 'groin') w.str += 2;
+    if (f.condition === 'pfp' || f.condition === 'itb') { w.str += 2; w.mc += 1; }
+    if (f.condition === 'mtss' || f.condition === 'plantar') { w.str += 2; w.mob += 1; }
+    if (f.condition === 'sapain' || f.condition === 'instability') { w.str += 1; w.mc += 2; w.iso += 1; }
+    if (f.condition === 'meniscus' || f.condition === 'acl') { w.str += 1; w.bal += 1; w.iso += 1; }
+    if (f.condition === 'fai') { w.mc += 2; w.str += 1; }
     if (f.age >= 65 || (f.goals || []).includes('balance')) w.bal += 3;
     if (f.approach === 'load') w.str += 2;
     if (f.approach === 'control') w.mc += 2;
@@ -126,16 +159,18 @@
     return avoid;
   }
 
+  /* Sports injuries that span body-map regions: condition-tagged exercises may come from these neighbouring regions. */
+  const NEAR = { hamstring: ['hip', 'knee', 'back'], groin: ['hip', 'knee'], itb: ['hip', 'knee'], fai: ['hip', 'back'], pfp: ['knee', 'hip'], mtss: ['ankle', 'knee'], acl: ['knee', 'hip', 'ankle'], meniscus: ['knee', 'hip'] };
   function scoreAll(f, lib, lvl, av) {
     const eq = availableEquipment(f);
     const w = wantedTypes(f, lvl);
     const avoid = avoidList(f);
     const goals = f.goals || [];
     return lib
-      .filter(e => e.r.includes(f.region) && eq.has(e.eq) && e.lvl <= lvl && e.type !== 'aer')
+      .filter(e => (e.r.includes(f.region) || ((e.cond || []).includes(f.condition) && (NEAR[f.condition] || []).includes(f.region) && e.r.some(r => NEAR[f.condition].includes(r)))) && eq.has(e.eq) && e.lvl <= lvl && e.type !== 'aer')
       .filter(e => !(av && av.avoid.has(e.id)))
       .filter(e => !avoid.pos.has(e.pos))
-      .filter(e => !e.sportOnly || goals.includes('sport') || f.activity === 'athlete')
+      .filter(e => !e.sportOnly || (f.rtsPhase ? ['running', 'sport'].includes(f.rtsPhase) : (goals.includes('sport') || f.activity === 'athlete')))
       .filter(e => !avoid.words.some(wd => e.name.toLowerCase().includes(wd)))
       .filter(e => !(f.condition === 'postop' && lvl === 1 && (e.type === 'str' && e.lvl > 1)))
       .map(e => {
@@ -143,7 +178,7 @@
         if (e.r[0] === f.region) s += 3;
         s += e.goals.filter(g => goals.includes(g)).length * 2;
         const cond = e.cond || ['*'];
-        if (cond.includes(f.condition)) s += 3;
+        if (cond.includes(f.condition)) s += 6;
         else if (!cond.includes('*') && f.condition !== 'other') s -= 3;
         if (av && av.caution.has(e.id)) s -= 2;
         if (e.src === 'mine') s += 1;
@@ -241,6 +276,7 @@
     if (f.emotion === 'anxious') t.push('Anxious: give clear reassurance and a simple plan; avoid threatening words like "wear and tear" or "damage".');
     if (f.emotion === 'low') t.push('Low mood: set very small wins, praise effort; if low mood persists, suggest the GP or a counsellor.');
     if (f.emotion === 'frustrated') t.push('Frustrated: acknowledge the setback and show a clear route to the next milestone.');
+    if (['running', 'sport'].includes(f.rtsPhase)) t.push('Return to sport on criteria, not time alone: full pain-free range, strength about 90% of the other side, hop and sport-specific tests without symptoms, and the athlete feeling confident.');
     if (f.expect === 'quick') t.push(`Set a realistic timeline: ${f.condition === 'tendon' ? 'tendons usually need about 12 weeks' : f.condition === 'oa' ? 'expect meaningful change after 8–12 weeks' : 'most improvement comes over 6–12 weeks'} of consistent exercise.`);
     if (f.expect === 'pessimistic') t.push('Pessimistic: share examples of expected progress and measure one simple test each visit to show change.');
     return t;

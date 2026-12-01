@@ -257,3 +257,7 @@ body[data-route=prescribe] .foot2{padding-bottom:120px}
 .iabar{position:sticky;top:66px;z-index:19;padding:12px max(4vw,16px);background:light-dark(#fdf1dc,#3a2c0f);color:light-dark(#5c3d04,#f6dc9c);font-size:15px}
 .iabar .linkbtn{color:inherit;margin-left:8px}
 #copyText{width:100%;min-height:240px;font-size:15px}
+
+.optgroup{margin:12px 0 6px;font-size:13px;font-weight:600;color:var(--muted)}
+.optgroup:first-of-type{margin-top:0}
+.grid2 .q.full{grid-column:1/-1}

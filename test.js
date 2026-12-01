@@ -28,6 +28,20 @@ const withMine = buildPlan(base, LIB.concat(custom), { pinned: ['my-test'] });
 assert(withMine.exercises.find(e => e.id === 'my-test').dose === '5 × 10 s', 'custom exercise and dose used');
 const far = buildPlan(base, LIB, { pinned: ['oh-press'] });
 assert(far.exercises.some(e => e.id === 'oh-press'), 'exercise added from another region stays in plan');
-assert(LIB.length >= 160 && new Set(LIB.map(e => e.id)).size === LIB.length, 'library size and unique ids');
+assert(LIB.length >= 175 && new Set(LIB.map(e => e.id)).size === LIB.length, 'library size and unique ids');
 assert(buildPlan({ ...base, age: 12 }, LIB).flags.some(x => x.includes('under 16')), 'under-16 flagged as out of scope');
+// Sports injuries
+const ham = buildPlan({ ...base, region: 'hip', condition: 'hamstring', rtsPhase: 'restore', activity: 'athlete', goals: ['sport'] }, LIB);
+assert(ham.avoid.some(a => a.includes('Hamstring')) && !ham.exercises.some(e => ['nordic', 'cutting', 'ham-slider'].includes(e.id)), 'hamstring early stage holds back Nordics and sprint drills');
+const hamLate = buildPlan({ ...base, region: 'hip', condition: 'hamstring', rtsPhase: 'sport', irrit: 'low', activity: 'athlete', goals: ['sport'] }, LIB);
+assert(hamLate.level === 3 && hamLate.exercises.some(e => (e.cond || []).includes('hamstring')), 'late-stage hamstring plan loads and targets hamstring');
+const acl = buildPlan({ ...base, condition: 'acl', rtsPhase: 'strength', activity: 'athlete', goals: ['sport'] }, LIB);
+assert(!acl.exercises.some(e => ['jump-land', 'cutting', 'hop', 'walk-run'].includes(e.id)), 'ACL strength stage avoids jumping, cutting and running');
+const men = buildPlan({ ...base, condition: 'meniscus' }, LIB);
+assert(!men.exercises.some(e => men.avoidIds.includes(e.id)), 'meniscus avoid list respected');
+for (const c of ['hamstring', 'groin', 'pfp', 'itb', 'mtss', 'plantar', 'sapain', 'instability', 'meniscus', 'fai', 'acl']) {
+  const region = { sapain: 'shoulder', instability: 'shoulder', mtss: 'ankle', plantar: 'ankle', hamstring: 'hip', groin: 'hip', fai: 'hip' }[c] || 'knee';
+  const p = buildPlan({ ...base, region, condition: c, rtsPhase: 'strength' }, LIB);
+  assert(p.exercises.length >= 2 && p.guideline.length > 40, c + ' produces a plan with guidance');
+}
 console.log('All checks passed');
