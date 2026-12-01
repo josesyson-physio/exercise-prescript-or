@@ -61,6 +61,10 @@ Prescribe, Library, Clients, Resources, References, Security, Ethics, Privacy an
 
 A dedicated sports injuries group: hamstring strain, groin or adductor strain, ACL reconstruction rehab, meniscus injury, runner's knee (patellofemoral pain), IT band pain, shin splints, plantar heel pain, shoulder impingement or cuff pain, shoulder instability or dislocation, and hip impingement (FAI). Each has its own guidance, avoid rules and tagged exercises (13 new sports exercises, including Nordic progressions, Copenhagen planks, high-load plantar fascia raises, walk–run and change-of-direction drills). A return-to-sport stage (Protect, Restore movement, Strength and control, Running and drills, Back to sport) caps plan intensity and unlocks running and agility drills only in the later stages.
 
+## Handbook cross-check
+
+Every page has a small Handbook button. It opens the matching topic in Learn Anywhere, MotionPlus Physio's free physiotherapy handbook (for example `?topic=pfps` for patellofemoral pain), plus principles to check against (FITT, progressive resisted exercise, pain science, and comorbidity topics such as osteoporosis, hypertension and diabetes). The plan's Evidence basis also links to the matching topic. Where the handbook has no dedicated topic yet (IT band pain, shin splints, hip impingement), it says so rather than linking the wrong page.
+
 ## The physio decides
 
 Exercise Prescriptor is a supportive tool: it suggests, the physiotherapist decides and prescribes.
