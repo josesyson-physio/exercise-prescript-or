@@ -302,7 +302,7 @@ function renderPlan(reveal) {
     ${p.adherence.length ? `<section class="glass"><h4>Help them stick to it</h4>${list(p.adherence)}</section>` : ''}
     <section class="glass"><h4>Sessions</h4><p>${esc(p.visitsNote)} Review in ${esc(p.review)}.</p></section>
     ${p.checklist.length ? `<section class="glass warn"><h4>Before they leave</h4>${list(p.checklist)}</section>` : ''}
-    <section class="glass"><h4>Evidence basis</h4><p>${esc(p.guideline)}</p>${hbTopic(f.condition, f.region) ? `<p><a class="hblink" href="${hbLink(hbTopic(f.condition, f.region))}" target="_blank" rel="noopener noreferrer">Cross-check: ${esc(HB_T[hbTopic(f.condition, f.region)])} in the Learn Anywhere handbook</a></p>` : ''}</section>
+    <section class="glass"><h4>Evidence basis</h4><p>${esc(p.guideline)}</p>${hbTopic(f.condition, f.region) ? `<p><a class="hblink" href="#handbook" data-hbopen="${esc(hbTopic(f.condition, f.region))}">Cross-check in the handbook: ${esc(HB_T[hbTopic(f.condition, f.region)])}</a></p>` : ''}</section>
   </div>
   ${confirmCard()}
   <details class="why glass"><summary>Why these suggestions</summary><dl>${p.why.map(([k, v]) => `<dt>${esc(k)}</dt><dd>${esc(v)}</dd>`).join('')}</dl></details>
@@ -637,7 +637,7 @@ const start = d => {
 };
 
 /* ---------- Web app: pages, clients, security controls, lock screen ---------- */
-const ROUTES = ['prescribe', 'library', 'clients', 'resources', 'references', 'security', 'ethics', 'privacy', 'about'];
+const ROUTES = ['prescribe', 'library', 'handbook', 'clients', 'resources', 'references', 'security', 'ethics', 'privacy', 'about'];
 let route = 'prescribe';
 function showRoute() {
   const h = (location.hash || '').slice(1);
@@ -651,6 +651,7 @@ function showRoute() {
   if (route === 'prescribe') render(false);
   if (route === 'library') { lib.region = lib.region || f.region; renderLib(); }
   if (route === 'clients') renderClients();
+  if (route === 'handbook') renderHB();
   if (route === 'security') renderVault();
   window.scrollTo(0, 0);
 }
@@ -777,15 +778,70 @@ function renderHandbook() {
   const main = f.region ? hbTopic(f.condition, f.region) : '';
   const extra = [...new Set([(f.comorb || []).includes('osteoporosis') && 'osteoporosis', (f.comorb || []).includes('bp') && 'cr-hypertension', (f.comorb || []).includes('diabetes') && 'diabetes-exercise', 'fitt', 'pre', 'pain-science', (f.impair || []).includes('balance') && 'balance-training', (f.impair || []).includes('mobility') && 'stretching'].filter(Boolean))].filter(id => id !== main);
   const condName = f.condition === 'other' ? (f.conditionOther || 'this condition') : (COND_NAME[f.condition] || '');
-  const li = id => `<li><a href="${hbLink(id)}" target="_blank" rel="noopener noreferrer">${esc(HB_T[id] || id)}</a></li>`;
+  const li = id => `<li><a href="#handbook" data-hbopen="${esc(id)}">${esc(HB_T[id] || id)}</a></li>`;
   $('#hbPanel').innerHTML = `<div class="hbhead"><b>Cross-check in the handbook</b><button type="button" class="hbx" data-hbclose aria-label="Close handbook">${ICON.remove}</button></div>
-    <p class="mini">Learn Anywhere, MotionPlus Physio’s free physiotherapy handbook. Opens in a new tab.</p>
+    <p class="mini">From Learn Anywhere, the free physiotherapy handbook, built into this app.</p>
     ${f.region ? (main ? `<p class="hbl">For ${esc(condName.toLowerCase())}</p><ul>${li(main)}</ul>` : `<p class="mini">No dedicated handbook topic for ${esc(condName.toLowerCase())} yet. Use the principles below and the References page.</p>`) : '<p class="mini">Choose a body region to see the matching topic.</p>'}
     <p class="hbl">Principles to check against</p><ul>${extra.map(li).join('')}</ul>
-    <a class="btn small go" href="${HB}" target="_blank" rel="noopener noreferrer">Open the full handbook</a>`;
+    <a class="btn small go" href="#handbook" data-hbopen="">Open the handbook</a>`;
 }
 $('#hbBtn').addEventListener('click', () => { const p = $('#hbPanel'), open = p.hidden; if (open) renderHandbook(); p.hidden = !open; $('#hbBtn').setAttribute('aria-expanded', String(open)); buzz(); });
 document.addEventListener('click', e => { if (e.target.closest('[data-hbclose]')) { $('#hbPanel').hidden = true; $('#hbBtn').setAttribute('aria-expanded', 'false'); } });
+
+
+/* ---------- In-app handbook (Learn Anywhere content, CC BY-NC-SA 4.0) ---------- */
+const hbState = { topic: '', q: '', subject: '', from: '' };
+let hbLoading = null;
+function loadHB() {
+  if (window.HANDBOOK) return Promise.resolve();
+  if (!hbLoading) hbLoading = new Promise((ok, no) => { const sc = document.createElement('script'); sc.src = 'handbook.js'; sc.onload = ok; sc.onerror = no; document.body.append(sc); });
+  return hbLoading;
+}
+document.addEventListener('click', e => {
+  const a = e.target.closest('[data-hbopen]'); if (!a) return;
+  e.preventDefault(); hbState.topic = a.dataset.hbopen; hbState.from = route === 'handbook' ? hbState.from : route;
+  $('#hbPanel').hidden = true; $('#hbBtn').setAttribute('aria-expanded', 'false'); buzz();
+  if (route === 'handbook') renderHB(); else location.hash = 'handbook';
+});
+const pubmedQ = q => 'https://pubmed.ncbi.nlm.nih.gov/?term=' + encodeURIComponent(q);
+const safeHttps = u => /^https:\/\//i.test(String(u || '')) ? esc(u) : '#';
+async function renderHB() {
+  const host = $('#hbPage');
+  if (!window.HANDBOOK) { host.innerHTML = '<h1>Handbook</h1><p class="lead">Loading the handbook…</p>'; try { await loadHB(); } catch { host.innerHTML = '<h1>Handbook</h1><p class="lead">The handbook could not load. Check your connection and try again.</p>'; return; } }
+  const H = window.HANDBOOK, credit = `<p class="mini hbcredit">From <a href="https://josesyson-physio.github.io/learn-anywhere/" target="_blank" rel="noopener noreferrer">Learn Anywhere</a> by Learn Anywhere contributors, licensed <a href="https://creativecommons.org/licenses/by-nc-sa/4.0/" target="_blank" rel="noopener noreferrer">CC BY-NC-SA 4.0</a>. Summaries for cross-checking; your clinical judgement decides.</p>`;
+  const t = hbState.topic && H.find(x => x.id === hbState.topic);
+  if (t) {
+    const list = a => `<ul>${(a || []).map(x => `<li>${esc(x)}</li>`).join('')}</ul>`;
+    const table = (rows, heads) => rows && rows.length ? `<div class="scroll"><table class="tbl stack"><thead><tr>${heads.map(h => `<th>${esc(h)}</th>`).join('')}</tr></thead><tbody>${rows.map(r => `<tr>${r.map((c, i) => `<td data-l="${esc(heads[i] || '')}">${esc(c)}</td>`).join('')}</tr>`).join('')}</tbody></table></div>` : '';
+    host.innerHTML = `<div class="libhead"><button class="btn" type="button" id="hbBack">${hbState.from && hbState.from !== 'handbook' ? 'Back' : 'All topics'}</button><span class="mini">${esc(t.subject || '')}${t.region ? ', ' + esc(t.region) : ''}</span></div>
+      <h1>${esc(t.title)}</h1>
+      ${t.simple ? `<p class="lead">${esc(t.simple)}</p>` : ''}
+      ${(t.flow || []).length ? `<div class="glass pagecard inner"><h2>Clinical flow</h2><ol class="hbflow">${t.flow.map(x => `<li>${esc(x)}</li>`).join('')}</ol></div>` : ''}
+      ${(t.flags || []).length ? `<div class="glass pagecard inner hbflags"><h2>Red flags</h2>${list(t.flags)}</div>` : ''}
+      <div class="cols">${(t.exam || []).map(sec => `<article class="glass pagecard"><h2>${esc(sec.h)}</h2>${list(sec.p)}</article>`).join('')}</div>
+      ${(t.evidence || []).length ? `<div class="glass pagecard inner"><h2>Evidence</h2>${table(t.evidence, ['Intervention', 'Effect', 'Certainty'])}${t.evidenceSource ? `<p class="mini">Source: ${esc(t.evidenceSource)}</p>` : ''}</div>` : ''}
+      ${(t.outcomes || []).length ? `<div class="glass pagecard inner"><h2>Outcome measures</h2>${table(t.outcomes, ['Measure', 'What it shows'])}</div>` : ''}
+      ${(t.recent || []).length ? `<div class="glass pagecard inner"><h2>Recent evidence</h2>${list(t.recent)}</div>` : ''}
+      ${t.example ? `<div class="glass pagecard inner"><h2>Case example</h2><p>${esc(t.example)}</p></div>` : ''}
+      ${(t.refs || []).length ? `<div class="glass pagecard inner"><h2>References</h2><ol class="refs">${t.refs.map(r => `<li>${esc(r.c)} ${r.book ? '<span class="tagb">Textbook</span>' : r.u ? `<a href="${safeHttps(r.u)}" target="_blank" rel="noopener noreferrer">open</a>` : `<a href="${pubmedQ(r.q || r.c)}" target="_blank" rel="noopener noreferrer">find on PubMed</a>`}</li>`).join('')}</ol></div>` : ''}
+      ${credit}`;
+    window.scrollTo(0, 0); return;
+  }
+  const subjects = [...new Set(H.map(x => x.subject))].sort();
+  const q = hbState.q.trim().toLowerCase();
+  const items = H.filter(x => (!hbState.subject || x.subject === hbState.subject) && (!q || [x.title, x.region, x.simple, x.keywords].join(' ').toLowerCase().includes(q)));
+  const suggest = f.region ? hbTopic(f.condition, f.region) : '';
+  host.innerHTML = `<h1>Handbook</h1><p class="lead">${H.length} topics to cross-check your prescription: musculoskeletal and sports conditions, exercise therapy, pain science and common health conditions.</p>
+    ${suggest ? `<a class="glass hbsuggest" href="#handbook" data-hbopen="${esc(suggest)}"><span class="mini">For your current client</span><b>${esc(HB_T[suggest])}</b></a>` : ''}
+    <div class="libfilters hbfilters"><div class="grow"><label class="mini" for="hbQ">Search</label><input class="field" id="hbQ" type="search" value="${esc(hbState.q)}" placeholder="Knee, tendinopathy, stretching"></div>
+    <div><label class="mini" for="hbSubj">Subject</label><select class="field" id="hbSubj"><option value="">All subjects</option>${subjects.map(x => `<option ${hbState.subject === x ? 'selected' : ''}>${esc(x)}</option>`).join('')}</select></div></div>
+    <p class="mini">${items.length} topic${items.length === 1 ? '' : 's'}</p>
+    <ul class="liblist">${items.map(x => `<li class="glass"><a class="hbitem" href="#handbook" data-hbopen="${esc(x.id)}"><b>${esc(x.title)}</b><span class="meta">${esc(x.subject || '')}${x.region ? ', ' + esc(x.region) : ''}</span></a></li>`).join('') || '<li class="empty">No topic matches. Try a shorter word.</li>'}</ul>
+    ${credit}`;
+}
+document.addEventListener('click', e => { if (e.target.id === 'hbBack') { const back = hbState.from; hbState.topic = ''; if (back && back !== 'handbook') { hbState.from = ''; location.hash = back; } else renderHB(); } });
+document.addEventListener('input', e => { if (e.target.id === 'hbQ') { hbState.q = e.target.value; clearTimeout(window._hq); window._hq = setTimeout(() => { renderHB().then(() => { const i = $('#hbQ'); if (i) { i.focus(); i.setSelectionRange(i.value.length, i.value.length); } }); }, 200); } });
+document.addEventListener('change', e => { if (e.target.id === 'hbSubj') { hbState.subject = e.target.value; renderHB(); } });
 
 const boot = d => { start(d); showRoute(); if (!ackInfo()) showAck(); if (Vault.locked) showLock(); else armAutoLock();
   if ('serviceWorker' in navigator && location.protocol === 'https:' && window.top === window) { try { navigator.serviceWorker.register('sw.js').catch(() => {}); } catch {} } };

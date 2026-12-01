@@ -61,9 +61,13 @@ Prescribe, Library, Clients, Resources, References, Security, Ethics, Privacy an
 
 A dedicated sports injuries group: hamstring strain, groin or adductor strain, ACL reconstruction rehab, meniscus injury, runner's knee (patellofemoral pain), IT band pain, shin splints, plantar heel pain, shoulder impingement or cuff pain, shoulder instability or dislocation, and hip impingement (FAI). Each has its own guidance, avoid rules and tagged exercises (13 new sports exercises, including Nordic progressions, Copenhagen planks, high-load plantar fascia raises, walk–run and change-of-direction drills). A return-to-sport stage (Protect, Restore movement, Strength and control, Running and drills, Back to sport) caps plan intensity and unlocks running and agility drills only in the later stages.
 
-## Handbook cross-check
+## Handbook (built in)
 
-Every page has a small Handbook button. It opens the matching topic in Learn Anywhere, MotionPlus Physio's free physiotherapy handbook (for example `?topic=pfps` for patellofemoral pain), plus principles to check against (FITT, progressive resisted exercise, pain science, and comorbidity topics such as osteoporosis, hypertension and diabetes). The plan's Evidence basis also links to the matching topic. Where the handbook has no dedicated topic yet (IT band pain, shin splints, hip impingement), it says so rather than linking the wrong page.
+A Handbook page with 156 topics from Learn Anywhere (musculoskeletal and sports conditions, exercise therapy, pain science, and conditions such as osteoporosis, hypertension and diabetes), stored in `handbook.js` and loaded only when opened. Each topic shows the clinical flow, red flags, assessment and management sections, evidence with certainty, outcome measures, recent evidence, a case example and references. Exam-only fields are left out.
+
+Every page has a small Handbook button that opens the topic matching the current client plus principles to check against; the plan's Evidence basis links there too. Where the handbook has no dedicated topic yet (IT band pain, shin splints, hip impingement), it says so.
+
+Handbook content: Learn Anywhere contributors, licensed CC BY-NC-SA 4.0. It may be used only in a free, non-commercial app with credit, and changes to it must be shared under the same licence.
 
 ## The physio decides
 
