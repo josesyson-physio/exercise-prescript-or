@@ -302,7 +302,7 @@ function renderPlan(reveal) {
     ${p.adherence.length ? `<section class="glass"><h4>Help them stick to it</h4>${list(p.adherence)}</section>` : ''}
     <section class="glass"><h4>Sessions</h4><p>${esc(p.visitsNote)} Review in ${esc(p.review)}.</p></section>
     ${p.checklist.length ? `<section class="glass warn"><h4>Before they leave</h4>${list(p.checklist)}</section>` : ''}
-    <section class="glass"><h4>Evidence basis</h4><p>${esc(p.guideline)}</p></section>
+    <section class="glass"><h4>Evidence basis</h4><p>${esc(p.guideline)}</p>${hbTopic(f.condition, f.region) ? `<p><a class="hblink" href="${hbLink(hbTopic(f.condition, f.region))}" target="_blank" rel="noopener noreferrer">Cross-check: ${esc(HB_T[hbTopic(f.condition, f.region)])} in the Learn Anywhere handbook</a></p>` : ''}</section>
   </div>
   ${confirmCard()}
   <details class="why glass"><summary>Why these suggestions</summary><dl>${p.why.map(([k, v]) => `<dt>${esc(k)}</dt><dd>${esc(v)}</dd>`).join('')}</dl></details>
@@ -757,6 +757,36 @@ $('#ackForm').addEventListener('submit', e => {
 $('#copyDone').addEventListener('click', () => { $('#copyBox').hidden = true; if ($('#lock').hidden && $('#ack').hidden) document.body.classList.remove('locked'); });
 if (/Instagram|FBAN|FBAV|FB_IAB/i.test(navigator.userAgent) && !LS.get('rx-iabar')) $('#iabar').hidden = false;
 $('#iaClose').addEventListener('click', () => { $('#iabar').hidden = true; LS.set('rx-iabar', '1'); });
+
+/* ---------- Handbook cross-check: Learn Anywhere by MotionPlus Physio ---------- */
+const HB = 'https://josesyson-physio.github.io/learn-anywhere/';
+const HB_T = { lbp:'Non-specific low back pain', 'cervical-radiculopathy':'Cervical spondylosis and cervical radiculopathy', 'subacromial-pain':'Rotator cuff related shoulder pain (subacromial pain)', 'tennis-elbow':'Lateral elbow tendinopathy (tennis elbow)', 'pt-tendinitis-fibrositis':'Tendinitis (tendinopathy), tenosynovitis and fibrositis', 'knee-oa':'Knee osteoarthritis', 'co-arthritis-deformities':'Rheumatoid arthritis, osteoarthritis and ankylosing spondylitis', 'ankle-sprain':'Lateral ankle sprain', 'pt-soft-tissue-injury':'Soft tissue injury: muscle strain and ligament sprains', acl:'ACL injury and rehabilitation', 'frozen-shoulder':'Frozen shoulder (adhesive capsulitis)', 'lumbar-disc':'Lumbar disc prolapse with radiculopathy (sciatica)', tkr:'Total knee replacement: rehabilitation', thr:'Total hip replacement: rehabilitation and precautions', 'co-operative-principles':'Principles of operative treatment', 'potts-fracture':'Pott’s fracture (bimalleolar ankle fracture)', 'colles-fracture':'Colles fracture', 'general-fracture':'Fractures: general principles and physiotherapy phases', hamstring:'Hamstring strain injury', 'co-knee-leg-injuries':'Knee ligament and meniscus injuries', pfps:'Patellofemoral pain', 'plantar-heel-pain':'Plantar heel pain (plantar fasciopathy)', 'shoulder-dislocation':'Recurrent anterior shoulder dislocation', 'pain-science':'Pain science and pain neuroscience education', fitt:'Exercise prescription: FITT principle (ACSM)', pre:'Principles of resisted exercise (PRE)', stretching:'Stretching: types, principles and dosage', 'balance-training':'Balance exercises and balance training', osteoporosis:'Osteoporosis: exercise and falls prevention', 'cr-hypertension':'Hypertension and exercise prescription', 'diabetes-exercise':'Exercise in type 2 diabetes' };
+function hbTopic(c, r) {
+  const by = {
+    nonspecific: { back: 'lbp', neck: 'cervical-radiculopathy', shoulder: 'subacromial-pain' }, tendon: { shoulder: 'subacromial-pain', elbowhand: 'tennis-elbow', _: 'pt-tendinitis-fibrositis' },
+    oa: { knee: 'knee-oa', _: 'co-arthritis-deformities' }, sprain: { ankle: 'ankle-sprain', _: 'pt-soft-tissue-injury' }, ligament: { knee: 'acl', _: 'pt-soft-tissue-injury' },
+    strain: { _: 'pt-soft-tissue-injury' }, frozen: { _: 'frozen-shoulder' }, radicular: { back: 'lumbar-disc', neck: 'cervical-radiculopathy' },
+    postop: { knee: 'tkr', hip: 'thr', _: 'co-operative-principles' }, fracture: { ankle: 'potts-fracture', elbowhand: 'colles-fracture', _: 'general-fracture' },
+    hamstring: { _: 'hamstring' }, groin: { _: 'pt-soft-tissue-injury' }, acl: { _: 'acl' }, meniscus: { _: 'co-knee-leg-injuries' }, pfp: { _: 'pfps' },
+    plantar: { _: 'plantar-heel-pain' }, sapain: { _: 'subacromial-pain' }, instability: { _: 'shoulder-dislocation' },
+  }[c] || {};
+  return by[r] || by._ || '';
+}
+const hbLink = id => `${HB}?topic=${encodeURIComponent(id)}`;
+function renderHandbook() {
+  const main = f.region ? hbTopic(f.condition, f.region) : '';
+  const extra = [...new Set([(f.comorb || []).includes('osteoporosis') && 'osteoporosis', (f.comorb || []).includes('bp') && 'cr-hypertension', (f.comorb || []).includes('diabetes') && 'diabetes-exercise', 'fitt', 'pre', 'pain-science', (f.impair || []).includes('balance') && 'balance-training', (f.impair || []).includes('mobility') && 'stretching'].filter(Boolean))].filter(id => id !== main);
+  const condName = f.condition === 'other' ? (f.conditionOther || 'this condition') : (COND_NAME[f.condition] || '');
+  const li = id => `<li><a href="${hbLink(id)}" target="_blank" rel="noopener noreferrer">${esc(HB_T[id] || id)}</a></li>`;
+  $('#hbPanel').innerHTML = `<div class="hbhead"><b>Cross-check in the handbook</b><button type="button" class="hbx" data-hbclose aria-label="Close handbook">${ICON.remove}</button></div>
+    <p class="mini">Learn Anywhere, MotionPlus Physio’s free physiotherapy handbook. Opens in a new tab.</p>
+    ${f.region ? (main ? `<p class="hbl">For ${esc(condName.toLowerCase())}</p><ul>${li(main)}</ul>` : `<p class="mini">No dedicated handbook topic for ${esc(condName.toLowerCase())} yet. Use the principles below and the References page.</p>`) : '<p class="mini">Choose a body region to see the matching topic.</p>'}
+    <p class="hbl">Principles to check against</p><ul>${extra.map(li).join('')}</ul>
+    <a class="btn small go" href="${HB}" target="_blank" rel="noopener noreferrer">Open the full handbook</a>`;
+}
+$('#hbBtn').addEventListener('click', () => { const p = $('#hbPanel'), open = p.hidden; if (open) renderHandbook(); p.hidden = !open; $('#hbBtn').setAttribute('aria-expanded', String(open)); buzz(); });
+document.addEventListener('click', e => { if (e.target.closest('[data-hbclose]')) { $('#hbPanel').hidden = true; $('#hbBtn').setAttribute('aria-expanded', 'false'); } });
+
 const boot = d => { start(d); showRoute(); if (!ackInfo()) showAck(); if (Vault.locked) showLock(); else armAutoLock();
   if ('serviceWorker' in navigator && location.protocol === 'https:' && window.top === window) { try { navigator.serviceWorker.register('sw.js').catch(() => {}); } catch {} } };
 window.claude?.hot?.ready ? window.claude.hot.ready(boot) : boot(window.claude?.hot?.data ?? {});
