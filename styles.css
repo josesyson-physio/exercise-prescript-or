@@ -447,14 +447,9 @@ body.sheeton{overflow:hidden}
 @media(max-width:1380px){.searchbtn kbd{display:none}}
 .brand b{white-space:nowrap}
 
-/* ---------- Body map: mannequin and precise points ---------- */
-.bodymap .figure{filter:drop-shadow(0 8px 16px light-dark(rgba(46,74,68,.18),rgba(0,0,0,.5)))}
-.bodymap .bs{stroke:light-dark(#b4cbc3,#2c4a45);stroke-linecap:round}
-.bodymap .bs2,.bodymap .headb{fill:light-dark(#bdd2cb,#31514b)}
-.bodymap .torso{fill:url(#torsoG)}.bodymap .t1{stop-color:light-dark(#e6efeb,#4b7770)}.bodymap .t2{stop-color:light-dark(#b4cbc3,#2c4a45)}
-.bodymap .headb{fill:url(#torsoG)}
-.bodymap .hl{stroke:light-dark(#e4eeea,#4a756e);stroke-linecap:round;opacity:.9}
-.bodymap .hlh{fill:light-dark(rgba(255,255,255,.55),rgba(140,190,180,.25))}
+/* ---------- Body map: simple human outline and precise points ---------- */
+.bodymap .figure{fill:url(#bodyG);stroke:light-dark(rgba(60,92,85,.38),rgba(190,225,216,.35));stroke-width:.9;stroke-linejoin:round;filter:drop-shadow(0 6px 14px light-dark(rgba(46,74,68,.14),rgba(0,0,0,.45)))}
+.bodymap .b1{stop-color:light-dark(#cfe0da,#2d4a45)}.bodymap .b2{stop-color:light-dark(#f2f7f4,#456b65)}
 .bodymap{padding:14px 12px 16px;background:radial-gradient(120% 70% at 50% 40%,var(--glass2),var(--glass))}
 .bodymap .floor{fill:light-dark(rgba(60,90,84,.10),rgba(0,0,0,.35))}
 .bodymap .hints{fill:none;stroke:light-dark(rgba(60,90,84,.28),rgba(220,245,238,.22));stroke-width:1;stroke-linecap:round}.bodymap .hints circle{fill:light-dark(rgba(60,90,84,.35),rgba(220,245,238,.3));stroke:none}
