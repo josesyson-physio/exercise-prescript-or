@@ -55,7 +55,7 @@ const STEPS = [
 
 const REGIONS = [['neck','Neck'],['shoulder','Shoulder'],['elbowhand','Elbow & hand'],['back','Low back'],['hip','Hip'],['knee','Knee'],['ankle','Ankle & foot']];
 
-const DEFAULTS = { name:'', region:'', condition:'nonspecific', stage:'subacute', age:45, comorb:[], redflags:[], spots:[], cognition:'normal', impair:[], pain:4, irrit:'moderate', motivation:'medium', emotion:'calm', beliefs:'unsure', timeMin:'20', activity:'occasional', social:'family', setting:'home', dislikes:'', goals:[], goalCustom:'', expect:'realistic', ptExp:'mid', ptKnow:'good', ptConf:'medium', approach:'mixed', adherence:'medium', guideMode:'blend', response:'first', referral:'self', restrict:'', relation:'first', equip:[], equipCustom:[], visitDays:['mon'], conditionCat:'', conditionOther:'', rtsPhase:'', consent:false };
+const DEFAULTS = { name:'', region:'', condition:'nonspecific', stage:'subacute', age:45, comorb:[], redflags:[], spots:[], circles:[], cognition:'normal', impair:[], pain:4, irrit:'moderate', motivation:'medium', emotion:'calm', beliefs:'unsure', timeMin:'20', activity:'occasional', social:'family', setting:'home', dislikes:'', goals:[], goalCustom:'', expect:'realistic', ptExp:'mid', ptKnow:'good', ptConf:'medium', approach:'mixed', adherence:'medium', guideMode:'blend', response:'first', referral:'self', restrict:'', relation:'first', equip:[], equipCustom:[], visitDays:['mon'], conditionCat:'', conditionOther:'', rtsPhase:'', consent:false };
 
 const CASES = [
   ['hamstring','Hamstring strain','Footballer, week 2', { region:'hip', condition:'hamstring', stage:'subacute', age:22, impair:['strength'], pain:3, irrit:'moderate', activity:'athlete', motivation:'high', goals:['sport'], rtsPhase:'strength', setting:'gym', timeMin:'30', equip:['band','weights','step'] }],
@@ -162,14 +162,14 @@ function addEquip() {
 }
 
 
-let mapView = 'front';
+let mapView = 'front', circleMode = false;
 /* Pain points: [id, label, region, x, y, sided]. x is on the viewer's left; sided points are mirrored.
    Front view: viewer's left is the client's right. Back view: viewer's left is the client's left. */
 const PTS = {
   front: [['neck-front','Front of neck','neck',100,57,0],['shoulder-top','Top of shoulder (AC joint)','shoulder',64,71,1],['shoulder-front','Front of shoulder','shoulder',70,86,1],['upper-arm','Upper arm','shoulder',57,116,1],
     ['elbow-outer','Outer elbow','elbowhand',46,150,1],['elbow-inner','Inner elbow','elbowhand',59,152,1],['forearm','Forearm','elbowhand',49,184,1],['wrist','Wrist','elbowhand',45,213,1],['hand','Hand and thumb','elbowhand',43,233,1],
     ['hip-outer','Outer hip','hip',68,203,1],['hip-front','Front of hip','hip',79,193,1],['groin','Groin','hip',92,209,1],['thigh-front','Front of thigh','knee',83,248,1],
-    ['knee-outer','Outer knee','knee',72,300,1],['kneecap','Kneecap','knee',83,293,1],['knee-inner','Inner knee','knee',94,301,1],['below-kneecap','Below kneecap (patellar tendon)','knee',83,314,1],
+    ['knee-outer','Outer knee','knee',72,300,1],['kneecap','Kneecap','knee',83,293,1],['knee-inner','Inner knee','knee',94,301,1],['below-kneecap','Patellar tendon (below kneecap)','knee',83,314,1],
     ['shin','Shin','ankle',84,350,1],['ankle-front','Front of ankle','ankle',85,385,1],['ankle-outer','Outer ankle','ankle',75,395,1],['ankle-inner','Inner ankle','ankle',95,395,1],['foot','Top of foot and toes','ankle',85,410,1]],
   back: [['neck-back','Back of neck','neck',100,55,0],['upper-trap','Top of shoulder muscle (upper trapezius)','neck',83,69,1],['between-blades','Between shoulder blades','neck',100,104,0],['mid-back','Mid back','back',100,136,0],
     ['shoulder-back','Back of shoulder','shoulder',66,86,1],['shoulder-blade','Shoulder blade','shoulder',81,103,1],['elbow-back','Back of elbow','elbowhand',52,151,1],['wrist-back','Back of wrist','elbowhand',45,213,1],
@@ -216,11 +216,50 @@ function bodyMap() {
   const other = v === 'front' ? sp.filter(id => SPOT[id] && SPOT[id].v === 'back').length : sp.filter(id => SPOT[id] && SPOT[id].v === 'front').length;
   const chips = sp.filter(id => SPOT[id]).map((id, i) => `<span class="pt${i === 0 ? ' main' : ''}">${i === 0 ? '<em>Main</em>' : `<button type="button" class="ptmain" data-mainspot="${id}" title="Make this the main complaint">Make main</button>`}<b>${esc(spotLabel(id))}</b><button type="button" class="ptx" data-unspot="${id}" aria-label="Remove ${esc(spotLabel(id))}">×</button></span>`).join('');
   const regionOnly = !sp.length && f.region ? `<p class="mapnote">Area from the example case: <b>${esc(REGION_NAME[f.region] || f.region)}</b>. Tap the exact points to be precise.</p>` : '';
-  return `<div class="bodymap"><div class="views opts" role="group" aria-label="Body view"><button type="button" data-view="front" aria-pressed="${v === 'front'}">Front</button><button type="button" data-view="back" aria-pressed="${v === 'back'}">Back${other && v === 'front' ? ` <span class="cnt">${other}</span>` : ''}</button></div>
+  return `<div class="bodymap"><div class="views opts" role="group" aria-label="Body view"><button type="button" data-view="front" aria-pressed="${v === 'front'}">Front</button><button type="button" data-view="back" aria-pressed="${v === 'back'}">Back${other && v === 'front' ? ` <span class="cnt">${other}</span>` : ''}</button><button type="button" class="circlebtn" data-circlemode aria-pressed="${circleMode}"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" aria-hidden="true"><path d="M5 13c-1-5 4-9 9-8s6 6 3 10-9 4-11 0"/></svg>${circleMode ? 'Drawing' : 'Circle an area'}</button></div>
   <p class="sidecue" aria-hidden="true"><span>${v === 'front' ? 'Right' : 'Left'}</span><span>${v === 'front' ? 'Left' : 'Right'}</span></p>
-  <svg viewBox="0 0 200 432" role="group" aria-label="Tap each painful point">${figureSVG(v)}${pts}</svg>
+  <svg viewBox="0 0 200 432" id="bodySvg" class="${circleMode ? 'drawing' : ''}" role="group" aria-label="Tap each painful point">${figureSVG(v)}<g class="circles">${(f.circles || []).filter(c => c.v === v).map(c => `<path d="${c.d}"/>`).join('')}</g>${pts}<g id="spotTip" class="tip" aria-hidden="true"></g><path id="drawPath" class="drawpath" d=""/></svg>
+  ${circleMode ? '<p class="mapnote drawnote">Draw a loop around the painful area with your finger. Every point inside it is marked.</p>' : ''}${(f.circles || []).length ? `<button type="button" class="linkbtn" data-clearcircles>Clear ${f.circles.length} circled area${f.circles.length > 1 ? 's' : ''}</button>` : ''}
   ${sp.length ? `<div class="pts">${chips}</div><p class="mapnote">Main area: <b>${esc(REGION_NAME[f.region] || '')}</b>. The plan is built for the main complaint.</p>` : `<p class="picked">Tap each painful point</p><p class="mapnote">${v === 'front' ? 'Low back, hamstring and heel are on the back view.' : 'Kneecap, groin and shin are on the front view.'}</p>`}${regionOnly}</div>`;
 }
+/* Name label for a point: shown on touch, hover or keyboard focus */
+let tipT;
+function showTip(id, note) {
+  const g = $('#spotTip'), s = SPOT[id]; if (!g || !s) return;
+  const text = (note ? note + ': ' : '') + s.lab, w = Math.min(190, 12 + text.length * 4.1), x = Math.max(4, Math.min(196 - w, s.x - w / 2)), y = s.y < 40 ? s.y + 11 : s.y - 25;
+  g.innerHTML = `<rect x="${x}" y="${y}" width="${w}" height="15" rx="7.5"/><text x="${x + w / 2}" y="${y + 10.3}" text-anchor="middle">${esc(text)}</text>`;
+  g.classList.add('on'); clearTimeout(tipT); tipT = setTimeout(() => g.classList.remove('on'), 1800);
+}
+document.addEventListener('pointerover', e => { const s = e.target.closest && e.target.closest('.spot'); if (s && e.pointerType === 'mouse' && !circleMode) showTip(s.dataset.spot); });
+document.addEventListener('focusin', e => { if (e.target.classList && e.target.classList.contains('spot')) showTip(e.target.dataset.spot); });
+/* Touch-and-hold or slide a finger over the body to read point names before choosing */
+document.addEventListener('pointerdown', e => { const s = e.target.closest && e.target.closest('.spot'); if (s && e.pointerType !== 'mouse' && !circleMode) showTip(s.dataset.spot); });
+
+/* Circle an area: draw a loop, every point inside is marked */
+let drawing = null;
+const svgPt = (svg, e) => { const p = svg.createSVGPoint(); p.x = e.clientX; p.y = e.clientY; const q = p.matrixTransform(svg.getScreenCTM().inverse()); return [Math.round(q.x * 10) / 10, Math.round(q.y * 10) / 10]; };
+const inside = ([x, y], poly) => { let c = false; for (let i = 0, j = poly.length - 1; i < poly.length; j = i++) { const [xi, yi] = poly[i], [xj, yj] = poly[j]; if ((yi > y) !== (yj > y) && x < (xj - xi) * (y - yi) / (yj - yi) + xi) c = !c; } return c; };
+document.addEventListener('pointerdown', e => {
+  const svg = e.target.closest && e.target.closest('#bodySvg'); if (!svg || !circleMode) return;
+  e.preventDefault(); svg.setPointerCapture?.(e.pointerId); drawing = { svg, pts: [svgPt(svg, e)] };
+});
+document.addEventListener('pointermove', e => {
+  if (!drawing) return; const p = svgPt(drawing.svg, e), l = drawing.pts[drawing.pts.length - 1];
+  if (Math.hypot(p[0] - l[0], p[1] - l[1]) < 2) return; drawing.pts.push(p);
+  $('#drawPath').setAttribute('d', 'M' + drawing.pts.map(q => q.join(' ')).join(' L'));
+});
+document.addEventListener('pointerup', () => {
+  if (!drawing) return; const pts = drawing.pts; drawing = null;
+  const xs = pts.map(p => p[0]), ys = pts.map(p => p[1]);
+  if (pts.length < 6 || Math.max(...xs) - Math.min(...xs) < 6 || Math.max(...ys) - Math.min(...ys) < 6) { $('#drawPath').setAttribute('d', ''); toast('Draw a loop around the painful area.'); return; }
+  const hits = Object.entries(SPOT).filter(([, s]) => s.v === mapView && inside([s.x, s.y], pts)).map(([id]) => id);
+  f.circles = [...(f.circles || []), { v: mapView, d: 'M' + pts.map(q => q.join(' ')).join(' L') + ' Z' }].slice(-8);
+  const sp = [...(f.spots || [])]; hits.forEach(id => { if (!sp.includes(id)) sp.push(id); }); setSpots(sp);
+  buzz([12, 40, 24]); circleMode = false; render(false);
+  toast(hits.length ? `${hits.length} point${hits.length > 1 ? 's' : ''} marked: ${hits.slice(0, 3).map(spotLabel).join(', ')}${hits.length > 3 ? '…' : ''}` : 'Area circled. Tap the nearest point too, so the plan knows the region.');
+});
+document.addEventListener('pointercancel', () => { if (drawing) { drawing = null; const d = $('#drawPath'); if (d) d.setAttribute('d', ''); } });
+
 function setSpots(sp) {
   const before = f.region; f.spots = sp;
   f.region = sp.length && SPOT[sp[0]] ? SPOT[sp[0]].reg : '';
@@ -631,7 +670,7 @@ function waText() {
 }
 function notesText() {
   const p = plan;
-  return [`${f.name || 'Client'}, ${new Date().toLocaleDateString('en-IN')}`, ...((f.spots || []).length ? [`Pain points: ${f.spots.map(spotLabel).join(', ')} (main: ${spotLabel(f.spots[0])}).`] : []), `Prescribed by ${review.by}, physiotherapist, after clinical review on ${review.on}. Exercise Prescriptor suggestions were used as decision support only; final decisions are the physiotherapist's.`, `Level ${p.level} (${p.levelName}); review ${p.review}.`, ...p.flags, 'Exercises:', ...p.exercises.map(e => `- ${e.name}: ${e.dose}; ${e.freq}`), `Activity: ${p.activity}`, `Pain rule: ${p.painRule}`, ...(p.precautions.length ? ['Precautions:', ...p.precautions.map(t => '- ' + t)] : []), 'Reasoning:', ...p.why.map(([k, v]) => `- ${k}: ${v}`)].join('\n');
+  return [`${f.name || 'Client'}, ${new Date().toLocaleDateString('en-IN')}`, ...((f.spots || []).length ? [`Pain points: ${f.spots.map(spotLabel).join(', ')} (main: ${spotLabel(f.spots[0])}).${(f.circles || []).length ? ` ${f.circles.length} area${f.circles.length > 1 ? 's' : ''} circled on the body chart.` : ''}`] : []), `Prescribed by ${review.by}, physiotherapist, after clinical review on ${review.on}. Exercise Prescriptor suggestions were used as decision support only; final decisions are the physiotherapist's.`, `Level ${p.level} (${p.levelName}); review ${p.review}.`, ...p.flags, 'Exercises:', ...p.exercises.map(e => `- ${e.name}: ${e.dose}; ${e.freq}`), `Activity: ${p.activity}`, `Pain rule: ${p.painRule}`, ...(p.precautions.length ? ['Precautions:', ...p.precautions.map(t => '- ' + t)] : []), 'Reasoning:', ...p.why.map(([k, v]) => `- ${k}: ${v}`)].join('\n');
 }
 function go(n) {
   n = Math.max(0, Math.min(5, n));
@@ -647,7 +686,9 @@ document.addEventListener('click', e => {
   if (b.dataset.view) { mapView = b.dataset.view; buzz(); render(false); return; }
   if (b.id === 'equipAddBtn') { addEquip(); return; }
   if (b.dataset.unequip) { f.equipCustom = f.equipCustom.filter(x => x !== b.dataset.unequip); buzz(); render(false); return; }
-  if (b.classList.contains('spot')) { const id = b.dataset.spot, sp = [...(f.spots || [])]; setSpots(sp.includes(id) ? sp.filter(x => x !== id) : [...sp, id]); buzz(sp.includes(id) ? 6 : 12); render(false); return; }
+  if (b.classList.contains('spot')) { if (circleMode) return; const id = b.dataset.spot, sp = [...(f.spots || [])]; setSpots(sp.includes(id) ? sp.filter(x => x !== id) : [...sp, id]); buzz(sp.includes(id) ? 6 : 12); render(false); showTip(id, sp.includes(id) ? 'Removed' : ''); return; }
+  if (b.hasAttribute('data-circlemode')) { circleMode = !circleMode; buzz(); render(false); return; }
+  if (b.hasAttribute('data-clearcircles')) { f.circles = []; buzz(); render(false); toast('Circled areas cleared. Marked points stay.'); return; }
   if (b.dataset.unspot) { setSpots((f.spots || []).filter(x => x !== b.dataset.unspot)); buzz(); render(false); return; }
   if (b.dataset.mainspot) { const id = b.dataset.mainspot; setSpots([id, ...(f.spots || []).filter(x => x !== id)]); buzz(12); render(false); toast(`${spotLabel(id)} is now the main complaint.`); return; }
   if (b.dataset.step !== undefined) { go(Number(b.dataset.step)); return; }

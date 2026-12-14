@@ -476,3 +476,14 @@ body.sheeton{overflow:hidden}
 .bodymap .picked{font-size:17px;margin-top:8px}.bodymap .mapnote{text-align:center;max-width:360px}
 @media(prefers-reduced-motion:reduce){.spot.main .ring{animation:none}}
 @media(min-width:821px){.bodymap svg,.sidecue{max-width:min(340px,33vh)}}
+
+/* ---------- Point names and circled areas ---------- */
+.tip{opacity:0;transition:opacity .2s;pointer-events:none}.tip.on{opacity:1}
+.tip rect{fill:light-dark(#26383a,#e3ebe7);opacity:.94}.tip text{fill:light-dark(#fff,#0f191b);font-size:7.4px;font-weight:600;font-family:inherit}
+.circles path{fill:color-mix(in srgb,var(--peach) 14%,transparent);stroke:var(--peach);stroke-width:1.4;stroke-dasharray:3 2.5;stroke-linejoin:round;pointer-events:none}
+.drawpath{fill:color-mix(in srgb,var(--peach) 10%,transparent);stroke:var(--peach);stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round;pointer-events:none}
+#bodySvg.drawing{touch-action:none;cursor:crosshair}#bodySvg.drawing .spot{pointer-events:none}
+.circlebtn{display:inline-flex;align-items:center;gap:6px}.circlebtn svg{width:16px;height:16px}
+.circlebtn[aria-pressed=true]{background:color-mix(in srgb,var(--peach) 18%,var(--glass2));border-color:var(--peach);color:var(--ink)}
+.drawnote{color:var(--peach);font-weight:500}
+.bodymap .linkbtn{margin-top:6px;font-size:13px}
