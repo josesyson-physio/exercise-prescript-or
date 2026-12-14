@@ -287,7 +287,9 @@
   function buildPlan(f, lib, opts) {
     opts = opts || {};
     const why = [];
-    const flags = (f.redflags || []).length ? [RED_FLAG_TEXT] : [];
+    const URGENT = { cauda: 'Possible cauda equina: send for same-day emergency assessment. Do not start exercise.', dvt: 'Possible DVT: urgent same-day medical review before any exercise.', chest: 'Chest pain or breathlessness on effort: stop and arrange urgent medical review.', fracture: 'Suspected fracture: immobilise and refer for imaging before exercise.' };
+    const rf = f.redflags || [], urgent = rf.filter(k => URGENT[k]).map(k => URGENT[k]);
+    const flags = rf.length ? [...urgent, RED_FLAG_TEXT] : [];
     if (Number(f.age) > 0 && Number(f.age) < 16) flags.push('Client is under 16. Exercise Prescriptor is designed for adults; use paediatric assessment and dosing instead.');
     const lvl = clamp(baseLevel(f, why) + (opts.levelShift || 0), 1, 3);
     if (opts.levelShift) why.push(['Your adjustment', `You moved the level ${opts.levelShift > 0 ? 'up' : 'down'} to ${lvl}.`]);

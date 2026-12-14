@@ -13,7 +13,7 @@ const Q = {
   stage:{ n:1, label:'Stage', t:'one', o:[['acute','Acute, under 2 wk'],['subacute','Subacute, 2–12 wk'],['chronic','Chronic, 12 wk+']] },
   age:{ n:1, label:'Age', t:'num' },
   comorb:{ n:1, label:'Other health conditions', t:'many', o:[['diabetes','Diabetes'],['bp','High BP'],['cardiac','Heart condition'],['osteoporosis','Osteoporosis'],['obesity','High body weight'],['pregnancy','Pregnancy']] },
-  redflags:{ n:1, label:'Red flags', t:'many', stop:true, o:[['night','Unrelenting night pain'],['weight','Unexplained weight loss'],['cauda','Bladder, bowel or saddle numbness'],['fever','Fever or unwell'],['neuro','Worsening weakness or numbness'],['fracture','Suspected fracture']] },
+  redflags:{ n:1, label:'Red flags', t:'many', stop:true, o:[['night','Unrelenting night pain'],['weight','Unexplained weight loss'],['cauda','Bladder, bowel or saddle numbness'],['fever','Fever or unwell'],['neuro','Worsening weakness or numbness'],['fracture','Suspected fracture'],['cancer','History of cancer with new pain'],['dvt','Calf swelling, warmth or redness'],['chest','Chest pain or breathlessness on effort'],['trauma','Recent major trauma or fall'],['steroid','Long-term steroid use']] },
   cognition:{ n:2, label:'Understanding and memory', t:'one', o:[['normal','No concerns'],['mild','Some difficulty'],['significant','Needs carer support']] },
   impair:{ n:3, label:'Found on examination', t:'many', o:[['mobility','Reduced mobility'],['strength','Weakness'],['balance','Poor balance'],['control','Poor movement control'],['endurance','Low endurance']] },
   pain:{ n:4, label:'Pain today', t:'slider' },
@@ -86,7 +86,7 @@ const Vault = {
   enabled() { return !!LS.get('rx-vault'); },
   readPlain() {
     const p = (k, d) => { try { return JSON.parse(LS.get(k) || d); } catch { return JSON.parse(d); } };
-    this.db = { clients: p('rx-clients', '{}'), mylib: p('rx-mylib', '[]'), favs: p('rx-favs', '[]') };
+    this.db = { clients: p('rx-clients', '{}'), mylib: p('rx-mylib', '[]'), favs: p('rx-favs', '[]'), templates: p('rx-templates', '[]') };
   },
   async derive(pin, salt) {
     const base = await crypto.subtle.importKey('raw', enc.encode(pin), 'PBKDF2', false, ['deriveKey']);
@@ -99,7 +99,7 @@ const Vault = {
   },
   save() {
     if (this.enabled()) { if (!this.key) return false; const v = JSON.parse(LS.get('rx-vault')); this.writeVault(unb64(v.salt)); return true; }
-    return LS.set('rx-clients', JSON.stringify(this.db.clients)) && LS.set('rx-mylib', JSON.stringify(this.db.mylib)) && LS.set('rx-favs', JSON.stringify(this.db.favs));
+    return LS.set('rx-clients', JSON.stringify(this.db.clients)) && LS.set('rx-mylib', JSON.stringify(this.db.mylib)) && LS.set('rx-favs', JSON.stringify(this.db.favs)) && LS.set('rx-templates', JSON.stringify(this.db.templates || []));
   },
   async unlock(pin) {
     const wait = Number(LS.get('rx-vault-wait') || 0);
@@ -120,11 +120,11 @@ const Vault = {
     const salt = crypto.getRandomValues(new Uint8Array(16));
     this.key = await this.derive(pin, salt);
     if (!(await this.writeVault(salt))) throw new Error('This browser blocks storage.');
-    ['rx-clients', 'rx-mylib', 'rx-favs'].forEach(k => LS.del(k));
+    ['rx-clients', 'rx-mylib', 'rx-favs', 'rx-templates'].forEach(k => LS.del(k));
   },
   async disable(pin) { await this.unlock(pin); LS.del('rx-vault'); this.key = null; this.save(); },
-  lock() { if (!this.enabled()) return; this.db = { clients: {}, mylib: [], favs: [] }; this.key = null; this.locked = true; },
-  wipe() { ['rx-vault', 'rx-vault-fails', 'rx-vault-wait', 'rx-clients', 'rx-mylib', 'rx-favs'].forEach(k => LS.del(k)); this.db = { clients: {}, mylib: [], favs: [] }; this.key = null; this.locked = false; },
+  lock() { if (!this.enabled()) return; this.db = { clients: {}, mylib: [], favs: [], templates: [] }; this.key = null; this.locked = true; },
+  wipe() { ['rx-vault', 'rx-vault-fails', 'rx-vault-wait', 'rx-clients', 'rx-mylib', 'rx-favs', 'rx-templates'].forEach(k => LS.del(k)); this.db = { clients: {}, mylib: [], favs: [], templates: [] }; this.key = null; this.locked = false; },
 };
 if (Vault.enabled()) Vault.locked = true; else Vault.readPlain();
 const store = { get() { return Vault.db.clients; }, set(v) { Vault.db.clients = v; return Vault.save(); } };
@@ -189,6 +189,7 @@ function stepStart() {
     <div class="q"><label class="ql" for="q-name">Client reference<small>Use initials or your clinic ID, not the full name</small></label><input class="field" id="q-name" data-q="name" type="text" autocomplete="off" maxlength="40" placeholder="LR-0412" value="${esc(f.name)}"></div>
     <label class="tick consent"><input type="checkbox" id="q-consent" ${f.consent ? 'checked' : ''}> The client has agreed to their assessment being stored on this device for their care</label>
     <div class="q"><span class="ql">Start from a typical case${caseKey ? '<small>Example case loaded. Change anything that differs, or start blank.</small>' : ''}</span><div class="cases"><button type="button" class="case" data-blank><b>Start blank</b><span>New client, no example</span></button>${CASES.map(([k, t, s]) => `<button type="button" class="case" data-case="${k}" aria-pressed="${caseKey === k}"><b>${esc(t)}</b><span>${esc(s)}</span></button>`).join('')}</div></div>
+    ${tplRow()}
     ${saved.length ? `<div class="q"><span class="ql">Saved clients</span><div class="saved opts">${saved.map(n => `<button type="button" data-open="${esc(n)}">${esc(n)}</button>`).join('')}</div></div>` : ''}
     <details class="safety glass" ${f.redflags.length ? 'open' : ''}><summary>Red flag screen <span class="${f.redflags.length ? 'bad' : 'ok'}">${f.redflags.length ? f.redflags.length + ' found' : 'None ticked'}</span></summary>${qHTML('redflags')}</details>
   </div>${bodyMap()}</div>`;
@@ -354,7 +355,9 @@ function renderPlan(reveal) {
     ${p.checklist.length ? `<section class="glass warn"><h4>Before they leave</h4>${list(p.checklist)}</section>` : ''}
     <section class="glass"><h4>Evidence basis</h4><p>${esc(p.guideline)}</p>${hbTopic(f.condition, f.region) ? `<p><a class="hblink" href="#handbook" data-hbopen="${esc(hbTopic(f.condition, f.region))}">Cross-check in the handbook: ${esc(HB_T[hbTopic(f.condition, f.region)])}</a></p>` : ''}</section>
   </div>
+  ${sinceLast()}
   ${confirmCard()}
+  ${planTools()}
   <details class="why glass"><summary>Why these suggestions</summary><dl>${p.why.map(([k, v]) => `<dt>${esc(k)}</dt><dd>${esc(v)}</dd>`).join('')}</dl></details>
   <p class="foot">Decision support only; your clinical judgement makes the final prescription. Factors from Cooper et al., JOSPT Open 2026;4(4):395-419. Exercise descriptions are Exercise Prescriptor’s own.</p>`;
   if (reveal) {
@@ -655,7 +658,9 @@ document.addEventListener('click', e => {
     if (!f.name.trim()) { toast('Add a client reference on the first step to save.'); return; }
     if (!f.consent) { toast('Tick client consent on the first step before saving.'); return; }
     if (Vault.locked) { showLock(); return; }
-    const all = store.get(); all[f.name.trim()] = { f, touched: [...touched], opts, savedOn: new Date().toISOString().slice(0, 10), confirmedBy: reviewed() ? review.by : '', confirmedOn: reviewed() ? review.on : '' };
+    const all = store.get(), key = f.name.trim(), today = new Date().toISOString().slice(0, 10);
+    const visits = ((all[key] || {}).visits || []).filter(v => v.d !== today).concat([{ d: today, pain: Number(f.pain), level: plan.level, n: plan.exercises.length }]);
+    all[key] = { f, touched: [...touched], opts, savedOn: today, confirmedBy: reviewed() ? review.by : '', confirmedOn: reviewed() ? review.on : '', visits };
     toast(store.set(all) ? (Vault.enabled() ? 'Saved, encrypted on this device.' : 'Saved on this device.') : 'Saving is not available in this browser.'); buzz(20);
   }
 });
@@ -666,7 +671,7 @@ document.addEventListener('change', e => {
       if (name.length < 3) { e.target.checked = false; toast('Add your name as the prescribing physiotherapist.'); $('#rv-physio').focus(); return; }
       review = { sig: planSig(), by: name, on: new Date().toLocaleDateString('en-IN', { day: 'numeric', month: 'short', year: 'numeric' }) }; buzz([12, 40, 24]); toast('Confirmed. You can now share the plan.');
     } else review = { sig: '', by: '', on: '' };
-    $('#confirmCard').outerHTML = confirmCard(); renderDock(); return;
+    $('#confirmCard').outerHTML = confirmCard(); const pt = $('#planTools'); if (pt) pt.outerHTML = planTools(); renderDock(); return;
   }
 });
 document.addEventListener('change', e => { const m = { libRegion: 'region', libType: 'type', libEq: 'eq' }[e.target.id]; if (m) { lib[m] = e.target.value; renderLib(); } });
@@ -697,6 +702,7 @@ const ROUTES = ['prescribe', 'library', 'handbook', 'clients', 'resources', 'ref
 let route = 'prescribe';
 function showRoute() {
   const h = (location.hash || '').slice(1);
+  if (h.startsWith('home=')) { route = 'home'; document.querySelectorAll('.page').forEach(p => { p.hidden = p.dataset.page !== 'home'; }); document.body.dataset.route = 'home'; showHome(h.slice(5)); window.scrollTo(0, 0); return; }
   route = ROUTES.includes(h) ? h : 'prescribe';
   document.querySelectorAll('.page').forEach(p => { p.hidden = p.dataset.page !== route; });
   document.querySelectorAll('.sitenav a').forEach(a => a.toggleAttribute('aria-current', a.dataset.route === route));
@@ -709,6 +715,7 @@ function showRoute() {
   if (route === 'clients') renderClients();
   if (route === 'handbook') renderHB();
   if (route === 'security') renderVault();
+  onRoute(route);
   window.scrollTo(0, 0);
 }
 window.addEventListener('hashchange', showRoute);
@@ -720,9 +727,10 @@ function renderClients() {
   const all = store.get(), names = Object.keys(all).sort();
   host.innerHTML = `<div class="libhead"><h1>Clients</h1><a class="btn go" href="#prescribe" id="newFromClients">New client</a></div>
    <p class="lead">${names.length} saved on this device${Vault.enabled() ? ', encrypted' : ''}. Records stay here and are never uploaded.</p>
+   ${weekStats(all)}
    ${names.length ? `<ul class="liblist">${names.map(n => { const c = all[n]; return `<li class="glass"><div class="li-main"><b>${esc(n)}</b>
-      <span class="meta">${esc(REGION_NAME[c.f.region] || '')}, ${esc(COND_NAME[c.f.condition] || '')}; saved ${esc(c.savedOn || 'before dates were recorded')}${c.f.consent ? '; consent recorded' : ''}; ${c.confirmedBy ? 'confirmed by ' + esc(c.confirmedBy) : 'draft, not yet confirmed'}</span></div>
-      <div class="li-act"><button class="btn small" type="button" data-delclient="${esc(n)}">Delete</button><button class="btn small go" type="button" data-open="${esc(n)}">Open</button></div></li>`; }).join('')}</ul>` : '<p>No saved clients yet. Prescribe a plan and tap Save.</p>'}
+      <span class="meta">${esc(REGION_NAME[c.f.region] || '')}, ${esc(COND_NAME[c.f.condition] || '')}; saved ${esc(c.savedOn || 'before dates were recorded')}${c.f.consent ? '; consent recorded' : ''}; ${c.confirmedBy ? 'confirmed by ' + esc(c.confirmedBy) : 'draft, not yet confirmed'}</span>${sparkline(c.visits || [])}</div>
+      <div class="li-act"><button class="btn small" type="button" data-delclient="${esc(n)}">Delete</button><button class="btn small" type="button" data-open="${esc(n)}">Open</button><button class="btn small go" type="button" data-followup="${esc(n)}">Follow-up</button></div></li>`; }).join('')}</ul>` : '<p>No saved clients yet. Prescribe a plan and tap Save.</p>'}
    <div class="glass pagecard inner"><h2>Retention</h2><p>Delete records you no longer need for care. Match your clinic’s record-keeping policy.</p>
     <div class="row"><select class="field" id="purgeAge" aria-label="Delete records older than"><option value="6">Older than 6 months</option><option value="12" selected>Older than 12 months</option><option value="24">Older than 24 months</option></select>
     <button class="btn" type="button" id="purgeBtn">Delete older records</button><button class="btn danger" type="button" id="eraseAll">Erase all data on this device</button></div></div>`;
@@ -899,7 +907,247 @@ document.addEventListener('click', e => { if (e.target.id === 'hbBack') { const 
 document.addEventListener('input', e => { if (e.target.id === 'hbQ') { hbState.q = e.target.value; clearTimeout(window._hq); window._hq = setTimeout(() => { renderHB().then(() => { const i = $('#hbQ'); if (i) { i.focus(); i.setSelectionRange(i.value.length, i.value.length); } }); }, 200); } });
 document.addEventListener('change', e => { if (e.target.id === 'hbSubj') { hbState.subject = e.target.value; renderHB(); } });
 
-const boot = d => { start(d); showRoute(); if (!ackInfo()) showAck(); if (Vault.locked) showLock(); else armAutoLock();
+/* Exercise Prescriptor power tools: mobile tab bar, search, swipe, templates,
+   follow-up visits, progress, client app link, themes, encrypted backup. */
+
+/* ---------- Themes ---------- */
+const THEMES = [['auto', 'Auto'], ['light', 'Light'], ['dark', 'Midnight'], ['contrast', 'High contrast']];
+function applyTheme(t) {
+  const r = document.documentElement;
+  if (t && t !== 'auto') r.dataset.theme = t; else delete r.dataset.theme;
+  const dark = t === 'dark' || ((!t || t === 'auto') && matchMedia('(prefers-color-scheme: dark)').matches);
+  const m = document.querySelector('meta[name=theme-color]'); if (m) m.content = t === 'contrast' ? '#ffffff' : dark ? '#0f191b' : '#edf2ee';
+}
+applyTheme(LS.get('rx-theme') || 'auto');
+
+/* ---------- Bottom sheet (search, more, naming) ---------- */
+function openSheet(html, focusSel) {
+  const w = $('#sheet'); $('#sheetBody').innerHTML = html; w.hidden = false; document.body.classList.add('sheeton');
+  requestAnimationFrame(() => w.classList.add('on'));
+  setTimeout(() => { const el = focusSel && $(focusSel); if (el) el.focus(); }, 60);
+}
+function closeSheet() { const w = $('#sheet'); w.classList.remove('on'); document.body.classList.remove('sheeton'); setTimeout(() => { w.hidden = true; }, 220); }
+const grab = '<div class="grab" aria-hidden="true"></div>';
+
+/* ---------- Search everything ---------- */
+const PAGES = [['prescribe', 'Prescribe', 'Build a new plan'], ['clients', 'Clients', 'Saved clients and progress'], ['library', 'Library', 'All exercises'], ['handbook', 'Handbook', 'Physiotherapy handbook'], ['resources', 'Resources', 'Outcome measures and guides'], ['references', 'References', 'Evidence behind the app'], ['security', 'Security', 'Passcode, backup and audit'], ['ethics', 'Ethics', 'How decisions stay with the physio'], ['privacy', 'Privacy', 'What is stored and why'], ['about', 'About', 'Exercise Prescriptor by MotionPlus Physio']];
+function openSearch() {
+  loadHB().catch(() => {});
+  openSheet(`${grab}<h2 id="sheetTitle" class="vh">Search</h2><div class="sbox"><input class="field" id="sq" type="search" placeholder="Exercise, client, condition or page" autocomplete="off" enterkeyhint="go" aria-label="Search everything"></div><div id="sres" class="sres"></div>`, '#sq');
+  drawResults('');
+}
+function drawResults(q) {
+  const t = q.trim().toLowerCase(), hit = s => !t || String(s).toLowerCase().includes(t), out = [];
+  const pages = PAGES.filter(p => hit(p[1] + ' ' + p[2])).slice(0, t ? 4 : 10);
+  if (pages.length) out.push(['Pages', pages.map(([r, n, d]) => `<a class="sitem" href="#${r}" data-closesheet><b>${esc(n)}</b><span>${esc(d)}</span></a>`)]);
+  if (t) {
+    if (!Vault.locked) { const cl = Object.keys(store.get()).filter(hit).slice(0, 5); if (cl.length) out.push(['Clients', cl.map(n => `<button type="button" class="sitem" data-open="${esc(n)}" data-closesheet><b>${esc(n)}</b><span>Open saved plan</span></button>`)]); }
+    const ex = allLib().filter(e => hit(e.name) || (e.cond || []).some(c => hit(COND_NAME[c] || c))).slice(0, 8);
+    if (ex.length) out.push(['Exercises', ex.map(e => `<button type="button" class="sitem" data-findex="${esc(e.name)}"><b>${esc(e.name)}</b><span>${esc((e.r || []).map(r => REGION_NAME[r] || r).join(', '))} · ${esc(TYPE_NAME[e.type] || '')}</span></button>`)]);
+    const hb = Array.isArray(window.HANDBOOK) ? window.HANDBOOK : [];
+    const tops = (hb.length ? hb.map(x => [x.id, x.title]) : Object.entries(HB_T)).filter(([, n]) => hit(n)).slice(0, 6);
+    if (tops.length) out.push(['Handbook', tops.map(([id, n]) => `<a class="sitem" href="#handbook" data-hbopen="${esc(id)}" data-closesheet><b>${esc(n)}</b><span>Cross-check in the handbook</span></a>`)]);
+  }
+  $('#sres').innerHTML = out.length ? out.map(([h, items]) => `<h3>${h}</h3>${items.join('')}`).join('') : `<p class="mini">Nothing matches “${esc(q)}”. Try a body region, a condition or an exercise name.</p>`;
+}
+document.addEventListener('input', e => { if (e.target.id === 'sq') drawResults(e.target.value); });
+document.addEventListener('keydown', e => {
+  if (e.target.id === 'sq' && e.key === 'Enter') { const first = $('#sres .sitem'); if (first) { e.preventDefault(); first.click(); } return; }
+  if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === 'k') { e.preventDefault(); openSearch(); return; }
+  if (e.key === '/' && !e.target.closest('input, textarea, select') && route !== 'home') { e.preventDefault(); openSearch(); return; }
+  if (e.key === 'Escape' && !$('#sheet').hidden) { closeSheet(); return; }
+  /* number keys pick answers in the one-question flow */
+  if (/^[1-9]$/.test(e.key) && focusMode && step > 0 && route === 'prescribe' && !e.target.closest('input, textarea, select') && $('#sheet').hidden) {
+    const b = document.querySelectorAll('#stage .fq .opts button')[Number(e.key) - 1]; if (b) { e.preventDefault(); b.click(); }
+  }
+});
+
+/* ---------- More sheet ---------- */
+function openMore() {
+  const cur = LS.get('rx-theme') || 'auto';
+  openSheet(`${grab}<h2 id="sheetTitle">More</h2>
+    <div class="moregrid">${PAGES.filter(p => !['prescribe', 'clients', 'library'].includes(p[0])).map(([r, n, d]) => `<a class="sitem" href="#${r}" data-closesheet><b>${esc(n)}</b><span>${esc(d)}</span></a>`).join('')}</div>
+    <h3>Theme</h3><div class="opts themepick">${THEMES.map(([k, n]) => `<button type="button" data-theme-pick="${k}" aria-pressed="${cur === k}">${n}</button>`).join('')}</div>
+    <h3>Question style</h3><div class="opts">${[['focus', 'One at a time'], ['all', 'All on one page']].map(([k, n]) => `<button type="button" data-flowpick="${k}" aria-pressed="${(focusMode ? 'focus' : 'all') === k}">${n}</button>`).join('')}</div>
+    <p class="mini">Tip: on a laptop press Ctrl K to search, and number keys to answer.</p>`);
+}
+
+/* ---------- Templates ---------- */
+const tpls = () => (Vault.db.templates = Vault.db.templates || []);
+function tplRow() {
+  if (Vault.locked || !tpls().length) return '';
+  return `<div class="q"><span class="ql">Your templates<small>Your own starting points. Still check every answer for this client.</small></span><div class="cases">${tpls().map((t, i) => `<div class="case tpl"><button type="button" class="tplgo" data-tpl="${i}"><b>${esc(t.name)}</b><span>${esc(REGION_NAME[t.f.region] || '')}, ${esc(COND_NAME[t.f.condition] || '')}</span></button><button type="button" class="tpldel" data-deltpl="${i}" aria-label="Delete template ${esc(t.name)}">×</button></div>`).join('')}</div></div>`;
+}
+function saveTemplateSheet() {
+  openSheet(`${grab}<h2 id="sheetTitle">Save as template</h2><p class="mini">Saves the answers and your plan edits, without the client reference, consent or red flags.</p>
+    <form id="tplForm"><input class="field" id="tplName" maxlength="40" placeholder="ACL week 6" required aria-label="Template name"><div class="row"><button class="btn go" type="submit">Save template</button><button class="btn" type="button" data-closesheet>Cancel</button></div></form>`, '#tplName');
+}
+document.addEventListener('submit', e => {
+  if (e.target.id === 'tplForm') {
+    e.preventDefault(); const name = $('#tplName').value.trim(); if (!name) return;
+    if (Vault.locked) { closeSheet(); showLock(); return; }
+    const { name: _n, consent, redflags, ...rest } = f;
+    tpls().unshift({ name, f: { ...rest, redflags: [] }, opts: JSON.parse(JSON.stringify({ ...opts, editing: null })), touched: [...touched] });
+    Vault.save(); closeSheet(); buzz([12, 40, 24]); toast(`Template “${name}” saved. Find it on the first step.`);
+  }
+});
+
+/* ---------- Follow-up visits and progress ---------- */
+let lastVisit = null;
+function sinceLast() {
+  if (!lastVisit || lastVisit.name !== f.name) return '';
+  const keys = Object.keys(Q).filter(k => k !== 'name' && JSON.stringify(lastVisit.f[k]) !== JSON.stringify(f[k]));
+  const rows = keys.map(k => { const now = answerText(k); const was = (() => { const keep = f; f = { ...DEFAULTS, ...lastVisit.f }; const t = answerText(k); f = keep; return t; })(); return `<li><span>${esc(Q[k].label)}</span><b>${esc(was || '—')} → ${esc(now || '—')}</b></li>`; });
+  return `<section class="glass since"><h4>Since the last visit (${esc(lastVisit.d)})</h4>${rows.length ? `<ul class="summary">${rows.join('')}</ul>` : '<p>Nothing changed yet. Update what is different today, then review the plan.</p>'}</section>`;
+}
+function sparkline(v) {
+  if (!v.length) return '';
+  const pts = v.slice(-8), W = 150, H = 36, x = i => pts.length === 1 ? W / 2 : 6 + i * ((W - 12) / (pts.length - 1)), y = p => 4 + (10 - p) * ((H - 8) / 10);
+  const first = pts[0].pain, last = pts[pts.length - 1].pain, d = last - first;
+  const trend = pts.length < 2 ? 'First visit recorded' : d < 0 ? `Pain down ${-d} over ${pts.length} visits` : d > 0 ? `Pain up ${d} over ${pts.length} visits: review the plan` : `Pain steady over ${pts.length} visits`;
+  return `<div class="spark ${d > 0 ? 'up' : ''}"><svg viewBox="0 0 ${W} ${H}" role="img" aria-label="${esc(trend)}"><polyline points="${pts.map((p, i) => x(i) + ',' + y(p.pain)).join(' ')}"/>${pts.map((p, i) => `<circle cx="${x(i)}" cy="${y(p.pain)}" r="3"><title>${esc(p.d)}: pain ${p.pain}/10, level ${p.level}</title></circle>`).join('')}</svg><span>${esc(trend)}</span></div>`;
+}
+function weekStats(all) {
+  const since = new Date(Date.now() - 7 * 864e5).toISOString().slice(0, 10);
+  let plans = 0, follow = 0; const people = new Set();
+  Object.entries(all).forEach(([n, c]) => (c.visits || []).forEach((v, i) => { if (v.d >= since) { plans++; people.add(n); if (i > 0) follow++; } }));
+  return `<div class="stats"><div><b>${plans}</b><span>plans this week</span></div><div><b>${follow}</b><span>follow-ups</span></div><div><b>${people.size}</b><span>clients seen</span></div></div>`;
+}
+
+/* ---------- Plan tools: template and client app link ---------- */
+function planTools() {
+  const ok = reviewed();
+  return `<section class="glass tools" id="planTools"><h4>Plan tools</h4><div class="row">
+    <button class="btn" type="button" data-savetpl>Save as template</button>
+    <button class="btn go" type="button" data-clientlink ${ok ? '' : 'disabled'}>Send client app link</button></div>
+    <p class="mini">${ok ? 'The client opens the link on their phone and gets a daily checklist with timers. The link carries no client details.' : 'Confirm the plan above to send the client app link.'}</p></section>`;
+}
+const b64u = str => btoa(String.fromCharCode(...enc.encode(str))).replace(/\+/g, '-').replace(/\//g, '_').replace(/=+$/, '');
+const unb64u = s => dec.decode(Uint8Array.from(atob(s.replace(/-/g, '+').replace(/_/g, '/')), c => c.charCodeAt(0)));
+function clientLink() {
+  const p = plan, data = { v: 1, by: review.by, on: review.on, g: p.goalText || '', r: p.review, pr: p.painRule, a: p.activity, x: p.exercises.map(e => [e.name, e.dose, e.freq, e.cue, e.note || '']) };
+  return location.origin + location.pathname + '#home=' + b64u(JSON.stringify(data));
+}
+async function shareLink() {
+  if (!reviewed()) { toast('Confirm your review first.'); return; }
+  const url = clientLink(), text = `Your home exercise plan from ${review.by}. Open it on your phone and tick each exercise when done:`;
+  try { if (navigator.share) { await navigator.share({ title: 'Your exercise plan', text, url }); return; } } catch (err) { if (err && err.name === 'AbortError') return; }
+  copy(text + '\n' + url, 'Client link copied. Paste it into WhatsApp.');
+}
+
+/* ---------- Client view (opened from the link) ---------- */
+let home = null;
+const fnv = s => { let h = 2166136261; for (let i = 0; i < s.length; i++) { h ^= s.charCodeAt(i); h = Math.imul(h, 16777619); } return (h >>> 0).toString(36); };
+const dayKey = d => `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`, todayKey = () => dayKey(new Date());
+function showHome(code) {
+  try { home = JSON.parse(unb64u(code)); home.id = 'rx-home-' + fnv(code); } catch { $('#homePage').innerHTML = '<div class="glass pagecard"><h1>This link is incomplete</h1><p>Ask your physiotherapist to send it again.</p></div>'; return; }
+  drawHome();
+}
+function homeLog() { try { return JSON.parse(LS.get(home.id) || '{}'); } catch { return {}; } }
+function drawHome() {
+  const log = homeLog(), t = todayKey(), done = log[t] || {}, n = home.x.length, count = home.x.filter((_, i) => (done[i] || 0) >= setsOf(home.x[i][1])).length;
+  let streak = 0; for (let d = new Date(); ; d.setDate(d.getDate() - 1)) { const k = dayKey(d), day = log[k]; if (day && home.x.every((x, i) => (day[i] || 0) >= setsOf(x[1]))) streak++; else if (k !== t) break; if (streak > 365) break; }
+  const pct = n ? count / n : 0, C = 2 * Math.PI * 30;
+  $('#homePage').innerHTML = `<div class="homehead glass"><div class="ring2"><svg viewBox="0 0 72 72" aria-hidden="true"><circle cx="36" cy="36" r="30" class="bg"/><circle cx="36" cy="36" r="30" class="val" stroke-dasharray="${C}" stroke-dashoffset="${C * (1 - pct)}"/></svg><b>${count}/${n}</b></div>
+    <div><h1>${count === n && n ? 'All done today' : 'Today’s exercises'}</h1><p class="lead">${home.g ? 'Goal: ' + esc(home.g) + '. ' : ''}${streak ? `${streak}-day streak. ` : ''}Prescribed by ${esc(home.by)} on ${esc(home.on)}.</p></div></div>
+    <div class="homelist">${home.x.map(([name, dose, freq, cue, note], i) => { const sets = setsOf(dose), got = Math.min(done[i] || 0, sets), hold = holdOf(dose); return `<article class="glass hx ${got >= sets ? 'done' : ''}">
+      <h3>${esc(name)}</h3><p class="dose2">${esc(dose)}</p><p class="mini">${esc(freq)}</p><p class="cue">${esc(cue)}</p>${note ? `<p class="note">${esc(note)}</p>` : ''}
+      <div class="row">${hold ? `<button class="btn" type="button" data-hold="${hold}" data-hi="${i}">Start ${hold} s hold</button>` : ''}<button class="btn ${got >= sets ? '' : 'go'}" type="button" data-setdone="${i}">${got >= sets ? '✓ Done' : `Set done (${got}/${sets})`}</button></div></article>`; }).join('')}</div>
+    <div class="glass pagecard"><h2>Pain rule</h2><p>${esc(home.pr)}</p><h2>Every day</h2><p>${esc(home.a)}</p><p class="mini">Next review: ${esc(home.r)}. Stop and contact your physiotherapist if pain is much worse, or if you feel unwell. Your ticks stay on this phone only.</p>
+    <div class="row"><button class="btn" type="button" data-checkin>Send today’s check-in</button><button class="btn" type="button" data-resetday>Reset today</button></div></div>`;
+}
+const setsOf = dose => { const m = String(dose).match(/(\d+)\s*(?:sets?|rounds?|×|x\b)/i); return Math.max(1, Math.min(6, m ? Number(m[1]) : 1)); };
+const holdOf = dose => { const m = String(dose).match(/(\d+)\s*(?:s|sec|secs|seconds)\b/i); return m && Number(m[1]) >= 5 && Number(m[1]) <= 120 ? Number(m[1]) : 0; };
+let holdT = null;
+function runHold(btn, secs) {
+  clearInterval(holdT); let left = secs; btn.disabled = true; btn.classList.add('timing'); btn.textContent = left + ' s';
+  holdT = setInterval(() => { left--; if (left > 0) { btn.textContent = left + ' s'; if (left <= 3) buzz(8); } else { clearInterval(holdT); buzz([40, 60, 40]); btn.disabled = false; btn.classList.remove('timing'); btn.textContent = 'Hold again'; toast('Hold complete. Rest, then go again.'); } }, 1000);
+}
+
+/* ---------- Encrypted backup file ---------- */
+function renderBackup() {
+  const host = $('#backupCard'); if (!host) return;
+  host.innerHTML = `<h2>Backup to a file</h2><p>Moves saved clients, templates and your own exercises to a new phone or laptop without any cloud. The file is encrypted with the passcode you choose here.</p>
+   <div class="grid2"><div class="q"><label class="ql" for="bkPin">Backup passcode<small>At least 8 characters. Keep it separate from the file.</small></label><input class="field" id="bkPin" type="password" autocomplete="new-password" maxlength="64"></div>
+   <div class="q"><label class="ql" for="bkFile">Restore from a backup file</label><input class="field" id="bkFile" type="file" accept=".epx,application/json"></div></div>
+   <div class="row"><button class="btn go" type="button" id="bkSave">Download encrypted backup</button><button class="btn" type="button" id="bkLoad">Restore</button></div>
+   <p class="mini">Restoring adds records; when a client exists in both, the newer save wins.</p>`;
+}
+async function bkKey(pin, salt) { return Vault.derive(pin, salt); }
+async function doBackup() {
+  if (Vault.locked) { showLock(); return; }
+  const pin = $('#bkPin').value; if (pin.length < 8) { toast('Use a backup passcode of at least 8 characters.'); return; }
+  const salt = crypto.getRandomValues(new Uint8Array(16)), iv = crypto.getRandomValues(new Uint8Array(12)), key = await bkKey(pin, salt);
+  const ct = await crypto.subtle.encrypt({ name: 'AES-GCM', iv }, key, enc.encode(JSON.stringify({ clients: Vault.db.clients, mylib: Vault.db.mylib, favs: Vault.db.favs, templates: tpls() })));
+  const blob = new Blob([JSON.stringify({ app: 'exercise-prescriptor', v: 1, salt: b64(salt), iv: b64(iv), ct: b64(ct) })], { type: 'application/json' });
+  const a = document.createElement('a'); a.href = URL.createObjectURL(blob); a.download = `exercise-prescriptor-backup-${todayKey()}.epx`; document.body.append(a); a.click(); a.remove();
+  setTimeout(() => URL.revokeObjectURL(a.href), 4000); $('#bkPin').value = ''; buzz(20); toast('Encrypted backup downloaded.');
+}
+async function doRestore() {
+  if (Vault.locked) { showLock(); return; }
+  const file = $('#bkFile').files[0], pin = $('#bkPin').value;
+  if (!file) { toast('Choose a backup file first.'); return; }
+  if (!pin) { toast('Enter the passcode used for that backup.'); return; }
+  try {
+    const v = JSON.parse(await file.text()); if (v.app !== 'exercise-prescriptor') throw new Error();
+    const pt = await crypto.subtle.decrypt({ name: 'AES-GCM', iv: unb64(v.iv) }, await bkKey(pin, unb64(v.salt)), unb64(v.ct));
+    const d = JSON.parse(dec.decode(pt)), cur = Vault.db.clients; let added = 0;
+    Object.entries(d.clients || {}).forEach(([n, c]) => { if (!cur[n] || (c.savedOn || '') > (cur[n].savedOn || '')) { cur[n] = c; added++; } });
+    const ids = new Set(Vault.db.mylib.map(e => e.id)); (d.mylib || []).forEach(e => { if (!ids.has(e.id)) Vault.db.mylib.push(e); });
+    Vault.db.favs = [...new Set([...(Vault.db.favs || []), ...(d.favs || [])])];
+    const tn = new Set(tpls().map(t => t.name)); (d.templates || []).forEach(t => { if (!tn.has(t.name)) tpls().push(t); });
+    Vault.save(); myLib = libStore.mine(); favs = libStore.favs(); $('#bkPin').value = ''; buzz([12, 40, 24]); toast(`Restored. ${added} client record${added === 1 ? '' : 's'} added or updated.`);
+  } catch { buzz([30, 40, 30]); toast('Could not open that backup. Check the file and passcode.'); }
+}
+
+/* ---------- Swipe through questions on phone and tablet ---------- */
+let sx = 0, sy = 0, st0 = 0;
+document.addEventListener('touchstart', e => { if (!e.target.closest('#stage')) return; const t = e.touches[0]; sx = t.clientX; sy = t.clientY; st0 = Date.now(); }, { passive: true });
+document.addEventListener('touchend', e => {
+  if (!st0 || route !== 'prescribe' || !focusMode || step < 1 || step > 4 || e.target.closest('input, textarea, select, .bodymap')) { st0 = 0; return; }
+  const t = e.changedTouches[0], dx = t.clientX - sx, dy = t.clientY - sy, fast = Date.now() - st0 < 600; st0 = 0;
+  if (fast && Math.abs(dx) > 70 && Math.abs(dx) > Math.abs(dy) * 1.6) qMove(dx < 0 ? 1 : -1);
+}, { passive: true });
+
+/* ---------- Clicks ---------- */
+document.addEventListener('click', e => {
+  const b = e.target.closest('button, a'); if (!b) return;
+  if (b.hasAttribute('data-search')) { buzz(); openSearch(); return; }
+  if (b.hasAttribute('data-more')) { buzz(); openMore(); return; }
+  if (b.dataset.themePick) { LS.set('rx-theme', b.dataset.themePick); applyTheme(b.dataset.themePick); buzz(); b.parentElement.querySelectorAll('button').forEach(x => x.setAttribute('aria-pressed', x === b)); return; }
+  if (b.dataset.flowpick) { focusMode = b.dataset.flowpick === 'focus'; LS.set('rx-flow', b.dataset.flowpick); qi = 0; interlude = false; buzz(); b.parentElement.querySelectorAll('button').forEach(x => x.setAttribute('aria-pressed', x === b)); if (route === 'prescribe') render(false); return; }
+  if (b.dataset.findex) { lib.q = b.dataset.findex; lib.tab = 'all'; lib.fit = false; lib.region = ''; closeSheet(); if (route === 'library') renderLib(); else location.hash = 'library'; return; }
+  if (b.hasAttribute('data-savetpl')) { saveTemplateSheet(); return; }
+  if (b.hasAttribute('data-clientlink')) { shareLink(); return; }
+  if (b.dataset.tpl) { const t = tpls()[Number(b.dataset.tpl)]; if (!t) return; const keep = { name: f.name, consent: f.consent }; f = { ...DEFAULTS, ...JSON.parse(JSON.stringify(t.f)), ...keep }; opts = { pinned: [], removed: [], levelShift: 0, countShift: 0, ...JSON.parse(JSON.stringify(t.opts || {})) }; touched = new Set(t.touched || []); caseKey = ''; review = { sig: '', by: '', on: '' }; lastVisit = null; buzz(20); render(false); toast(`Template “${t.name}” loaded. Check each answer for this client.`); return; }
+  if (b.dataset.deltpl) { const i = Number(b.dataset.deltpl), t = tpls()[i]; if (!t) return; if (b.dataset.armed !== '1') { b.dataset.armed = '1'; b.textContent = 'Delete?'; b.classList.add('armed'); setTimeout(() => { if (b.isConnected) { b.dataset.armed = ''; b.textContent = '×'; b.classList.remove('armed'); } }, 2500); return; } tpls().splice(i, 1); Vault.save(); buzz(); render(false); toast('Template deleted.'); return; }
+  if (b.dataset.followup) {
+    const n = b.dataset.followup, c = store.get()[n]; if (!c) return;
+    f = { ...DEFAULTS, ...JSON.parse(JSON.stringify(c.f)) }; touched = new Set(c.touched || []); opts = { pinned: [], removed: [], levelShift: 0, countShift: 0, ...JSON.parse(JSON.stringify(c.opts || {})) }; caseKey = ''; review = { sig: '', by: '', on: '' };
+    lastVisit = { name: n, d: c.savedOn || 'last visit', f: JSON.parse(JSON.stringify(c.f)) };
+    location.hash = 'prescribe'; setTimeout(() => { go(1); toast('Follow-up visit: update only what changed today.'); }, 30); return;
+  }
+  if (b.dataset.open !== undefined && route !== 'prescribe') location.hash = 'prescribe';
+  if (b.dataset.open !== undefined || b.dataset.blank !== undefined || b.dataset.case !== undefined) lastVisit = null;
+  if (b.dataset.hold) { runHold(b, Number(b.dataset.hold)); return; }
+  if (b.dataset.setdone !== undefined) { const i = Number(b.dataset.setdone), log = homeLog(), t = todayKey(), day = log[t] = log[t] || {}, sets = setsOf(home.x[i][1]); day[i] = (day[i] || 0) >= sets ? 0 : (day[i] || 0) + 1; LS.set(home.id, JSON.stringify(log)); buzz(day[i] >= sets ? [12, 40, 24] : 10); drawHome(); if (home.x.every((x, k) => (day[k] || 0) >= setsOf(x[1]))) toast('All done for today. Well done.'); return; }
+  if (b.hasAttribute('data-resetday')) { const log = homeLog(); delete log[todayKey()]; LS.set(home.id, JSON.stringify(log)); buzz(); drawHome(); return; }
+  if (b.hasAttribute('data-checkin')) { const day = homeLog()[todayKey()] || {}; const lines = home.x.map((x, i) => `${(day[i] || 0) >= setsOf(x[1]) ? '✓' : '✗'} ${x[0]}`); copy(`Exercise check-in, ${new Date().toLocaleDateString('en-IN')}\n${lines.join('\n')}\nPain today (0-10): `, 'Check-in copied. Paste it to your physiotherapist and add your pain score.'); return; }
+  if (b.id === 'bkSave') { doBackup(); return; }
+  if (b.id === 'bkLoad') { doRestore(); return; }
+});
+document.addEventListener('click', e => { if (e.target.closest('[data-closesheet]')) closeSheet(); });
+
+/* ---------- Route hook: tab bar state, backup card ---------- */
+function onRoute(r) {
+  document.querySelectorAll('#tabbar [data-tab]').forEach(a => a.toggleAttribute('aria-current', a.dataset.tab === r));
+  if (r === 'security') renderBackup();
+  if (!$('#sheet').hidden) closeSheet();
+}
+onRoute(route);
+
+const boot = d => { start(d); showRoute(); const clientView = route === 'home'; if (!clientView && !ackInfo()) showAck(); if (!clientView && Vault.locked) showLock(); else if (!clientView) armAutoLock();
   if ('serviceWorker' in navigator && location.protocol === 'https:' && window.top === window) { try { navigator.serviceWorker.register('sw.js').catch(() => {}); } catch {} } };
-window.claude?.hot?.ready ? window.claude.hot.ready(boot) : boot(window.claude?.hot?.data ?? {});
+const kick = () => (window.claude?.hot?.ready ? window.claude.hot.ready(boot) : boot(window.claude?.hot?.data ?? {}));
+document.readyState === 'loading' ? document.addEventListener('DOMContentLoaded', kick) : kick();
 }

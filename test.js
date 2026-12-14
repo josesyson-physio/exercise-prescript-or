@@ -15,6 +15,7 @@ for (const region of ['neck', 'shoulder', 'elbowhand', 'back', 'hip', 'knee', 'a
 
 assert.strictEqual(buildPlan({ ...base, irrit: 'high' }, LIB).level, 1, 'high irritability starts at level 1');
 assert(buildPlan({ ...base, redflags: ['night'] }, LIB).flags.length === 1, 'red flag stops plan');
+assert(buildPlan({ ...base, redflags: ['cauda', 'dvt'] }, LIB).flags.length === 3, 'urgent red flags give specific actions');
 assert(buildPlan({ ...base, equip: [] }, LIB).exercises.every(e => e.eq === 'none'), 'no equipment respected');
 assert(!buildPlan({ ...base, irrit: 'low', region: 'ankle' }, LIB).exercises.some(e => e.id === 'hop'), 'no hops unless sport goal');
 assert(buildPlan({ ...base, cognition: 'significant', timeMin: 45 }, LIB).exercises.length <= 3, 'cognition caps count');
