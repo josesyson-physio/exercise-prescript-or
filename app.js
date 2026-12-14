@@ -55,7 +55,7 @@ const STEPS = [
 
 const REGIONS = [['neck','Neck'],['shoulder','Shoulder'],['elbowhand','Elbow & hand'],['back','Low back'],['hip','Hip'],['knee','Knee'],['ankle','Ankle & foot']];
 
-const DEFAULTS = { name:'', region:'', condition:'nonspecific', stage:'subacute', age:45, comorb:[], redflags:[], cognition:'normal', impair:[], pain:4, irrit:'moderate', motivation:'medium', emotion:'calm', beliefs:'unsure', timeMin:'20', activity:'occasional', social:'family', setting:'home', dislikes:'', goals:[], goalCustom:'', expect:'realistic', ptExp:'mid', ptKnow:'good', ptConf:'medium', approach:'mixed', adherence:'medium', guideMode:'blend', response:'first', referral:'self', restrict:'', relation:'first', equip:[], equipCustom:[], visitDays:['mon'], conditionCat:'', conditionOther:'', rtsPhase:'', consent:false };
+const DEFAULTS = { name:'', region:'', condition:'nonspecific', stage:'subacute', age:45, comorb:[], redflags:[], spots:[], cognition:'normal', impair:[], pain:4, irrit:'moderate', motivation:'medium', emotion:'calm', beliefs:'unsure', timeMin:'20', activity:'occasional', social:'family', setting:'home', dislikes:'', goals:[], goalCustom:'', expect:'realistic', ptExp:'mid', ptKnow:'good', ptConf:'medium', approach:'mixed', adherence:'medium', guideMode:'blend', response:'first', referral:'self', restrict:'', relation:'first', equip:[], equipCustom:[], visitDays:['mon'], conditionCat:'', conditionOther:'', rtsPhase:'', consent:false };
 
 const CASES = [
   ['hamstring','Hamstring strain','Footballer, week 2', { region:'hip', condition:'hamstring', stage:'subacute', age:22, impair:['strength'], pain:3, irrit:'moderate', activity:'athlete', motivation:'high', goals:['sport'], rtsPhase:'strength', setting:'gym', timeMin:'30', equip:['band','weights','step'] }],
@@ -162,25 +162,69 @@ function addEquip() {
 }
 
 
-const BODY_D = "M100 52 L109 53 C109 59 110 63 112 67 C121 72 133 73 141 79 C149 84 153 93 154 104 C156 120 158 136 160 150 C163 168 166 186 168 204 L169 211 C173 219 175 231 171 241 C168 248 162 248 160 242 C158 234 158 224 160 214 C157 196 153 176 150 158 C147 140 145 124 140 110 L136 112 C136 126 132 140 130 152 C130 166 136 178 138 196 C140 214 138 236 134 258 C132 272 130 282 130 292 C132 308 134 326 130 346 C128 362 124 378 122 394 C124 402 131 410 129 417 C121 421 111 420 108 414 C107 404 110 396 110 390 C110 372 107 352 109 336 C111 318 108 302 108 292 C108 270 106 240 102 216 L100 214 L98 216 C94 240 92 270 92 292 C92 302 89 318 91 336 C93 352 90 372 90 390 C90 396 93 404 92 414 C89 420 79 421 71 417 C69 410 76 402 78 394 C76 378 72 362 70 346 C66 326 68 308 70 292 C70 282 68 272 66 258 C62 236 60 214 62 196 C64 178 70 166 70 152 C68 140 64 126 64 112 L60 110 C55 124 53 140 50 158 C47 176 43 196 40 214 C42 224 42 234 40 242 C38 248 32 248 29 241 C25 231 27 219 31 211 L32 204 C34 186 37 168 40 150 C42 136 44 120 46 104 C47 93 51 84 59 79 C67 73 79 72 88 67 C90 63 91 59 91 53 L100 52 Z";
 let mapView = 'front';
-const SPOTS2 = {
-  front: [['neck',100,64,'Neck'],['shoulder',54,88,'Shoulder'],['shoulder',146,88,'Shoulder'],['elbowhand',47,152,'Elbow'],['elbowhand',153,152,'Elbow'],['elbowhand',33,226,'Wrist and hand'],['elbowhand',167,226,'Wrist and hand'],['hip',74,202,'Hip'],['hip',126,202,'Hip'],['knee',81,292,'Knee'],['knee',119,292,'Knee'],['ankle',84,394,'Ankle and foot'],['ankle',116,394,'Ankle and foot']],
-  back: [['neck',100,62,'Neck'],['shoulder',56,92,'Shoulder'],['shoulder',144,92,'Shoulder'],['elbowhand',47,152,'Elbow'],['elbowhand',153,152,'Elbow'],['back',100,172,'Low back'],['hip',80,212,'Hip and buttock'],['hip',120,212,'Hip and buttock'],['knee',81,292,'Back of knee'],['knee',119,292,'Back of knee'],['ankle',84,396,'Heel and Achilles'],['ankle',116,396,'Heel and Achilles']],
+/* Pain points: [id, label, region, x, y, sided]. x is on the viewer's left; sided points are mirrored.
+   Front view: viewer's left is the client's right. Back view: viewer's left is the client's left. */
+const PTS = {
+  front: [['neck-front','Front of neck','neck',100,57,0],['shoulder-top','Top of shoulder (AC joint)','shoulder',64,71,1],['shoulder-front','Front of shoulder','shoulder',70,86,1],['upper-arm','Upper arm','shoulder',57,116,1],
+    ['elbow-outer','Outer elbow','elbowhand',46,150,1],['elbow-inner','Inner elbow','elbowhand',59,152,1],['forearm','Forearm','elbowhand',49,184,1],['wrist','Wrist','elbowhand',45,213,1],['hand','Hand and thumb','elbowhand',43,233,1],
+    ['hip-outer','Outer hip','hip',68,203,1],['hip-front','Front of hip','hip',79,193,1],['groin','Groin','hip',92,209,1],['thigh-front','Front of thigh','knee',83,248,1],
+    ['knee-outer','Outer knee','knee',72,300,1],['kneecap','Kneecap','knee',83,293,1],['knee-inner','Inner knee','knee',94,301,1],['below-kneecap','Below kneecap (patellar tendon)','knee',83,314,1],
+    ['shin','Shin','ankle',84,350,1],['ankle-front','Front of ankle','ankle',85,385,1],['ankle-outer','Outer ankle','ankle',75,395,1],['ankle-inner','Inner ankle','ankle',95,395,1],['foot','Top of foot and toes','ankle',85,410,1]],
+  back: [['neck-back','Back of neck','neck',100,55,0],['upper-trap','Top of shoulder muscle (upper trapezius)','neck',83,69,1],['between-blades','Between shoulder blades','neck',100,104,0],['mid-back','Mid back','back',100,136,0],
+    ['shoulder-back','Back of shoulder','shoulder',66,86,1],['shoulder-blade','Shoulder blade','shoulder',81,103,1],['elbow-back','Back of elbow','elbowhand',52,151,1],['wrist-back','Back of wrist','elbowhand',45,213,1],
+    ['low-back','Low back (centre)','back',100,170,0],['low-back-side','Low back (side)','back',86,168,1],['si','Sacroiliac joint','back',91,190,1],['buttock','Buttock','hip',79,206,1],
+    ['hamstring','Back of thigh (hamstring)','hip',84,250,1],['knee-back','Back of knee','knee',83,302,1],['calf','Calf','ankle',84,336,1],['achilles','Achilles tendon','ankle',85,378,1],['heel','Heel','ankle',85,404,1]],
 };
-function bodyMap() {
-  const sel = f.region, v = mapView;
+const SPOT = {};
+for (const v of ['front', 'back']) PTS[v].forEach(([id, lab, reg, x, y, sided]) => {
+  if (!sided) { SPOT[v[0] + '-' + id] = { v, lab, reg, x, y }; return; }
+  const left = v === 'front' ? 'Right' : 'Left', right = v === 'front' ? 'Left' : 'Right';
+  SPOT[v[0] + '-' + id + '-' + left[0]] = { v, lab: `${left} ${lab.charAt(0).toLowerCase() + lab.slice(1)}`, reg, x, y };
+  SPOT[v[0] + '-' + id + '-' + right[0]] = { v, lab: `${right} ${lab.charAt(0).toLowerCase() + lab.slice(1)}`, reg, x: 200 - x, y };
+});
+const spotLabel = id => (SPOT[id] || {}).lab || '';
+function figureSVG(v) {
+  /* Mannequin built from capsules: a base tone plus a narrower highlight gives each part a soft, rounded look. */
+  const parts = [[100, 44, 100, 60, 14], [62, 80, 53, 146, 15], [53, 152, 46, 210, 12], [85, 216, 83, 298, 23], [83, 306, 85, 388, 16]];
+  const both = ([x1, y1, x2, y2, w]) => x1 === 100 ? [[x1, y1, x2, y2, w]] : [[x1, y1, x2, y2, w], [200 - x1, y1, 200 - x2, y2, w]];
+  const segs = parts.flatMap(both);
+  const line = ([x1, y1, x2, y2, w], k, cls) => `<line class="${cls}" x1="${x1 - (cls === 'hl' ? w * 0.12 : 0)}" y1="${y1}" x2="${x2 - (cls === 'hl' ? w * 0.12 : 0)}" y2="${y2}" stroke-width="${(w * k).toFixed(1)}"/>`;
+  const torso = 'M70 68 Q100 59 130 68 Q141 72 140 90 L135 140 Q131 164 127 178 Q135 196 133 214 Q100 228 67 214 Q65 196 73 178 Q69 164 65 140 L60 90 Q59 72 70 68 Z';
+  const fy = v === 'front' ? 404 : 400;
   const hints = v === 'front'
-    ? '<path d="M80 77 Q91 82 100 80 Q109 82 120 77"/><path d="M100 86 V136"/><circle cx="100" cy="170" r="1.6"/><path d="M76 286 q5 -8 10 0 M114 286 q5 -8 10 0"/>'
-    : '<path d="M100 66 V204" stroke-dasharray="2 4"/><path d="M84 92 Q76 110 86 126 M116 92 Q124 110 114 126"/><path d="M100 206 Q88 224 72 220 M100 206 Q112 224 128 220"/>';
-  const spots = SPOTS2[v].map(([k, x, y, lab]) => `<g class="spot${sel === k ? ' on' : ''}" data-region="${k}" role="button" tabindex="0" aria-label="${esc(lab)}" aria-pressed="${sel === k}"><title>${esc(lab)}</title>${sel === k ? `<circle class="halo" cx="${x}" cy="${y}" r="15"/>` : ''}<circle class="hit" cx="${x}" cy="${y}" r="16"/><circle class="dot" cx="${x}" cy="${y}" r="7"/></g>`).join('');
-  const lowBackNote = v === 'front' ? '<p class="mapnote">Low back is on the back view.</p>' : '';
-  return `<div class="bodymap"><div class="views opts" role="group" aria-label="Body view"><button type="button" data-view="front" aria-pressed="${v === 'front'}">Front</button><button type="button" data-view="back" aria-pressed="${v === 'back'}">Back</button></div>
-  <svg viewBox="0 0 200 432" role="group" aria-label="Tap the painful area">
-    <defs><linearGradient id="skin" x1="0" x2="1"><stop offset="0" class="s1"/><stop offset=".5" class="s2"/><stop offset="1" class="s1"/></linearGradient></defs>
-    <g class="figure"><ellipse cx="100" cy="31" rx="16" ry="20"/><path d="${BODY_D}"/></g>
-    <g class="hints">${hints}</g>${spots}</svg>
-  <div class="picked">${sel ? esc(REGIONS.find(r => r[0] === sel)[1]) : 'Tap where it hurts'}</div>${lowBackNote}</div>`;
+    ? '<path d="M78 71 Q89 75 98 72 M102 72 Q111 75 122 71"/><path d="M100 84 V126" opacity=".45"/><circle cx="100" cy="160" r="1.3"/><path d="M78 291 q5 -8 10 0 M112 291 q5 -8 10 0"/>'
+    : '<path d="M100 60 V198" stroke-dasharray="1.5 4"/><path d="M86 88 Q77 104 86 121 M114 88 Q123 104 114 121"/><path d="M100 200 Q90 215 77 213 M100 200 Q110 215 123 213"/><path d="M77 302 h12 M111 302 h12" opacity=".6"/>';
+  return `<defs><radialGradient id="torsoG" cx=".42" cy=".32" r=".75"><stop offset="0" class="t1"/><stop offset="1" class="t2"/></radialGradient></defs>
+    <ellipse class="floor" cx="100" cy="422" rx="44" ry="5.5"/>
+    <g class="figure">
+      <g class="base">${segs.map(s => line(s, 1, 'bs')).join('')}</g>
+      <path class="torso" d="${torso}"/>
+      <ellipse class="headb" cx="100" cy="30" rx="14.5" ry="17.5"/>
+      <ellipse class="bs2" cx="44" cy="227" rx="7" ry="11"/><ellipse class="bs2" cx="156" cy="227" rx="7" ry="11"/>
+      <ellipse class="bs2" cx="85" cy="${fy}" rx="9" ry="7.5"/><ellipse class="bs2" cx="115" cy="${fy}" rx="9" ry="7.5"/>
+      <g class="hls">${segs.map(s => line(s, 0.42, 'hl')).join('')}</g>
+      <ellipse class="hlh" cx="96" cy="24" rx="6" ry="8"/>
+    </g><g class="hints">${hints}</g>`;
+}
+function bodyMap() {
+  const v = mapView, sp = f.spots || [];
+  const pts = Object.entries(SPOT).filter(([, s]) => s.v === v).map(([id, s]) => {
+    const on = sp.includes(id), main = sp[0] === id;
+    return `<g class="spot${on ? ' on' : ''}${main ? ' main' : ''}" data-spot="${id}" role="button" tabindex="0" aria-label="${esc(s.lab)}" aria-pressed="${on}"><title>${esc(s.lab)}</title><circle class="hit" cx="${s.x}" cy="${s.y}" r="7.5"/>${on ? `<circle class="ring" cx="${s.x}" cy="${s.y}" r="8"/>` : ''}<circle class="dot" cx="${s.x}" cy="${s.y}" r="${on ? 4.6 : 3.4}"/></g>`;
+  }).join('');
+  const other = v === 'front' ? sp.filter(id => SPOT[id] && SPOT[id].v === 'back').length : sp.filter(id => SPOT[id] && SPOT[id].v === 'front').length;
+  const chips = sp.filter(id => SPOT[id]).map((id, i) => `<span class="pt${i === 0 ? ' main' : ''}">${i === 0 ? '<em>Main</em>' : `<button type="button" class="ptmain" data-mainspot="${id}" title="Make this the main complaint">Make main</button>`}<b>${esc(spotLabel(id))}</b><button type="button" class="ptx" data-unspot="${id}" aria-label="Remove ${esc(spotLabel(id))}">×</button></span>`).join('');
+  const regionOnly = !sp.length && f.region ? `<p class="mapnote">Area from the example case: <b>${esc(REGION_NAME[f.region] || f.region)}</b>. Tap the exact points to be precise.</p>` : '';
+  return `<div class="bodymap"><div class="views opts" role="group" aria-label="Body view"><button type="button" data-view="front" aria-pressed="${v === 'front'}">Front</button><button type="button" data-view="back" aria-pressed="${v === 'back'}">Back${other && v === 'front' ? ` <span class="cnt">${other}</span>` : ''}</button></div>
+  <p class="sidecue" aria-hidden="true"><span>${v === 'front' ? 'Right' : 'Left'}</span><span>${v === 'front' ? 'Left' : 'Right'}</span></p>
+  <svg viewBox="0 0 200 432" role="group" aria-label="Tap each painful point">${figureSVG(v)}${pts}</svg>
+  ${sp.length ? `<div class="pts">${chips}</div><p class="mapnote">Main area: <b>${esc(REGION_NAME[f.region] || '')}</b>. The plan is built for the main complaint.</p>` : `<p class="picked">Tap each painful point</p><p class="mapnote">${v === 'front' ? 'Low back, hamstring and heel are on the back view.' : 'Kneecap, groin and shin are on the front view.'}</p>`}${regionOnly}</div>`;
+}
+function setSpots(sp) {
+  const before = f.region; f.spots = sp;
+  f.region = sp.length && SPOT[sp[0]] ? SPOT[sp[0]].reg : '';
+  touched.add(1); if (f.region !== before) opts = { pinned: [], removed: [], levelShift: 0, countShift: 0 };
 }
 
 function stepStart() {
@@ -262,7 +306,7 @@ function renderDock() {
   if (step === 5) { const ok = reviewed(); d.innerHTML = `<button class="btn" type="button" data-step="4">Edit</button><span class="hint">${ok ? `Confirmed by ${esc(review.by)}.` : 'Review and confirm the plan to share it.'}</span><button class="btn" type="button" id="save">${ok ? 'Save' : 'Save draft'}</button><button class="btn" type="button" id="copyNotes" ${ok ? '' : 'disabled'}>Notes</button><button class="btn rx" type="button" id="copyWa" ${ok ? '' : 'disabled'}><span class="wide">Send on </span>WhatsApp</button>`; return; }
   const last = step === 4, need = !f.region;
   if (focusMode && step > 0) { d.innerHTML = `<span class="hint">${23 - touched.size} factors on typical defaults. Prescribe whenever you are ready.</span><button class="btn" type="button" data-step="5">Prescribe<span class="wide"> now</span></button>`; return; }
-  d.innerHTML = `${step > 0 ? `<button class="btn" type="button" data-step="${step - 1}">Back</button>` : ''}<span class="hint">${need ? 'Choose a body region to begin.' : `${23 - touched.size} factors on typical defaults. You can prescribe any time.`}</span>${f.region && !last ? `<button class="btn" type="button" data-step="5">Prescribe<span class="wide"> now</span></button>` : ''}<button class="btn ${last ? 'rx' : 'go'}" type="button" data-step="${step + 1}" ${need ? 'disabled' : ''}>${last ? 'Prescribe' : 'Next'}</button>`;
+  d.innerHTML = `${step > 0 ? `<button class="btn" type="button" data-step="${step - 1}">Back</button>` : ''}<span class="hint">${need ? 'Tap the painful points on the body to begin.' : `${23 - touched.size} factors on typical defaults. You can prescribe any time.`}</span>${f.region && !last ? `<button class="btn" type="button" data-step="5">Prescribe<span class="wide"> now</span></button>` : ''}<button class="btn ${last ? 'rx' : 'go'}" type="button" data-step="${step + 1}" ${need ? 'disabled' : ''}>${last ? 'Prescribe' : 'Next'}</button>`;
 }
 
 function updateRing() {
@@ -331,7 +375,7 @@ function renderPlan(reveal) {
       <circle class="arc val" id="dialVal" cx="75" cy="75" r="62" stroke-dasharray="${arc} ${C}" stroke-dashoffset="${reveal ? arc : arc - val}"/></svg>
       <div class="c"><div><b>${p.level}</b><span>${esc(p.levelName)}</span></div></div></div>
     <div><h2>Suggested plan for ${esc(f.name || 'your client')}</h2>
-      <p class="lead" style="margin:6px 0 0">${p.goalText ? `Built around: ${esc(p.goalText)}. ` : ''}Suggestions for your review; you make every decision.</p>
+      <p class="lead" style="margin:6px 0 0">${(f.spots || []).length ? `Main complaint: ${esc(spotLabel(f.spots[0]))}${f.spots.length > 1 ? ` (+${f.spots.length - 1} more)` : ''}. ` : ''}${p.goalText ? `Built around: ${esc(p.goalText)}. ` : ''}Suggestions for your review; you make every decision.</p>
       <div class="facts"><div><b>${p.exercises.length}</b>exercises</div><div><b>about ${mins} min</b>a day</div><div><b>${esc(p.review)}</b>to review</div></div>
       <div class="lvl"><button class="btn" type="button" id="lvlDown" ${p.level === 1 ? 'disabled' : ''}>Easier</button><button class="btn" type="button" id="lvlUp" ${p.level === 3 ? 'disabled' : ''}>Harder</button><button class="btn go" type="button" id="openLib">${ICON.book} Library</button></div>
     </div>
@@ -587,11 +631,11 @@ function waText() {
 }
 function notesText() {
   const p = plan;
-  return [`${f.name || 'Client'}, ${new Date().toLocaleDateString('en-IN')}`, `Prescribed by ${review.by}, physiotherapist, after clinical review on ${review.on}. Exercise Prescriptor suggestions were used as decision support only; final decisions are the physiotherapist's.`, `Level ${p.level} (${p.levelName}); review ${p.review}.`, ...p.flags, 'Exercises:', ...p.exercises.map(e => `- ${e.name}: ${e.dose}; ${e.freq}`), `Activity: ${p.activity}`, `Pain rule: ${p.painRule}`, ...(p.precautions.length ? ['Precautions:', ...p.precautions.map(t => '- ' + t)] : []), 'Reasoning:', ...p.why.map(([k, v]) => `- ${k}: ${v}`)].join('\n');
+  return [`${f.name || 'Client'}, ${new Date().toLocaleDateString('en-IN')}`, ...((f.spots || []).length ? [`Pain points: ${f.spots.map(spotLabel).join(', ')} (main: ${spotLabel(f.spots[0])}).`] : []), `Prescribed by ${review.by}, physiotherapist, after clinical review on ${review.on}. Exercise Prescriptor suggestions were used as decision support only; final decisions are the physiotherapist's.`, `Level ${p.level} (${p.levelName}); review ${p.review}.`, ...p.flags, 'Exercises:', ...p.exercises.map(e => `- ${e.name}: ${e.dose}; ${e.freq}`), `Activity: ${p.activity}`, `Pain rule: ${p.painRule}`, ...(p.precautions.length ? ['Precautions:', ...p.precautions.map(t => '- ' + t)] : []), 'Reasoning:', ...p.why.map(([k, v]) => `- ${k}: ${v}`)].join('\n');
 }
 function go(n) {
   n = Math.max(0, Math.min(5, n));
-  if (n > 0 && !f.region) { toast('Tap a body region first.'); return; }
+  if (n > 0 && !f.region) { toast('Tap at least one painful point on the body first.'); return; }
   if (n > 1 && f.condition === 'other' && !f.conditionCat) { toast('Choose orthopaedic, musculoskeletal or sports injury first.'); step = 1; render(false); return; }
   step = n; qi = 0; interlude = false; buzz(n === 5 ? [12, 40, 24] : 8); render(); window.scrollTo({ top: 0, behavior: 'smooth' });
 }
@@ -603,9 +647,11 @@ document.addEventListener('click', e => {
   if (b.dataset.view) { mapView = b.dataset.view; buzz(); render(false); return; }
   if (b.id === 'equipAddBtn') { addEquip(); return; }
   if (b.dataset.unequip) { f.equipCustom = f.equipCustom.filter(x => x !== b.dataset.unequip); buzz(); render(false); return; }
-  if (b.classList.contains('spot')) { f.region = b.dataset.region; touched.add(1); opts = { pinned:[], removed:[], levelShift:0, countShift:0 }; buzz(); render(false); return; }
+  if (b.classList.contains('spot')) { const id = b.dataset.spot, sp = [...(f.spots || [])]; setSpots(sp.includes(id) ? sp.filter(x => x !== id) : [...sp, id]); buzz(sp.includes(id) ? 6 : 12); render(false); return; }
+  if (b.dataset.unspot) { setSpots((f.spots || []).filter(x => x !== b.dataset.unspot)); buzz(); render(false); return; }
+  if (b.dataset.mainspot) { const id = b.dataset.mainspot; setSpots([id, ...(f.spots || []).filter(x => x !== id)]); buzz(12); render(false); toast(`${spotLabel(id)} is now the main complaint.`); return; }
   if (b.dataset.step !== undefined) { go(Number(b.dataset.step)); return; }
-  if (b.dataset.blank !== undefined) { f = { ...DEFAULTS, name: '', consent: false }; touched = new Set(); caseKey = ''; opts = { pinned:[], removed:[], levelShift:0, countShift:0 }; review = { sig: '', by: '', on: '' }; buzz(); render(false); toast('Blank form ready. Tap the body map to begin.'); return; }
+  if (b.dataset.blank !== undefined) { f = { ...DEFAULTS, name: '', consent: false }; touched = new Set(); caseKey = ''; opts = { pinned:[], removed:[], levelShift:0, countShift:0 }; review = { sig: '', by: '', on: '' }; buzz(); render(false); toast('Blank form ready. Tap the painful points to begin.'); return; }
   if (b.dataset.case) { applyCase(b.dataset.case); buzz(); render(false); toast('Case loaded. Change only what differs.'); return; }
   if (b.dataset.open) { const s = store.get()[b.dataset.open]; if (s) { f = { ...DEFAULTS, ...s.f }; touched = new Set(s.touched || []); opts = { pinned:[], removed:[], levelShift:0, countShift:0, ...(s.opts || {}) }; caseKey = ''; go(5); } return; }
   if (b.dataset.q && b.dataset.v !== undefined) {
