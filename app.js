@@ -771,12 +771,13 @@ const start = d => {
 };
 
 /* ---------- Web app: pages, clients, security controls, lock screen ---------- */
-const ROUTES = ['prescribe', 'library', 'handbook', 'clients', 'resources', 'references', 'security', 'ethics', 'privacy', 'about'];
+const ROUTES = ['prescribe', 'learn', 'library', 'handbook', 'clients', 'resources', 'references', 'security', 'ethics', 'privacy', 'about'];
 let route = 'prescribe';
 function showRoute() {
   const h = (location.hash || '').slice(1);
   if (h.startsWith('home=')) { route = 'home'; document.querySelectorAll('.page').forEach(p => { p.hidden = p.dataset.page !== 'home'; }); document.body.dataset.route = 'home'; showHome(h.slice(5)); window.scrollTo(0, 0); return; }
-  route = ROUTES.includes(h) ? h : 'prescribe';
+  route = ROUTES.includes(h) ? h : (role === 'student' ? 'learn' : 'prescribe');
+  if (role === 'student' && STUDENT_BLOCKED.includes(route)) { route = 'learn'; history.replaceState(null, '', '#learn'); toast('Prescribing and client records are for qualified physiotherapists.'); }
   document.querySelectorAll('.page').forEach(p => { p.hidden = p.dataset.page !== route; });
   document.querySelectorAll('.sitenav a').forEach(a => a.toggleAttribute('aria-current', a.dataset.route === route));
   document.body.dataset.route = route;
@@ -788,6 +789,7 @@ function showRoute() {
   if (route === 'clients') renderClients();
   if (route === 'handbook') renderHB();
   if (route === 'security') renderVault();
+  if (route === 'learn') renderLearn();
   onRoute(route);
   window.scrollTo(0, 0);
 }
@@ -876,6 +878,7 @@ function renderVault() {
 }
 
 function showLock(msg = '') {
+  if (role === 'student') return;
   const l = $('#lock'); l.hidden = false; document.body.classList.add('locked');
   $('#lockMsg').textContent = msg; $('#lockPin').value = ''; setTimeout(() => $('#lockPin').focus(), 50);
 }
@@ -1056,7 +1059,7 @@ function closeSheet() { const w = $('#sheet'); w.classList.remove('on'); documen
 const grab = '<div class="grab" aria-hidden="true"></div>';
 
 /* ---------- Search everything ---------- */
-const PAGES = [['prescribe', 'Prescribe', 'Build a new plan'], ['clients', 'Clients', 'Saved clients and progress'], ['library', 'Library', 'All exercises'], ['handbook', 'Handbook', 'Physiotherapy handbook'], ['resources', 'Resources', 'Outcome measures and guides'], ['references', 'References', 'Evidence behind the app'], ['security', 'Security', 'Passcode, backup and audit'], ['ethics', 'Ethics', 'How decisions stay with the physio'], ['privacy', 'Privacy', 'What is stored and why'], ['about', 'About', 'Exercise Prescriptor by MotionPlus Physio']];
+const PAGES = [['prescribe', 'Prescribe', 'Build a new plan'], ['learn', 'Learn', 'Games for students'], ['clients', 'Clients', 'Saved clients and progress'], ['library', 'Library', 'All exercises'], ['handbook', 'Handbook', 'Physiotherapy handbook'], ['resources', 'Resources', 'Outcome measures and guides'], ['references', 'References', 'Evidence behind the app'], ['security', 'Security', 'Passcode, backup and audit'], ['ethics', 'Ethics', 'How decisions stay with the physio'], ['privacy', 'Privacy', 'What is stored and why'], ['about', 'About', 'Exercise Prescriptor by MotionPlus Physio']];
 function openSearch() {
   loadHB().catch(() => {});
   openSheet(`${grab}<h2 id="sheetTitle" class="vh">Search</h2><div class="sbox"><input class="field" id="sq" type="search" placeholder="Exercise, client, condition or page" autocomplete="off" enterkeyhint="go" aria-label="Search everything"></div><div id="sres" class="sres"></div>`, '#sq');
@@ -1064,10 +1067,10 @@ function openSearch() {
 }
 function drawResults(q) {
   const t = q.trim().toLowerCase(), hit = s => !t || String(s).toLowerCase().includes(t), out = [];
-  const pages = PAGES.filter(p => hit(p[1] + ' ' + p[2])).slice(0, t ? 4 : 10);
+  const pages = PAGES.filter(p => !(role === 'student' && STUDENT_BLOCKED.includes(p[0]))).filter(p => hit(p[1] + ' ' + p[2])).slice(0, t ? 4 : 10);
   if (pages.length) out.push(['Pages', pages.map(([r, n, d]) => `<a class="sitem" href="#${r}" data-closesheet><b>${esc(n)}</b><span>${esc(d)}</span></a>`)]);
   if (t) {
-    if (!Vault.locked) { const cl = Object.keys(store.get()).filter(hit).slice(0, 5); if (cl.length) out.push(['Clients', cl.map(n => `<button type="button" class="sitem" data-open="${esc(n)}" data-closesheet><b>${esc(n)}</b><span>Open saved plan</span></button>`)]); }
+    if (!Vault.locked && role !== 'student') { const cl = Object.keys(store.get()).filter(hit).slice(0, 5); if (cl.length) out.push(['Clients', cl.map(n => `<button type="button" class="sitem" data-open="${esc(n)}" data-closesheet><b>${esc(n)}</b><span>Open saved plan</span></button>`)]); }
     const ex = allLib().filter(e => hit(e.name) || (e.cond || []).some(c => hit(COND_NAME[c] || c))).slice(0, 8);
     if (ex.length) out.push(['Exercises', ex.map(e => `<button type="button" class="sitem" data-findex="${esc(e.name)}"><b>${esc(e.name)}</b><span>${esc((e.r || []).map(r => REGION_NAME[r] || r).join(', '))} · ${esc(TYPE_NAME[e.type] || '')}</span></button>`)]);
     const hb = Array.isArray(window.HANDBOOK) ? window.HANDBOOK : [];
@@ -1092,7 +1095,8 @@ document.addEventListener('keydown', e => {
 function openMore() {
   const cur = LS.get('rx-theme') || 'auto';
   openSheet(`${grab}<h2 id="sheetTitle">More</h2>
-    <div class="moregrid">${PAGES.filter(p => !['prescribe', 'clients', 'library'].includes(p[0])).map(([r, n, d]) => `<a class="sitem" href="#${r}" data-closesheet><b>${esc(n)}</b><span>${esc(d)}</span></a>`).join('')}</div>
+    <div class="moregrid">${PAGES.filter(p => !(role === 'student' ? ['prescribe', 'clients', 'library', 'learn', 'handbook'] : ['prescribe', 'clients', 'library']).includes(p[0])).map(([r, n, d]) => `<a class="sitem" href="#${r}" data-closesheet><b>${esc(n)}</b><span>${esc(d)}</span></a>`).join('')}</div>
+    <h3>Mode</h3><div class="opts">${[['physio', 'Physiotherapist'], ['student', 'Student']].map(([k, n]) => `<button type="button" data-rolepick="${k}" aria-pressed="${role === k}">${n}</button>`).join('')}</div>
     <h3>Theme</h3><div class="opts themepick">${THEMES.map(([k, n]) => `<button type="button" data-theme-pick="${k}" aria-pressed="${cur === k}">${n}</button>`).join('')}</div>
     <h3>Question style</h3><div class="opts">${[['focus', 'One at a time'], ['all', 'All on one page']].map(([k, n]) => `<button type="button" data-flowpick="${k}" aria-pressed="${(focusMode ? 'focus' : 'all') === k}">${n}</button>`).join('')}</div>
     <p class="mini">Tip: on a laptop press Ctrl K to search, and number keys to answer.</p>`);
@@ -1272,7 +1276,170 @@ function onRoute(r) {
 }
 onRoute(route);
 
-const boot = d => { start(d); showRoute(); const clientView = route === 'home'; if (!clientView && !ackInfo()) showAck(); if (!clientView && Vault.locked) showLock(); else if (!clientView) armAutoLock();
+/* ---------- Roles: physiotherapist or student (stored on this device only) ---------- */
+let role = LS.get('rx-role') || (ackInfo() ? 'physio' : '');
+function applyRole() { document.body.dataset.role = role || 'none'; }
+applyRole();
+function showRole() { $('#role').hidden = false; document.body.classList.add('locked'); }
+function setRole(r) {
+  role = r; LS.set('rx-role', r); applyRole(); $('#role').hidden = true; buzz([12, 40, 24]);
+  if (r === 'physio') { if (!ackInfo()) showAck(); else document.body.classList.remove('locked'); if (Vault.locked) showLock(); location.hash = 'prescribe'; }
+  else { document.body.classList.remove('locked'); $('#ack').hidden = true; $('#lock').hidden = true; location.hash = 'learn'; toast('Student mode. Learn by playing.'); }
+}
+const STUDENT_BLOCKED = ['prescribe', 'clients'];
+
+/* ---------- Learn: games for students ---------- */
+const BINGO = [
+  ['A reactive, painful tendon needs loading that keeps pain low. Where do you often start?', 'Isometric holds', 'Isometric holds load the tendon without movement and are usually well tolerated when it is irritable.'],
+  ['The goal is strength. Which dose fits best?', '3 × 8–12 near fatigue', 'Strength needs heavy enough load: about 8 to 12 reps, finishing close to fatigue, over 2 to 3 sets.'],
+  ['The goal is muscular endurance. Which dose fits best?', '2–3 × 15–20 reps', 'Endurance uses lighter load and higher reps, about 15 to 20, over 2 to 3 sets.'],
+  ['Using the pain-monitoring model, how much pain is acceptable during loading?', 'Up to 5/10, settled next day', 'Silbernagel’s model allows pain up to 5/10 during exercise if it settles by the next morning.'],
+  ['New saddle numbness and a change in bladder control with back pain. What now?', 'Same-day emergency referral', 'These are signs of possible cauda equina syndrome. Exercise waits; the client needs emergency assessment.'],
+  ['Knee osteoarthritis, and the client wants to climb stairs again. Which exercise matches the goal?', 'Step-ups', 'Step-ups load the knee in the exact task the client wants back, which makes the plan meaningful.'],
+  ['Strongest evidence for preventing hamstring strains in sport?', 'Nordic hamstring curls', 'Nordic programmes cut hamstring injury rates substantially in trials and meta-analyses.'],
+  ['First-line exercise for patellofemoral pain?', 'Hip and knee strengthening', 'The international consensus recommends combined hip and knee strengthening for patellofemoral pain.'],
+  ['Chronic non-specific low back pain. Which exercise type is best?', 'One they enjoy and will do', 'No single type clearly wins; choose what the client prefers and will keep doing.'],
+  ['The client is afraid that movement will damage their back. What helps most?', 'Graded exposure + education', 'Explaining pain and gradually exposing them to feared movements reduces fear and disability.'],
+  ['Busy client, low motivation. How do you design the programme?', '2–3 key exercises', 'Fewer exercises and short sessions improve adherence. Pick the ones that matter most.'],
+  ['Older adult at risk of falls. What should the programme include?', 'Challenging balance work', 'Falls prevention works best with challenging balance training, ideally around 3 hours a week.'],
+  ['When is it reasonable to progress the load?', 'Pain settles within 24 h', 'If symptoms settle by the next day and form is good, the tissue tolerated the load. Progress.'],
+  ['Plantar heel pain. Which loading exercise has trial support?', 'High-load heel raises', 'Rathleff’s high-load heel raise with a towel under the toes improved function faster than stretching alone.'],
+  ['Neck pain with headaches. Which motor control exercise is well supported?', 'Deep neck flexor training', 'Craniocervical flexion training (Jull) helps cervicogenic headache and neck pain.'],
+  ['Client with high blood pressure. What should they avoid during exercise?', 'Breath-holding', 'Holding the breath (Valsalva) spikes blood pressure. Teach them to breathe through each rep.'],
+  ['Who makes the final decision about the programme?', 'The physio, with the client', 'Tools only suggest. The physiotherapist decides, together with the client.'],
+  ['What helps the client remember their programme?', 'Written or video plan', 'Written or video instructions improve recall and adherence at home.'],
+  ['Lateral elbow tendinopathy. Which exercise forms the core of the plan?', 'Wrist extensor loading', 'Progressive loading of the wrist extensors is the backbone of tennis elbow rehabilitation.'],
+  ['Shoulder pain related to the rotator cuff. Main exercise approach?', 'Progressive cuff loading', 'Progressive loading of the rotator cuff and scapular muscles is first-line for this pain.'],
+  ['Early after ACL reconstruction. What is a key early goal?', 'Full knee extension', 'Restoring full extension early prevents long-term stiffness and gait problems.'],
+  ['Shin pain in a runner (medial tibial stress syndrome). Best first step?', 'Reduce running load', 'Settle symptoms by reducing running volume, then build calf and running capacity gradually.'],
+  ['Painful, stiff frozen shoulder in the early phase. What exercise fits?', 'Gentle range within pain', 'In the painful phase, gentle range of motion within tolerance is better than forceful stretching.'],
+  ['Client on insulin starting exercise. What should be checked?', 'Blood glucose', 'Check glucose before exercise and keep a fast-acting carbohydrate nearby to avoid hypoglycaemia.'],
+  ['How many factors shape exercise prescription in the JOSPT Open review?', '23 factors', 'Cooper and colleagues grouped 23 factors into four categories: patient, physio, exercise and health care context.'],
+];
+const FACTORS = [
+  ['Health condition and diagnosis', 'patient'], ['Understanding and memory', 'patient'], ['Examination findings', 'patient'], ['Pain and irritability', 'patient'],
+  ['Motivation', 'patient'], ['Emotional state', 'patient'], ['Beliefs about exercise', 'patient'], ['Time available', 'patient'], ['Current activity level', 'patient'],
+  ['Social support at home', 'patient'], ['Preferences and dislikes', 'patient'], ['Goals', 'patient'], ['Expectations of recovery', 'patient'],
+  ['Clinical experience', 'physio'], ['Knowledge of the condition', 'physio'], ['Confidence with the case', 'physio'], ['Preferred treatment approach', 'physio'], ['Judgement of likely adherence', 'physio'],
+  ['Guidelines and evidence', 'exercise'], ['Response to previous exercise', 'exercise'],
+  ['Referral and restrictions', 'context'], ['Therapeutic relationship', 'context'], ['Resources and equipment', 'context'],
+];
+const CATS = [['patient', 'Patient', 13], ['physio', 'Physio', 5], ['exercise', 'Exercise', 2], ['context', 'Health care context', 3]];
+const shuffle = a => { a = [...a]; for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; } return a; };
+const best = (k, v) => { const cur = Number(LS.get('rx-best-' + k) || 0); if (v !== undefined && v > cur) { LS.set('rx-best-' + k, String(v)); return v; } return cur; };
+let game = null;
+
+function renderLearn() {
+  const host = $('#learnPage'); if (!host) return;
+  if (game && game.kind === 'bingo') return drawBingo();
+  if (game && game.kind === 'sort') return drawSort();
+  host.innerHTML = `<div class="learnhead"><div><h1>Learn</h1><p class="lead">Practise exercise prescription with two short games. Play as often as you like.</p></div></div>
+    <div class="studentwarn" role="note"><b>Student mode.</b> For learning only. Students are not permitted to use Exercise Prescriptor to prescribe for real clients; prescribe only under a qualified physiotherapist’s supervision and your institution’s rules.</div>
+    <div class="gamegrid">
+      <article class="gametile bingo"><div class="gt-art" aria-hidden="true">${[...'BINGO'].map((c, i) => `<span style="--i:${i}">${c}</span>`).join('')}</div>
+        <h2>Prescription Bingo</h2><p>Read a case, find the matching prescription on your card. Make a line to shout Bingo.</p>
+        <p class="mini">Best: ${best('bingo')} correct in a row</p>
+        <div class="row"><button class="btn go" type="button" data-game="bingo">Play</button><button class="btn" type="button" data-howto="bingo">How to play</button></div></article>
+      <article class="gametile sort"><div class="gt-art" aria-hidden="true">${CATS.map(([k, n], i) => `<span class="c-${k}" style="--i:${i}">${n.split(' ')[0]}</span>`).join('')}</div>
+        <h2>Factor Sort</h2><p>Sort the 23 factors that shape every prescription into their four groups. Learn how physios think.</p>
+        <p class="mini">Best: ${best('sort')}/23</p>
+        <div class="row"><button class="btn go" type="button" data-game="sort">Play</button><button class="btn" type="button" data-howto="sort">How to play</button></div></article>
+    </div>
+    <p class="mini">Games use standard teaching points from the references page, simplified for learning. Always check the full guidance before applying them.</p>`;
+}
+const HOWTO = {
+  bingo: ['How to play Prescription Bingo', ['A case appears at the top, like a bingo call.', 'Find the prescription on your 4 × 4 card that answers it and tap it.', 'Right answers turn red with a tick and show why they are right.', 'Wrong answers shake and tell you what that tile is really for. Try again.', 'Complete any row, column or diagonal for Bingo. Keep going for a full card.']],
+  sort: ['How to play Factor Sort', ['One of the 23 factors appears on a card.', 'Tap the group it belongs to: Patient, Physio, Exercise or Health care context.', 'Right answers build your streak. Wrong ones show the correct group.', 'At the end you see your score and the factors to revise.']],
+};
+function showHowto(k, then) {
+  const [t, steps] = HOWTO[k];
+  openSheet(`${grab}<h2 id="sheetTitle">${t}</h2><ol class="howto">${steps.map(s => `<li>${esc(s)}</li>`).join('')}</ol><div class="row"><button class="btn go" type="button" data-startgame="${then ? k : ''}" data-closesheet>${then ? 'Start playing' : 'Got it'}</button></div>`);
+}
+
+/* Bingo */
+function newBingo() {
+  const cards = shuffle(BINGO.map((x, i) => i)).slice(0, 16);
+  game = { kind: 'bingo', cards, marked: [], calls: shuffle(cards), ci: 0, wrong: 0, streak: 0, bestStreak: 0, msg: null, lines: 0, done: false };
+}
+const LINES = [[0, 1, 2, 3], [4, 5, 6, 7], [8, 9, 10, 11], [12, 13, 14, 15], [0, 4, 8, 12], [1, 5, 9, 13], [2, 6, 10, 14], [3, 7, 11, 15], [0, 5, 10, 15], [3, 6, 9, 12]];
+function drawBingo() {
+  const g = game, call = BINGO[g.calls[g.ci]], full = g.marked.length === 16;
+  const win = LINES.filter(l => l.every(i => g.marked.includes(g.cards[i])));
+  const winSet = new Set(win.flat());
+  $('#learnPage').innerHTML = `<div class="gamebar"><button class="btn" type="button" data-quitgame>Games</button><div class="gstats"><span><b>${g.marked.length}</b>/16</span><span><b>${g.streak}</b> streak</span><span><b>${g.wrong}</b> missed</span></div></div>
+    <section class="callcard glass ${g.msg ? g.msg.kind : ''}" aria-live="polite">
+      ${full ? `<p class="callno">Full card</p><h2>You cleared the whole card.</h2><p>${g.wrong === 0 ? 'Not a single miss. Outstanding.' : `Only ${g.wrong} miss${g.wrong > 1 ? 'es' : ''}. Play again to beat it.`}</p><div class="row"><button class="btn go" type="button" data-game="bingo">New card</button></div>`
+      : g.msg && g.msg.kind === 'right' ? `<p class="callno">Correct</p><h2>${esc(call[1])}</h2><p>${esc(call[2])}</p><div class="row"><button class="btn go" type="button" data-nextcall>Next call</button></div>`
+      : `<p class="callno">Call ${g.ci + 1}</p><h2>${esc(call[0])}</h2>${g.msg ? `<p class="miss">${esc(g.msg.text)}</p>` : '<p class="mini">Tap the matching tile on your card.</p>'}`}
+    </section>
+    <div class="bingogrid">${g.cards.map((c, i) => { const on = g.marked.includes(c); return `<button type="button" class="btile t${i % 4}${on ? ' on' : ''}${winSet.has(i) ? ' line' : ''}" data-tile="${c}" ${on || full || (g.msg && g.msg.kind === 'right') ? 'disabled' : ''} aria-pressed="${on}"><span>${esc(BINGO[c][1])}</span></button>`; }).join('')}</div>
+    <p class="mini center">Student mode, for learning only.</p>`;
+}
+function bingoTap(c, el) {
+  const g = game, ans = g.calls[g.ci];
+  if (c === ans) {
+    const before = LINES.filter(l => l.every(i => g.marked.includes(g.cards[i]))).length;
+    g.marked.push(c); g.streak++; g.bestStreak = Math.max(g.bestStreak, g.streak); best('bingo', g.bestStreak); g.msg = { kind: 'right' };
+    const after = LINES.filter(l => l.every(i => g.marked.includes(g.cards[i]))).length;
+    buzz([10, 30, 18]); drawBingo();
+    if (after > before) { celebrate(after === 1 ? 'BINGO!' : after >= 10 ? 'FULL CARD!' : 'Another line!'); buzz([20, 50, 20, 50, 40]); }
+  } else {
+    g.wrong++; g.streak = 0; g.msg = { kind: 'wrong', text: `Not this one. “${BINGO[c][1]}” answers a different case: ${BINGO[c][0]}` };
+    buzz([30, 40, 30]); el.classList.add('shake'); setTimeout(drawBingo, 380);
+  }
+}
+
+/* Factor Sort */
+function newSort() { game = { kind: 'sort', deck: shuffle(FACTORS), i: 0, score: 0, streak: 0, misses: [], last: null }; }
+function drawSort() {
+  const g = game, done = g.i >= g.deck.length;
+  if (done) {
+    best('sort', g.score); const stars = g.score >= 21 ? 3 : g.score >= 16 ? 2 : 1;
+    $('#learnPage').innerHTML = `<div class="gamebar"><button class="btn" type="button" data-quitgame>Games</button></div>
+      <section class="callcard glass right"><p class="callno">Finished</p><h2>${g.score}/23 sorted correctly</h2><p class="stars" aria-label="${stars} of 3 stars">${'★'.repeat(stars)}${'☆'.repeat(3 - stars)}</p>
+      ${g.misses.length ? `<p>Revise these:</p><ul class="summary">${g.misses.map(([n, k]) => `<li><span>${esc(n)}</span><b>${esc(CATS.find(c => c[0] === k)[1])}</b></li>`).join('')}</ul>` : '<p>Perfect sort. You know how all 23 factors fit together.</p>'}
+      <div class="row"><button class="btn go" type="button" data-game="sort">Play again</button></div></section>`;
+    if (g.score === 23) celebrate('Perfect!');
+    return;
+  }
+  const [name] = g.deck[g.i], pct = Math.round(g.i / g.deck.length * 100);
+  $('#learnPage').innerHTML = `<div class="gamebar"><button class="btn" type="button" data-quitgame>Games</button><div class="gstats"><span><b>${g.score}</b> right</span><span><b>${g.streak}</b> streak</span></div></div>
+    <div class="sortprog" aria-hidden="true"><i style="width:${pct}%"></i></div>
+    <section class="factorcard glass ${g.last ? g.last.kind : ''}"><p class="callno">Factor ${g.i + 1} of 23</p><h2>${esc(name)}</h2>
+      ${g.last ? `<p class="${g.last.kind === 'right' ? 'okline' : 'miss'}">${esc(g.last.text)}</p>` : '<p class="mini">Which group does it belong to?</p>'}</section>
+    <div class="buckets${g.picked ? ' wait' : ''}">${CATS.map(([k, n, total]) => `<button type="button" class="bucket c-${k}${g.answer === k ? ' answer' : ''}${g.picked === k && g.answer !== k ? ' picked' : ''}" data-bucket="${k}"><b>${n}</b><span>${total} factors</span></button>`).join('')}</div>
+    <p class="mini center">Based on Cooper et al., JOSPT Open 2026. Student mode, for learning only.</p>`;
+}
+function sortTap(k, el) {
+  const g = game, [name, ans] = g.deck[g.i], cat = CATS.find(c => c[0] === ans)[1];
+  if (k === ans) { g.score++; g.streak++; g.last = { kind: 'right', text: `Yes, a ${cat.toLowerCase()} factor.${g.streak >= 3 ? ` ${g.streak} in a row!` : ''}` }; buzz([10, 30, 18]); }
+  else { g.streak = 0; g.misses.push([name, ans]); g.last = { kind: 'wrong', text: `Not quite. It belongs to ${cat}.` }; buzz([30, 40, 30]); }
+  g.picked = k; g.answer = ans; drawSort();
+  if (k !== ans) { const w = document.querySelector(`.bucket[data-bucket="${k}"]`); if (w) w.classList.add('shake'); }
+  setTimeout(() => { g.i++; g.last = null; g.picked = g.answer = null; drawSort(); }, k === ans ? 650 : 1400);
+}
+
+function celebrate(text) {
+  const c = document.createElement('div'); c.className = 'celebrate'; c.setAttribute('role', 'status');
+  c.innerHTML = `<b>${esc(text)}</b>${Array.from({ length: 28 }, (_, i) => `<i style="--x:${Math.round(Math.random() * 100)}%;--d:${(Math.random() * 0.6).toFixed(2)}s;--r:${Math.round(Math.random() * 360)}deg;--c:${['var(--aqua)', 'var(--sun)', '#fff', '#ff8a3d'][i % 4]}"></i>`).join('')}`;
+  document.body.append(c); setTimeout(() => c.remove(), 2200);
+}
+
+document.addEventListener('click', e => {
+  const b = e.target.closest('button'); if (!b) return;
+  if (b.dataset.role && b.closest('#role')) { setRole(b.dataset.role); return; }
+  if (b.dataset.rolepick) { closeSheet(); if (b.dataset.rolepick !== role) setRole(b.dataset.rolepick); return; }
+  if (b.dataset.howto) { showHowto(b.dataset.howto, true); return; }
+  if (b.dataset.startgame) { const k = b.dataset.startgame; k === 'bingo' ? newBingo() : newSort(); LS.set('rx-howto-' + k, '1'); renderLearn(); window.scrollTo(0, 0); return; }
+  if (b.dataset.game) { const k = b.dataset.game; if (!LS.get('rx-howto-' + k)) { showHowto(k, true); return; } k === 'bingo' ? newBingo() : newSort(); buzz(); renderLearn(); window.scrollTo(0, 0); return; }
+  if (b.hasAttribute('data-quitgame')) { game = null; buzz(); renderLearn(); return; }
+  if (b.dataset.tile !== undefined && game && game.kind === 'bingo') { bingoTap(Number(b.dataset.tile), b); return; }
+  if (b.hasAttribute('data-nextcall') && game) { game.ci++; game.msg = null; if (game.ci >= game.calls.length) game.ci = game.calls.length - 1; buzz(); drawBingo(); return; }
+  if (b.dataset.bucket && game && game.kind === 'sort' && !game.picked) { sortTap(b.dataset.bucket, b); return; }
+});
+$('#role').addEventListener('keydown', e => { if (e.key === 'Escape') e.stopPropagation(); });
+
+const boot = d => { start(d); showRoute(); const clientView = route === 'home'; if (!clientView && !role) showRole(); else if (!clientView && role === 'physio') { if (!ackInfo()) showAck(); if (Vault.locked) showLock(); else armAutoLock(); }
   if ('serviceWorker' in navigator && location.protocol === 'https:' && window.top === window) { try { navigator.serviceWorker.register('sw.js').catch(() => {}); } catch {} } };
 const kick = () => (window.claude?.hot?.ready ? window.claude.hot.ready(boot) : boot(window.claude?.hot?.data ?? {}));
 document.readyState === 'loading' ? document.addEventListener('DOMContentLoaded', kick) : kick();

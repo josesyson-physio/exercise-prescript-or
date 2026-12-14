@@ -12,6 +12,13 @@ The factor framework comes from Cooper S, Ghanem C, Yamali M, Anderson J, Gillis
 4. Adjust: Easier or Harder, Keep, Swap (next best option), Remove, or add from the suggestions.
 5. Copy for WhatsApp, copy clinical notes, or save the client on this device.
 
+## Physiotherapist and Student modes
+
+On first open the app asks who is using it. The choice is stored on the device only (there are no accounts or servers).
+
+- **Physiotherapist**: the full prescribing tool, after the professional acknowledgement.
+- **Student**: a Learn page with two games, Prescription Bingo (match clinical cases to the right prescription) and Factor Sort (sort the 23 factors into their four groups). Prescribing and client records are hidden, and every page carries the notice that students are not permitted to use the tool to prescribe for real clients.
+
 ## The 23 factors and how the engine uses them
 
 | Category | Factor | Effect on the plan |
