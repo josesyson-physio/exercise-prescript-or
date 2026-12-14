@@ -409,3 +409,47 @@ body.sheeton{overflow:hidden}
 @media(min-width:600px) and (max-width:1024px){.stage.focus{max-width:680px}.fq .opts button{min-height:60px}}
 @media(prefers-reduced-motion:reduce){.sheet,.sheetscrim{transition:none}}
 .libhead .btn{white-space:nowrap}
+
+/* ---------- Clients: professional cards ---------- */
+.clhead{display:flex;justify-content:space-between;align-items:flex-end;gap:16px;margin-bottom:16px}
+.clhead h1{margin:0}.clhead .lead{margin:4px 0 0}.clhead .btn{white-space:nowrap}
+.privstrip{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:14px;padding:16px 18px;border-radius:24px;margin-bottom:18px}
+.privmain{display:flex;gap:14px;align-items:center;flex:1 1 320px}
+.privmain b{display:block;font-weight:600}.privmain span{font-size:14px;color:var(--muted)}
+.shield{width:44px;height:44px;flex:none;display:grid;place-items:center;border-radius:14px;background:var(--aqua-soft);color:var(--aqua)}.shield svg{width:24px;height:24px}
+.pchips{display:flex;flex-wrap:wrap;gap:8px}
+.pchip{display:inline-flex;align-items:center;min-height:34px;padding:6px 12px;border-radius:17px;font:inherit;font-size:13px;font-weight:500;border:1px solid var(--edge);background:var(--glass);color:var(--ink);text-decoration:none;cursor:pointer}
+.pchip.ok{background:var(--aqua-soft);color:var(--aqua);border-color:transparent;cursor:default}
+.pchip.ok::before{content:"✓";margin-right:6px}
+.pchip.warn{color:var(--peach);border-color:color-mix(in srgb,var(--peach) 40%,transparent)}
+.cltools{display:flex;gap:10px;margin:4px 0 10px}.clsearch{flex:1}.clsort{max-width:170px}
+.clchips{margin-bottom:16px}.clchips button{min-height:38px;padding:6px 14px;font-size:14px}
+.clchips button span{margin-left:8px;font-size:12px;color:var(--muted);font-variant-numeric:tabular-nums}
+.clchips button[aria-pressed=true] span{color:inherit;opacity:.8}
+.cgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,320px),1fr));gap:14px;margin-bottom:18px}
+.ccard{display:flex;flex-direction:column;gap:12px;padding:18px;border-radius:24px}
+.ctop{display:flex;align-items:center;gap:12px}
+.avatar{width:46px;height:46px;flex:none;display:grid;place-items:center;border-radius:15px;font-weight:600;font-size:15px;letter-spacing:.02em;color:hsl(var(--h) 35% 28%);background:hsl(var(--h) 38% 86%)}
+@media(prefers-color-scheme:dark){:root:not([data-theme=light]):not([data-theme=contrast]) .avatar{color:hsl(var(--h) 45% 82%);background:hsl(var(--h) 22% 24%)}}
+:root[data-theme=dark] .avatar{color:hsl(var(--h) 45% 82%);background:hsl(var(--h) 22% 24%)}
+.cid{flex:1;min-width:0}.cid b{display:block;font-size:17px;font-weight:600;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.cid span{font-size:13px;color:var(--muted)}
+.status{flex:none;font-size:12px;font-weight:600;padding:4px 10px;border-radius:12px}
+.status.ok{background:var(--aqua-soft);color:var(--aqua)}.status.draft{background:var(--glass2);color:var(--muted);border:1px solid var(--rule)}
+.cfacts{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin:0;padding:12px 0;border-top:1px solid var(--rule);border-bottom:1px solid var(--rule)}
+.cfacts dt{font-size:12px;color:var(--muted)}.cfacts dd{margin:2px 0 0;font-weight:500;font-size:15px}
+.ccard .spark{margin:0}
+.cfoot{display:flex;flex-wrap:wrap;gap:6px;min-height:0}.cfoot:empty{display:none}
+.due{font-size:12px;font-weight:600;padding:4px 10px;border-radius:12px;background:var(--glass2);color:var(--muted)}
+.due.now{background:color-mix(in srgb,var(--peach) 16%,transparent);color:var(--peach)}
+.due.over{background:var(--stop-soft);color:var(--stop)}
+.cact{display:flex;gap:8px;margin-top:auto}.cact .btn{flex:1;min-height:46px;padding:10px 12px;font-size:14px}
+.cact .btn.icon{flex:0 0 46px;padding:0;display:grid;place-items:center}.cact .btn.icon svg{width:18px;height:18px}
+.cact .btn.icon.armed{flex:0 0 auto;padding:0 14px;color:var(--stop);background:var(--stop-soft)}
+.emptycard,.lockedcard{padding:28px;border-radius:26px;margin-bottom:18px}.emptycard h2,.lockedcard h2{margin-top:0}
+.retain{padding:16px 20px;border-radius:22px;margin-bottom:20px}.retain summary{cursor:pointer;font-weight:600}.retain .row{display:flex;flex-wrap:wrap;gap:10px}
+#clientsPage .stats{margin:0 0 16px}
+@media(max-width:560px){.clhead h1{font-size:30px}.cltools{flex-direction:column}.clsort{max-width:none}.clchips{flex-wrap:nowrap;overflow-x:auto;padding-bottom:4px}.clchips button{flex:none}.stats b{font-size:24px}}
+.clpage{padding-top:clamp(20px,3vw,36px)}
+.searchbtn,.searchbtn kbd{white-space:nowrap}
+@media(max-width:1380px){.searchbtn kbd{display:none}}
+.brand b{white-space:nowrap}

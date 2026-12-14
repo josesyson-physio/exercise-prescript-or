@@ -658,9 +658,9 @@ document.addEventListener('click', e => {
     if (!f.name.trim()) { toast('Add a client reference on the first step to save.'); return; }
     if (!f.consent) { toast('Tick client consent on the first step before saving.'); return; }
     if (Vault.locked) { showLock(); return; }
-    const all = store.get(), key = f.name.trim(), today = new Date().toISOString().slice(0, 10);
+    const all = store.get(), key = f.name.trim(), today = todayKey();
     const visits = ((all[key] || {}).visits || []).filter(v => v.d !== today).concat([{ d: today, pain: Number(f.pain), level: plan.level, n: plan.exercises.length }]);
-    all[key] = { f, touched: [...touched], opts, savedOn: today, confirmedBy: reviewed() ? review.by : '', confirmedOn: reviewed() ? review.on : '', visits };
+    all[key] = { f, touched: [...touched], opts, savedOn: today, confirmedBy: reviewed() ? review.by : '', confirmedOn: reviewed() ? review.on : '', visits, due: addDays(today, plan.review === '1 week' ? 7 : 14) };
     toast(store.set(all) ? (Vault.enabled() ? 'Saved, encrypted on this device.' : 'Saved on this device.') : 'Saving is not available in this browser.'); buzz(20);
   }
 });
@@ -721,20 +721,73 @@ function showRoute() {
 window.addEventListener('hashchange', showRoute);
 $('#menuBtn').addEventListener('click', () => { const n = $('#siteNav'), o = n.classList.toggle('open'); $('#menuBtn').setAttribute('aria-expanded', String(o)); });
 
+const cl = { q: '', filter: 'all', sort: 'recent' };
+const addDays = (iso, n) => { const d = new Date(iso + 'T00:00:00'); d.setDate(d.getDate() + n); return dayKey(d); };
+const daysBetween = (a2, b2) => Math.round((new Date(b2 + 'T00:00:00') - new Date(a2 + 'T00:00:00')) / 864e5);
+const initials = n => (String(n).match(/[A-Za-z0-9]/g) || ['?']).slice(0, 2).join('').toUpperCase();
+const hueOf = n => parseInt(fnv(String(n)), 36) % 360;
+function ago(iso) { if (!iso) return 'No date'; const d = daysBetween(iso, todayKey()); return d <= 0 ? 'Today' : d === 1 ? 'Yesterday' : d < 30 ? `${d} days ago` : d < 365 ? `${Math.round(d / 30)} mo ago` : `${Math.round(d / 365)} yr ago`; }
+function clientInfo(n, c) {
+  const v = c.visits || [], last = v[v.length - 1], due = c.due || (c.savedOn ? addDays(c.savedOn, 14) : ''), left = due ? daysBetween(todayKey(), due) : null;
+  const rising = v.length > 1 && v[v.length - 1].pain > v[0].pain;
+  return { n, c, v, last, due, left, rising, confirmed: !!c.confirmedBy, when: c.savedOn || '' };
+}
+function clientsList(all) {
+  const t = cl.q.trim().toLowerCase();
+  let rows = Object.keys(all).map(n => clientInfo(n, all[n]));
+  const counts = { all: rows.length, due: rows.filter(r => r.left !== null && r.left <= 2).length, draft: rows.filter(r => !r.confirmed).length, rising: rows.filter(r => r.rising).length };
+  rows = rows.filter(r => (!t || [r.n, REGION_NAME[r.c.f.region], COND_NAME[r.c.f.condition]].join(' ').toLowerCase().includes(t))
+    && (cl.filter === 'all' || (cl.filter === 'due' && r.left !== null && r.left <= 2) || (cl.filter === 'draft' && !r.confirmed) || (cl.filter === 'rising' && r.rising)));
+  rows.sort(cl.sort === 'az' ? (x, y) => x.n.localeCompare(y.n) : cl.sort === 'due' ? (x, y) => (x.due || '9').localeCompare(y.due || '9') : (x, y) => y.when.localeCompare(x.when));
+  const chips = [['all', 'All'], ['due', 'Review due'], ['draft', 'Drafts'], ['rising', 'Pain rising']].map(([k, l]) => `<button type="button" data-clfilter="${k}" aria-pressed="${cl.filter === k}">${l}<span>${counts[k]}</span></button>`).join('');
+  const due = r => r.left === null ? '' : r.left < 0 ? `<span class="due over">Review overdue ${-r.left} d</span>` : r.left === 0 ? '<span class="due now">Review today</span>' : r.left <= 2 ? `<span class="due now">Review in ${r.left} d</span>` : `<span class="due">Review in ${r.left} d</span>`;
+  const cards = rows.map(r => `<article class="ccard glass">
+      <div class="ctop"><span class="avatar" style="--h:${hueOf(r.n)}" aria-hidden="true">${esc(initials(r.n))}</span>
+        <div class="cid"><b>${esc(r.n)}</b><span>${esc(REGION_NAME[r.c.f.region] || 'No region')} · ${esc(COND_NAME[r.c.f.condition] || 'Condition not set')}</span></div>
+        <span class="status ${r.confirmed ? 'ok' : 'draft'}">${r.confirmed ? 'Confirmed' : 'Draft'}</span></div>
+      <dl class="cfacts"><div><dt>Last visit</dt><dd>${esc(ago(r.when))}</dd></div><div><dt>Visits</dt><dd>${r.v.length || 1}</dd></div><div><dt>Pain now</dt><dd>${esc(String(r.last ? r.last.pain : r.c.f.pain))}/10</dd></div></dl>
+      ${r.v.length > 1 ? sparkline(r.v) : ''}
+      <div class="cfoot">${due(r)}${r.c.f.consent ? '' : '<span class="due over">Consent missing</span>'}</div>
+      <div class="cact"><button class="btn go" type="button" data-followup="${esc(r.n)}">Follow-up</button><button class="btn" type="button" data-open="${esc(r.n)}">Open plan</button>
+        <button class="btn icon" type="button" data-delclient="${esc(r.n)}" aria-label="Delete ${esc(r.n)}" title="Delete">${ICON.remove}</button></div>
+    </article>`).join('');
+  return `<div class="cltools"><div class="clsearch"><input class="field" id="clQ" type="search" value="${esc(cl.q)}" placeholder="Search by reference, region or condition" aria-label="Search clients" autocomplete="off"></div>
+      <select class="field clsort" id="clSort" aria-label="Sort clients"><option value="recent" ${cl.sort === 'recent' ? 'selected' : ''}>Most recent</option><option value="due" ${cl.sort === 'due' ? 'selected' : ''}>Review date</option><option value="az" ${cl.sort === 'az' ? 'selected' : ''}>A to Z</option></select></div>
+    <div class="opts clchips" role="group" aria-label="Filter clients">${chips}</div>
+    <div class="cgrid" id="clGrid">${cards || `<p class="empty">${counts.all ? 'No client matches this search or filter.' : ''}</p>`}</div>`;
+}
+let storeState = { persisted: null, used: '' };
+async function checkStorage() {
+  try { if (navigator.storage?.persisted) storeState.persisted = await navigator.storage.persisted(); if (navigator.storage?.estimate) { const e = await navigator.storage.estimate(); storeState.used = e.usage ? (e.usage < 1048576 ? Math.max(1, Math.round(e.usage / 1024)) + ' KB' : (e.usage / 1048576).toFixed(1) + ' MB') : ''; } } catch {}
+  const s = $('#storeChip'); if (s) s.outerHTML = storeChip();
+}
+const storeChip = () => storeState.persisted ? '<span class="pchip ok" id="storeChip">Protected from browser clean-up</span>' : `<button class="pchip warn" type="button" id="storeChip" data-persist>Protect from browser clean-up</button>`;
 function renderClients() {
   const host = $('#clientsPage');
-  if (Vault.locked) { host.innerHTML = '<h1>Clients</h1><p class="lead">Unlock to see saved clients.</p><button class="btn go" type="button" id="unlockNow">Unlock</button>'; return; }
-  const all = store.get(), names = Object.keys(all).sort();
-  host.innerHTML = `<div class="libhead"><h1>Clients</h1><a class="btn go" href="#prescribe" id="newFromClients">New client</a></div>
-   <p class="lead">${names.length} saved on this device${Vault.enabled() ? ', encrypted' : ''}. Records stay here and are never uploaded.</p>
-   ${weekStats(all)}
-   ${names.length ? `<ul class="liblist">${names.map(n => { const c = all[n]; return `<li class="glass"><div class="li-main"><b>${esc(n)}</b>
-      <span class="meta">${esc(REGION_NAME[c.f.region] || '')}, ${esc(COND_NAME[c.f.condition] || '')}; saved ${esc(c.savedOn || 'before dates were recorded')}${c.f.consent ? '; consent recorded' : ''}; ${c.confirmedBy ? 'confirmed by ' + esc(c.confirmedBy) : 'draft, not yet confirmed'}</span>${sparkline(c.visits || [])}</div>
-      <div class="li-act"><button class="btn small" type="button" data-delclient="${esc(n)}">Delete</button><button class="btn small" type="button" data-open="${esc(n)}">Open</button><button class="btn small go" type="button" data-followup="${esc(n)}">Follow-up</button></div></li>`; }).join('')}</ul>` : '<p>No saved clients yet. Prescribe a plan and tap Save.</p>'}
-   <div class="glass pagecard inner"><h2>Retention</h2><p>Delete records you no longer need for care. Match your clinic’s record-keeping policy.</p>
+  if (Vault.locked) { host.innerHTML = `<div class="clhead"><div><h1>Clients</h1><p class="lead">Client records are locked.</p></div></div><div class="glass pagecard lockedcard"><h2>Unlock to see your clients</h2><p>Records are encrypted on this device. Enter your passcode to open them.</p><button class="btn go" type="button" id="unlockNow">Unlock</button></div>`; return; }
+  const all = store.get(), n = Object.keys(all).length, enc2 = Vault.enabled();
+  host.innerHTML = `<div class="clhead"><div><h1>Clients</h1><p class="lead">${n ? `${n} client${n === 1 ? '' : 's'} on this device.` : 'Your client records will appear here.'}</p></div><button class="btn go" type="button" data-newclient>New client</button></div>
+   <section class="privstrip glass" aria-label="Where client data is kept">
+     <div class="privmain"><span class="shield" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3 4.5 6v5.5c0 4.6 3.2 8.2 7.5 9.5 4.3-1.3 7.5-4.9 7.5-9.5V6z"/><path d="m8.8 12.2 2.2 2.2 4.4-4.6"/></svg></span>
+       <div><b>Stored only on this device</b><span>No server, no account, no upload. ${storeState.used ? 'Using ' + storeState.used + '. ' : ''}You control every record.</span></div></div>
+     <div class="pchips">${enc2 ? '<span class="pchip ok">Encrypted with your passcode</span>' : '<a class="pchip warn" href="#security">Turn on passcode encryption</a>'}${storeChip()}<a class="pchip" href="#security">Encrypted backup</a></div>
+   </section>
+   ${n ? weekStats(all) + clientsList(all) : `<div class="glass emptycard"><h2>No clients yet</h2><p>Prescribe a plan, tick client consent on the first step, then tap Save. The record stays on this device.</p><button class="btn go" type="button" data-newclient>Start the first client</button></div>`}
+   <details class="glass retain"><summary>Data retention and erasure</summary>
+    <p>Keep records only as long as they are needed for care, and follow your clinic’s record-keeping policy. Clients can ask you to see, correct or erase their record.</p>
     <div class="row"><select class="field" id="purgeAge" aria-label="Delete records older than"><option value="6">Older than 6 months</option><option value="12" selected>Older than 12 months</option><option value="24">Older than 24 months</option></select>
-    <button class="btn" type="button" id="purgeBtn">Delete older records</button><button class="btn danger" type="button" id="eraseAll">Erase all data on this device</button></div></div>`;
+    <button class="btn" type="button" id="purgeBtn">Delete older records</button><button class="btn danger" type="button" id="eraseAll">Erase all data on this device</button></div></details>`;
+  checkStorage();
 }
+function refreshClientList() { const w = document.createElement('div'); w.innerHTML = clientsList(store.get()); ['.clchips', '#clGrid'].forEach(s => { const old = $('#clientsPage ' + s), nw = w.querySelector(s); if (old && nw) old.replaceWith(nw); }); }
+document.addEventListener('input', e => { if (e.target.id === 'clQ') { cl.q = e.target.value; refreshClientList(); } });
+document.addEventListener('change', e => { if (e.target.id === 'clSort') { cl.sort = e.target.value; refreshClientList(); } });
+document.addEventListener('click', async e => {
+  const b = e.target.closest('button'); if (!b) return;
+  if (b.dataset.clfilter) { cl.filter = b.dataset.clfilter; buzz(); refreshClientList(); return; }
+  if (b.hasAttribute('data-newclient')) { f = { ...DEFAULTS, name: '', consent: false }; touched = new Set(); caseKey = ''; opts = { pinned: [], removed: [], levelShift: 0, countShift: 0 }; review = { sig: '', by: '', on: '' }; lastVisit = null; step = 0; buzz(); location.hash = 'prescribe'; setTimeout(() => toast('New client. Add a reference, then tap the body map.'), 60); return; }
+  if (b.hasAttribute('data-persist')) { try { const ok = await navigator.storage.persist(); storeState.persisted = ok; toast(ok ? 'Protected. The browser will not clear these records on its own.' : 'This browser declined. Install the app to the home screen, then try again.'); } catch { toast('This browser cannot protect storage. Keep an encrypted backup.'); } const s = $('#storeChip'); if (s) s.outerHTML = storeChip(); }
+});
 
 function renderVault() {
   const on = Vault.enabled(), host = $('#vaultCard');
@@ -791,7 +844,7 @@ document.addEventListener('click', async e => {
   if (b.id === 'vaultOff') { $('#vaultCard').insertAdjacentHTML('beforeend', `<div class="q"><label class="ql" for="pinOff">Enter the passcode to turn encryption off</label><div class="addrow"><input class="field" id="pinOff" type="password" maxlength="64"><button class="btn danger" type="button" id="vaultOffGo">Turn off</button></div></div>`); b.remove(); return; }
   if (b.id === 'vaultOffGo') { try { await Vault.disable($('#pinOff').value); clearTimeout(idleT); renderVault(); toast('Encryption is off. Data is now stored unencrypted.'); } catch (err) { toast(err.message); } return; }
   if (b.dataset.delclient) {
-    if (b.dataset.armed !== '1') { b.dataset.armed = '1'; b.textContent = 'Tap to confirm'; return; }
+    if (b.dataset.armed !== '1') { b.dataset.armed = '1'; b.classList.add('armed'); b.textContent = 'Delete?'; setTimeout(() => { if (b.isConnected && b.dataset.armed === '1') { b.dataset.armed = ''; b.classList.remove('armed'); b.innerHTML = ICON.remove; } }, 3000); return; }
     const all = store.get(); delete all[b.dataset.delclient]; store.set(all); toast('Client deleted.'); renderClients(); return;
   }
   if (b.id === 'purgeBtn') {
