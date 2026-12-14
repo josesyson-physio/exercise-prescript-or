@@ -200,17 +200,67 @@ function render(animate = true) {
   st.classList.toggle('plain', step === 5);
   if (step === 5) { renderPlan(true); renderDock(); updateRing(); return; }
   const s = STEPS[step];
-  const qs = s.qs ? s.qs.filter(id => (f.condition === 'other' || (id !== 'conditionCat' && id !== 'conditionOther')) && (id !== 'rtsPhase' || SPORT_CONDS.includes(f.condition) || f.conditionCat === 'sports' || f.goals.includes('sport'))) : [];
-  const body = step === 0 ? stepStart() : `<div class="grid2">${qs.map(id => id === 'equip' ? qHTML(id) + equipExtra() : qHTML(id)).join('')}</div>`;
-  st.innerHTML = `<h2>${esc(s.title)}</h2><p class="lead">${esc(s.lead)}</p>${body}`;
-  if (animate) { st.classList.remove('enter', 'reveal'); void st.offsetWidth; st.classList.add('enter'); }
+  const qs = visibleQs(step);
+  st.classList.toggle('focus', focusMode && step > 0);
+  if (step > 0 && focusMode) { st.innerHTML = interlude ? interludeHTML() : focusHTML(qs); }
+  else {
+    const body = step === 0 ? stepStart() : `<div class="grid2">${qs.map(id => id === 'equip' ? qHTML(id) + equipExtra() : qHTML(id)).join('')}</div>`;
+    st.innerHTML = `<h2>${esc(s.title)}</h2><p class="lead">${esc(s.lead)}</p>${step > 0 ? `<button type="button" class="linkbtn modebtn" data-mode="focus">Back to one question at a time</button>` : ''}${body}`;
+  }
+  if (animate) { st.classList.remove('enter', 'reveal', 'qenter'); void st.offsetWidth; st.classList.add(step > 0 && focusMode ? 'qenter' : 'enter'); }
   renderDock(); updateRing();
+}
+
+/* ---------- Focus flow: one calm question at a time, a pause between chapters ---------- */
+let focusMode = LS.get('rx-flow') !== 'all', qi = 0, interlude = false;
+function visibleQs(i) {
+  const s = STEPS[i]; if (!s || !s.qs) return [];
+  return s.qs.filter(id => (f.condition === 'other' || (id !== 'conditionCat' && id !== 'conditionOther')) && (id !== 'rtsPhase' || SPORT_CONDS.includes(f.condition) || f.conditionCat === 'sports' || f.goals.includes('sport')));
+}
+function answerText(id) {
+  const q = Q[id], v = f[id];
+  if (q.t === 'slider') return v + '/10';
+  if (q.t === 'num') return String(v);
+  if (q.t === 'text') return v ? String(v) : '';
+  const o = q.o || [];
+  if (Array.isArray(v)) return v.map(k => (o.find(x => x[0] === k) || [, k])[1]).join(', ');
+  return (o.find(x => x[0] === String(v)) || [, ''])[1];
+}
+function focusHTML(qs) {
+  const s = STEPS[step]; if (qi >= qs.length) qi = Math.max(0, qs.length - 1);
+  const id = qs[qi], q = Q[id];
+  const dots = qs.map((x, i) => `<i class="${i < qi ? 'done' : i === qi ? 'now' : ''}"></i>`).join('');
+  const auto = q.t === 'one';
+  return `<div class="fhead"><span class="chapter">${esc(s.label)}</span><span class="mini">Question ${qi + 1} of ${qs.length}</span></div>
+    <div class="fdots" aria-hidden="true">${dots}</div>
+    <div class="fq">${id === 'equip' ? qHTML(id) + equipExtra() : qHTML(id)}</div>
+    <div class="fnav"><button type="button" class="btn" data-qnav="-1">Back</button>
+      <span class="mini fhint">${auto ? 'Tap an answer to move on.' : 'Choose all that apply, then continue.'}</span>
+      <button type="button" class="btn go" data-qnav="1">${qi === qs.length - 1 ? 'Finish ' + esc(s.label.toLowerCase()) : (answerText(id) ? 'Continue' : 'Skip')}</button></div>
+    <button type="button" class="linkbtn modebtn" data-mode="all">See all ${qs.length} questions on one page</button>`;
+}
+function interludeHTML() {
+  const s = STEPS[step], next = STEPS[step + 1];
+  const chips = visibleQs(step).map(id => [Q[id].label, answerText(id)]).filter(x => x[1]);
+  return `<div class="interlude"><div class="breath" aria-hidden="true"></div>
+    <p class="chapter">${esc(s.label)} complete</p>
+    <h2>${next ? 'Take a breath. Next: ' + esc(next.label.toLowerCase()) + '.' : 'Everything is in. Ready to prescribe.'}</h2>
+    <p class="lead">${next ? esc(next.lead) : 'Your suggestions are built from all 23 factors. Review them, then decide.'}</p>
+    <ul class="summary">${chips.map(([l, v]) => `<li><span>${esc(l)}</span><b>${esc(v)}</b></li>`).join('')}</ul>
+    <div class="fnav"><button type="button" class="btn" data-qnav="-1">Change an answer</button><button type="button" class="btn ${next ? 'go' : 'rx'}" data-step="${step + 1}">${next ? 'Continue to ' + esc(next.label.toLowerCase()) : 'Prescribe'}</button></div></div>`;
+}
+function qMove(d) {
+  const qs = visibleQs(step);
+  if (d > 0) { if (interlude) { go(step + 1); return; } if (qi < qs.length - 1) qi++; else interlude = true; }
+  else { if (interlude) { interlude = false; qi = qs.length - 1; } else if (qi > 0) qi--; else { if (step <= 1) { go(0); return; } step--; qi = Math.max(0, visibleQs(step).length - 1); interlude = false; } }
+  buzz(6); render(); window.scrollTo({ top: 0, behavior: 'smooth' });
 }
 
 function renderDock() {
   const d = $('#dock');
   if (step === 5) { const ok = reviewed(); d.innerHTML = `<button class="btn" type="button" data-step="4">Edit</button><span class="hint">${ok ? `Confirmed by ${esc(review.by)}.` : 'Review and confirm the plan to share it.'}</span><button class="btn" type="button" id="save">${ok ? 'Save' : 'Save draft'}</button><button class="btn" type="button" id="copyNotes" ${ok ? '' : 'disabled'}>Notes</button><button class="btn rx" type="button" id="copyWa" ${ok ? '' : 'disabled'}><span class="wide">Send on </span>WhatsApp</button>`; return; }
   const last = step === 4, need = !f.region;
+  if (focusMode && step > 0) { d.innerHTML = `<span class="hint">${23 - touched.size} factors on typical defaults. Prescribe whenever you are ready.</span><button class="btn" type="button" data-step="5">Prescribe<span class="wide"> now</span></button>`; return; }
   d.innerHTML = `${step > 0 ? `<button class="btn" type="button" data-step="${step - 1}">Back</button>` : ''}<span class="hint">${need ? 'Choose a body region to begin.' : `${23 - touched.size} factors on typical defaults. You can prescribe any time.`}</span>${f.region && !last ? `<button class="btn" type="button" data-step="5">Prescribe<span class="wide"> now</span></button>` : ''}<button class="btn ${last ? 'rx' : 'go'}" type="button" data-step="${step + 1}" ${need ? 'disabled' : ''}>${last ? 'Prescribe' : 'Next'}</button>`;
 }
 
@@ -540,11 +590,13 @@ function go(n) {
   n = Math.max(0, Math.min(5, n));
   if (n > 0 && !f.region) { toast('Tap a body region first.'); return; }
   if (n > 1 && f.condition === 'other' && !f.conditionCat) { toast('Choose orthopaedic, musculoskeletal or sports injury first.'); step = 1; render(false); return; }
-  step = n; buzz(n === 5 ? [12, 40, 24] : 8); render(); window.scrollTo({ top: 0, behavior: 'smooth' });
+  step = n; qi = 0; interlude = false; buzz(n === 5 ? [12, 40, 24] : 8); render(); window.scrollTo({ top: 0, behavior: 'smooth' });
 }
 
 document.addEventListener('click', e => {
   const b = e.target.closest('button, .spot, .scrim'); if (!b) return;
+  if (b.dataset.qnav) { qMove(Number(b.dataset.qnav)); return; }
+  if (b.dataset.mode) { focusMode = b.dataset.mode === 'focus'; LS.set('rx-flow', focusMode ? 'focus' : 'all'); qi = 0; interlude = false; buzz(); render(); return; }
   if (b.dataset.view) { mapView = b.dataset.view; buzz(); render(false); return; }
   if (b.id === 'equipAddBtn') { addEquip(); return; }
   if (b.dataset.unequip) { f.equipCustom = f.equipCustom.filter(x => x !== b.dataset.unequip); buzz(); render(false); return; }
@@ -557,7 +609,10 @@ document.addEventListener('click', e => {
     setVal(b.dataset.q, b.dataset.v, b.hasAttribute('data-multi')); buzz();
     const v = f[b.dataset.q];
     b.parentElement.querySelectorAll('button').forEach(x => x.setAttribute('aria-pressed', Array.isArray(v) ? v.includes(x.dataset.v) : String(v) === x.dataset.v));
+    if (focusMode && step > 0 && Q[b.dataset.q] && Q[b.dataset.q].t === 'one' && !Q[b.dataset.q].groups) { b.classList.add('chosen'); updateRing(); setTimeout(() => qMove(1), 420); return; }
+    if (focusMode && step > 0 && b.dataset.q === 'condition') { b.classList.add('chosen'); updateRing(); setTimeout(() => { if (f.condition === 'other') render(false); else qMove(1); }, 420); return; }
     if (['redflags', 'condition', 'conditionCat'].includes(b.dataset.q)) render(false);
+    if (focusMode && step > 0) { const n = $('#stage [data-qnav="1"]'); if (n) n.textContent = qi === visibleQs(step).length - 1 ? 'Finish ' + STEPS[step].label.toLowerCase() : 'Continue'; }
     updateRing(); renderDock(); return;
   }
 
@@ -615,6 +670,7 @@ document.addEventListener('change', e => {
   }
 });
 document.addEventListener('change', e => { const m = { libRegion: 'region', libType: 'type', libEq: 'eq' }[e.target.id]; if (m) { lib[m] = e.target.value; renderLib(); } });
+document.addEventListener('keydown', e => { if (e.key === 'Enter' && focusMode && step > 0 && route === 'prescribe' && !e.target.closest('textarea, button, a, #lock, #ack') && !lib.open) { e.preventDefault(); qMove(1); } });
 document.addEventListener('keydown', e => { if (e.key === 'Escape' && lib.open) { lib.form ? (lib.form = null) : (lib.open = false); renderLib(); } });
 document.addEventListener('keydown', e => { if (e.target.id === 'q-equipAdd' && e.key === 'Enter') { e.preventDefault(); addEquip(); } });
 document.addEventListener('keydown', e => { const s = e.target.closest && e.target.closest('.spot'); if (s && (e.key === 'Enter' || e.key === ' ')) { e.preventDefault(); s.dispatchEvent(new MouseEvent('click', { bubbles: true })); } });
