@@ -45,4 +45,7 @@ for (const c of ['hamstring', 'groin', 'pfp', 'itb', 'mtss', 'plantar', 'sapain'
   const p = buildPlan({ ...base, region, condition: c, rtsPhase: 'strength' }, LIB);
   assert(p.exercises.length >= 2 && p.guideline.length > 40, c + ' produces a plan with guidance');
 }
+
+{ global.window = global.window || {}; require('./specialtests.js'); const T = window.SPECIAL_TESTS, conds = ['', 'nonspecific', 'tendon', 'oa', 'sprain', 'ligament', 'strain', 'frozen', 'radicular', 'fracture', 'hamstring', 'groin', 'acl', 'meniscus', 'pfp', 'itb', 'mtss', 'plantar', 'sapain', 'instability', 'fai'], regs = ['shoulder', 'elbowhand', 'neck', 'back', 'hip', 'knee', 'ankle'];
+  if (T.length < 50 || new Set(T.map(x => x[0])).size !== T.length || !T.every(x => x.length === 11 && conds.includes(x[9]) && regs.includes(x[2]) && x[6].length >= 1)) { console.error('FAIL special tests data'); process.exit(1); } }
 console.log('All checks passed');

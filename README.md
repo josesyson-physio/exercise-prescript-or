@@ -12,6 +12,10 @@ The factor framework comes from Cooper S, Ghanem C, Yamali M, Anderson J, Gillis
 4. Adjust: Easier or Harder, Keep, Swap (next best option), Remove, or add from the suggestions.
 5. Copy for WhatsApp, copy clinical notes, or save the client on this device.
 
+## Special tests
+
+The handbook has a Special tests tab with 63 orthopaedic tests across neck, shoulder, elbow and hand, low back and SIJ, hip, knee, and ankle and foot. Each test gives the position, numbered steps, what counts as positive, what it suggests and whether it is better for ruling in or ruling out. The floating Handbook & tests button opens them on every page. For physiotherapists, a test linked to a condition offers "Prescribe for this", which sets the region and condition and opens the assessment for review. Tests support, never replace, a full assessment.
+
 ## Physiotherapist and Student modes
 
 On first open the app asks who is using it. The choice is stored on the device only (there are no accounts or servers).

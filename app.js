@@ -972,18 +972,18 @@ function renderHandbook() {
   const extra = [...new Set([(f.comorb || []).includes('osteoporosis') && 'osteoporosis', (f.comorb || []).includes('bp') && 'cr-hypertension', (f.comorb || []).includes('diabetes') && 'diabetes-exercise', 'fitt', 'pre', 'pain-science', (f.impair || []).includes('balance') && 'balance-training', (f.impair || []).includes('mobility') && 'stretching'].filter(Boolean))].filter(id => id !== main);
   const condName = f.condition === 'other' ? (f.conditionOther || 'this condition') : (COND_NAME[f.condition] || '');
   const li = id => `<li><a href="#handbook" data-hbopen="${esc(id)}">${esc(HB_T[id] || id)}</a></li>`;
-  $('#hbPanel').innerHTML = `<div class="hbhead"><b>Cross-check in the handbook</b><button type="button" class="hbx" data-hbclose aria-label="Close handbook">${ICON.remove}</button></div>
+  $('#hbPanel').innerHTML = `${panelHead()}
     <p class="mini">From Learn Anywhere, the free physiotherapy handbook, built into this app.</p>
     ${f.region ? (main ? `<p class="hbl">For ${esc(condName.toLowerCase())}</p><ul>${li(main)}</ul>` : `<p class="mini">No dedicated handbook topic for ${esc(condName.toLowerCase())} yet. Use the principles below and the References page.</p>`) : '<p class="mini">Choose a body region to see the matching topic.</p>'}
     <p class="hbl">Principles to check against</p><ul>${extra.map(li).join('')}</ul>
     <a class="btn small go" href="#handbook" data-hbopen="">Open the handbook</a>`;
 }
-$('#hbBtn').addEventListener('click', () => { const p = $('#hbPanel'), open = p.hidden; if (open) renderHandbook(); p.hidden = !open; $('#hbBtn').setAttribute('aria-expanded', String(open)); buzz(); });
+$('#hbBtn').addEventListener('click', () => { const p = $('#hbPanel'), open = p.hidden; if (open) { panelST.open ? renderPanelST() : renderHandbook(); } p.hidden = !open; $('#hbBtn').setAttribute('aria-expanded', String(open)); buzz(); });
 document.addEventListener('click', e => { if (e.target.closest('[data-hbclose]')) { $('#hbPanel').hidden = true; $('#hbBtn').setAttribute('aria-expanded', 'false'); } });
 
 
 /* ---------- In-app handbook (Learn Anywhere content, CC BY-NC-SA 4.0) ---------- */
-const hbState = { topic: '', q: '', subject: '', from: '' };
+const hbState = { topic: '', q: '', subject: '', from: '', tab: 'topics', test: '' };
 let hbLoading = null;
 function loadHB() {
   if (window.HANDBOOK) return Promise.resolve();
@@ -992,7 +992,7 @@ function loadHB() {
 }
 document.addEventListener('click', e => {
   const a = e.target.closest('[data-hbopen]'); if (!a) return;
-  e.preventDefault(); hbState.topic = a.dataset.hbopen; hbState.from = route === 'handbook' ? hbState.from : route;
+  e.preventDefault(); hbState.tab = 'topics'; hbState.topic = a.dataset.hbopen; hbState.from = route === 'handbook' ? hbState.from : route;
   $('#hbPanel').hidden = true; $('#hbBtn').setAttribute('aria-expanded', 'false'); buzz();
   if (route === 'handbook') renderHB(); else location.hash = 'handbook';
 });
@@ -1000,6 +1000,7 @@ const pubmedQ = q => 'https://pubmed.ncbi.nlm.nih.gov/?term=' + encodeURICompone
 const safeHttps = u => /^https:\/\//i.test(String(u || '')) ? esc(u) : '#';
 async function renderHB() {
   const host = $('#hbPage');
+  if (hbState.tab === 'tests') return renderSTPage(host);
   if (!window.HANDBOOK) { host.innerHTML = '<h1>Handbook</h1><p class="lead">Loading the handbook…</p>'; try { await loadHB(); } catch { host.innerHTML = '<h1>Handbook</h1><p class="lead">The handbook could not load. Check your connection and try again.</p>'; return; } }
   const H = window.HANDBOOK, credit = `<p class="mini hbcredit">From <a href="https://josesyson-physio.github.io/learn-anywhere/" target="_blank" rel="noopener noreferrer">Learn Anywhere</a> by Learn Anywhere contributors, licensed <a href="https://creativecommons.org/licenses/by-nc-sa/4.0/" target="_blank" rel="noopener noreferrer">CC BY-NC-SA 4.0</a>. Summaries for cross-checking; your clinical judgement decides.</p>`;
   const t = hbState.topic && H.find(x => x.id === hbState.topic);
@@ -1024,7 +1025,7 @@ async function renderHB() {
   const q = hbState.q.trim().toLowerCase();
   const items = H.filter(x => (!hbState.subject || x.subject === hbState.subject) && (!q || [x.title, x.region, x.simple, x.keywords].join(' ').toLowerCase().includes(q)));
   const suggest = f.region ? hbTopic(f.condition, f.region) : '';
-  host.innerHTML = `<h1>Handbook</h1><p class="lead">${H.length} topics to cross-check your prescription: musculoskeletal and sports conditions, exercise therapy, pain science and common health conditions.</p>
+  host.innerHTML = `${hbTabs()}<h1>Handbook</h1><p class="lead">${H.length} topics to cross-check your prescription: musculoskeletal and sports conditions, exercise therapy, pain science and common health conditions.</p>
     ${suggest ? `<a class="glass hbsuggest" href="#handbook" data-hbopen="${esc(suggest)}"><span class="mini">For your current client</span><b>${esc(HB_T[suggest])}</b></a>` : ''}
     <div class="libfilters hbfilters"><div class="grow"><label class="mini" for="hbQ">Search</label><input class="field" id="hbQ" type="search" value="${esc(hbState.q)}" placeholder="Knee, tendinopathy, stretching"></div>
     <div><label class="mini" for="hbSubj">Subject</label><select class="field" id="hbSubj"><option value="">All subjects</option>${subjects.map(x => `<option ${hbState.subject === x ? 'selected' : ''}>${esc(x)}</option>`).join('')}</select></div></div>
@@ -1035,6 +1036,89 @@ async function renderHB() {
 document.addEventListener('click', e => { if (e.target.id === 'hbBack') { const back = hbState.from; hbState.topic = ''; if (back && back !== 'handbook') { hbState.from = ''; location.hash = back; } else renderHB(); } });
 document.addEventListener('input', e => { if (e.target.id === 'hbQ') { hbState.q = e.target.value; clearTimeout(window._hq); window._hq = setTimeout(() => { renderHB().then(() => { const i = $('#hbQ'); if (i) { i.focus(); i.setSelectionRange(i.value.length, i.value.length); } }); }, 200); } });
 document.addEventListener('change', e => { if (e.target.id === 'hbSubj') { hbState.subject = e.target.value; renderHB(); } });
+
+
+/* ---------- Special tests (in the handbook, on every page) ---------- */
+const USE_HINT = { 'Rule out': 'A negative test helps rule this out', 'Rule in': 'A positive test supports this', 'Screen': 'Decides referral or imaging', 'Measure': 'Measures length, strength or capacity', 'Cluster': 'Use with other tests' };
+let stLoading = null;
+function loadST() {
+  if (window.SPECIAL_TESTS) return Promise.resolve();
+  if (!stLoading) stLoading = new Promise((ok, no) => { const sc = document.createElement('script'); sc.src = 'specialtests.js'; sc.onload = ok; sc.onerror = no; document.body.append(sc); });
+  return stLoading;
+}
+const ST = () => (window.SPECIAL_TESTS || []).map(([id, name, region, use, aim, pos, steps, positive, suggests, cond, note]) => ({ id, name, region, use, aim, pos, steps, positive, suggests, cond, note }));
+const stState = { q: '', region: '' };
+function stFilter(q, region) {
+  const t = q.trim().toLowerCase();
+  return ST().filter(x => (!region || x.region === region) && (!t || [x.name, x.aim, x.suggests, REGION_NAME[x.region]].join(' ').toLowerCase().includes(t)));
+}
+function stDetail(x, compact) {
+  const canRx = role === 'physio' && x.cond;
+  return `<article class="stcard${compact ? ' compact' : ''}">
+    <div class="sthead"><span class="stuse u-${x.use.replace(/\s/g, '').toLowerCase()}">${esc(x.use)}</span><span class="mini">${esc(REGION_NAME[x.region] || '')}</span></div>
+    <h${compact ? 3 : 1} class="stname">${esc(x.name)}</h${compact ? 3 : 1}>
+    <p class="staim">Tests for: <b>${esc(x.aim)}</b></p>
+    <div class="stblock"><h4>Position</h4><p>${esc(x.pos)}</p></div>
+    <div class="stblock"><h4>How to perform</h4><ol class="ststeps">${x.steps.map(s => `<li>${esc(s)}</li>`).join('')}</ol></div>
+    <div class="stblock pos"><h4>Positive if</h4><p>${esc(x.positive)}</p></div>
+    <div class="stblock dx"><h4>What it suggests</h4><p>${esc(x.suggests)}</p><p class="mini">${esc(USE_HINT[x.use] || '')}.${x.note ? ' ' + esc(x.note) : ''}</p></div>
+    ${canRx ? `<div class="stblock rx"><h4>Fits your assessment?</h4><p>If the history and other findings agree, start a plan for <b>${esc(COND_NAME[x.cond] || '')}</b> (${esc(REGION_NAME[x.region === 'knee' && x.cond === 'itb' ? 'knee' : x.region] || '')}).</p><button class="btn rx" type="button" data-stprescribe="${x.id}">Prescribe for this</button></div>` : ''}
+    ${role === 'student' ? '<p class="mini">Practise on classmates under supervision. Students must not use this to diagnose or prescribe for real clients.</p>' : ''}
+    <p class="mini stwarn">No single test makes a diagnosis. Interpret it with the history, other tests and red flag screening.</p>
+  </article>`;
+}
+function stListHTML(items, panel) {
+  return `<ul class="stlist">${items.map(x => `<li><button type="button" class="stitem" data-stopen="${x.id}"${panel ? ' data-stpanel' : ''}><b>${esc(x.name)}</b><span>${esc(x.aim)}</span><em class="stuse u-${x.use.replace(/\s/g, '').toLowerCase()}">${esc(x.use)}</em></button></li>`).join('') || '<li class="empty">No test matches. Try a body region or a condition.</li>'}</ul>`;
+}
+function regionChips(cur, attr) {
+  return `<div class="opts strchips" role="group" aria-label="Body region"><button type="button" ${attr}="" aria-pressed="${!cur}">All</button>${REGIONS.map(([k, n]) => `<button type="button" ${attr}="${k}" aria-pressed="${cur === k}">${esc(n)}</button>`).join('')}</div>`;
+}
+async function renderSTPage(host) {
+  if (!window.SPECIAL_TESTS) { host.innerHTML = '<p class="lead">Loading special tests…</p>'; try { await loadST(); } catch { host.innerHTML = '<p class="lead">Special tests could not load. Check your connection and try again.</p>'; return; } }
+  const t = hbState.test && ST().find(x => x.id === hbState.test);
+  if (t) { host.innerHTML = `${hbTabs()}<div class="stbackrow"><button class="btn small" type="button" data-stback>← All special tests</button></div>${stDetail(t)}`; window.scrollTo(0, 0); return; }
+  const items = stFilter(stState.q, stState.region);
+  host.innerHTML = `${hbTabs()}<h1>Special tests</h1><p class="lead">${ST().length} orthopaedic tests with step-by-step technique, what a positive result means and how much weight to give it.</p>
+    <div class="libfilters hbfilters"><div class="grow"><label class="mini" for="stQ">Search</label><input class="field" id="stQ" type="search" value="${esc(stState.q)}" placeholder="Lachman, rotator cuff, sciatica"></div></div>
+    ${regionChips(stState.region, 'data-stregion')}
+    <p class="mini">${items.length} test${items.length === 1 ? '' : 's'}. <b>Rule out</b>: a negative result helps exclude. <b>Rule in</b>: a positive result supports.</p>
+    ${stListHTML(items)}`;
+}
+const hbTabs = () => `<div class="opts hbtabs" role="tablist"><button type="button" role="tab" data-hbtab="topics" aria-selected="${hbState.tab !== 'tests'}" aria-pressed="${hbState.tab !== 'tests'}">Topics</button><button type="button" role="tab" data-hbtab="tests" aria-selected="${hbState.tab === 'tests'}" aria-pressed="${hbState.tab === 'tests'}">Special tests</button></div>`;
+/* panel (every page) */
+const panelST = { open: false, q: '', test: '' };
+async function renderPanelST() {
+  const p = $('#hbPanel');
+  if (!window.SPECIAL_TESTS) { p.innerHTML = panelHead() + '<p class="mini">Loading…</p>'; try { await loadST(); } catch { p.innerHTML = panelHead() + '<p class="mini">Could not load special tests.</p>'; return; } }
+  const t = panelST.test && ST().find(x => x.id === panelST.test);
+  if (t) { p.innerHTML = panelHead() + `<button class="btn small" type="button" data-stpanelback>All tests</button>${stDetail(t, true)}<a class="btn small" href="#handbook" data-stfull="${t.id}">Open full page</a>`; p.scrollTop = 0; return; }
+  const reg = route === 'prescribe' && f.region ? f.region : '';
+  const items = stFilter(panelST.q, panelST.q ? '' : reg);
+  p.innerHTML = panelHead() + `<input class="field" id="stPanelQ" type="search" value="${esc(panelST.q)}" placeholder="Search a test or condition" aria-label="Search special tests">
+    ${reg && !panelST.q ? `<p class="hbl">For ${esc(REGION_NAME[reg])}</p>` : ''}${stListHTML(items.slice(0, 40), true)}`;
+}
+function panelHead() { return `<div class="hbhead"><b>Handbook</b><button type="button" class="hbx" data-hbclose aria-label="Close handbook">${ICON.remove}</button></div><div class="opts hbtabs small" role="tablist"><button type="button" data-ptab="topics" aria-pressed="${!panelST.open}">Cross-check</button><button type="button" data-ptab="tests" aria-pressed="${panelST.open}">Special tests</button></div>`; }
+document.addEventListener('click', e => {
+  const b = e.target.closest('button, a'); if (!b) return;
+  if (b.dataset.hbtab) { hbState.tab = b.dataset.hbtab; hbState.test = ''; buzz(); renderHB(); return; }
+  if (b.dataset.ptab) { panelST.open = b.dataset.ptab === 'tests'; panelST.test = ''; buzz(); panelST.open ? renderPanelST() : renderHandbook(); return; }
+  if (b.dataset.stopen) { if (b.hasAttribute('data-stpanel')) { panelST.test = b.dataset.stopen; renderPanelST(); } else { hbState.test = b.dataset.stopen; renderHB(); } buzz(); return; }
+  if (b.hasAttribute('data-stback')) { hbState.test = ''; renderHB(); return; }
+  if (b.hasAttribute('data-stpanelback')) { panelST.test = ''; renderPanelST(); return; }
+  if (b.dataset.stregion !== undefined) { stState.region = b.dataset.stregion; buzz(); renderHB(); return; }
+  if (b.dataset.stfull) { e.preventDefault(); hbState.tab = 'tests'; hbState.test = b.dataset.stfull; $('#hbPanel').hidden = true; $('#hbBtn').setAttribute('aria-expanded', 'false'); if (route === 'handbook') renderHB(); else location.hash = 'handbook'; return; }
+  if (b.dataset.stprescribe) {
+    if (role !== 'physio') return; const t = ST().find(x => x.id === b.dataset.stprescribe); if (!t) return;
+    const reg = t.cond === 'itb' ? 'knee' : t.region, before = f.region;
+    f.condition = t.cond; f.region = reg; touched.add(1); if (reg !== before) { f.spots = []; opts = { pinned: [], removed: [], levelShift: 0, countShift: 0 }; }
+    $('#hbPanel').hidden = true; $('#hbBtn').setAttribute('aria-expanded', 'false'); buzz([12, 40, 24]);
+    location.hash = 'prescribe'; setTimeout(() => { go(1); toast(`${COND_NAME[t.cond]} set from the ${t.name}. Mark the painful points and check every answer.`); }, 40); return;
+  }
+});
+document.addEventListener('input', e => {
+  if (e.target.id === 'stQ') { stState.q = e.target.value; clearTimeout(window._sq); window._sq = setTimeout(() => { renderHB().then(() => { const i = $('#stQ'); if (i) { i.focus(); i.setSelectionRange(i.value.length, i.value.length); } }); }, 180); }
+  if (e.target.id === 'stPanelQ') { panelST.q = e.target.value; clearTimeout(window._spq); window._spq = setTimeout(() => { renderPanelST().then(() => { const i = $('#stPanelQ'); if (i) { i.focus(); i.setSelectionRange(i.value.length, i.value.length); } }); }, 180); }
+});
 
 /* Exercise Prescriptor power tools: mobile tab bar, search, swipe, templates,
    follow-up visits, progress, client app link, themes, encrypted backup. */
@@ -1059,9 +1143,9 @@ function closeSheet() { const w = $('#sheet'); w.classList.remove('on'); documen
 const grab = '<div class="grab" aria-hidden="true"></div>';
 
 /* ---------- Search everything ---------- */
-const PAGES = [['prescribe', 'Prescribe', 'Build a new plan'], ['learn', 'Learn', 'Games for students'], ['clients', 'Clients', 'Saved clients and progress'], ['library', 'Library', 'All exercises'], ['handbook', 'Handbook', 'Physiotherapy handbook'], ['resources', 'Resources', 'Outcome measures and guides'], ['references', 'References', 'Evidence behind the app'], ['security', 'Security', 'Passcode, backup and audit'], ['ethics', 'Ethics', 'How decisions stay with the physio'], ['privacy', 'Privacy', 'What is stored and why'], ['about', 'About', 'Exercise Prescriptor by MotionPlus Physio']];
+const PAGES = [['prescribe', 'Prescribe', 'Build a new plan'], ['learn', 'Learn', 'Games for students'], ['clients', 'Clients', 'Saved clients and progress'], ['library', 'Library', 'All exercises'], ['handbook', 'Handbook', 'Physiotherapy handbook and special tests'], ['resources', 'Resources', 'Outcome measures and guides'], ['references', 'References', 'Evidence behind the app'], ['security', 'Security', 'Passcode, backup and audit'], ['ethics', 'Ethics', 'How decisions stay with the physio'], ['privacy', 'Privacy', 'What is stored and why'], ['about', 'About', 'Exercise Prescriptor by MotionPlus Physio']];
 function openSearch() {
-  loadHB().catch(() => {});
+  loadHB().catch(() => {}); loadST().catch(() => {});
   openSheet(`${grab}<h2 id="sheetTitle" class="vh">Search</h2><div class="sbox"><input class="field" id="sq" type="search" placeholder="Exercise, client, condition or page" autocomplete="off" enterkeyhint="go" aria-label="Search everything"></div><div id="sres" class="sres"></div>`, '#sq');
   drawResults('');
 }
@@ -1075,6 +1159,8 @@ function drawResults(q) {
     if (ex.length) out.push(['Exercises', ex.map(e => `<button type="button" class="sitem" data-findex="${esc(e.name)}"><b>${esc(e.name)}</b><span>${esc((e.r || []).map(r => REGION_NAME[r] || r).join(', '))} · ${esc(TYPE_NAME[e.type] || '')}</span></button>`)]);
     const hb = Array.isArray(window.HANDBOOK) ? window.HANDBOOK : [];
     const tops = (hb.length ? hb.map(x => [x.id, x.title]) : Object.entries(HB_T)).filter(([, n]) => hit(n)).slice(0, 6);
+    const sts = stFilter(q, '').slice(0, 6);
+    if (sts.length) out.push(['Special tests', sts.map(x => `<a class="sitem" href="#handbook" data-stfull="${x.id}" data-closesheet><b>${esc(x.name)}</b><span>${esc(x.aim)}</span></a>`)]);
     if (tops.length) out.push(['Handbook', tops.map(([id, n]) => `<a class="sitem" href="#handbook" data-hbopen="${esc(id)}" data-closesheet><b>${esc(n)}</b><span>Cross-check in the handbook</span></a>`)]);
   }
   $('#sres').innerHTML = out.length ? out.map(([h, items]) => `<h3>${h}</h3>${items.join('')}`).join('') : `<p class="mini">Nothing matches “${esc(q)}”. Try a body region, a condition or an exercise name.</p>`;
