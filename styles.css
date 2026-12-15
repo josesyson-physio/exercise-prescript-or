@@ -1,22 +1,24 @@
 /* VOICE calm and unhurried: a quiet treatment room where the physio can think
-   IDEA a bright, warm clinic: clean white, sunlight yellow, MotionPlus red, light drifting slowly
+   IDEA a premium private clinic: quiet, precise and reassuring; white space, navy ink and one confident red
    PICTURE the body map, then one question at a time, then the dial and exercise cards the prescription reveals
-   COLOUR warm white ground, warm dark ink, red for actions and choices, yellow for highlights and the main complaint, deep maroon only for stop
+   COLOUR clinical white and cool grey ground, deep navy ink for actions, MotionPlus red only for the brand, the main complaint and alerts, gold for highlights, green for progress
    TYPE system UI faces only (no third-party font requests, for privacy), light large figures, generous spacing
    LAYOUT laptop: centred stage with wide margins; phone: one column, one question per screen */
 :root{color-scheme:light dark;
---bg:light-dark(#fffaf0,#171111);--bg2:light-dark(#ffffff,#201717);
---ink:light-dark(#2b1d1a,#f6ece6);--muted:light-dark(#7a6660,#b8a39b);
---glass:light-dark(rgba(255,255,255,.66),rgba(255,255,255,.045));--glass2:light-dark(rgba(255,255,255,.9),rgba(255,255,255,.085));
---edge:light-dark(rgba(140,70,30,.12),rgba(255,255,255,.09));--rule:light-dark(rgba(90,40,25,.10),rgba(255,255,255,.08));
---aqua:light-dark(#d7263d,#ff6b6b);--aqua-ink:light-dark(#ffffff,#2a0b0b);--aqua-soft:light-dark(rgba(215,38,61,.09),rgba(255,107,107,.14));
---peach:light-dark(#a86e00,#ffd23f);--peach-ink:light-dark(#ffffff,#2a1d00);--sun:light-dark(#ffc824,#ffd23f);
---stop:light-dark(#9e1b32,#ff8a8a);--stop-soft:light-dark(rgba(158,27,50,.09),rgba(255,138,138,.12))}
+--bg:light-dark(#f4f6f9,#0b1522);--bg2:light-dark(#ffffff,#111e2e);
+--ink:light-dark(#0e1b2b,#e8eef6);--muted:light-dark(#566579,#9fb0c4);
+--glass:light-dark(#ffffff,#132235);--glass2:light-dark(#f8fafc,#182a40);
+--edge:light-dark(#e1e7ef,#22364e);--rule:light-dark(#e6ebf2,#1f3149);
+--aqua:light-dark(#0e1b2b,#e8eef6);--aqua-ink:light-dark(#ffffff,#0b1522);--aqua-soft:light-dark(rgba(14,27,43,.06),rgba(232,238,246,.08));
+--brand:#d7263d;--brand-soft:light-dark(rgba(215,38,61,.08),rgba(255,107,122,.14));--brand-ink:light-dark(#b01e32,#ff7a88);
+--peach:light-dark(#9a6a12,#e8b04b);--peach-ink:#ffffff;--sun:#e8b04b;--ok:light-dark(#137a4b,#4cc38a);--ok-soft:light-dark(rgba(19,122,75,.09),rgba(76,195,138,.14));
+--stop:light-dark(#b01e32,#ff7a88);--stop-soft:light-dark(rgba(176,30,50,.08),rgba(255,122,136,.14));
+--shadow:0 1px 2px light-dark(rgba(14,27,43,.04),rgba(0,0,0,.3)),0 8px 24px light-dark(rgba(14,27,43,.06),rgba(0,0,0,.35))}
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
 *{box-sizing:border-box;min-width:0}
 html,body{min-height:100%}
 body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 "Segoe UI Variable Text","Segoe UI",-apple-system,BlinkMacSystemFont,"SF Pro Text",Roboto,"Helvetica Neue",Arial,sans-serif;overflow-x:clip}
-body::before{content:"";position:fixed;inset:-15%;z-index:-1;pointer-events:none;background:radial-gradient(55vmax 45vmax at 10% 6%,light-dark(rgba(255,214,90,.42),rgba(150,105,20,.22)),transparent 62%),radial-gradient(50vmax 42vmax at 94% 24%,light-dark(rgba(255,120,110,.20),rgba(160,30,45,.28)),transparent 62%),radial-gradient(55vmax 45vmax at 40% 108%,light-dark(rgba(255,236,196,.75),rgba(120,60,30,.18)),transparent 62%),var(--bg);animation:drift 48s ease-in-out infinite alternate}
+body::before{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;background:radial-gradient(90vmax 60vmax at 100% -10%,light-dark(rgba(215,38,61,.05),rgba(215,38,61,.10)),transparent 60%),radial-gradient(80vmax 60vmax at -10% 110%,light-dark(rgba(14,27,43,.04),rgba(60,110,170,.10)),transparent 60%),var(--bg)}
 @keyframes drift{0%{transform:translate3d(0,0,0) scale(1)}50%{transform:translate3d(-2.5%,1.5%,0) scale(1.04)}100%{transform:translate3d(2%,-2%,0) scale(1.02)}}
 button,input,textarea{font:inherit;color:inherit}
 :focus-visible{outline:3px solid var(--aqua);outline-offset:3px}
@@ -705,3 +707,79 @@ body[data-route=home] .studentnote{display:none}
 .bodymap .hints{stroke-width:.8}
 .ptype{margin-top:10px;max-width:420px;text-align:center}.ptype .opts{justify-content:center;margin-top:6px}.ptype .opts button{min-height:40px;padding:6px 12px;font-size:14px}
 .nervehint{color:var(--peach);font-weight:500}
+
+/* =====================================================================
+   Design system v2: premium clinical
+   One language for app, client views and reports. Solid surfaces (no heavy blur) for smooth scrolling.
+   ===================================================================== */
+body{font:16px/1.6 -apple-system,BlinkMacSystemFont,"SF Pro Text","Segoe UI Variable Text","Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;-webkit-font-smoothing:antialiased;text-rendering:optimizeLegibility}
+.glass{background:var(--glass);border:1px solid var(--edge);box-shadow:var(--shadow);backdrop-filter:none;-webkit-backdrop-filter:none}
+.topbar{background:light-dark(rgba(255,255,255,.92),rgba(11,21,34,.92));backdrop-filter:saturate(1.2) blur(10px);-webkit-backdrop-filter:saturate(1.2) blur(10px);border-bottom:1px solid var(--edge)}
+h1{font-weight:650;letter-spacing:-.022em}
+h2{font-weight:600;letter-spacing:-.02em}
+.lead{font-size:17px;line-height:1.55}
+.mini{font-size:13.5px;line-height:1.5}
+.tag{font-size:14.5px}
+/* buttons: navy primary, quiet secondary, red reserved for the final prescribe moment */
+.btn{border-radius:14px;min-height:48px;font-weight:600;background:var(--glass);border:1px solid var(--edge);color:var(--ink);box-shadow:0 1px 1px light-dark(rgba(14,27,43,.04),rgba(0,0,0,.2));transition:transform .12s ease,background .15s ease,box-shadow .15s ease}
+.btn:hover{background:var(--glass2)}
+.btn:active{transform:scale(.98)}
+.btn.go{background:var(--aqua);border-color:var(--aqua);color:var(--aqua-ink);box-shadow:0 6px 16px light-dark(rgba(14,27,43,.18),rgba(0,0,0,.4))}
+.btn.go:hover{background:light-dark(#1b2e45,#ffffff)}
+.btn.rx{background:var(--brand);color:#fff;border:0;box-shadow:0 8px 20px rgba(215,38,61,.28)}
+.btn.rx:hover{background:#c21f35}
+.btn.small{min-height:40px;padding:6px 14px;font-size:14px;border-radius:12px}
+:focus-visible{outline:3px solid light-dark(rgba(14,27,43,.35),rgba(232,238,246,.5));outline-offset:2px}
+/* choices: 44 px minimum, navy when chosen */
+.opts button{min-height:44px;border-radius:12px;background:var(--glass);border:1px solid var(--edge);color:var(--ink);font-weight:500}
+.opts button[aria-pressed=true]{background:var(--aqua);border-color:var(--aqua);color:var(--aqua-ink);font-weight:600}
+.field{border-radius:12px;background:var(--glass);border:1px solid light-dark(#d5dde8,#2a4058);min-height:48px}
+.field:focus{border-color:var(--ink);outline:none;box-shadow:0 0 0 4px var(--aqua-soft)}
+/* cards */
+.ex,.ccard,.stitem,.since,.tools,.protocol,.repbox,.suggest,.ascard,.pagecard,.prph{border-radius:18px}
+.ex{border:1px solid var(--edge)}
+.pill{background:var(--aqua-soft);color:var(--ink);border:0;font-weight:600}
+.dose{color:var(--brand-ink)}
+.status.ok,.pchip.ok,.cvi{background:var(--ok-soft);color:var(--ok)}
+.u-ruleout{background:var(--ok-soft);color:var(--ok)}
+.result b.good{color:var(--ok)}
+.prph.now{border-top-color:var(--brand)}.prph em{background:var(--brand);color:#fff}.prw{color:var(--brand-ink)}
+.callno,.chapter{color:var(--brand-ink)}
+.fdots i.now{background:var(--brand)}.fdots i.done{background:color-mix(in srgb,var(--brand) 40%,transparent)}
+/* body map: navy points, red main complaint, gold weak zones */
+.bodymap{background:var(--glass)}
+.bodymap .b1{stop-color:light-dark(#e9eef5,#1e3149)}.bodymap .b2{stop-color:light-dark(#ffffff,#2b4362)}
+.bodymap .figure{stroke:light-dark(rgba(14,27,43,.28),rgba(200,220,240,.3))}
+.bodymap .hints{stroke:light-dark(rgba(14,27,43,.32),rgba(200,220,240,.28))}
+.spot .dot{fill:var(--bg2);stroke:light-dark(#3a4e66,#9fb0c4);stroke-width:1.2}
+.spot.on .dot{fill:var(--ink);stroke:var(--bg2)}
+.spot.main .dot{fill:var(--brand);stroke:#fff}
+.spot .ring,.spot.main .ring{stroke:var(--brand)}
+.pt.main{border-color:color-mix(in srgb,var(--brand) 35%,transparent);background:var(--brand-soft)}.pt em{color:var(--brand-ink)}
+.circles path,.drawpath{fill:color-mix(in srgb,var(--sun) 18%,transparent);stroke:var(--peach)}
+.circlebtn[aria-pressed=true]{background:color-mix(in srgb,var(--sun) 22%,var(--glass2));border-color:var(--peach)}
+.tip rect{fill:light-dark(#0e1b2b,#e8eef6)}.tip text{fill:light-dark(#fff,#0b1522)}
+/* tab bar: calm, single accent */
+@media(max-width:1024px){
+  .tabbar{background:light-dark(rgba(255,255,255,.96),rgba(17,30,46,.96));backdrop-filter:none;-webkit-backdrop-filter:none;border:1px solid var(--edge);box-shadow:0 10px 30px light-dark(rgba(14,27,43,.12),rgba(0,0,0,.5));border-radius:22px}
+  .tabbar a[aria-current]{color:var(--ink);background:var(--aqua-soft)}
+  .tabbar a[aria-current] svg{color:var(--brand)}
+  .tabbar .tabsearch{background:var(--ink);color:var(--aqua-ink);box-shadow:0 8px 18px light-dark(rgba(14,27,43,.25),rgba(0,0,0,.5))}
+  /* declutter the thumb zone: handbook moves to the header, messages appear at the top */
+  .hbbtn{bottom:auto;top:calc(10px + env(safe-area-inset-top));right:max(12px,env(safe-area-inset-right));z-index:21;padding:8px 12px;min-height:40px;box-shadow:none;border:1px solid var(--edge);background:var(--glass)}
+  .hbbtn span{display:none}
+  body[data-route=prescribe] .hbbtn{bottom:auto}
+  .toast{top:calc(72px + env(safe-area-inset-top));bottom:auto}
+}
+.toast{background:var(--ink);color:var(--aqua-ink);border:0;box-shadow:0 10px 30px rgba(14,27,43,.25)}
+.hbbtn svg{color:var(--brand)}
+/* dock */
+.dock{background:light-dark(rgba(255,255,255,.96),rgba(17,30,46,.96));backdrop-filter:none;-webkit-backdrop-filter:none;border-top:1px solid var(--edge)}
+/* pain scale keeps its warm-to-red meaning */
+.painnow{color:var(--brand-ink)}
+/* smoothness */
+.stage.qenter .fq,.stage.qenter .interlude{animation-duration:.35s}
+@media(prefers-reduced-motion:reduce){*{animation-duration:.01ms!important;transition-duration:.01ms!important}}
+.hbpanel{background:var(--glass);border:1px solid var(--edge);box-shadow:0 18px 40px light-dark(rgba(14,27,43,.16),rgba(0,0,0,.55))}
+@media(max-width:1024px){.hbpanel,body[data-route=prescribe] .hbpanel{top:calc(60px + env(safe-area-inset-top));bottom:auto;right:max(10px,env(safe-area-inset-right));max-height:calc(100vh - 170px)}}
+.hbpanel a:not(.btn),.hblink{color:var(--brand-ink)}
