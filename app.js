@@ -57,7 +57,7 @@ const STEPS = [
 
 const REGIONS = [['neck','Neck'],['shoulder','Shoulder'],['elbowhand','Elbow & hand'],['back','Low back'],['hip','Hip'],['knee','Knee'],['ankle','Ankle & foot']];
 
-const DEFAULTS = { name:'', region:'', condition:'nonspecific', assess:null, stage:'subacute', age:45, comorb:[], redflags:[], spots:[], circles:[], cognition:'normal', impair:[], pain:4, irrit:'moderate', motivation:'medium', emotion:'calm', beliefs:'unsure', timeMin:'20', activity:'occasional', social:'family', setting:'home', dislikes:'', goals:[], goalCustom:'', expect:'realistic', ptExp:'mid', ptKnow:'good', ptConf:'medium', approach:'mixed', adherence:'medium', guideMode:'blend', response:'first', referral:'self', restrict:'', relation:'first', equip:[], equipCustom:[], visitDays:['mon'], conditionCat:'', conditionOther:'', rtsPhase:'', consent:false };
+const DEFAULTS = { name:'', region:'', condition:'nonspecific', assess:null, tests:null, stage:'subacute', age:45, comorb:[], redflags:[], spots:[], circles:[], cognition:'normal', impair:[], pain:4, irrit:'moderate', motivation:'medium', emotion:'calm', beliefs:'unsure', timeMin:'20', activity:'occasional', social:'family', setting:'home', dislikes:'', goals:[], goalCustom:'', expect:'realistic', ptExp:'mid', ptKnow:'good', ptConf:'medium', approach:'mixed', adherence:'medium', guideMode:'blend', response:'first', referral:'self', restrict:'', relation:'first', equip:[], equipCustom:[], visitDays:['mon'], conditionCat:'', conditionOther:'', rtsPhase:'', consent:false };
 
 const CASES = [
   ['hamstring','Hamstring strain','Footballer, week 2', { region:'hip', condition:'hamstring', stage:'subacute', age:22, impair:['strength'], pain:3, irrit:'moderate', activity:'athlete', motivation:'high', goals:['sport'], rtsPhase:'strength', setting:'gym', timeMin:'30', equip:['band','weights','step'] }],
@@ -366,6 +366,15 @@ function compute() {
   plan.exercises.sort((a, b) => { const i = ord.indexOf(a.id), j = ord.indexOf(b.id); return (i < 0 ? 999 : i) - (j < 0 ? 999 : j); });
 }
 
+const FEEL = [['easy', 'Too easy'], ['right', 'About right'], ['hard', 'Too hard']];
+function trialHTML(e) {
+  const t = (opts.trials || {})[e.id], open = opts.trialOpen === e.id;
+  if (open) return `<div class="trial"><p class="mini">Try it with the client now. Pain during the exercise:</p><div class="tpain">${[0, 1, 2, 3, 4, 5, 6, 7, 8].map(v => `<button type="button" data-tpain="${e.id}:${v}" aria-pressed="${t && t.pain === v}">${v}</button>`).join('')}</div>
+    <p class="mini">How did it feel?</p><div class="opts tfeel">${FEEL.map(([k, l]) => `<button type="button" data-tfeel="${e.id}:${k}" aria-pressed="${t && t.feel === k}">${l}</button>`).join('')}</div>
+    <div class="row"><button class="btn small go" type="button" data-tdone>Done</button></div></div>`;
+  if (t) { const warn = t.pain > 5 || t.feel === 'hard', easy = t.feel === 'easy'; return `<button type="button" class="trialbadge ${warn ? 'warn' : easy ? 'easy' : 'ok'}" data-trial="${e.id}">Tried in clinic: pain ${t.pain ?? '–'}/10, ${t.feel ? FEEL.find(x => x[0] === t.feel)[1].toLowerCase() : 'not rated'}${warn ? '. Consider an easier option (swap) or a lower dose.' : easy ? '. Consider progressing the dose.' : '.'}</button>`; }
+  return `<button type="button" class="trialbtn" data-trial="${e.id}">Try it with the client</button>`;
+}
 function exCard(e, i, reveal) {
   const p = plan, editing = opts.editing === e.id, caution = p.cautionIds.includes(e.id);
   const head = `<div class="top"><span class="pill">${esc(e.typeLabel || TYPE_NAME[e.type])}</span>${e.src === 'mine' ? '<span class="pill mine">My library</span>' : ''}<div class="icons">
@@ -385,7 +394,8 @@ function exCard(e, i, reveal) {
        <div class="freq">${esc(e.freq)}</div><div class="cue">${esc(e.cue)}</div>
        ${e.note ? `<div class="note">${esc(e.note)}</div>` : ''}
        ${caution ? '<div class="caution">Use with caution for this client; see Avoid.</div>' : ''}
-       ${(e.forGoal || []).length ? `<div class="for">Helps them ${esc(e.forGoal.join(', '))}</div>` : ''}`;
+       ${(e.forGoal || []).length ? `<div class="for">Helps them ${esc(e.forGoal.join(', '))}</div>` : ''}
+       ${trialHTML(e)}`;
   return `<article class="ex glass" style="animation-delay:${reveal ? 0.25 + i * 0.08 : 0}s">${head}${body}</article>`;
 }
 
@@ -430,6 +440,7 @@ function renderPlan(reveal) {
   </div>
   ${sinceLast()}
   ${assessCardHTML()}
+  ${Object.keys(f.tests || {}).length ? `<section class="glass since"><h4>Special tests</h4><ul class="summary">${Object.entries(f.tests).map(([id, r]) => `<li><span>${esc(stName(id))}</span><b class="${r}">${r === 'pos' ? 'Positive' : 'Negative'}</b></li>`).join('')}</ul></section>` : ''}
   ${protocolHTML(p)}
   ${confirmCard()}
   ${planTools()}
@@ -662,7 +673,7 @@ function waText() {
 }
 function notesText() {
   const p = plan;
-  return [`${f.name || 'Client'}, ${new Date().toLocaleDateString('en-IN')}`, ...(assessSummary().length ? ['Measured today: ' + assessSummary().join('; ') + '.'] : []), ...(plan ? (() => { const { ph, cur } = protocolPhases(plan); return [`Protocol: phase ${cur + 1} of 3 (${ph[cur].name}, weeks ${ph[cur].weeks[0]}–${ph[cur].weeks[1]}). Move on when: ${ph[cur].next}`]; })() : []), ...((f.spots || []).length ? [`Pain points: ${f.spots.map(spotLabel).join(', ')} (main: ${spotLabel(f.spots[0])}).${(f.circles || []).length ? ` ${f.circles.length} area${f.circles.length > 1 ? 's' : ''} circled on the body chart.` : ''}`] : []), `Prescribed by ${review.by}, physiotherapist, after clinical review on ${review.on}. Exercise Prescriptor suggestions were used as decision support only; final decisions are the physiotherapist's.`, `Level ${p.level} (${p.levelName}); review ${p.review}.`, ...p.flags, 'Exercises:', ...p.exercises.map(e => `- ${e.name}: ${e.dose}; ${e.freq}`), `Activity: ${p.activity}`, `Pain rule: ${p.painRule}`, ...(p.precautions.length ? ['Precautions:', ...p.precautions.map(t => '- ' + t)] : []), 'Reasoning:', ...p.why.map(([k, v]) => `- ${k}: ${v}`)].join('\n');
+  return [`${f.name || 'Client'}, ${new Date().toLocaleDateString('en-IN')}`, ...(assessSummary().length ? ['Measured today: ' + assessSummary().join('; ') + '.'] : []), ...(Object.keys(opts.trials || {}).length && plan ? ['Tried in clinic: ' + plan.exercises.filter(x => (opts.trials || {})[x.id]).map(x => { const t = opts.trials[x.id]; return `${x.name} (pain ${t.pain ?? '–'}/10${t.feel ? ', ' + FEEL.find(y => y[0] === t.feel)[1].toLowerCase() : ''})`; }).join('; ') + '.'] : []), ...(Object.keys(f.tests || {}).length ? ['Special tests: ' + Object.entries(f.tests).map(([id, r]) => `${stName(id)} ${r === 'pos' ? 'positive' : 'negative'}`).join('; ') + '.'] : []), ...(plan ? (() => { const { ph, cur } = protocolPhases(plan); return [`Protocol: phase ${cur + 1} of 3 (${ph[cur].name}, weeks ${ph[cur].weeks[0]}–${ph[cur].weeks[1]}). Move on when: ${ph[cur].next}`]; })() : []), ...((f.spots || []).length ? [`Pain points: ${f.spots.map(spotLabel).join(', ')} (main: ${spotLabel(f.spots[0])}).${(f.circles || []).length ? ` ${f.circles.length} area${f.circles.length > 1 ? 's' : ''} circled on the body chart.` : ''}`] : []), `Prescribed by ${review.by}, physiotherapist, after clinical review on ${review.on}. Exercise Prescriptor suggestions were used as decision support only; final decisions are the physiotherapist's.`, `Level ${p.level} (${p.levelName}); review ${p.review}.`, ...p.flags, 'Exercises:', ...p.exercises.map(e => `- ${e.name}: ${e.dose}; ${e.freq}`), `Activity: ${p.activity}`, `Pain rule: ${p.painRule}`, ...(p.precautions.length ? ['Precautions:', ...p.precautions.map(t => '- ' + t)] : []), 'Reasoning:', ...p.why.map(([k, v]) => `- ${k}: ${v}`)].join('\n');
 }
 function go(n) {
   n = Math.max(0, Math.min(5, n));
@@ -832,7 +843,7 @@ function clientsList(all) {
       <dl class="cfacts"><div><dt>Last visit</dt><dd>${esc(ago(r.when))}</dd></div><div><dt>Visits</dt><dd>${r.v.length || 1}</dd></div><div><dt>Pain now</dt><dd>${esc(String(r.last ? r.last.pain : r.c.f.pain))}/10</dd></div></dl>
       ${r.v.length > 1 ? sparkline(r.v) : ''}
       <div class="cfoot">${due(r)}${r.c.f.consent ? '' : '<span class="due over">Consent missing</span>'}</div>
-      <div class="cact"><button class="btn go" type="button" data-followup="${esc(r.n)}">Follow-up</button><button class="btn" type="button" data-open="${esc(r.n)}">Open plan</button>
+      <div class="cact"><button class="btn go" type="button" data-followup="${esc(r.n)}">Follow-up</button><button class="btn" type="button" data-recheck="${esc(r.n)}">Re-check</button><button class="btn" type="button" data-open="${esc(r.n)}">Open plan</button>
         <button class="btn icon" type="button" data-delclient="${esc(r.n)}" aria-label="Delete ${esc(r.n)}" title="Delete">${ICON.remove}</button></div>
     </article>`).join('');
   return `<div class="cltools"><div class="clsearch"><input class="field" id="clQ" type="search" value="${esc(cl.q)}" placeholder="Search by reference, region or condition" aria-label="Search clients" autocomplete="off"></div>
@@ -1055,6 +1066,7 @@ function loadST() {
   if (!stLoading) stLoading = new Promise((ok, no) => { const sc = document.createElement('script'); sc.src = 'specialtests.js'; sc.onload = ok; sc.onerror = no; document.body.append(sc); });
   return stLoading;
 }
+const stName = id => ((window.SPECIAL_TESTS || []).find(x => x[0] === id) || [, id])[1];
 const ST = () => (window.SPECIAL_TESTS || []).map(([id, name, region, use, aim, pos, steps, positive, suggests, cond, note]) => ({ id, name, region, use, aim, pos, steps, positive, suggests, cond, note }));
 const stState = { q: '', region: '' };
 function stFilter(q, region) {
@@ -1071,13 +1083,14 @@ function stDetail(x, compact) {
     <div class="stblock"><h4>How to perform</h4><ol class="ststeps">${x.steps.map(s => `<li>${esc(s)}</li>`).join('')}</ol></div>
     <div class="stblock pos"><h4>Positive if</h4><p>${esc(x.positive)}</p></div>
     <div class="stblock dx"><h4>What it suggests</h4><p>${esc(x.suggests)}</p><p class="mini">${esc(USE_HINT[x.use] || '')}.${x.note ? ' ' + esc(x.note) : ''}</p></div>
+    ${role === 'physio' ? `<div class="stblock strec"><h4>Result for ${esc(f.name || 'this client')}</h4><div class="opts">${[['pos', 'Positive'], ['neg', 'Negative']].map(([k, l]) => `<button type="button" data-strec="${x.id}:${k}" aria-pressed="${(f.tests || {})[x.id] === k}">${l}</button>`).join('')}</div><p class="mini">Saved with the assessment, the notes and the client record.</p></div>` : ''}
     ${canRx ? `<div class="stblock rx"><h4>Fits your assessment?</h4><p>If the history and other findings agree, start a plan for <b>${esc(COND_NAME[x.cond] || '')}</b> (${esc(REGION_NAME[x.region === 'knee' && x.cond === 'itb' ? 'knee' : x.region] || '')}).</p><button class="btn rx" type="button" data-stprescribe="${x.id}">Prescribe for this</button></div>` : ''}
     ${role === 'student' ? '<p class="mini">Practise on classmates under supervision. Students must not use this to diagnose or prescribe for real clients.</p>' : ''}
     <p class="mini stwarn">No single test makes a diagnosis. Interpret it with the history, other tests and red flag screening.</p>
   </article>`;
 }
 function stListHTML(items, panel) {
-  return `<ul class="stlist">${items.map(x => `<li><button type="button" class="stitem" data-stopen="${x.id}"${panel ? ' data-stpanel' : ''}><b>${esc(x.name)}</b><span>${esc(x.aim)}</span><em class="stuse u-${x.use.replace(/\s/g, '').toLowerCase()}">${esc(x.use)}</em></button></li>`).join('') || '<li class="empty">No test matches. Try a body region or a condition.</li>'}</ul>`;
+  return `<ul class="stlist">${items.map(x => `<li><button type="button" class="stitem" data-stopen="${x.id}"${panel ? ' data-stpanel' : ''}><b>${esc(x.name)}${(f.tests || {})[x.id] ? ` <i class="strbad ${f.tests[x.id]}">${f.tests[x.id] === 'pos' ? '+ positive' : '− negative'}</i>` : ''}</b><span>${esc(x.aim)}</span><em class="stuse u-${x.use.replace(/\s/g, '').toLowerCase()}">${esc(x.use)}</em></button></li>`).join('') || '<li class="empty">No test matches. Try a body region or a condition.</li>'}</ul>`;
 }
 function regionChips(cur, attr) {
   return `<div class="opts strchips" role="group" aria-label="Body region"><button type="button" ${attr}="" aria-pressed="${!cur}">All</button>${REGIONS.map(([k, n]) => `<button type="button" ${attr}="${k}" aria-pressed="${cur === k}">${esc(n)}</button>`).join('')}</div>`;
@@ -1808,6 +1821,12 @@ document.addEventListener('click', e => {
   if (b.dataset.clientpain !== undefined) { f.pain = Number(b.dataset.clientpain); touched.add(Q.pain.n); buzz(Number(b.dataset.clientpain) > 6 ? [20, 40, 20] : 12); renderAssess(); return; }
   if (b.hasAttribute('data-addfindings')) { const s = suggestFindings(); f.impair = [...new Set([...f.impair, ...s])]; touched.add(3); buzz([12, 40, 24]); renderAssess(); toast('Added to “Found on examination”. Check them in the Body step.'); return; }
   if (b.hasAttribute('data-showclient')) { showClient(); return; }
+  if (b.dataset.trial) { opts.trialOpen = b.dataset.trial; buzz(); renderPlan(false); return; }
+  if (b.dataset.tpain) { const [id, v] = b.dataset.tpain.split(':'); opts.trials = opts.trials || {}; opts.trials[id] = { ...(opts.trials[id] || {}), pain: Number(v) }; buzz(Number(v) > 5 ? [20, 40, 20] : 8); renderPlan(false); return; }
+  if (b.dataset.tfeel) { const [id, v] = b.dataset.tfeel.split(':'); opts.trials = opts.trials || {}; opts.trials[id] = { ...(opts.trials[id] || {}), feel: v }; buzz(8); renderPlan(false); return; }
+  if (b.hasAttribute('data-tdone')) { opts.trialOpen = null; buzz([12, 40, 24]); renderPlan(false); return; }
+  if (b.dataset.strec) { const [id, r] = b.dataset.strec.split(':'); f.tests = f.tests || {}; if (r === 'clear' || f.tests[id] === r) delete f.tests[id]; else f.tests[id] = r; touched.add(3); buzz(r === 'pos' ? [20, 40, 20] : 10); if (panelST.test) renderPanelST(); else if (route === 'handbook') renderHB(); toast(f.tests[id] ? `${stName(id)}: ${f.tests[id] === 'pos' ? 'positive' : 'negative'}, added to ${f.name || 'this client'}’s findings.` : 'Result cleared.'); return; }
+  if (b.dataset.recheck) { const n = b.dataset.recheck, c = store.get()[n]; if (!c) return; f = { ...DEFAULTS, ...JSON.parse(JSON.stringify(c.f)), assess: null }; touched = new Set(c.touched || []); opts = { pinned: [], removed: [], levelShift: 0, countShift: 0, ...JSON.parse(JSON.stringify(c.opts || {})) }; caseKey = ''; review = { sig: '', by: '', on: '' }; lastVisit = { name: n, d: c.savedOn || 'last visit', f: JSON.parse(JSON.stringify(c.f)) }; as.baseline = null; buzz(); location.hash = 'assess'; toast(`Re-check for ${n}: last visit’s results appear beside today’s.`); return; }
   if (b.hasAttribute('data-sendintake')) { sendIntake(); return; }
   if (b.hasAttribute('data-ikimport') && intake.pending) { applyIntake(intake.pending); intake.pending = null; closeSheet(); buzz([12, 40, 24]); render(false); toast('Client answers added. Add their reference, mark the painful points and check every answer.'); return; }
   if (b.dataset.iknav) { const d = Number(b.dataset.iknav); if (d > 0 && intake.i === IQ.length - 1) { intake.sent = true; buzz([20, 50, 30]); } else intake.i = Math.max(0, Math.min(IQ.length - 1, intake.i + d)); buzz(8); renderIntake(); window.scrollTo(0, 0); return; }

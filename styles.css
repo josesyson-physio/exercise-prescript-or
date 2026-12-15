@@ -676,3 +676,14 @@ body[data-route=home] .studentnote{display:none}
 .groc button[aria-pressed=true]{background:var(--aqua);color:var(--aqua-ink);border-color:transparent}
 .result b.good{color:#1f9d55}
 @media(max-width:560px){.astabs{display:grid;grid-template-columns:repeat(5,1fr);overflow:visible}.astabs button{padding:8px 4px;font-size:13px;min-height:42px}}
+
+/* trial with client, special test results */
+.trialbtn{margin-top:10px;width:100%;min-height:40px;border-radius:14px;border:1px dashed color-mix(in srgb,var(--aqua) 50%,transparent);background:none;color:var(--aqua);font:inherit;font-size:13px;font-weight:600;cursor:pointer}
+.trialbadge{margin-top:10px;width:100%;text-align:left;padding:8px 12px;border-radius:12px;border:0;font:inherit;font-size:12.5px;cursor:pointer;color:var(--ink)}
+.trialbadge.ok{background:var(--aqua-soft)}.trialbadge.warn{background:var(--stop-soft);color:var(--stop);font-weight:600}.trialbadge.easy{background:color-mix(in srgb,var(--sun) 25%,transparent)}
+.trial{margin-top:10px;padding:12px;border-radius:14px;background:var(--glass2);border:1px solid var(--edge)}.trial .mini{margin:0 0 6px}
+.tpain{display:grid;grid-template-columns:repeat(9,1fr);gap:4px;margin-bottom:10px}.tpain button{min-height:38px;border-radius:10px;border:1px solid var(--edge);background:var(--bg2);font:inherit;font-weight:700;cursor:pointer;color:inherit}
+.tpain button[aria-pressed=true]{background:var(--aqua);color:var(--aqua-ink)}.tfeel button{min-height:38px;font-size:13px}
+.stblock.strec .opts button{min-width:110px}
+.strbad{font-style:normal;font-size:11px;font-weight:700;padding:2px 7px;border-radius:8px;margin-left:6px}.strbad.pos{background:var(--stop-soft);color:var(--stop)}.strbad.neg{background:var(--aqua-soft);color:var(--aqua)}
+.summary b.pos{color:var(--stop)}.summary b.neg{color:var(--aqua)}
