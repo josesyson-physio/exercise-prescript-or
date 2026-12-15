@@ -18,7 +18,7 @@ The Assess screen makes the phone a visible clinical instrument during the sessi
 
 ## Assessment report (PDF)
 
-From Assess, the physio downloads or shares a one-page visual report for the client: movement index, plain-language findings, a body map with focus (pain) and weak zones, a pain meter and up to four key measurements. It contains no exercise plan. The PDF is built on the device (report.js, no libraries) and carries its own measurements, so uploading it later turns the next download into a Session Progress Report with before-and-after changes.
+From Assess, the physio downloads or shares a visual report for the client: page 1 has the movement index, plain-language findings, a body map with focus (pain) and weak zones, a pain meter and up to four key measurements. Pages 2–3 (optional) explain how the main body area works mechanically, with lever, pulley, spring, guy-rope or pressure-cylinder diagrams, a load-and-capacity chart and plain-language "why it hurts and what changes it", for neck, shoulder, elbow and hand, low back, hip, knee, and ankle and foot. It contains no exercise plan. The PDF is built on the device (report.js, no libraries) and carries its own measurements, so uploading it later turns the next download into a Session Progress Report with before-and-after changes.
 
 ## Special tests
 

@@ -644,3 +644,4 @@ body[data-route=home] .studentnote{display:none}
 .repico{width:46px;height:46px;flex:none;display:grid;place-items:center;border-radius:14px;background:#160f0e;color:var(--sun)}.repico svg{width:24px;height:24px}
 .repmain{flex:1;min-width:0}.repmain b{display:block;font-size:16px}.repmain span{display:block;font-size:13px;color:var(--muted);margin-top:2px}.repmain .row{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}
 .repmain label.btn{cursor:pointer}
+.repmain .tick.small{margin-top:10px;font-size:13px;color:var(--muted)}

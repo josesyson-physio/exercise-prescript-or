@@ -1690,7 +1690,7 @@ const loadReport = () => window.EPReport ? Promise.resolve() : (repLoading = rep
 function reportData() {
   const d = f.assess || { rom: [], sts: null, bal: {}, posture: {} }, ack = ackInfo() || {};
   const b = as.baseline;
-  return { v: 1, ref: f.name || 'Client', date: new Date().toLocaleDateString('en-GB', { day: 'numeric', month: 'short', year: 'numeric' }), physio: review.by || ack.name || '', clinic: 'MotionPlus Physio', area: REGION_NAME[f.region] || '', code: 'EPX-' + Math.random().toString(36).slice(2, 6).toUpperCase(),
+  return { v: 1, ref: f.name || 'Client', date: new Date().toLocaleDateString('en-GB', { day: 'numeric', month: 'short', year: 'numeric' }), physio: review.by || ack.name || '', clinic: 'MotionPlus Physio', area: REGION_NAME[f.region] || '', region: f.region || '', explain: LS.get('rx-rep-explain') !== 'off', code: 'EPX-' + Math.random().toString(36).slice(2, 6).toUpperCase(),
     spots: (f.spots || []).filter(id => SPOT[id]).map((id, i) => ({ x: SPOT[id].x, y: SPOT[id].y, v: SPOT[id].v, label: SPOT[id].lab, main: i === 0 })),
     pain: Number(f.pain), posture: d.posture && d.posture.items ? d.posture : null,
     rom: d.rom.map(r => { const m = ROM_MV.find(x => x[0] === r.mv); return { mv: r.mv, name: m ? m[1] : r.mv, side: r.side, deg: r.deg, typ: m ? m[2] : 180 }; }),
@@ -1716,7 +1716,8 @@ function reportBox() {
   return `<div class="glass repbox"><div class="repico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M7 3h7l5 5v13H7z"/><path d="M14 3v5h5M10 13h6M10 17h4"/></svg></div>
     <div class="repmain"><b>${b ? 'Session progress report' : 'Assessment report'}</b><span>${b ? `Comparing with the report from ${esc(b.date || '')}${b.code ? ' (' + esc(b.code) + ')' : ''}. Re-measure, then download.` : 'A one-page visual summary for the client: focus zones, weak zones and key measurements. No exercise plan.'}</span>
     <div class="row"><button class="btn go" type="button" data-repdl>Download PDF</button><button class="btn" type="button" data-repshare>Share</button>
-    <label class="btn"><input type="file" accept="application/pdf,.pdf" id="repUp" hidden>${b ? 'Load another report' : 'Upload a report to compare'}</label>${b ? '<button class="btn" type="button" data-repclear>Stop comparing</button>' : ''}</div></div></div>`;
+    <label class="btn"><input type="file" accept="application/pdf,.pdf" id="repUp" hidden>${b ? 'Load another report' : 'Upload a report to compare'}</label>${b ? '<button class="btn" type="button" data-repclear>Stop comparing</button>' : ''}</div>
+    <label class="tick small"><input type="checkbox" id="repExplain" ${LS.get('rx-rep-explain') !== 'off' ? 'checked' : ''}> Add 2 pages explaining how the ${esc((REGION_NAME[f.region] || 'body area').toLowerCase())} works (levers, pulleys, load and capacity)</label></div></div>`;
 }
 function arcD(v) { const t = Math.max(0.5, Math.min(180, v)) / 180 * Math.PI; return `M20 110 A80 80 0 0 1 ${(100 - 80 * Math.cos(t)).toFixed(1)} ${(110 - 80 * Math.sin(t)).toFixed(1)}`; }
 function saveRom(v) {
@@ -1727,6 +1728,7 @@ function saveRom(v) {
 document.addEventListener('change', e => {
   if (e.target.id === 'asMv') { as.mv = e.target.value; as.zero = null; renderAssess(); }
   if (e.target.id === 'repUp' && e.target.files[0]) uploadReport(e.target.files[0]);
+  if (e.target.id === 'repExplain') { LS.set('rx-rep-explain', e.target.checked ? 'on' : 'off'); buzz(); }
   if (e.target.id === 'asPhoto' && e.target.files[0]) {
     const fr = new FileReader(); fr.onload = () => { const im = new Image(); im.onload = () => { const k = Math.min(1, 1400 / Math.max(im.width, im.height)), c = document.createElement('canvas'); c.width = Math.round(im.width * k); c.height = Math.round(im.height * k); c.getContext('2d').drawImage(im, 0, 0, c.width, c.height); as.img = c.toDataURL('image/jpeg', 0.85); as.w = c.width; as.h = c.height; as.pts = {}; buzz(); renderAssess(); }; im.src = fr.result; }; fr.readAsDataURL(e.target.files[0]);
   }

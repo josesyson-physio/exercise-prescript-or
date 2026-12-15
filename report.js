@@ -91,6 +91,166 @@
     return out.slice(0, 4);
   }
 
+  /* ---------- Biomechanics explainer: two pages per body area ---------- */
+  const BIO = {
+    knee: { area: 'knee', intro: 'Your knee works like a simple machine. Muscles pull, bones act as levers, the knee joint is the pivot and the kneecap works as a pulley. Seeing it this way explains why some movements hurt and why building capacity helps.',
+      lever: { cls: 'Third-class lever', bar: 'Shin bone (tibia)', f: [0.04, 'Pivot: knee joint'], e: [0.2, 'up', 'Effort: quadriceps pulling via the patellar tendon'], l: [0.95, 'down', 'Load: weight of the leg and foot'], note: 'The muscle attaches close to the pivot and the load sits far away, so the quadriceps must pull with a force many times bigger than the load. This gives speed and range, but costs force.' },
+      b: { type: 'pulley', title: 'The kneecap is a pulley', rope: 'Quadriceps tendon', wheel: 'Kneecap', anchor: 'Shin bone', text: 'The kneecap lifts the tendon away from the joint, giving the muscle a longer lever. The price: the tendon presses the kneecap into the thigh bone. The more the knee bends under load (stairs, squats), the higher this pressure.' },
+      c: { type: 'spring', title: 'Shock absorbers', top: 'Thigh bone', bottom: 'Shin bone', label: 'Cartilage, menisci and muscles', text: 'Cartilage and the menisci spread load like washers, and the muscles act as dampers. Strong, well-timed muscles take load off the joint surfaces.' },
+      why: ['Load beyond what the tissues can currently tolerate makes them sensitive, especially under the kneecap pulley.', 'If the hip lets the knee drift inwards, the tendon runs off-centre over the pulley and pressure concentrates on one side.'],
+      helps: ['Build quadriceps and hip strength gradually, so the same task uses a smaller share of capacity.', 'Change load, not rest: bend the knee less under load for a while, then increase it again.', 'Keep the knee in line with the second toe during stairs and squats.'] },
+    shoulder: { area: 'shoulder', intro: 'Your shoulder is the most mobile joint in the body. A shallow socket, a long arm lever and a team of muscles that must steer the ball while lifting make it powerful but sensitive to overload.',
+      lever: { cls: 'Third-class lever', bar: 'Arm (humerus and forearm)', f: [0.04, 'Pivot: shoulder joint'], e: [0.22, 'up', 'Effort: deltoid'], l: [0.95, 'down', 'Load: weight of the arm and anything in the hand'], note: 'Holding the arm straight out makes the load arm long. Even a light object at arm’s length asks the shoulder muscles for a large force. Bending the elbow or holding objects close shortens the lever.' },
+      b: { type: 'guy', title: 'The rotator cuff keeps the ball centred', mast: 'Upper arm (ball)', ropes: 'Rotator cuff', text: 'The deltoid pulls the ball upwards. The rotator cuff pulls it down and in, like guy-ropes on a tent. When the cuff tires, the ball rides up and pinches the space under the bony roof.' },
+      c: { type: 'pulley', title: 'The biceps tendon runs in a groove', rope: 'Long head of biceps', wheel: 'Front of the ball', anchor: 'Forearm', text: 'The biceps tendon bends around the front of the ball like a rope over a pulley. Repeated overhead load increases friction and pressure in this groove.' },
+      why: ['Lifting with a long lever, often or overhead, can exceed what the tendons currently tolerate.', 'A tired cuff lets the ball drift, so the tendons under the bony roof are squeezed.'],
+      helps: ['Keep loads close to the body and below shoulder height while it settles.', 'Strengthen the rotator cuff and shoulder-blade muscles so the ball stays centred.', 'Raise the arm slightly forwards (in the plane of the shoulder blade), where there is more room.'] },
+    neck: { area: 'neck', intro: 'Your head weighs about as much as a bowling ball and balances on top of the spine like a seesaw. The neck muscles behind it work constantly to hold it up.',
+      lever: { cls: 'First-class lever (seesaw)', bar: 'Skull balanced on the spine', f: [0.5, 'Pivot: top of the neck'], e: [0.15, 'down', 'Effort: neck muscles at the back'], l: [0.86, 'down', 'Load: weight of the head'], note: 'When the head drifts forwards, its weight moves further from the pivot. The neck muscles then have to work much harder to hold it, all day long.' },
+      b: { type: 'guy', title: 'Deep neck muscles are guy-ropes', mast: 'Cervical spine', ropes: 'Deep neck flexors and extensors', text: 'Small deep muscles hold each segment steady like guy-ropes around a mast. When they are weak, the larger surface muscles take over and become tight and sore.' },
+      c: { type: 'chart', title: 'Head position changes the load', text: 'Each extra bit of forward head position lengthens the lever. Sustained postures load the same tissues for hours without a break.' },
+      why: ['Long periods in one position keep the same tissues loaded without rest.', 'Forward head posture lengthens the lever, so the back-of-neck muscles fatigue.'],
+      helps: ['Change position often: the best posture is the next one.', 'Bring screens up to eye level so the head stays over the shoulders.', 'Train the deep neck muscles so they share the work.'] },
+    back: { area: 'low back', intro: 'When you bend and lift, your low back works like a crane. The joints are the pivot, the back muscles are the cable close to the pivot, and your upper body and anything you carry is the load far in front.',
+      lever: { cls: 'First-class lever', bar: 'Upper body leaning forward', f: [0.18, 'Pivot: low back joint'], e: [0.05, 'down', 'Effort: back muscles'], l: [0.88, 'down', 'Load: upper body plus what you lift'], note: 'The back muscles sit only a few centimetres from the pivot while the load is far in front, so they must pull very hard. Holding objects close to the body shortens the load arm dramatically.' },
+      b: { type: 'cylinder', title: 'Your core is a pressurised cylinder', label: 'Abdominal wall, diaphragm and pelvic floor', text: 'The trunk muscles wrap around the spine like a corset. Tensing them gently raises pressure inside the cylinder and shares the load with the spine.' },
+      c: { type: 'pulley', title: 'The hips are the main hinge', rope: 'Hamstrings and glutes', wheel: 'Hip joint', anchor: 'Pelvis', text: 'Strong hips let you bend by hinging at the hips, so the powerful hip muscles do the lifting instead of the low back alone.' },
+      why: ['Load or sudden change in activity beyond what the back currently tolerates makes it sensitive.', 'Long lever lifting (object far away) multiplies the load on the low back.'],
+      helps: ['Keep moving: gentle, regular activity is better than rest.', 'Hold loads close and hinge at the hips.', 'Build strength gradually so everyday lifting uses a smaller share of capacity.'] },
+    hip: { area: 'hip', intro: 'Every time you stand on one leg, for example while walking, your pelvis balances on the hip like a seesaw. The muscles on the side of the hip stop the other side from dropping.',
+      lever: { cls: 'First-class lever (seesaw)', bar: 'Pelvis', f: [0.42, 'Pivot: hip joint'], e: [0.18, 'down', 'Effort: side hip muscles (gluteus medius)'], l: [0.9, 'down', 'Load: body weight'], note: 'Body weight acts far from the hip and the muscles pull close to it, so the hip muscles and joint carry several times body weight with every step.' },
+      b: { type: 'pulley', title: 'The gluteal tendons wrap the hip bone', rope: 'Gluteal tendons', wheel: 'Bony point of the hip', anchor: 'Thigh bone', text: 'The tendons pass over the bony point on the side of the hip like a rope over a pulley. Crossing the legs or hanging on one hip squeezes them against the bone.' },
+      c: { type: 'spring', title: 'Cartilage cushions the ball', top: 'Pelvis (socket)', bottom: 'Thigh bone (ball)', label: 'Cartilage and labrum', text: 'Cartilage and the labrum spread load around the socket. Muscles that control the pelvis reduce peak pressure on the joint.' },
+      why: ['Weak side hip muscles let the pelvis drop, which increases load on the hip and the tendons.', 'Postures that pull the leg across the body compress the tendons on the side of the hip.'],
+      helps: ['Avoid crossing the legs and standing hanging on one hip while it settles.', 'Strengthen the side hip muscles gradually.', 'Keep walking, adjusting distance and pace to what the hip tolerates.'] },
+    ankle: { area: 'ankle and foot', intro: 'Rising onto your toes turns the foot into a lever, the Achilles tendon into a spring and the arch into a cable system. Together they let you walk, run and jump efficiently.',
+      lever: { cls: 'Second-class lever', bar: 'Foot', f: [0.96, 'Pivot: ball of the foot'], e: [0.04, 'up', 'Effort: calf muscles via the Achilles tendon'], l: [0.55, 'down', 'Load: body weight through the ankle'], note: 'The load sits between the pivot and the effort, which gives the calf a mechanical advantage. Even so, the calf and Achilles carry several times body weight when walking and much more when running.' },
+      b: { type: 'spring', title: 'The Achilles tendon is a spring', top: 'Calf muscles', bottom: 'Heel bone', label: 'Achilles tendon', text: 'The tendon stretches as you land and recoils as you push off, saving energy. Springs tolerate the loads they are trained for; sudden increases in running or jumping overload them.' },
+      c: { type: 'pulley', title: 'The windlass: a cable round a drum', rope: 'Plantar fascia', wheel: 'Big toe joint', anchor: 'Heel', text: 'As the big toe bends back, the plantar fascia winds around the joint like a cable on a drum, lifting the arch. Overload of this cable causes heel pain.' },
+      why: ['Load (running, standing, jumping) increased faster than the tendon or fascia could adapt.', 'Reduced calf strength or ankle movement makes each step load the same tissues more.'],
+      helps: ['Adjust running and standing time instead of stopping completely.', 'Build calf strength gradually so the spring can take more load.', 'Supportive footwear can reduce load while it settles.'] },
+    elbowhand: { area: 'elbow, wrist and hand', intro: 'Your forearm is a lever, and your hand uses tendons that run through a series of pulleys. Every grip also asks the wrist muscles to hold the wrist steady.',
+      lever: { cls: 'Third-class lever', bar: 'Forearm', f: [0.04, 'Pivot: elbow joint'], e: [0.15, 'up', 'Effort: biceps and brachialis'], l: [0.95, 'down', 'Load: weight in the hand'], note: 'The muscles attach near the elbow and the load is in the hand, so a light object asks for a big muscle force. Carrying with the elbow bent and the object close helps.' },
+      b: { type: 'pulley', title: 'Finger tendons run through pulleys', rope: 'Finger flexor tendons', wheel: 'Pulleys (A2, A4)', anchor: 'Finger bones', text: 'Fibrous rings hold the tendons close to the bones like the guides on a fishing rod, turning muscle pull into strong finger bending.' },
+      c: { type: 'guy', title: 'Gripping needs wrist stabilisers', mast: 'Wrist', ropes: 'Wrist extensor muscles', text: 'When you grip, the wrist extensors on the back of the forearm switch on to stop the wrist bending. Repeated gripping overloads their tendon at the elbow (tennis elbow).' },
+      why: ['Repeated gripping or lifting with the palm down loads the wrist extensor tendon at the elbow.', 'Loads held far from the body increase the force the forearm muscles must make.'],
+      helps: ['Lift with the palm up and the elbow close to the body for a while.', 'Use a thicker handle and take breaks from repeated gripping.', 'Build forearm strength gradually.'] },
+  };
+
+  const arrowHead = (c, x1, y1, x2, y2, col, s = 7) => { const a = Math.atan2(y2 - y1, x2 - x1), p1 = [x2 - s * Math.cos(a - 0.45), y2 - s * Math.sin(a - 0.45)], p2 = [x2 - s * Math.cos(a + 0.45), y2 - s * Math.sin(a + 0.45)]; c.fill(col).raw(`${f2(x2)} ${f2(H - y2)} m ${f2(p1[0])} ${f2(H - p1[1])} l ${f2(p2[0])} ${f2(H - p2[1])} l h f`); };
+  const arrow = (c, x1, y1, x2, y2, col, w = 2.6) => { c.line(x1, y1, x2, y2, col, w); arrowHead(c, x1, y1, x2, y2, col, 5 + w * 1.6); };
+  function panel(c, x, y, w, h, title) {
+    c.rr(x, y, w, h, 16, C.night2);
+    c.save().alpha(0.1); for (let gx = x + 12; gx < x + w; gx += 16) c.line(gx, y + 6, gx, y + h - 6, '#ffffff', 0.3); for (let gy = y + 12; gy < y + h; gy += 16) c.line(x + 6, gy, x + w - 6, gy, '#ffffff', 0.3); c.restore();
+    if (title) c.text(x + 16, y + 22, title, 10.5, { bold: true, color: C.white });
+  }
+  const tag = (c, x, y, s, col, align) => { const w = textW(s, 7.6, 'F1') + 12, X = align === 'right' ? x - w : align === 'center' ? x - w / 2 : x; c.rr(X, y - 9.5, w, 14, 7, '#3a2c2a'); c.text(X + 6, y, s, 7.6, { color: col || '#f3e6df' }); };
+  function drawLever(c, x, y, w, L) {
+    const bx0 = x + 30, bx1 = x + w - 30, by = y + 92, px = t => bx0 + (bx1 - bx0) * t;
+    c.save(); c.rr(bx0, by - 5, bx1 - bx0, 10, 5, '#e9ddd6'); c.restore();
+    const fx = px(L.f[0]); c.fill(C.white).raw(`${f2(fx)} ${f2(H - (by + 5))} m ${f2(fx - 13)} ${f2(H - (by + 28))} l ${f2(fx + 13)} ${f2(H - (by + 28))} l h f`); c.line(fx - 22, by + 29, fx + 22, by + 29, '#8f7c76', 1.4);
+    tag(c, fx, by + 44, L.f[1], C.white, 'center');
+    const ex = px(L.e[0]), up = L.e[1] === 'up'; arrow(c, ex, up ? by - 6 : by - 62, ex, up ? by - 60 : by - 8, C.red2, 3.2);
+    tag(c, Math.min(Math.max(ex, x + 90), x + w - 90), by - 70, L.e[2], '#ffb3b8', 'center');
+    const lx = px(L.l[0]); arrow(c, lx, by + 8, lx, by + 58, C.sun, 3.2); tag(c, Math.min(lx, x + w - 20), by + 72, L.l[2], C.sun2, lx > x + w - 120 ? 'right' : 'center');
+    c.text(x + w / 2, by - 12, L.bar, 7.6, { color: '#a8948d', align: 'center' });
+    const yb = by + 92, dim = (a, b2, label, col) => { const A = Math.min(a, b2), B = Math.max(a, b2); if (B - A < 8) return; c.line(A, yb, B, yb, col, 1); c.line(A, yb - 4, A, yb + 4, col, 1); c.line(B, yb - 4, B, yb + 4, col, 1); c.text((A + B) / 2, yb + 13, label, 7.4, { color: col, align: 'center' }); };
+    dim(fx, ex, 'effort arm', '#ffb3b8'); c.save().raw('1 0 0 1 0 -26 cm'); dim(fx, lx, 'load arm', C.sun2); c.restore();
+  }
+  function drawComp(c, x, y, w, h, B) {
+    const cx = x + w / 2, cy = y + h / 2 + 4;
+    if (B.type === 'pulley') {
+      const r = 24, P = cx + 10, Q = cy - 6;
+      c.circle(P, Q, r, '#3a2c2a', '#e9ddd6', 2); c.circle(P, Q, 5, '#e9ddd6');
+      c.rr(x + 18, Q - r - 9, 46, 18, 6, '#7a2630'); c.text(x + 41, Q - r + 3.5, 'muscle', 7, { color: '#ffd0d4', align: 'center' });
+      const pts = [[x + 64, Q - r]]; for (let i = 0; i <= 12; i++) { const a = (-90 + 90 * i / 12) * Math.PI / 180; pts.push([P + r * Math.cos(a), Q + r * Math.sin(a)]); } pts.push([P + r, Q + 52]);
+      c.poly(pts, C.red2, 3); c.rr(P + r - 14, Q + 52, 28, 10, 4, '#e9ddd6');
+      arrow(c, P - 30, Q - r - 14, P - 60, Q - r - 14, C.red2, 1.8); arrow(c, P + r + 12, Q + 20, P + r + 12, Q + 46, C.red2, 1.8);
+      arrow(c, P + r + 26, Q - r - 26, P + 9, Q - 9, C.sun, 2.6);
+      tag(c, x + 18, Q - r - 22, B.rope, '#ffb3b8'); tag(c, P - r - 4, Q + 4, B.wheel, C.white, 'right'); tag(c, P + r + 20, Q + 60, B.anchor, '#f3e6df'); tag(c, P + r + 28, Q - r - 30, 'pressure', C.sun2);
+    } else if (B.type === 'spring') {
+      c.rr(cx - 40, cy - 52, 80, 14, 5, '#e9ddd6'); c.rr(cx - 40, cy + 34, 80, 14, 5, '#e9ddd6');
+      const pts = []; for (let i = 0; i <= 14; i++) pts.push([cx + (i === 0 || i === 14 ? 0 : (i % 2 ? -13 : 13)), cy - 38 + 72 * i / 14]); c.poly(pts, C.sun, 2.4);
+      arrow(c, cx - 58, cy - 72, cx - 58, cy - 44, C.sun, 2.4); tag(c, cx - 66, cy - 76, 'load', C.sun2, 'right'); arrow(c, cx + 58, cy + 2, cx + 58, cy - 26, C.red2, 2); arrow(c, cx + 58, cy + 2, cx + 58, cy + 30, C.red2, 2); tag(c, cx + 66, cy + 34, 'squash and recoil', '#ffb3b8');
+      tag(c, cx, cy - 58, B.top, '#f3e6df', 'center'); tag(c, cx, cy + 62, B.bottom, '#f3e6df', 'center'); tag(c, cx - 20, cy + 4, B.label, C.sun2, 'right');
+    } else if (B.type === 'guy') {
+      c.rr(cx - 5, cy - 40, 10, 84, 4, '#e9ddd6'); c.circle(cx, cy - 46, 13, '#3a2c2a', '#e9ddd6', 2);
+      [[-62, 44], [62, 44], [-42, 44], [42, 44]].forEach(([dx, dy], i) => { c.line(cx + (i % 2 ? 4 : -4), cy - 30, cx + dx, cy + dy, i < 2 ? C.red2 : '#ff8a3d', 2); c.circle(cx + dx, cy + dy, 3, C.white); });
+      c.line(cx - 80, cy + 47, cx + 80, cy + 47, '#8f7c76', 1.2);
+      arrow(c, cx + 40, cy - 66, cx + 14, cy - 52, C.sun, 2); tag(c, cx + 98, cy - 72, 'pull to balance', C.sun2, 'right');
+      tag(c, cx, cy + 66, B.ropes, '#ffb3b8', 'center'); tag(c, cx - 14, cy - 2, B.mast, C.white, 'right');
+    } else if (B.type === 'cylinder') {
+      c.rr(cx - 44, cy - 50, 88, 104, 30, '#3a2c2a', '#e9ddd6', 1.6); c.rr(cx - 5, cy - 50, 10, 104, 4, '#e9ddd6');
+      [-30, -6, 18, 40].forEach(dy => { c.save().stroke(C.red2, 1.6).raw(`${f2(cx - 44)} ${f2(H - (cy + dy))} m ${f2(cx - 44)} ${f2(H - (cy + dy + 9))} ${f2(cx + 44)} ${f2(H - (cy + dy + 9))} ${f2(cx + 44)} ${f2(H - (cy + dy))} c S`).restore(); });
+      [[-70, 0, -48, 0], [70, 0, 48, 0], [0, -76, 0, -54], [0, 80, 0, 58]].forEach(([a, b2, c2, d2]) => arrow(c, cx + a, cy + b2, cx + c2, cy + d2, C.sun, 2.2));
+      tag(c, cx, cy + 92, B.label, '#ffb3b8', 'center'); tag(c, cx + 50, cy - 60, 'spine', C.white);
+    } else if (B.type === 'chart') {
+      const x0 = x + 30, y0 = y + h - 30, gw = w - 60, gh = h - 70;
+      c.line(x0, y0, x0 + gw, y0, '#8f7c76', 1); c.line(x0, y0, x0, y0 - gh, '#8f7c76', 1);
+      const pts = []; for (let i = 0; i <= 20; i++) { const t = i / 20; pts.push([x0 + gw * t, y0 - gh * (0.15 + 0.8 * t * t)]); } c.poly(pts, C.sun, 2.4);
+      c.text(x0 + gw, y0 + 14, 'head further forward', 7.4, { color: '#a8948d', align: 'right' }); c.text(x0 + 6, y0 - gh - 4, 'load on neck muscles', 7.4, { color: '#a8948d' });
+      c.circle(x0 + gw * 0.15, y0 - gh * 0.17, 4, C.white); tag(c, x0 + gw * 0.15 + 8, y0 - gh * 0.17 - 8, 'head over shoulders', C.white);
+      c.circle(x0 + gw * 0.75, y0 - gh * (0.15 + 0.8 * 0.5625), 4, C.red2); tag(c, x0 + gw * 0.75 - 6, y0 - gh * 0.6 - 10, 'forward head', '#ffb3b8', 'right');
+    }
+  }
+  function loadChart(c, x, y, w, h) {
+    const x0 = x + 34, y0 = y + h - 34, gw = w - 60, gh = h - 74;
+    c.line(x0, y0, x0 + gw, y0, '#8f7c76', 1); c.line(x0, y0, x0, y0 - gh, '#8f7c76', 1);
+    c.text(x0 + gw, y0 + 15, 'weeks', 7.4, { color: '#a8948d', align: 'right' }); c.text(x0 + 6, y0 - gh - 6, 'load', 7.4, { color: '#a8948d' });
+    const cap = t => 0.35 + 0.45 * t, load = t => 0.3 + 0.12 * Math.sin(t * 19) + (t > 0.18 && t < 0.26 ? 0.38 : 0) + 0.32 * t;
+    const N = 80, P = t => [x0 + gw * t, 0];
+    for (let i = 0; i < N; i++) { const t = i / N, t2 = (i + 1) / N; if (load(t) > cap(t)) { c.save().alpha(0.3); c.rect(x0 + gw * t, y0 - gh * load(t), gw / N + 0.5, gh * (load(t) - cap(t)), C.red2); c.restore(); } }
+    const cp = [], lp = []; for (let i = 0; i <= N; i++) { const t = i / N; cp.push([x0 + gw * t, y0 - gh * cap(t)]); lp.push([x0 + gw * t, y0 - gh * Math.min(1, load(t))]); }
+    c.poly(cp, C.white, 2.4); c.poly(lp, C.red2, 1.8);
+    tag(c, x0 + gw * 0.6, y0 - gh * cap(0.6) - 14, 'your capacity grows with training', C.white);
+    tag(c, x0 + gw * 0.2, y0 - gh * 0.98, 'too much, too soon: pain', '#ffb3b8');
+    tag(c, x0 + gw * 0.55, y0 - gh * 0.22, 'daily load', '#ffb3b8');
+    void P;
+  }
+  function bioPages(d) {
+    const B = BIO[d.region]; if (!B) return [];
+    const p1 = new Canvas(), p2 = new Canvas();
+    [p1, p2].forEach((c, i) => {
+      c.rect(0, 0, W, 64, C.night); c.gradBar(0, 62, W, 3, [[0, C.red], [0.6, '#ff8a3d'], [1, C.sun]], 60);
+      c.text(36, 38, i ? 'Why it hurts, and what changes it' : `How your ${B.area} works: a mechanical view`, 15, { bold: true, color: C.white });
+      c.text(W - 36, 38, `${d.ref || ''} · page ${i + 2} of 3`, 8.5, { color: '#c9b9b3', align: 'right' });
+      c.line(36, 812, W - 36, 812, C.line, 0.8); c.text(36, 826, 'A simplified mechanical model to help you understand your body. Your physiotherapist will explain how it applies to you.', 7.2, { color: C.muted });
+    });
+    /* page 2 */
+    let c = p1; c.wrap(36, 92, B.intro, 10.5, 523, 15, { color: C.ink });
+    panel(c, 36, 130, 523, 300, '1  Levers: ' + B.lever.cls);
+    drawLever(c, 36, 148, 523, B.lever);
+    c.wrap(52, 404, B.lever.note, 8.8, 491, 12, { color: '#e8d9d3' });
+    panel(c, 36, 446, 256, 250, '2  ' + B.b.title); drawComp(c, 36, 470, 256, 200, B.b);
+    panel(c, 303, 446, 256, 250, '3  ' + B.c.title); drawComp(c, 303, 470, 256, 200, B.c);
+    c.wrap(36, 716, B.b.text, 8.8, 250, 12, { color: C.ink }); c.wrap(303, 716, B.c.text, 8.8, 256, 12, { color: C.ink });
+    /* page 3 */
+    c = p2;
+    const mine = [];
+    const main = (d.spots || []).find(s => s.main); if (main) mine.push(['red', `Your main pain is at the ${main.label.toLowerCase()}${d.pain != null ? ` (${d.pain}/10 today)` : ''}.`]);
+    const low = (d.rom || []).slice().sort((a, b) => a.deg / a.typ - b.deg / b.typ)[0];
+    if (low && low.deg < low.typ * 0.9) mine.push(['sun', `Your ${sideW(low.side)} ${low.name.toLowerCase()} moves through ${Math.round(low.deg / low.typ * 100)}% of its usual arc: the lever is working over a shorter range.`]);
+    const bal = ['R', 'L'].find(s => d.bal && d.bal[s] != null && d.bal[s] < 10); if (bal) mine.push(['sun', `Balance on the ${sideW(bal)} leg is ${d.bal[bal]} s: the stabilising muscles tire quickly, so each step loads the joint more.`]);
+    if (d.sts != null && d.sts < 12) mine.push(['sun', `${d.sts} sit-to-stands in 30 s: less effort is available, so everyday loads use more of your capacity.`]);
+    const pf = d.posture && (d.posture.items || []).find(i => /ahead|higher/.test(i[1])); if (pf) mine.push(['sun', `${pf[0]}: ${pf[1]}. This lengthens the lever the muscles must hold against.`]);
+    c.text(36, 96, 'What your measurements show', 13, { bold: true });
+    let yy = 118; (mine.length ? mine : [['sun', 'Your measurements today are close to the usual ranges.']]).slice(0, 4).forEach(([t, s]) => { c.circle(42, yy - 3.5, 4, t === 'red' ? C.red : C.sun); yy = c.wrap(54, yy, s, 10, 505, 13.5) + 6; });
+    yy = Math.max(yy + 8, 200);
+    panel(c, 36, yy, 523, 230, '4  Load and capacity'); loadChart(c, 36, yy + 26, 523, 200);
+    yy += 246;
+    c.text(36, yy, 'Why it hurts', 13, { bold: true }); yy += 20;
+    B.why.forEach(s => { c.circle(42, yy - 3.5, 4, C.red); yy = c.wrap(54, yy, s, 10, 505, 13.5) + 6; });
+    yy += 12; c.text(36, yy, 'What changes it', 13, { bold: true }); yy += 20;
+    B.helps.forEach(s => { c.circle(42, yy - 3.5, 4, C.green); yy = c.wrap(54, yy, s, 10, 505, 13.5) + 6; });
+    yy += 10;
+    c.rr(36, yy, 523, 52, 14, '#fff6d6', '#f3dd8f', 0.8); c.text(52, yy + 21, 'Pain does not always mean damage.', 10.5, { bold: true }); c.text(52, yy + 37, 'It usually means the tissue is sensitive to its current load. Capacity can be built, step by step.', 9.2, { color: C.ink });
+    yy += 66;
+    const G = [['Lever', 'a rigid bar that turns about a pivot'], ['Pivot', 'the joint the bone turns around'], ['Effort', 'the pull of the muscle'], ['Load', 'the weight being moved'], ['Pulley', 'redirects a pull and creates pressure'], ['Spring', 'stores and returns energy']];
+    c.rr(36, yy, 523, 72, 14, C.soft, C.line, 0.8);
+    G.forEach(([k, v], i) => { const gx = 52 + (i % 3) * 170, gy = yy + 26 + Math.floor(i / 3) * 26; c.text(gx, gy, k, 9, { bold: true }); c.text(gx, gy + 11, v, 7.6, { color: C.muted }); });
+    return [p1.o.join('\n'), p2.o.join('\n')];
+  }
+
   function buildReport(d) {
     const c = new Canvas(), base = d.base || null, sc = score(d), sb = base ? score(base) : null;
     /* header */
@@ -173,7 +333,9 @@
     c.text(W - 36, 813, 'Re-check code ' + d.code, 8, { bold: true, align: 'right' });
     c.text(W - 36, 824, 'Upload this PDF in Exercise Prescriptor to compare', 7, { color: C.muted, align: 'right' });
 
-    return assemble(c.o.join('\n'), d);
+    const extra = d.explain === false ? [] : bioPages(d);
+    if (extra.length) c.text(W - 36, 835, 'Continued: how your body works, pages 2–3', 7, { color: C.muted, align: 'right' });
+    return assemble([c.o.join('\n'), ...extra], d);
   }
   function require_w(s, size, bold) { return textW(s, size, bold ? 'F2' : 'F1'); }
   function metricCards(d, base) {
@@ -198,14 +360,16 @@
     if (!out.length) out.push(['sun', 'Measurements are the same as at the start of the session.']);
     return out.slice(0, 4);
   }
-  function assemble(content, d) {
+  function assemble(pages, d) {
     const payload = { ...d }; delete payload.bodyPath; delete payload.base;
     const b64 = (typeof btoa === 'function') ? btoa(unescape(encodeURIComponent(JSON.stringify(payload)))) : Buffer.from(JSON.stringify(payload), 'utf8').toString('base64');
-    const objs = [];
+    const n = pages.length, FONT1 = 3 + 2 * n, FONT2 = FONT1 + 1, GS0 = FONT2 + 1, objs = [];
     objs.push('<< /Type /Catalog /Pages 2 0 R >>');
-    objs.push('<< /Type /Pages /Kids [3 0 R] /Count 1 >>');
-    objs.push(`<< /Type /Page /Parent 2 0 R /MediaBox [0 0 ${W} ${H}] /Resources << /Font << /F1 5 0 R /F2 6 0 R >> /ExtGState << ${ALPHAS.map((a, i) => `/GS${i} ${7 + i} 0 R`).join(' ')} >> >> /Contents 4 0 R >>`);
-    objs.push(`<< /Length ${content.length} >>\nstream\n${content}\nendstream`);
+    objs.push(`<< /Type /Pages /Kids [${pages.map((_, i) => `${3 + 2 * i} 0 R`).join(' ')}] /Count ${n} >>`);
+    pages.forEach((content, i) => {
+      objs.push(`<< /Type /Page /Parent 2 0 R /MediaBox [0 0 ${W} ${H}] /Resources << /Font << /F1 ${FONT1} 0 R /F2 ${FONT2} 0 R >> /ExtGState << ${ALPHAS.map((a, k) => `/GS${k} ${GS0 + k} 0 R`).join(' ')} >> >> /Contents ${4 + 2 * i} 0 R >>`);
+      objs.push(`<< /Length ${content.length} >>\nstream\n${content}\nendstream`);
+    });
     objs.push('<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica /Encoding /WinAnsiEncoding >>');
     objs.push('<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica-Bold /Encoding /WinAnsiEncoding >>');
     ALPHAS.forEach(a => objs.push(`<< /Type /ExtGState /ca ${a} /CA ${a} >>`));
@@ -223,6 +387,6 @@
     const m = s.match(/%EPX:([A-Za-z0-9+\/=]+)/); if (!m) return null;
     try { const json = (typeof atob === 'function') ? decodeURIComponent(escape(atob(m[1]))) : Buffer.from(m[1], 'base64').toString('utf8'); return JSON.parse(json); } catch { return null; }
   }
-  const api = { buildReport, readReport, score };
+  const api = { buildReport, readReport, score, regions: Object.keys(BIO) };
   if (typeof module !== 'undefined' && module.exports) module.exports = api; else root.EPReport = api;
 })(typeof window !== 'undefined' ? window : globalThis);
