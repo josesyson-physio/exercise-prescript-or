@@ -55,12 +55,15 @@
     this.save().fill(fillC).stroke(strokeC, 0.8).raw(out.join(' ') + ' B').restore(); return this;
   };
 
+  const psAvg = ps => { const r = (ps || []).filter(x => String(x[0]).trim()); return r.length ? r.reduce((a, x) => a + Number(x[1]), 0) / r.length : null; };
   function score(d) {
     const parts = [];
     (d.rom || []).forEach(r => parts.push(Math.min(1, r.deg / r.typ)));
     ['R', 'L'].forEach(s => { if (d.bal && d.bal[s] != null) parts.push(Math.min(1, d.bal[s] / 30)); });
     if (d.sts != null) parts.push(Math.min(1, d.sts / 15));
     if (d.pain != null) parts.push((10 - d.pain) / 10);
+    const pa = psAvg(d.psfs); if (pa != null) parts.push(pa / 10);
+    if (d.sane != null) parts.push(d.sane / 100);
     if (d.posture && d.posture.items && d.posture.items.length) parts.push(Math.max(0.4, 1 - 0.15 * (d.posture.flags || 0)));
     return parts.length ? Math.round(parts.reduce((a, b) => a + b, 0) / parts.length * 100) : null;
   }
@@ -72,6 +75,7 @@
     const z = [];
     (d.rom || []).forEach(r => { if (r.deg < r.typ * 0.85 && ZONE[r.mv]) { const [x, y] = ZONE[r.mv]; z.push({ x: r.side === 'R' ? x : 200 - x, y, v: r.mv === 'slr' ? 'back' : 'front', label: `${r.side === 'R' ? 'Right' : 'Left'} ${r.name.toLowerCase()}: limited (${Math.round(r.deg / r.typ * 100)}%)` }); } });
     ['R', 'L'].forEach(s => { if (d.bal && d.bal[s] != null && d.bal[s] < 10) z.push({ x: s === 'R' ? 85 : 115, y: 390, v: 'front', label: `${s === 'R' ? 'Right' : 'Left'} leg balance: ${d.bal[s]} s of 30` }); });
+    (d.tape || []).forEach(r => { if (r.t === 'ktw' && r.cm < 9) z.push({ x: r.side === 'R' ? 85 : 115, y: 385, v: 'front', label: `${r.side === 'R' ? 'Right' : 'Left'} ankle bend: ${r.cm} cm knee-to-wall` }); if (r.t === 'schober' && r.cm < 5) z.push({ x: 100, y: 170, v: 'back', label: `Low back bending: ${r.cm} cm (Schober)` }); });
     if (d.sts != null && d.sts < 12) z.push({ x: 84, y: 250, v: 'front', label: `Leg strength: ${d.sts} sit-to-stands in 30 s` }, { x: 116, y: 250, v: 'front', label: '' });
     if (d.posture && (d.posture.flags || 0) > 0) z.push({ x: 100, y: 57, v: 'back', label: (d.posture.items.find(i => /ahead|higher/.test(i[1])) || ['Posture', ''])[0] + ': ' + ((d.posture.items.find(i => /ahead|higher/.test(i[1])) || [, ''])[1]) });
     return z;
@@ -84,6 +88,7 @@
     if (low && low.deg < low.typ * 0.9) out.push(['sun', `Your ${sideW(low.side)} ${low.name.toLowerCase()} reaches about ${Math.round(low.deg / low.typ * 100)}% of its usual range (${low.deg}° of about ${low.typ}°).`]);
     const bal = ['R', 'L'].filter(s => d.bal && d.bal[s] != null && d.bal[s] < 10)[0];
     if (bal) out.push(['sun', `Balancing on your ${sideW(bal)} leg is difficult right now: ${d.bal[bal]} seconds out of 30.`]);
+    const pa = psAvg(d.psfs); if (pa != null && pa < 6) { const hard = d.psfs.filter(x => String(x[0]).trim()).sort((x, y) => x[1] - y[1])[0]; out.push(['sun', `Daily activities score ${pa.toFixed(1)} out of 10; hardest right now: ${hard[0].toLowerCase()} (${hard[1]}/10).`]); }
     if (d.sts != null && d.sts < 12) out.push(['sun', `You stood up ${d.sts} times in 30 seconds. Your legs need more strength for daily tasks.`]);
     const pf = d.posture && (d.posture.items || []).find(i => /ahead|higher/.test(i[1]));
     if (pf && out.length < 4) out.push(['sun', `${pf[0]}: ${pf[1]}.`]);
@@ -340,10 +345,14 @@
   function require_w(s, size, bold) { return textW(s, size, bold ? 'F2' : 'F1'); }
   function metricCards(d, base) {
     const out = [], B = base || {};
+    const pa = psAvg(d.psfs), pb = psAvg(B.psfs);
+    if (pa != null) out.push({ kind: 'bar', title: 'Daily function (PSFS)', sub: 'Your own activities · 10 = as before', value: pa.toFixed(1) + '/10', pct: pa / 10, basePct: pb != null ? pb / 10 : null, foot: pb != null ? `${pa - pb >= 0 ? '+' : ''}${(pa - pb).toFixed(1)} since start` : pa < 5 ? 'Daily tasks are hard' : 'Coping with daily tasks', footColor: pb != null ? (pa >= pb ? C.green : C.red) : null });
     (d.rom || []).slice().sort((a, b) => a.deg / a.typ - b.deg / b.typ).forEach(r => {
       const pr = (B.rom || []).find(x => x.mv === r.mv && x.side === r.side), dl = pr ? r.deg - pr.deg : null;
-      out.push({ kind: 'gauge', title: r.name.replace(/ \(.*\)/, ''), sub: (r.side === 'R' ? 'Right' : 'Left') + ` · usual about ${r.typ}°`, value: r.deg + '°', pct: r.deg / r.typ, basePct: pr ? pr.deg / r.typ : null, foot: dl != null ? `${dl >= 0 ? '+' : ''}${dl}° since start` : `${Math.round(r.deg / r.typ * 100)}% of usual range`, footColor: dl != null ? (dl >= 0 ? C.green : C.red) : null });
+      out.push({ kind: 'gauge', title: r.name.replace(/ \(.*\)/, ''), sub: (r.side === 'R' ? 'Right' : 'Left') + (r.est ? ' · estimate' : ` · usual about ${r.typ}°`), value: r.deg + '°', pct: r.deg / r.typ, basePct: pr ? pr.deg / r.typ : null, foot: dl != null ? `${dl >= 0 ? '+' : ''}${dl}° since start` : `${Math.round(r.deg / r.typ * 100)}% of usual range`, footColor: dl != null ? (dl >= 0 ? C.green : C.red) : null });
     });
+    (d.tape || []).forEach(r => { const pr = (B.tape || []).find(x => x.t === r.t && x.side === r.side), lowerBetter = r.t === 'ftf' || r.t === 'ctc', dl = pr ? r.cm - pr.cm : null, better = dl != null && (lowerBetter ? dl <= 0 : dl >= 0);
+      out.push({ kind: 'num', title: r.name.replace(/ \(.*\)/, ''), sub: (r.side ? (r.side === 'R' ? 'Right · ' : 'Left · ') : '') + 'tape measure', value: r.cm + ' cm', foot: dl != null ? `${dl >= 0 ? '+' : ''}${Math.round(dl * 10) / 10} cm since start` : (r.name.match(/\((.*)\)/) || [, ''])[1], footColor: dl != null ? (better ? C.green : C.red) : null }); });
     ['R', 'L'].forEach(s => { if (d.bal && d.bal[s] != null) { const pv = B.bal && B.bal[s]; out.push({ kind: 'bar', title: 'Balance', sub: (s === 'R' ? 'Right' : 'Left') + ' leg · goal 30 s', value: d.bal[s] + ' s', pct: d.bal[s] / 30, basePct: pv != null ? pv / 30 : null, foot: pv != null ? `${d.bal[s] - pv >= 0 ? '+' : ''}${Math.round((d.bal[s] - pv) * 10) / 10} s since start` : d.bal[s] < 10 ? 'Needs work' : 'Good control', footColor: pv != null ? (d.bal[s] >= pv ? C.green : C.red) : null }); } });
     if (d.sts != null) { const pv = B.sts; out.push({ kind: 'bar', title: 'Sit-to-stand', sub: 'Stands in 30 seconds', value: String(d.sts), pct: d.sts / 15, basePct: pv != null ? pv / 15 : null, foot: pv != null ? `${d.sts - pv >= 0 ? '+' : ''}${d.sts - pv} since start` : d.sts < 12 ? 'Leg strength to build' : 'Good leg strength', footColor: pv != null ? (d.sts >= pv ? C.green : C.red) : null }); }
     const po = d.posture;
@@ -356,6 +365,7 @@
     (d.rom || []).forEach(r => { const p = (b.rom || []).find(x => x.mv === r.mv && x.side === r.side); if (p && r.deg !== p.deg) out.push([r.deg > p.deg ? 'green' : 'red', `${r.side === 'R' ? 'Right' : 'Left'} ${r.name.toLowerCase()}: ${p.deg}° to ${r.deg}° (${r.deg > p.deg ? '+' : ''}${r.deg - p.deg}°).`]); });
     if (d.pain != null && b.pain != null && d.pain !== b.pain) out.push([d.pain < b.pain ? 'green' : 'red', `Pain: ${b.pain}/10 to ${d.pain}/10.`]);
     ['R', 'L'].forEach(s => { const a = b.bal && b.bal[s], c2 = d.bal && d.bal[s]; if (a != null && c2 != null && a !== c2) out.push([c2 > a ? 'green' : 'red', `${s === 'R' ? 'Right' : 'Left'} leg balance: ${a} s to ${c2} s.`]); });
+    const pa = psAvg(d.psfs), pb = psAvg(b.psfs); if (pa != null && pb != null && pa !== pb) out.push([pa > pb ? 'green' : 'red', `Daily function (PSFS): ${pb.toFixed(1)} to ${pa.toFixed(1)} out of 10.`]);
     if (d.sts != null && b.sts != null && d.sts !== b.sts) out.push([d.sts > b.sts ? 'green' : 'red', `Sit-to-stand: ${b.sts} to ${d.sts} in 30 seconds.`]);
     if (!out.length) out.push(['sun', 'Measurements are the same as at the start of the session.']);
     return out.slice(0, 4);

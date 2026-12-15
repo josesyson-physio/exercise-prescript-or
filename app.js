@@ -1550,6 +1550,15 @@ const PROMPTS = {
 };
 const as = { tab: 'posture', view: 'side', img: null, w: 0, h: 0, pts: {}, mv: 'shflex', side: 'R', zero: null, g: null, live: 0, sensor: 'off', manual: '', tmr: null, sts: { run: false, n: 0, left: 30 }, bal: { run: false, side: 'R', t0: 0, t: 0 } };
 const asData = () => (f.assess = f.assess || { rom: [], sts: null, bal: {}, posture: {} });
+const TAPE = [
+  ['ktw', 'Knee-to-wall lunge (ankle dorsiflexion)', ['Client faces a wall, foot pointing straight at it.', 'Lunge the knee forward to touch the wall, heel kept down.', 'Move the foot back until the knee only just touches with the heel down.', 'Measure from the big toe to the wall.'], 'About 9–10 cm or more is typical; a 2 cm difference between sides matters. Reliable and widely used.', true],
+  ['ftf', 'Fingertip-to-floor (trunk flexion)', ['Client stands with feet together, knees straight.', 'Bend forward slowly as far as comfortable.', 'Measure from the tip of the middle finger to the floor.'], 'Lower is better; 0 cm means the fingers reach the floor. Reliable for tracking change.', false],
+  ['schober', 'Modified Schober (lumbar flexion)', ['Mark the midline between the dimples of the low back.', 'Mark 10 cm above and 5 cm below it (15 cm apart).', 'Ask the client to bend forward fully.', 'Measure the new distance between the top and bottom marks and enter the increase.'], 'An increase under about 5 cm suggests reduced lumbar flexion.', false],
+  ['scratch', 'Back scratch test (shoulder reach)', ['One hand reaches over the shoulder and down the back.', 'The other hand reaches up the back from below.', 'Measure the gap between the middle fingers. Enter overlap as a positive number and a gap as negative.'], 'Compare sides and track change. Named for the hand on top.', true],
+  ['ctc', 'Chin-to-chest (neck flexion)', ['Client sits upright.', 'Ask them to bend the head forward, mouth closed.', 'Measure from the tip of the chin to the top of the breastbone.'], 'Lower is better; compare over time.', false],
+];
+const GROC = [[-7, 'A very great deal worse'], [-5, 'Quite a bit worse'], [-3, 'Somewhat worse'], [-1, 'A tiny bit worse'], [0, 'About the same'], [1, 'A tiny bit better'], [3, 'Somewhat better'], [5, 'Quite a bit better'], [7, 'A very great deal better']];
+const psfsAvg = ps => { const r = (ps || []).filter(([t]) => String(t).trim()); return r.length ? r.reduce((s, [, v]) => s + Number(v), 0) / r.length : null; };
 const prevAssess = () => as.baseline || (lastVisit && lastVisit.f && lastVisit.f.assess) || null;
 const deg = r => r * 180 / Math.PI;
 function postureCalc() {
@@ -1580,7 +1589,7 @@ function postureSVG() {
 }
 function renderAssess() {
   const host = $('#assessPage'); if (!host) return;
-  const tabs = [['posture', 'Posture'], ['rom', 'Range'], ['tests', 'Tests'], ['pain', 'Pain']];
+  const tabs = [['posture', 'Posture'], ['rom', 'Range'], ['tests', 'Tests'], ['outcomes', 'Function'], ['pain', 'Pain']];
   loadReport().catch(() => {});
   const d = asData(), prev = prevAssess();
   let body = '';
@@ -1596,17 +1605,40 @@ function renderAssess() {
         <p class="mini">Stand the client 2–3 m away against a plain wall, whole body in frame, phone upright at hip height. ${as.view === 'side' ? 'Photograph their side.' : 'Photograph them from the front.'}</p>`}
       <p class="mini privacyline">The photo stays in this screen only. It is never saved or uploaded; only the measurements are kept with the client’s consent.</p>`;
   } else if (as.tab === 'rom') {
+    const meth = as.meth || 'gonio';
+    const methods = `<div class="opts methpick" role="group" aria-label="How to measure">${[['gonio', 'Goniometer'], ['tape', 'Tape measure'], ['phone', 'Phone estimate']].map(([k, n]) => `<button type="button" data-asmeth="${k}" aria-pressed="${meth === k}">${n}</button>`).join('')}</div>`;
+    if (meth === 'tape') {
+      const tt = TAPE.find(t => t[0] === as.tape) || TAPE[0], saved = (d.tape || []).filter(r => r.t === tt[0]), prevT = prev && (prev.tape || []).filter(r => r.t === tt[0]);
+      body = `${methods}<div class="field-row"><select class="field" id="asTape" aria-label="Tape test">${TAPE.map(([k, n]) => `<option value="${k}" ${tt[0] === k ? 'selected' : ''}>${esc(n)}</option>`).join('')}</select>
+        ${tt[4] ? `<div class="opts sidepick">${['R', 'L'].map(s => `<button type="button" data-asside="${s}" aria-pressed="${as.side === s}">${s === 'R' ? 'Right' : 'Left'}</button>`).join('')}</div>` : ''}</div>
+        <ol class="ststeps tapesteps">${tt[2].map(x => `<li>${esc(x)}</li>`).join('')}</ol><p class="mini">${esc(tt[3])}</p>
+        <div class="row manualrow"><input class="field" id="asTapeCm" type="number" step="0.5" min="-40" max="80" inputmode="decimal" placeholder="Centimetres" aria-label="Centimetres"><button class="btn go" type="button" data-assavetape>Save</button></div>
+        ${saved.length || (prevT && prevT.length) ? `<ul class="summary asres">${saved.map(r => `<li><span>${r.side ? (r.side === 'R' ? 'Right' : 'Left') + ' ' : ''}today</span><b>${r.cm} cm</b></li>`).join('')}${(prevT || []).map(r => `<li class="prev"><span>${r.side ? (r.side === 'R' ? 'Right' : 'Left') + ', ' : ''}last visit</span><b>${r.cm} cm</b></li>`).join('')}</ul>` : ''}`;
+    } else {
     const mv = ROM_MV.find(m => m[0] === as.mv), val = as.zero && as.g ? as.live : null;
     const saved = d.rom.filter(r => r.mv === as.mv), prevR = prev && (prev.rom || []).filter(r => r.mv === as.mv);
-    body = `<div class="field-row"><select class="field" id="asMv" aria-label="Movement">${ROM_MV.map(([k, n]) => `<option value="${k}" ${as.mv === k ? 'selected' : ''}>${esc(n)}</option>`).join('')}</select>
+    body = `${methods}<div class="field-row"><select class="field" id="asMv" aria-label="Movement">${ROM_MV.map(([k, n]) => `<option value="${k}" ${as.mv === k ? 'selected' : ''}>${esc(n)}</option>`).join('')}</select>
       <div class="opts sidepick">${['R', 'L'].map(s => `<button type="button" data-asside="${s}" aria-pressed="${as.side === s}">${s === 'R' ? 'Right' : 'Left'}</button>`).join('')}</div></div>
-      <p class="mini">${esc(mv[3])}</p>
+      ${meth === 'gonio' ? `<p class="mini">Standard universal goniometer: align the axis with the joint centre, the fixed arm with the stable segment and the moving arm with the moving segment. Read at end range.</p>
+        <div class="row manualrow"><input class="field" id="asManual" type="number" min="0" max="200" inputmode="numeric" placeholder="Degrees" value="${esc(as.manual)}" aria-label="Degrees measured with a goniometer"><button class="btn go" type="button" data-assavemanual>Save</button><span class="mini">Typical about ${mv[2]}°</span></div>`
+      : `<p class="estimate">Estimate only. Phone readings are not a validated measurement; confirm with a goniometer before using them for decisions.</p><p class="mini">${esc(mv[3])}</p>
       <div class="gdial" aria-live="polite"><svg viewBox="0 0 200 120" aria-hidden="true"><path class="track" d="M20 110 A80 80 0 0 1 180 110"/><path class="val" d="${arcD(val || 0)}"/></svg>
         <b id="romVal">${val === null ? '—' : Math.round(val) + '°'}</b><span>Typical about ${mv[2]}°</span></div>
-      ${as.sensor === 'on' ? `<div class="row"><button class="btn" type="button" data-aszero>${as.zero ? 'Zero again' : 'Zero'}</button><button class="btn go" type="button" data-assaverom ${as.zero ? '' : 'disabled'}>Save reading</button></div>`
-        : `<div class="row"><button class="btn go" type="button" data-assensor>${as.sensor === 'denied' ? 'Motion sensor not available' : 'Use phone as goniometer'}</button></div>
-           <div class="row manualrow"><input class="field" id="asManual" type="number" min="0" max="200" inputmode="numeric" placeholder="Or type degrees" value="${esc(as.manual)}" aria-label="Degrees measured with a goniometer"><button class="btn" type="button" data-assavemanual>Save</button></div>`}
-      ${saved.length || (prevR && prevR.length) ? `<ul class="summary asres">${saved.map(r => `<li><span>${r.side === 'R' ? 'Right' : 'Left'} today</span><b>${r.deg}°</b></li>`).join('')}${(prevR || []).map(r => `<li class="prev"><span>${r.side === 'R' ? 'Right' : 'Left'}, last visit</span><b>${r.deg}°</b></li>`).join('')}</ul>` : ''}`;
+      ${as.sensor === 'on' ? `<div class="row"><button class="btn" type="button" data-aszero>${as.zero ? 'Zero again' : 'Zero'}</button><button class="btn go" type="button" data-assaverom ${as.zero ? '' : 'disabled'}>Save estimate</button></div>`
+        : `<div class="row"><button class="btn go" type="button" data-assensor>${as.sensor === 'denied' ? 'Motion sensor not available' : 'Start phone estimate'}</button></div>`}`}
+      ${saved.length || (prevR && prevR.length) ? `<ul class="summary asres">${saved.map(r => `<li><span>${r.side === 'R' ? 'Right' : 'Left'} today${r.src === 'phone' ? ' (estimate)' : ''}</span><b>${r.deg}°</b></li>`).join('')}${(prevR || []).map(r => `<li class="prev"><span>${r.side === 'R' ? 'Right' : 'Left'}, last visit</span><b>${r.deg}°</b></li>`).join('')}</ul>` : ''}`;
+    }
+  } else if (as.tab === 'outcomes') {
+    const ps = d.psfs || [['', 5], ['', 5], ['', 5]]; d.psfs = ps; const pv = prev || {}, avg = psfsAvg(ps), pavg = psfsAvg(pv.psfs || []);
+    body = `<section class="tcard"><h3>Patient-Specific Functional Scale (PSFS)</h3><p class="mini">Ask: “Name up to three activities you find hard because of this problem. How well can you do each today? 0 = unable, 10 = as before.” The client chooses the activities and the scores.</p>
+      ${ps.map(([t, s], k) => `<div class="psrow"><input class="field" data-psfs="${k}" maxlength="50" value="${esc(t)}" placeholder="${['Climbing stairs', 'Sitting for an hour', 'Carrying shopping'][k]}"><div class="psnum"><button type="button" data-psfsd="${k}:-1" aria-label="Less">−</button><b>${s}</b><button type="button" data-psfsd="${k}:1" aria-label="More">+</button></div></div>`).join('')}
+      <p class="result">${avg != null ? `Average <b>${avg.toFixed(1)}</b>/10` : 'Add at least one activity.'}${pavg != null && avg != null ? ` · last time ${pavg.toFixed(1)} · <b class="${avg - pavg >= 2 ? 'good' : ''}">${avg - pavg >= 0 ? '+' : ''}${(avg - pavg).toFixed(1)}</b>` : ''}</p>
+      <p class="mini">A change of about 2 points in the average is usually a meaningful change for the client.</p></section>
+      <section class="tcard"><h3>Single Assessment Numeric Evaluation (SANE)</h3><p class="mini">Ask: “How would you rate your ${esc((REGION_NAME[f.region] || 'problem area').toLowerCase())} today, as a percentage of normal?”</p>
+      <div class="sane"><input type="range" min="0" max="100" step="5" id="asSane" value="${d.sane ?? 50}" aria-label="Percent of normal"><b id="saneVal">${d.sane ?? '—'}%</b></div>${pv.sane != null ? `<p class="mini">Last time ${pv.sane}%.</p>` : ''}</section>
+      <section class="tcard"><h3>Global Rating of Change (GROC)</h3><p class="mini">At a follow-up, ask: “Since you started treatment, how would you describe your problem now?”</p>
+      <div class="groc">${GROC.map(([v, l]) => `<button type="button" data-groc="${v}" aria-pressed="${d.groc === v}" title="${esc(l)}">${v > 0 ? '+' : ''}${v}</button>`).join('')}</div>
+      <p class="result">${d.groc != null ? esc(GROC.find(g => g[0] === d.groc)[1]) : 'Not asked yet.'}</p><p class="mini">A rating of +3 or more is commonly taken as an important improvement.</p></section>`;
   } else if (as.tab === 'tests') {
     const s = as.sts, b = as.bal, pv = prev || {};
     body = `<section class="tcard"><h3>30-second sit-to-stand</h3><p class="mini">Chair without arms, arms crossed on the chest. Count full stands in 30 seconds.</p>
@@ -1632,7 +1664,7 @@ function renderAssess() {
     <div class="row asfoot"><button class="btn rx" type="button" data-asdone>Back to the assessment</button></div>`;
 }
 const ICON_CAM = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 8h3l2-3h6l2 3h3v11H4z"/><circle cx="12" cy="13" r="3.6"/></svg>';
-const hasAssess = () => { const d = f.assess; return !!d && (d.rom.length || d.sts !== null || Object.keys(d.bal).length || Object.keys(d.posture).length); };
+const hasAssess = () => { const d = f.assess; return !!d && (d.rom.length || d.sts !== null || Object.keys(d.bal).length || Object.keys(d.posture).length || (d.tape || []).length || psfsAvg(d.psfs) != null || d.sane != null || d.groc != null); };
 function suggestFindings() {
   const d = f.assess; if (!d) return [];
   const s = new Set();
@@ -1648,6 +1680,10 @@ function assessSummary() {
   const out = [];
   (d.posture.items || []).forEach(([l, v]) => out.push(`${l}: ${v}`));
   d.rom.forEach(r => { const m = ROM_MV.find(x => x[0] === r.mv); out.push(`${r.side === 'R' ? 'Right' : 'Left'} ${m ? m[1].toLowerCase() : r.mv}: ${r.deg}°${m ? ` (typical about ${m[2]}°)` : ''}`); });
+  (d.tape || []).forEach(r => { const t = TAPE.find(x => x[0] === r.t); out.push(`${r.side ? (r.side === 'R' ? 'Right ' : 'Left ') : ''}${t ? t[1].replace(/ \(.*\)/, '').toLowerCase() : r.t}: ${r.cm} cm`); });
+  if (psfsAvg(d.psfs) != null) out.push(`PSFS average: ${psfsAvg(d.psfs).toFixed(1)}/10 (${d.psfs.filter(([t]) => t.trim()).map(([t, s]) => t + ' ' + s).join(', ')})`);
+  if (d.sane != null) out.push(`SANE: ${d.sane}% of normal`);
+  if (d.groc != null) out.push(`Global rating of change: ${d.groc > 0 ? '+' : ''}${d.groc}`);
   if (d.sts !== null) out.push(`30-second sit-to-stand: ${d.sts} stands`);
   ['R', 'L'].forEach(x => { if (d.bal[x] != null) out.push(`Single-leg balance, ${x === 'R' ? 'right' : 'left'}: ${d.bal[x]} s`); });
   return out;
@@ -1699,8 +1735,8 @@ function reportData() {
   return { v: 1, ref: f.name || 'Client', date: new Date().toLocaleDateString('en-GB', { day: 'numeric', month: 'short', year: 'numeric' }), physio: review.by || ack.name || '', clinic: 'MotionPlus Physio', area: REGION_NAME[f.region] || '', region: f.region || '', explain: LS.get('rx-rep-explain') !== 'off', code: 'EPX-' + Math.random().toString(36).slice(2, 6).toUpperCase(),
     spots: (f.spots || []).filter(id => SPOT[id]).map((id, i) => ({ x: SPOT[id].x, y: SPOT[id].y, v: SPOT[id].v, label: SPOT[id].lab, main: i === 0 })),
     pain: Number(f.pain), posture: d.posture && d.posture.items ? d.posture : null,
-    rom: d.rom.map(r => { const m = ROM_MV.find(x => x[0] === r.mv); return { mv: r.mv, name: m ? m[1] : r.mv, side: r.side, deg: r.deg, typ: m ? m[2] : 180 }; }),
-    bal: d.bal || {}, sts: d.sts, bodyPath: BODY_PATH, base: b ? { ...b } : null };
+    rom: d.rom.map(r => { const m = ROM_MV.find(x => x[0] === r.mv); return { mv: r.mv, name: m ? m[1] : r.mv, side: r.side, deg: r.deg, typ: m ? m[2] : 180, est: r.src === 'phone' }; }),
+    bal: d.bal || {}, sts: d.sts, tape: (d.tape || []).map(r => ({ ...r, name: (TAPE.find(x => x[0] === r.t) || [, r.t])[1] })), psfs: (d.psfs || []).filter(([t]) => String(t).trim()), sane: d.sane ?? null, groc: d.groc ?? null, bodyPath: BODY_PATH, base: b ? { ...b } : null };
 }
 async function makeReport() { await loadReport(); const d = reportData(); return { d, file: new File([window.EPReport.buildReport(d)], `assessment-${(d.ref || 'client').replace(/[^A-Za-z0-9-]/g, '')}-${todayKey()}.pdf`, { type: 'application/pdf' }) }; }
 async function downloadReport() {
@@ -1713,7 +1749,7 @@ async function shareReport() {
 }
 async function uploadReport(fl) {
   try { await loadReport(); const d = window.EPReport.readReport(new Uint8Array(await fl.arrayBuffer())); if (!d) throw new Error();
-    as.baseline = { rom: d.rom || [], sts: d.sts ?? null, bal: d.bal || {}, posture: d.posture || {}, pain: d.pain, date: d.date, code: d.code, ref: d.ref, spots: d.spots };
+    as.baseline = { rom: d.rom || [], sts: d.sts ?? null, bal: d.bal || {}, posture: d.posture || {}, pain: d.pain, tape: d.tape || [], psfs: d.psfs || [], sane: d.sane ?? null, date: d.date, code: d.code, ref: d.ref, spots: d.spots };
     buzz([12, 40, 24]); renderAssess(); toast(`Report ${d.code || ''} from ${d.date} loaded. Re-measure, then download the progress report.`);
   } catch { buzz([30, 40, 30]); toast('That file is not an Exercise Prescriptor report.'); }
 }
@@ -1728,18 +1764,19 @@ function reportBox() {
 function arcD(v) { const t = Math.max(0.5, Math.min(180, v)) / 180 * Math.PI; return `M20 110 A80 80 0 0 1 ${(100 - 80 * Math.cos(t)).toFixed(1)} ${(110 - 80 * Math.sin(t)).toFixed(1)}`; }
 function saveRom(v) {
   const d = asData(); v = Math.round(v); if (!(v >= 0 && v <= 200)) { toast('Enter a value between 0 and 200 degrees.'); return; }
-  d.rom = d.rom.filter(r => !(r.mv === as.mv && r.side === as.side)).concat([{ mv: as.mv, side: as.side, deg: v }]);
+  d.rom = d.rom.filter(r => !(r.mv === as.mv && r.side === as.side)).concat([{ mv: as.mv, side: as.side, deg: v, src: (as.meth || 'gonio') === 'phone' ? 'phone' : 'gonio' }]);
   touched.add(3); as.manual = ''; buzz([12, 40, 24]); renderAssess(); toast(`${ROM_MV.find(m => m[0] === as.mv)[1]}, ${as.side === 'R' ? 'right' : 'left'}: ${v}° saved.`);
 }
 document.addEventListener('change', e => {
   if (e.target.id === 'asMv') { as.mv = e.target.value; as.zero = null; renderAssess(); }
+  if (e.target.id === 'asTape') { as.tape = e.target.value; renderAssess(); }
   if (e.target.id === 'repUp' && e.target.files[0]) uploadReport(e.target.files[0]);
   if (e.target.id === 'repExplain') { LS.set('rx-rep-explain', e.target.checked ? 'on' : 'off'); buzz(); }
   if (e.target.id === 'asPhoto' && e.target.files[0]) {
     const fr = new FileReader(); fr.onload = () => { const im = new Image(); im.onload = () => { const k = Math.min(1, 1400 / Math.max(im.width, im.height)), c = document.createElement('canvas'); c.width = Math.round(im.width * k); c.height = Math.round(im.height * k); c.getContext('2d').drawImage(im, 0, 0, c.width, c.height); as.img = c.toDataURL('image/jpeg', 0.85); as.w = c.width; as.h = c.height; as.pts = {}; buzz(); renderAssess(); }; im.src = fr.result; }; fr.readAsDataURL(e.target.files[0]);
   }
 });
-document.addEventListener('input', e => { if (e.target.id === 'asManual') as.manual = e.target.value; if (e.target.id === 'ikText') intake.a.goalCustom = e.target.value; if (e.target.dataset && e.target.dataset.psname !== undefined) intake.a.psfs[Number(e.target.dataset.psname)][0] = e.target.value; });
+document.addEventListener('input', e => { if (e.target.id === 'asManual') as.manual = e.target.value; if (e.target.dataset && e.target.dataset.psfs !== undefined) { const d = asData(); d.psfs = d.psfs || [['', 5], ['', 5], ['', 5]]; d.psfs[Number(e.target.dataset.psfs)][0] = e.target.value; } if (e.target.id === 'asSane') { asData().sane = Number(e.target.value); const s = $('#saneVal'); if (s) s.textContent = e.target.value + '%'; } if (e.target.id === 'ikText') intake.a.goalCustom = e.target.value; if (e.target.dataset && e.target.dataset.psname !== undefined) intake.a.psfs[Number(e.target.dataset.psname)][0] = e.target.value; });
 document.addEventListener('change', e => { if (e.target.id === 'langSel') { clang = e.target.value; LS.set('rx-clang', clang); if (route === 'intake') renderIntake(); else if (route === 'home') drawHome(); } });
 document.addEventListener('click', e => {
   const svg = e.target.closest && e.target.closest('#postureSvg');
@@ -1755,6 +1792,10 @@ document.addEventListener('click', e => {
   if (b.hasAttribute('data-asclear')) { as.img = null; as.pts = {}; renderAssess(); return; }
   if (b.hasAttribute('data-assaveposture')) { const r = postureCalc(), d = asData(); const M = Math.max(as.w, as.h); d.posture = { view: as.view, items: r.map(([l, v]) => [l, v]), flags: r.filter(x => x[2]).length, pts: PROMPTS[as.view].filter(([k]) => as.pts[k]).map(([k]) => [Math.round(as.pts[k].x / M * 1000) / 1000, Math.round(as.pts[k].y / M * 1000) / 1000]) }; touched.add(3); buzz([12, 40, 24]); renderAssess(); toast('Posture findings saved. The photo itself is not stored.'); return; }
   if (b.dataset.asside) { as.side = b.dataset.asside; buzz(); renderAssess(); return; }
+  if (b.dataset.asmeth) { as.meth = b.dataset.asmeth; as.zero = null; buzz(); renderAssess(); return; }
+  if (b.hasAttribute('data-assavetape')) { const v = Number(($('#asTapeCm') || {}).value), tt = TAPE.find(t => t[0] === (as.tape || TAPE[0][0])); if (!isFinite(v) || ($('#asTapeCm').value === '')) { toast('Enter the measurement in centimetres.'); return; } const d = asData(); d.tape = (d.tape || []).filter(r => !(r.t === tt[0] && (!tt[4] || r.side === as.side))).concat([{ t: tt[0], side: tt[4] ? as.side : '', cm: Math.round(v * 10) / 10 }]); touched.add(3); buzz([12, 40, 24]); renderAssess(); toast(`${tt[1].replace(/ \(.*\)/, '')}: ${v} cm saved.`); return; }
+  if (b.dataset.psfsd) { const [k, dd] = b.dataset.psfsd.split(':').map(Number), d = asData(); d.psfs = d.psfs || [['', 5], ['', 5], ['', 5]]; d.psfs[k][1] = Math.max(0, Math.min(10, d.psfs[k][1] + dd)); buzz(6); renderAssess(); return; }
+  if (b.dataset.groc !== undefined) { asData().groc = Number(b.dataset.groc); buzz(10); renderAssess(); return; }
   if (b.hasAttribute('data-assensor')) { enableMotion(); return; }
   if (b.hasAttribute('data-aszero')) { if (!as.g) { toast('Hold the phone still for a moment, then tap Zero.'); return; } as.zero = [...as.g]; as.live = 0; buzz(20); renderAssess(); return; }
   if (b.hasAttribute('data-assaverom')) { saveRom(as.live); return; }
@@ -1859,7 +1900,7 @@ function applyIntake(a) {
   if (a.goals && a.goals.length) { f.goals = a.goals; touched.add(12); }
   if (a.redflags && a.redflags.length) { f.redflags = a.redflags; touched.add(1); }
   if (a.region && a.region !== f.region) { f.region = a.region; f.spots = []; touched.add(1); }
-  if (a.psfs && a.psfs.length) { f.outcomes = { ...(f.outcomes || {}), psfs: a.psfs.map(([t, s]) => [t, Number(s)]) }; }
+  if (a.psfs && a.psfs.length) { const ps = a.psfs.map(([t, s]) => [t, Number(s)]); while (ps.length < 3) ps.push(['', 5]); asData().psfs = ps.slice(0, 3); }
   caseKey = ''; review = { sig: '', by: '', on: '' };
 }
 
