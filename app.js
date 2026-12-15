@@ -97,25 +97,49 @@ const Vault = {
   async writeVault(salt) {
     const iv = crypto.getRandomValues(new Uint8Array(12));
     const ct = await crypto.subtle.encrypt({ name: 'AES-GCM', iv }, this.key, enc.encode(JSON.stringify(this.db)));
+    if (this.wraps) return LS.set('rx-vault', JSON.stringify({ v: 2, ...this.wraps, iv: b64(iv), ct: b64(ct), auto: this.autoMin }));
     return LS.set('rx-vault', JSON.stringify({ v: 1, salt: b64(salt), iv: b64(iv), ct: b64(ct), auto: this.autoMin }));
   },
+  /* v2: a random data key, wrapped once with the passcode and once with the backup key */
+  async wrap(raw, secret) { const salt = crypto.getRandomValues(new Uint8Array(16)), iv = crypto.getRandomValues(new Uint8Array(12)), kek = await this.derive(secret, salt); return { salt: b64(salt), iv: b64(iv), ct: b64(await crypto.subtle.encrypt({ name: 'AES-GCM', iv }, kek, raw)) }; },
+  async unwrap(w, secret) { const kek = await this.derive(secret, unb64(w.salt)); return new Uint8Array(await crypto.subtle.decrypt({ name: 'AES-GCM', iv: unb64(w.iv) }, kek, unb64(w.ct))); },
+  async useRaw(raw) { this.raw = raw; this.key = await crypto.subtle.importKey('raw', raw, 'AES-GCM', false, ['encrypt', 'decrypt']); },
+  newBackupKey() { const A = 'ABCDEFGHJKLMNPQRSTUVWXYZ23456789', r = crypto.getRandomValues(new Uint8Array(24)); return Array.from(r, x => A[x % 32]).join('').match(/.{4}/g).join('-'); },
+  normKey: k => String(k).toUpperCase().replace(/[^A-Z0-9]/g, ''),
+  async create(pin) {
+    const raw = crypto.getRandomValues(new Uint8Array(32)), bk = this.newBackupKey();
+    this.wraps = { p: await this.wrap(raw, pin), b: await this.wrap(raw, this.normKey(bk)) };
+    await this.useRaw(raw); this.locked = false;
+    if (!(await this.writeVault())) throw new Error('This browser blocks storage.');
+    ['rx-clients', 'rx-mylib', 'rx-favs', 'rx-templates'].forEach(k => LS.del(k));
+    return bk;
+  },
+  async upgradeV1(pin) { if (!this.key || this.wraps) return null; const raw = crypto.getRandomValues(new Uint8Array(32)), bk = this.newBackupKey(); this.wraps = { p: await this.wrap(raw, pin), b: await this.wrap(raw, this.normKey(bk)) }; await this.useRaw(raw); await this.writeVault(); return bk; },
+  async rekeyBackup() { if (!this.raw) throw new Error('Unlock first.'); const bk = this.newBackupKey(); this.wraps.b = await this.wrap(this.raw, this.normKey(bk)); await this.writeVault(); return bk; },
+  async changePin(pin) { if (!this.raw) throw new Error('Unlock first.'); this.wraps.p = await this.wrap(this.raw, pin); await this.writeVault(); },
+  async openV2(v, secret, which) {
+    const raw = await this.unwrap(which === 'b' ? v.b : v.p, which === 'b' ? this.normKey(secret) : secret);
+    await this.useRaw(raw); this.wraps = { p: v.p, b: v.b };
+    const pt = await crypto.subtle.decrypt({ name: 'AES-GCM', iv: unb64(v.iv) }, this.key, unb64(v.ct));
+    return JSON.parse(dec.decode(pt));
+  },
   save() {
-    if (this.enabled()) { if (!this.key) return false; const v = JSON.parse(LS.get('rx-vault')); this.writeVault(unb64(v.salt)); return true; }
+    if (this.enabled()) { if (!this.key) return false; const v = JSON.parse(LS.get('rx-vault')); this.writeVault(v.salt ? unb64(v.salt) : null); return true; }
     return LS.set('rx-clients', JSON.stringify(this.db.clients)) && LS.set('rx-mylib', JSON.stringify(this.db.mylib)) && LS.set('rx-favs', JSON.stringify(this.db.favs)) && LS.set('rx-templates', JSON.stringify(this.db.templates || []));
   },
-  async unlock(pin) {
+  async unlock(pin, which = 'p') {
     const wait = Number(LS.get('rx-vault-wait') || 0);
     if (Date.now() < wait) throw new Error(`Too many attempts. Try again in ${Math.ceil((wait - Date.now()) / 1000)} s.`);
     const v = JSON.parse(LS.get('rx-vault'));
-    const key = await this.derive(pin, unb64(v.salt));
     try {
-      const pt = await crypto.subtle.decrypt({ name: 'AES-GCM', iv: unb64(v.iv) }, key, unb64(v.ct));
-      this.db = JSON.parse(dec.decode(pt)); this.key = key; this.locked = false; this.autoMin = v.auto || 5;
+      if (v.v === 2) this.db = await this.openV2(v, pin, which);
+      else { if (which === 'b') throw new Error(); const key = await this.derive(pin, unb64(v.salt)); const pt = await crypto.subtle.decrypt({ name: 'AES-GCM', iv: unb64(v.iv) }, key, unb64(v.ct)); this.db = JSON.parse(dec.decode(pt)); this.key = key; this.wraps = null; }
+      this.locked = false; this.autoMin = v.auto || 5;
       LS.del('rx-vault-fails'); LS.del('rx-vault-wait'); return true;
     } catch {
       const fails = Number(LS.get('rx-vault-fails') || 0) + 1; LS.set('rx-vault-fails', String(fails));
       if (fails >= 5) LS.set('rx-vault-wait', String(Date.now() + Math.min(300, 30 * 2 ** (fails - 5)) * 1000));
-      throw new Error('Wrong passcode.');
+      throw new Error(which === 'b' ? 'That backup key does not match.' : 'Wrong passcode.');
     }
   },
   async enable(pin) {
@@ -124,9 +148,9 @@ const Vault = {
     if (!(await this.writeVault(salt))) throw new Error('This browser blocks storage.');
     ['rx-clients', 'rx-mylib', 'rx-favs', 'rx-templates'].forEach(k => LS.del(k));
   },
-  async disable(pin) { await this.unlock(pin); LS.del('rx-vault'); this.key = null; this.save(); },
-  lock() { if (!this.enabled()) return; this.db = { clients: {}, mylib: [], favs: [], templates: [] }; this.key = null; this.locked = true; },
-  wipe() { ['rx-vault', 'rx-vault-fails', 'rx-vault-wait', 'rx-clients', 'rx-mylib', 'rx-favs', 'rx-templates'].forEach(k => LS.del(k)); this.db = { clients: {}, mylib: [], favs: [], templates: [] }; this.key = null; this.locked = false; },
+  async disable(pin) { await this.unlock(pin); LS.del('rx-vault'); this.key = null; this.raw = null; this.wraps = null; LS.del('rx-account'); this.save(); },
+  lock() { if (!this.enabled()) return; this.db = { clients: {}, mylib: [], favs: [], templates: [] }; this.key = null; this.raw = null; this.locked = true; },
+  wipe() { ['rx-account', 'rx-vault', 'rx-vault-fails', 'rx-vault-wait', 'rx-clients', 'rx-mylib', 'rx-favs', 'rx-templates'].forEach(k => LS.del(k)); this.db = { clients: {}, mylib: [], favs: [], templates: [] }; this.key = null; this.locked = false; },
 };
 if (Vault.enabled()) Vault.locked = true; else Vault.readPlain();
 const store = { get() { return Vault.db.clients; }, set(v) { Vault.db.clients = v; return Vault.save(); } };
@@ -747,6 +771,7 @@ document.addEventListener('click', e => {
   else if (b.id === 'save') {
     if (!f.name.trim()) { toast('Add a client reference on the first step to save.'); return; }
     if (!f.consent) { toast('Tick client consent on the first step before saving.'); return; }
+    if (!Vault.enabled()) { showAcct('create', { later: true }); toast('Create your account first: client records are always encrypted.'); return; }
     if (Vault.locked) { showLock(); return; }
     const all = store.get(), key = f.name.trim(), today = todayKey();
     const visits = ((all[key] || {}).visits || []).filter(v => v.d !== today).concat([{ d: today, pain: Number(f.pain), level: plan.level, n: plan.exercises.length }]);
@@ -885,31 +910,31 @@ document.addEventListener('click', async e => {
 });
 
 function renderVault() {
-  const on = Vault.enabled(), host = $('#vaultCard');
-  host.innerHTML = `<h2>Passcode protection on this device</h2>
-   <p class="statusline"><span class="sev ${on ? 'ok' : 'hi'}">${on ? 'On' : 'Off'}</span> ${on ? `Client data is encrypted. The app locks after ${Vault.autoMin} minutes without use.` : 'Client data is stored unencrypted in this browser. Turn this on for any shared or clinic device.'}</p>
-   ${on ? `<div class="row"><button class="btn go" type="button" id="lockNow">Lock now</button>
-      <label class="mini" for="autoMin">Auto-lock</label><select class="field" id="autoMin" style="max-width:180px">${[1, 5, 15].map(m => `<option value="${m}" ${Vault.autoMin === m ? 'selected' : ''}>After ${m} minute${m > 1 ? 's' : ''}</option>`).join('')}</select>
-      <button class="btn" type="button" id="vaultOff">Turn off</button></div>`
-   : `<div class="grid2"><div class="q"><label class="ql" for="pin1">New passcode<small>At least 8 characters; letters and numbers are stronger</small></label><input class="field" id="pin1" type="password" autocomplete="new-password" maxlength="64"></div>
-      <div class="q"><label class="ql" for="pin2">Repeat passcode</label><input class="field" id="pin2" type="password" autocomplete="new-password" maxlength="64"></div></div>
-      <p class="mini">There is no recovery. If the passcode is forgotten, the data on this device must be erased.</p>
-      <button class="btn go" type="button" id="vaultOn">Turn on encryption</button>`}`;
+  const on = Vault.enabled(), host = $('#vaultCard'), ac = account();
+  if (!on) { host.innerHTML = `<h2>Your account</h2><p class="statusline"><span class="sev hi">Not set up</span> Client records cannot be saved until you create an account. The account encrypts everything on this device; there is no server.</p><button class="btn go" type="button" id="acCreate">Create account</button>`; return; }
+  host.innerHTML = `<h2>Your account</h2>
+   <p class="statusline"><span class="sev ok">Signed in</span> ${ac ? `${esc(ac.name)}${ac.clinic ? ', ' + esc(ac.clinic) : ''}. ` : ''}Client data is encrypted on this device. The app signs out after ${Vault.autoMin} minutes without use.</p>
+   <div class="row"><button class="btn go" type="button" id="lockNow">Sign out now</button>
+     <label class="mini" for="autoMin">Auto sign-out</label><select class="field" id="autoMin" style="max-width:180px">${[1, 5, 15].map(m => `<option value="${m}" ${Vault.autoMin === m ? 'selected' : ''}>After ${m} minute${m > 1 ? 's' : ''}</option>`).join('')}</select></div>
+   ${Vault.wraps ? `<div class="grid2"><div class="q"><label class="ql" for="acNewPin">New passcode<small>At least 8 characters</small></label><div class="addrow"><input class="field" id="acNewPin" type="password" autocomplete="new-password" maxlength="64"><button class="btn" type="button" id="acChangePin">Change</button></div></div>
+     <div class="q"><span class="ql">Backup key<small>Lost it? Make a new one; the old key stops working.</small></span><button class="btn" type="button" id="acNewKey">Create a new backup key</button></div></div>`
+   : `<div class="q"><label class="ql" for="acUpPin">Add a backup key<small>Older setup without a backup key. Enter your passcode to add one.</small></label><div class="addrow"><input class="field" id="acUpPin" type="password" maxlength="64"><button class="btn go" type="button" id="acUpgrade">Add backup key</button></div></div>`}
+   <button class="btn linkbtn" type="button" id="vaultOff">Delete account encryption (stores data unencrypted)</button>`;
 }
 
 function showLock(msg = '') {
   if (role === 'student') return;
   const l = $('#lock'); l.hidden = false; document.body.classList.add('locked');
-  $('#lockMsg').textContent = msg; $('#lockPin').value = ''; setTimeout(() => $('#lockPin').focus(), 50);
+  const ac = account(); $('#lockTitle').textContent = ac ? `Welcome back, ${ac.name}` : 'Sign in'; $('#lockMsg').textContent = msg; $('#lockPin').value = ''; setTimeout(() => $('#lockPin').focus(), 50);
 }
 function afterUnlock() {
   $('#lock').hidden = true; document.body.classList.remove('locked');
-  myLib = libStore.mine(); favs = libStore.favs(); armAutoLock(); showRoute(); toast('Unlocked.');
+  myLib = libStore.mine(); favs = libStore.favs(); armAutoLock(); showRoute(); toast('Signed in.');
 }
 $('#lockForm').addEventListener('submit', async e => {
   e.preventDefault(); const pin = $('#lockPin').value; if (!pin) return;
   $('#lockMsg').textContent = 'Checking…';
-  try { await Vault.unlock(pin); afterUnlock(); } catch (err) { $('#lockMsg').textContent = err.message; buzz([30, 40, 30]); }
+  try { await Vault.unlock(pin, lockMode); if (lockMode === 'b') { lockMode = 'p'; $('#lockLabel').textContent = 'Passcode'; $('#lockPin').type = 'password'; $('#useBk').textContent = 'Forgot passcode? Use your backup key'; toast('Signed in with your backup key. Set a new passcode in Security.'); } afterUnlock(); } catch (err) { $('#lockMsg').textContent = err.message; buzz([30, 40, 30]); }
 });
 let wipeArmed = false;
 $('#wipeBtn').addEventListener('click', () => {
@@ -967,6 +992,7 @@ $('#ackForm').addEventListener('submit', e => {
   if (![0, 1, 2, 3].every(i => $('#ack' + i).checked)) { $('#ackMsg').textContent = 'Please confirm all four statements to continue.'; return; }
   LS.set('rx-ack', JSON.stringify({ name, on: new Date().toISOString().slice(0, 10), v: 1 }));
   $('#ack').hidden = true; if ($('#lock').hidden) document.body.classList.remove('locked'); buzz([12, 40, 24]); toast(`Welcome, ${name}.`);
+  if (!Vault.enabled()) setTimeout(() => showAcct('create'), 400);
 });
 $('#copyDone').addEventListener('click', () => { $('#copyBox').hidden = true; if ($('#lock').hidden && $('#ack').hidden) document.body.classList.remove('locked'); });
 if (/Instagram|FBAN|FBAV|FB_IAB/i.test(navigator.userAgent) && !LS.get('rx-iabar')) $('#iabar').hidden = false;
@@ -1305,21 +1331,19 @@ function runHold(btn, secs) {
 /* ---------- Encrypted backup file ---------- */
 function renderBackup() {
   const host = $('#backupCard'); if (!host) return;
-  host.innerHTML = `<h2>Backup to a file</h2><p>Moves saved clients, templates and your own exercises to a new phone or laptop without any cloud. The file is encrypted with the passcode you choose here.</p>
-   <div class="grid2"><div class="q"><label class="ql" for="bkPin">Backup passcode<small>At least 8 characters. Keep it separate from the file.</small></label><input class="field" id="bkPin" type="password" autocomplete="new-password" maxlength="64"></div>
-   <div class="q"><label class="ql" for="bkFile">Restore from a backup file</label><input class="field" id="bkFile" type="file" accept=".epx,application/json"></div></div>
-   <div class="row"><button class="btn go" type="button" id="bkSave">Download encrypted backup</button><button class="btn" type="button" id="bkLoad">Restore</button></div>
-   <p class="mini">Restoring adds records; when a client exists in both, the newer save wins.</p>`;
+  host.innerHTML = `<h2>Backup and new phone</h2><p>Download an encrypted backup of your account: clients, templates and your own exercises. It opens only with your passcode or your backup key. Keep it in your Google Drive, email or a USB drive.</p>
+   <div class="row"><button class="btn go" type="button" id="bkSave" ${Vault.enabled() ? '' : 'disabled'}>Download encrypted backup</button></div>
+   <div class="grid2"><div class="q"><label class="ql" for="bkFile">Add records from a backup file</label><input class="field" id="bkFile" type="file" accept=".epx,application/json"></div>
+   <div class="q"><label class="ql" for="bkPin">Backup key or the passcode used with that backup</label><input class="field" id="bkPin" type="password" autocomplete="off" maxlength="64"></div></div>
+   <div class="row"><button class="btn" type="button" id="bkLoad">Restore records</button></div>
+   <p class="mini">On a new phone, use “Restore from a backup file” on the Create account screen instead. When a client exists in both, the newer save wins.</p>`;
 }
 async function bkKey(pin, salt) { return Vault.derive(pin, salt); }
 async function doBackup() {
-  if (Vault.locked) { showLock(); return; }
-  const pin = $('#bkPin').value; if (pin.length < 8) { toast('Use a backup passcode of at least 8 characters.'); return; }
-  const salt = crypto.getRandomValues(new Uint8Array(16)), iv = crypto.getRandomValues(new Uint8Array(12)), key = await bkKey(pin, salt);
-  const ct = await crypto.subtle.encrypt({ name: 'AES-GCM', iv }, key, enc.encode(JSON.stringify({ clients: Vault.db.clients, mylib: Vault.db.mylib, favs: Vault.db.favs, templates: tpls() })));
-  const blob = new Blob([JSON.stringify({ app: 'exercise-prescriptor', v: 1, salt: b64(salt), iv: b64(iv), ct: b64(ct) })], { type: 'application/json' });
-  const a = document.createElement('a'); a.href = URL.createObjectURL(blob); a.download = `exercise-prescriptor-backup-${todayKey()}.epx`; document.body.append(a); a.click(); a.remove();
-  setTimeout(() => URL.revokeObjectURL(a.href), 4000); $('#bkPin').value = ''; buzz(20); toast('Encrypted backup downloaded.');
+  if (Vault.locked) { showLock(); return; } if (!Vault.enabled()) { showAcct('create', { later: false }); return; }
+  Vault.save(); await new Promise(r => setTimeout(r, 300));
+  const blob = new Blob([JSON.stringify({ app: 'exercise-prescriptor', v: 2, made: todayKey(), account: account(), vault: JSON.parse(LS.get('rx-vault')) })], { type: 'application/json' });
+  const x = document.createElement('a'); x.href = URL.createObjectURL(blob); x.download = `exercise-prescriptor-backup-${todayKey()}.epx`; document.body.append(x); x.click(); x.remove(); setTimeout(() => URL.revokeObjectURL(x.href), 4000); buzz(20); toast('Encrypted backup downloaded.');
 }
 async function doRestore() {
   if (Vault.locked) { showLock(); return; }
@@ -1328,8 +1352,8 @@ async function doRestore() {
   if (!pin) { toast('Enter the passcode used for that backup.'); return; }
   try {
     const v = JSON.parse(await file.text()); if (v.app !== 'exercise-prescriptor') throw new Error();
-    const pt = await crypto.subtle.decrypt({ name: 'AES-GCM', iv: unb64(v.iv) }, await bkKey(pin, unb64(v.salt)), unb64(v.ct));
-    const d = JSON.parse(dec.decode(pt)), cur = Vault.db.clients; let added = 0;
+    let d; if (v.v === 2) d = await openBlob(v.vault, pin); else { const pt = await crypto.subtle.decrypt({ name: 'AES-GCM', iv: unb64(v.iv) }, await bkKey(pin, unb64(v.salt)), unb64(v.ct)); d = JSON.parse(dec.decode(pt)); }
+    const cur = Vault.db.clients; let added = 0;
     Object.entries(d.clients || {}).forEach(([n, c]) => { if (!cur[n] || (c.savedOn || '') > (cur[n].savedOn || '')) { cur[n] = c; added++; } });
     const ids = new Set(Vault.db.mylib.map(e => e.id)); (d.mylib || []).forEach(e => { if (!ids.has(e.id)) Vault.db.mylib.push(e); });
     Vault.db.favs = [...new Set([...(Vault.db.favs || []), ...(d.favs || [])])];
@@ -1843,6 +1867,70 @@ document.addEventListener('click', e => {
   if (b.hasAttribute('data-asdone')) { location.hash = 'prescribe'; setTimeout(() => { if (step === 0) go(1); }, 30); return; }
 });
 
+
+/* ---------- Account: sign in with a passcode, recover with a backup key (all on this device) ---------- */
+const account = () => { try { return JSON.parse(LS.get('rx-account') || 'null'); } catch { return null; } };
+let lockMode = 'p';
+function showAcct(step = 'create', extra = {}) {
+  const d = $('#acct'), body = $('#acctBody'), ack = ackInfo() || {};
+  if (step === 'create') body.innerHTML = `<img class="logo big" src="icon.svg" alt="" width="64" height="64"><h2 id="acctTitle">Create your account</h2>
+    <p class="mini">Your account protects client records on this device with encryption. There is no server: your data never leaves this device unless you export it.</p>
+    <form id="acctForm" autocomplete="off"><label class="ql" for="acName">Your name</label><input class="field" id="acName" maxlength="60" value="${esc(ack.name || '')}" autocomplete="name">
+    <label class="ql" for="acClinic">Clinic</label><input class="field" id="acClinic" maxlength="60" placeholder="MotionPlus Physio, Shivamogga">
+    <label class="ql" for="acPin1">Passcode<small>At least 8 characters</small></label><input class="field" id="acPin1" type="password" autocomplete="new-password" maxlength="64">
+    <label class="ql" for="acPin2">Repeat passcode</label><input class="field" id="acPin2" type="password" autocomplete="new-password" maxlength="64">
+    <p class="lockmsg" id="acMsg" role="alert"></p><button class="btn go" type="submit">Create account</button></form>
+    <label class="btn linkbtn"><input type="file" id="acRestore" accept=".epx,application/json" hidden>New phone? Restore from a backup file</label>
+    ${extra.later === false ? '' : '<button class="btn linkbtn" type="button" id="acLater">Set up later</button>'}`;
+  if (step === 'key') body.innerHTML = `<h2 id="acctTitle">Save your backup key</h2>
+    <p class="mini">If you forget your passcode or change phones, this key is the only way back into your records. Nobody else has a copy, not even MotionPlus.</p>
+    <div class="bkey" aria-label="Backup key">${esc(extra.key)}</div>
+    <div class="row"><button class="btn" type="button" id="bkCopy">Copy</button><button class="btn" type="button" id="bkDown">Download as a file</button></div>
+    <label class="tick"><input type="checkbox" id="bkSaved"> I have saved my backup key somewhere safe, away from this phone</label>
+    <button class="btn go" type="button" id="bkDone" disabled>Continue</button>`;
+  d.hidden = false; document.body.classList.add('locked'); d.dataset.key = extra.key || '';
+}
+function hideAcct() { $('#acct').hidden = true; if ($('#ack').hidden && $('#lock').hidden) document.body.classList.remove('locked'); }
+document.addEventListener('submit', async e => {
+  if (e.target.id !== 'acctForm') return; e.preventDefault();
+  const name = $('#acName').value.trim(), clinic = $('#acClinic').value.trim(), p1 = $('#acPin1').value, p2 = $('#acPin2').value, m = $('#acMsg');
+  if (name.length < 3) { m.textContent = 'Enter your name.'; return; }
+  if (p1.length < 8) { m.textContent = 'Use at least 8 characters for the passcode.'; return; }
+  if (p1 !== p2) { m.textContent = 'The passcodes do not match.'; return; }
+  if (!window.crypto?.subtle) { m.textContent = 'This browser cannot encrypt. Use a current browser over HTTPS.'; return; }
+  m.textContent = 'Creating your secure account…';
+  try {
+    if (!Vault.enabled()) Vault.readPlain();
+    const key = await Vault.create(p1); LS.set('rx-account', JSON.stringify({ name, clinic, since: todayKey() })); LS.del('rx-acct-later');
+    armAutoLock(); buzz([12, 40, 24]); showAcct('key', { key });
+  } catch (err) { m.textContent = err.message; }
+});
+document.addEventListener('change', async e => {
+  if (e.target.id === 'bkSaved') { $('#bkDone').disabled = !e.target.checked; }
+  if (e.target.id === 'acRestore' && e.target.files[0]) {
+    try { const v = JSON.parse(await e.target.files[0].text()); if (v.app !== 'exercise-prescriptor' || v.v !== 2) throw new Error();
+      LS.set('rx-vault', JSON.stringify(v.vault)); if (v.account) LS.set('rx-account', JSON.stringify(v.account)); Vault.locked = true; Vault.db = { clients: {}, mylib: [], favs: [], templates: [] };
+      hideAcct(); showLock('Backup loaded. Sign in with the passcode from your old phone, or use the backup key.'); buzz([12, 40, 24]);
+    } catch { toast('That file is not an Exercise Prescriptor account backup.'); }
+  }
+});
+document.addEventListener('click', async e => {
+  const b = e.target.closest('button'); if (!b) return;
+  if (b.id === 'acLater') { LS.set('rx-acct-later', todayKey()); hideAcct(); toast('You can create your account any time from Security. Saving clients needs an account.'); return; }
+  if (b.id === 'bkCopy') { copy($('#acct').dataset.key, 'Backup key copied. Store it somewhere safe.'); return; }
+  if (b.id === 'bkDown') { const k = $('#acct').dataset.key, ac = account() || {}, blob = new Blob([`Exercise Prescriptor backup key\n\nName: ${ac.name || ''}\nCreated: ${todayKey()}\n\n${k}\n\nKeep this file away from your phone. With it, anyone holding your backup file can open your client records.\n`], { type: 'text/plain' }), x = document.createElement('a'); x.href = URL.createObjectURL(blob); x.download = 'exercise-prescriptor-backup-key.txt'; document.body.append(x); x.click(); x.remove(); return; }
+  if (b.id === 'bkDone') { $('#acct').dataset.key = ''; hideAcct(); const ac = account(); toast(`Welcome, ${ac ? ac.name : ''}. Your account is ready.`); if (route === 'security') { renderVault(); renderBackup(); } return; }
+  if (b.id === 'useBk') { lockMode = lockMode === 'p' ? 'b' : 'p'; $('#lockLabel').textContent = lockMode === 'b' ? 'Backup key' : 'Passcode'; $('#lockPin').type = lockMode === 'b' ? 'text' : 'password'; $('#lockPin').placeholder = lockMode === 'b' ? 'XXXX-XXXX-XXXX-XXXX-XXXX-XXXX' : ''; b.textContent = lockMode === 'b' ? 'Use my passcode instead' : 'Forgot passcode? Use your backup key'; $('#lockPin').value = ''; $('#lockPin').focus(); return; }
+  if (b.id === 'acNewKey') { try { const k = await Vault.rekeyBackup(); showAcct('key', { key: k }); } catch (err) { toast(err.message); } return; }
+  if (b.id === 'acChangePin') { const p = $('#acNewPin').value; if (p.length < 8) { toast('Use at least 8 characters.'); return; } try { await Vault.changePin(p); $('#acNewPin').value = ''; buzz([12, 40, 24]); toast('Passcode changed.'); } catch (err) { toast(err.message); } return; }
+  if (b.id === 'acCreate') { showAcct('create', { later: false }); return; }
+  if (b.id === 'acUpgrade') { const p = $('#acUpPin').value; if (p.length < 8) { toast('Enter your passcode (8 characters or more).'); return; } try { const k = await Vault.upgradeV1(p); if (!LS.get('rx-account')) LS.set('rx-account', JSON.stringify({ name: (ackInfo() || {}).name || '', clinic: '', since: todayKey() })); if (k) showAcct('key', { key: k }); } catch (err) { toast(err.message); } return; }
+});
+async function openBlob(v, secret) {
+  for (const which of ['b', 'p']) { try { const raw = await Vault.unwrap(v[which], which === 'b' ? Vault.normKey(secret) : secret); const key = await crypto.subtle.importKey('raw', raw, 'AES-GCM', false, ['decrypt']); return JSON.parse(dec.decode(await crypto.subtle.decrypt({ name: 'AES-GCM', iv: unb64(v.iv) }, key, unb64(v.ct)))); } catch {} }
+  throw new Error();
+}
+
 /* ---------- Client-facing languages (client app link and pre-visit questions) ---------- */
 const LANGS = [['en', 'English'], ['kn', 'ಕನ್ನಡ'], ['hi', 'हिन्दी'], ['te', 'తెలుగు'], ['ta', 'தமிழ்'], ['ml', 'മലയാളം']];
 let clang = LS.get('rx-clang') || 'en';
@@ -1941,7 +2029,7 @@ function protocolHTML(p) {
     <div class="prline">${ph.map((x, i) => `<div class="prph ${i < cur ? 'past' : i === cur ? 'now' : ''}"><span class="prw">Weeks ${x.weeks[0]}–${x.weeks[1]}</span><b>${i + 1}. ${esc(x.name)}</b>${i === cur ? '<em>Starting here</em>' : ''}<p>${esc(x.goal)}</p><p class="prf"><span>Focus</span>${esc(x.focus)}</p><p class="prn"><span>Move on when</span>${esc(x.next)}</p></div>`).join('')}</div></section>`;
 }
 
-const boot = d => { start(d); showRoute(); const clientView = route === 'home' || route === 'intake'; if (!clientView && !role) showRole(); else if (!clientView && role === 'physio') { if (!ackInfo()) showAck(); if (Vault.locked) showLock(); else armAutoLock(); }
+const boot = d => { start(d); showRoute(); const clientView = route === 'home' || route === 'intake'; if (!clientView && !role) showRole(); else if (!clientView && role === 'physio') { if (!ackInfo()) showAck(); else if (!Vault.enabled() && !LS.get('rx-acct-later')) showAcct('create'); if (Vault.locked) showLock(); else armAutoLock(); }
   if ('serviceWorker' in navigator && location.protocol === 'https:' && window.top === window) { try { navigator.serviceWorker.register('sw.js').catch(() => {}); } catch {} } };
 const kick = () => (window.claude?.hot?.ready ? window.claude.hot.ready(boot) : boot(window.claude?.hot?.data ?? {}));
 document.readyState === 'loading' ? document.addEventListener('DOMContentLoaded', kick) : kick();

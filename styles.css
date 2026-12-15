@@ -687,3 +687,6 @@ body[data-route=home] .studentnote{display:none}
 .stblock.strec .opts button{min-width:110px}
 .strbad{font-style:normal;font-size:11px;font-weight:700;padding:2px 7px;border-radius:8px;margin-left:6px}.strbad.pos{background:var(--stop-soft);color:var(--stop)}.strbad.neg{background:var(--aqua-soft);color:var(--aqua)}
 .summary b.pos{color:var(--stop)}.summary b.neg{color:var(--aqua)}
+
+.acctcard{width:min(460px,100%)}.acctcard form{display:grid;gap:6px}.acctcard .ql small{display:block}
+.bkey{font:600 clamp(16px,4.6vw,20px)/1.5 ui-monospace,SFMono-Regular,Menlo,monospace;letter-spacing:.04em;text-align:center;padding:16px;border-radius:16px;background:var(--glass2);border:2px dashed var(--aqua);word-break:break-all;user-select:all}

@@ -261,15 +261,17 @@
 <div class="lock" id="lock" hidden role="dialog" aria-modal="true" aria-labelledby="lockTitle">
   <form class="glass lockcard" id="lockForm" autocomplete="off">
     <img class="logo big" src="icon.svg" alt="" width="64" height="64">
-    <h2 id="lockTitle">Exercise Prescriptor is locked</h2>
-    <p class="mini">Client data on this device is encrypted. Enter the passcode to continue.</p>
-    <label class="ql" for="lockPin">Passcode</label>
+    <h2 id="lockTitle">Sign in</h2>
+    <p class="mini" id="lockSub">Client data on this device is encrypted. Enter your passcode to continue.</p>
+    <label class="ql" for="lockPin" id="lockLabel">Passcode</label>
     <input class="field" id="lockPin" type="password" inputmode="text" autocomplete="current-password" maxlength="64">
     <p class="lockmsg" id="lockMsg" role="alert"></p>
-    <button class="btn go" type="submit">Unlock</button>
-    <button class="btn linkbtn" type="button" id="wipeBtn">Forgot passcode? Erase all data on this device</button>
+    <button class="btn go" type="submit">Sign in</button>
+    <button class="btn linkbtn" type="button" id="useBk">Forgot passcode? Use your backup key</button>
+    <button class="btn linkbtn" type="button" id="wipeBtn">Lost both? Erase all data on this device</button>
   </form>
 </div>
+<div class="lock" id="acct" hidden role="dialog" aria-modal="true" aria-labelledby="acctTitle"><div class="glass lockcard acctcard" id="acctBody"></div></div>
 <div class="lock" id="role" hidden role="dialog" aria-modal="true" aria-labelledby="roleTitle">
   <div class="glass lockcard rolecard">
     <img class="logo big" src="icon.svg" alt="" width="64" height="64">
