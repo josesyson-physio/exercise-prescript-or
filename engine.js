@@ -358,7 +358,7 @@
   }
   function doseFor(e, lvl, f) { return dose(e, lvl, f); }
 
-  const api = { buildPlan, suitability, doseFor, TYPE_LABEL, GOAL_TEXT };
+  const api = { buildPlan, suitability, doseFor, TYPE_LABEL, GOAL_TEXT, GUIDE, RULES: AVOID_RULES.map(r => r.text) };
   if (typeof module !== 'undefined' && module.exports) module.exports = api;
   else root.RxEngine = api;
 })(this);

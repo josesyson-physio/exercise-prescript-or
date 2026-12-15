@@ -397,6 +397,6 @@
     const m = s.match(/%EPX:([A-Za-z0-9+\/=]+)/); if (!m) return null;
     try { const json = (typeof atob === 'function') ? decodeURIComponent(escape(atob(m[1]))) : Buffer.from(m[1], 'base64').toString('utf8'); return JSON.parse(json); } catch { return null; }
   }
-  const api = { buildReport, readReport, score, regions: Object.keys(BIO) };
+  const api = { buildReport, readReport, score, regions: Object.keys(BIO), bio: BIO };
   if (typeof module !== 'undefined' && module.exports) module.exports = api; else root.EPReport = api;
 })(typeof window !== 'undefined' ? window : globalThis);

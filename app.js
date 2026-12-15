@@ -813,7 +813,7 @@ const start = d => {
 };
 
 /* ---------- Web app: pages, clients, security controls, lock screen ---------- */
-const ROUTES = ['prescribe', 'assess', 'learn', 'library', 'handbook', 'clients', 'resources', 'references', 'security', 'ethics', 'privacy', 'about'];
+const ROUTES = ['prescribe', 'assess', 'review', 'learn', 'library', 'handbook', 'clients', 'resources', 'references', 'security', 'ethics', 'privacy', 'about'];
 let route = 'prescribe';
 function showRoute() {
   const h = (location.hash || '').slice(1);
@@ -835,6 +835,7 @@ function showRoute() {
   if (route === 'security') renderVault();
   if (route === 'learn') renderLearn();
   if (route === 'assess') renderAssess();
+  if (route === 'review') renderReview();
   onRoute(route);
   window.scrollTo(0, 0);
 }
@@ -1191,7 +1192,7 @@ function closeSheet() { const w = $('#sheet'); w.classList.remove('on'); documen
 const grab = '<div class="grab" aria-hidden="true"></div>';
 
 /* ---------- Search everything ---------- */
-const PAGES = [['prescribe', 'Prescribe', 'Build a new plan'], ['assess', 'Assess', 'Posture photo, goniometer and timed tests'], ...(STUDENTS_ON ? [['learn', 'Learn', 'Games for students']] : []), ['clients', 'Clients', 'Saved clients and progress'], ['library', 'Library', 'All exercises'], ['handbook', 'Handbook', 'Physiotherapy handbook and special tests'], ['resources', 'Resources', 'Outcome measures and guides'], ['references', 'References', 'Evidence behind the app'], ['security', 'Security', 'Passcode, backup and audit'], ['ethics', 'Ethics', 'How decisions stay with the physio'], ['privacy', 'Privacy', 'What is stored and why'], ['about', 'About', 'Exercise Prescriptor by MotionPlus Physio']];
+const PAGES = [['prescribe', 'Prescribe', 'Build a new plan'], ['assess', 'Assess', 'Posture photo, goniometer and timed tests'], ...(STUDENTS_ON ? [['learn', 'Learn', 'Games for students']] : []), ['clients', 'Clients', 'Saved clients and progress'], ['library', 'Library', 'All exercises'], ['handbook', 'Handbook', 'Physiotherapy handbook and special tests'], ['resources', 'Resources', 'Outcome measures and guides'], ['references', 'References', 'Evidence behind the app'], ['security', 'Security', 'Passcode, backup and audit'], ['ethics', 'Ethics', 'How decisions stay with the physio'], ['review', 'Clinical review', 'Expert validation of the content'], ['privacy', 'Privacy', 'What is stored and why'], ['about', 'About', 'Exercise Prescriptor by MotionPlus Physio']];
 function openSearch() {
   loadHB().catch(() => {}); loadST().catch(() => {});
   openSheet(`${grab}<h2 id="sheetTitle" class="vh">Search</h2><div class="sbox"><input class="field" id="sq" type="search" placeholder="Exercise, client, condition or page" autocomplete="off" enterkeyhint="go" aria-label="Search everything"></div><div id="sres" class="sres"></div>`, '#sq');
@@ -2029,6 +2030,76 @@ function protocolHTML(p) {
   return `<section class="glass protocol"><div class="prhead"><h4>2–3 month protocol</h4><span class="mini">Review every ${esc(reviewEvery)} · you confirm each phase change</span></div>
     <div class="prline">${ph.map((x, i) => `<div class="prph ${i < cur ? 'past' : i === cur ? 'now' : ''}"><span class="prw">Weeks ${x.weeks[0]}–${x.weeks[1]}</span><b>${i + 1}. ${esc(x.name)}</b>${i === cur ? '<em>Starting here</em>' : ''}<p>${esc(x.goal)}</p><p class="prf"><span>Focus</span>${esc(x.focus)}</p><p class="prn"><span>Move on when</span>${esc(x.next)}</p></div>`).join('')}</div></section>`;
 }
+
+/* ---------- Clinical review: expert content validation (Content Validity Index) ---------- */
+const CONTENT_VERSION = '2.0 (December 2026)';
+const REVIEW_STATUS = { reviewed: false, panel: [], date: '' };  /* update after the expert panel signs off */
+const RV = { sec: 'tests', q: '' };
+function rvItems(sec) {
+  if (sec === 'tests') return (window.SPECIAL_TESTS || []).map(t => [`st:${t[0]}`, t[1], `${t[4]}. Steps: ${t[6].join(' ')} Positive: ${t[7]} Suggests: ${t[8]} (${t[3]})`]);
+  if (sec === 'ex') return LIB.map(e => [`ex:${e.id}`, e.name, `${e.cue} · regions: ${(e.r || []).map(r => REGION_NAME[r] || r).join(', ')} · level ${e.lvl}`]);
+  if (sec === 'guide') return Object.entries(Rx.GUIDE || {}).map(([k, v]) => [`gd:${k}`, COND_NAME[k] || k, v]);
+  if (sec === 'rules') return (Rx.RULES || []).map((t, i) => [`rl:${i}`, `Avoid rule ${i + 1}`, t]);
+  if (sec === 'measure') return [...ROM_MV.map(m => [`rom:${m[0]}`, m[1], `Typical about ${m[2]}°. ${m[3]}`]), ...TAPE.map(t => [`tape:${t[0]}`, t[1], `${t[2].join(' ')} ${t[3]}`]), ['oc:psfs', 'PSFS', 'Meaningful change: about 2 points in the average.'], ['oc:groc', 'GROC', '+3 or more commonly taken as an important improvement.']];
+  if (sec === 'bio') return Object.entries((window.EPReport && window.EPReport.bio) || {}).map(([k, b]) => [`bio:${k}`, `How your ${b.area} works`, `${b.lever.cls}: ${b.lever.note} | ${b.b.title}: ${b.b.text} | ${b.c.title}: ${b.c.text}`]);
+  if (sec === 'lang') return LANGS.filter(l => l[0] !== 'en').map(([k, n]) => [`lang:${k}`, `${n} translation`, 'Check the client app and pre-visit questions in this language with a native speaker.']);
+  return [];
+}
+const RV_SECS = [['tests', 'Special tests'], ['ex', 'Exercises'], ['guide', 'Condition guidance'], ['rules', 'Avoid rules'], ['measure', 'Measures and norms'], ['bio', 'Biomechanics pages'], ['lang', 'Translations']];
+const RATE = [[4, 'Correct and relevant'], [3, 'Minor change'], [2, 'Major change'], [1, 'Incorrect or not relevant']];
+const rvMine = () => { try { return JSON.parse(LS.get('rx-review') || '{}'); } catch { return {}; } };
+const rvPanel = () => { try { return JSON.parse(LS.get('rx-review-panel') || '[]'); } catch { return []; } };
+async function renderReview() {
+  const host = $('#reviewPage'); await Promise.all([loadST().catch(() => {}), loadReport().catch(() => {})]);
+  const mine = rvMine(), panel = rvPanel(), items = rvItems(RV.sec), t = RV.q.trim().toLowerCase();
+  const done = Object.keys(mine.r || {}).length, total = RV_SECS.reduce((a, [k]) => a + rvItems(k).length, 0);
+  /* CVI from imported reviewer files plus this reviewer */
+  const raters = [...panel, ...(mine.name && Object.keys(mine.r || {}).length && !panel.some(r => r.name === mine.name) ? [mine] : [])];
+  const icvi = id => { const rs = raters.map(r => (r.r || {})[id]).filter(Boolean).map(x => x.s); return rs.length ? rs.filter(s => s >= 3).length / rs.length : null; };
+  const all = RV_SECS.flatMap(([k]) => rvItems(k).map(x => x[0])), vals = all.map(icvi).filter(v => v != null), scvi = vals.length ? vals.reduce((a, b) => a + b, 0) / vals.length : null, low = all.filter(id => { const v = icvi(id); return v != null && v < 0.78; }).length;
+  const shown = items.filter(([, n, d]) => !t || (n + ' ' + d).toLowerCase().includes(t));
+  host.innerHTML = `<h1>Clinical review</h1><p class="lead">Content version ${CONTENT_VERSION}. ${REVIEW_STATUS.reviewed ? `Reviewed by ${esc(REVIEW_STATUS.panel.join(', '))} on ${esc(REVIEW_STATUS.date)}.` : 'Expert review in progress: the clinical content has not yet been signed off by a review panel.'}</p>
+    <div class="stats"><div><b>${done}/${total}</b><span>items you rated</span></div><div><b>${raters.length}</b><span>reviewers</span></div><div><b>${scvi != null ? scvi.toFixed(2) : '–'}</b><span>S-CVI/Ave (target ≥ 0.90)</span></div></div>
+    ${low ? `<p class="flag">${low} item${low > 1 ? 's' : ''} below I-CVI 0.78: revise before release.</p>` : ''}
+    <details class="glass rvplan"><summary>How to validate Exercise Prescriptor (step by step)</summary>
+      <ol>
+        <li><b>Form an expert panel</b> of at least 6 physiotherapists: include senior clinicians, an academic and specialists for musculoskeletal and sports. Record each member’s qualifications and years of experience.</li>
+        <li><b>Content validity:</b> each expert rates every item here from 1 to 4 and exports their file. Import all files on one device. Keep items with I-CVI ≥ 0.78 and aim for S-CVI/Ave ≥ 0.90; revise the rest and repeat (a modified Delphi round).</li>
+        <li><b>Measurement agreement:</b> compare phone estimates and tape tests with a universal goniometer on 30 or more people, measured by two physios. Report ICC (≥ 0.75 is good) and Bland–Altman limits of agreement.</li>
+        <li><b>Usability:</b> ask 15–20 physios to use the app with real cases and complete the System Usability Scale (SUS; above 68 is acceptable, above 80 is excellent). Time each assessment.</li>
+        <li><b>Pilot with clients:</b> with ethics committee approval and written consent, follow 30–50 clients for 8–12 weeks, recording PSFS, pain and adherence. Register the study on CTRI (Clinical Trials Registry of India) before starting.</li>
+        <li><b>Translations:</b> forward-translate, back-translate and check each language with native-speaking physios and clients.</li>
+        <li><b>Sign off:</b> record the panel, date and version here (REVIEW_STATUS), and publish a short validation summary on the References page. Re-review whenever content changes.</li>
+      </ol></details>
+    <div class="glass rvwho"><div class="grid2"><div class="q"><label class="ql" for="rvName">Reviewer name</label><input class="field" id="rvName" value="${esc(mine.name || '')}" placeholder="Dr A. Physio"></div>
+      <div class="q"><label class="ql" for="rvQual">Qualification and experience</label><input class="field" id="rvQual" value="${esc(mine.qual || '')}" placeholder="MPT (Ortho), 12 years"></div></div>
+      <div class="row"><button class="btn go" type="button" data-rvexport ${done ? '' : 'disabled'}>Export my ratings</button><label class="btn"><input type="file" id="rvImport" accept=".json,application/json" multiple hidden>Import reviewers’ files</label>${panel.length ? `<button class="btn" type="button" data-rvclear>Clear ${panel.length} imported</button><button class="btn" type="button" data-rvcsv>Download CVI table (CSV)</button>` : ''}</div></div>
+    <div class="opts rvsecs" role="tablist">${RV_SECS.map(([k, n]) => `<button type="button" data-rvsec="${k}" aria-pressed="${RV.sec === k}">${n} <span>${rvItems(k).filter(x => (mine.r || {})[x[0]]).length}/${rvItems(k).length}</span></button>`).join('')}</div>
+    <input class="field rvsearch" id="rvQ" type="search" placeholder="Search items" value="${esc(RV.q)}">
+    <ul class="rvlist">${shown.slice(0, 80).map(([id, n, d]) => { const r = (mine.r || {})[id], v = icvi(id); return `<li class="glass"><div class="rvtop"><b>${esc(n)}</b>${v != null ? `<span class="cvi ${v < 0.78 ? 'low' : ''}">I-CVI ${v.toFixed(2)}</span>` : ''}</div><p>${esc(d)}</p>
+      <div class="opts rvrate">${RATE.map(([s, l]) => `<button type="button" data-rv="${id}:${s}" aria-pressed="${r && r.s === s}" title="${l}">${s} <small>${l}</small></button>`).join('')}</div>
+      ${r && r.s <= 3 ? `<input class="field rvnote" data-rvnote="${id}" value="${esc(r.c || '')}" placeholder="What should change?">` : ''}</li>`; }).join('')}</ul>
+    ${shown.length > 80 ? `<p class="mini">Showing 80 of ${shown.length}. Search to narrow down.</p>` : ''}`;
+}
+function rvSave(m) { LS.set('rx-review', JSON.stringify(m)); }
+document.addEventListener('click', e => {
+  const b = e.target.closest('button'); if (!b) return;
+  if (b.dataset.rvsec) { RV.sec = b.dataset.rvsec; buzz(); renderReview(); return; }
+  if (b.dataset.rv) { const i = b.dataset.rv.lastIndexOf(':'), id = b.dataset.rv.slice(0, i), s = Number(b.dataset.rv.slice(i + 1)), m = rvMine(); m.r = m.r || {}; m.r[id] = { ...(m.r[id] || {}), s, on: todayKey() }; rvSave(m); buzz(8); renderReview(); return; }
+  if (b.hasAttribute('data-rvexport')) { const m = rvMine(); if (!m.name) { toast('Add your name first.'); return; } const blob = new Blob([JSON.stringify({ app: 'exercise-prescriptor-review', version: CONTENT_VERSION, ...m }, null, 1)], { type: 'application/json' }), x = document.createElement('a'); x.href = URL.createObjectURL(blob); x.download = `review-${m.name.replace(/[^A-Za-z0-9]+/g, '-')}-${todayKey()}.json`; document.body.append(x); x.click(); x.remove(); toast('Ratings exported. Send the file to the review lead.'); return; }
+  if (b.hasAttribute('data-rvclear')) { LS.del('rx-review-panel'); renderReview(); return; }
+  if (b.hasAttribute('data-rvcsv')) { const raters = rvPanel(), rows = [['section', 'item', ...raters.map(r => r.name), 'I-CVI']]; RV_SECS.forEach(([k, n]) => rvItems(k).forEach(([id, nm]) => { const s = raters.map(r => ((r.r || {})[id] || {}).s || ''); const got = s.filter(Boolean); rows.push([n, nm, ...s, got.length ? (got.filter(v => v >= 3).length / got.length).toFixed(2) : ''].map(c => `"${String(c).replace(/"/g, '""')}"`)); })); const blob = new Blob([rows.map(r => r.join(',')).join('\n')], { type: 'text/csv' }), x = document.createElement('a'); x.href = URL.createObjectURL(blob); x.download = `cvi-table-${todayKey()}.csv`; document.body.append(x); x.click(); x.remove(); return; }
+});
+document.addEventListener('input', e => {
+  if (e.target.id === 'rvName' || e.target.id === 'rvQual') { const m = rvMine(); m[e.target.id === 'rvName' ? 'name' : 'qual'] = e.target.value; rvSave(m); }
+  if (e.target.dataset && e.target.dataset.rvnote) { const m = rvMine(), id = e.target.dataset.rvnote; m.r[id] = { ...(m.r[id] || {}), c: e.target.value }; rvSave(m); }
+  if (e.target.id === 'rvQ') { RV.q = e.target.value; clearTimeout(window._rvq); window._rvq = setTimeout(() => renderReview().then(() => { const i = $('#rvQ'); if (i) { i.focus(); i.setSelectionRange(i.value.length, i.value.length); } }), 200); }
+});
+document.addEventListener('change', async e => {
+  if (e.target.id !== 'rvImport') return; const list = rvPanel(); let n = 0;
+  for (const fl of e.target.files) { try { const d = JSON.parse(await fl.text()); if (d.app !== 'exercise-prescriptor-review' || !d.name) continue; const i = list.findIndex(r => r.name === d.name); if (i >= 0) list[i] = d; else list.push(d); n++; } catch {} }
+  LS.set('rx-review-panel', JSON.stringify(list)); toast(`${n} reviewer file${n === 1 ? '' : 's'} imported.`); renderReview();
+});
 
 const boot = d => { start(d); showRoute(); const clientView = route === 'home' || route === 'intake'; if (!clientView && !role) showRole(); else if (!clientView && role === 'physio') { if (!ackInfo()) showAck(); else if (!Vault.enabled() && !LS.get('rx-acct-later')) showAcct('create'); if (Vault.locked) showLock(); else armAutoLock(); }
   if ('serviceWorker' in navigator && location.protocol === 'https:' && window.top === window) { try { navigator.serviceWorker.register('sw.js').catch(() => {}); } catch {} } };

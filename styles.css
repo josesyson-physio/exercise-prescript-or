@@ -690,3 +690,13 @@ body[data-route=home] .studentnote{display:none}
 
 .acctcard{width:min(460px,100%)}.acctcard form{display:grid;gap:6px}.acctcard .ql small{display:block}
 .bkey{font:600 clamp(16px,4.6vw,20px)/1.5 ui-monospace,SFMono-Regular,Menlo,monospace;letter-spacing:.04em;text-align:center;padding:16px;border-radius:16px;background:var(--glass2);border:2px dashed var(--aqua);word-break:break-all;user-select:all}
+
+/* clinical review */
+#reviewPage{padding-top:clamp(20px,3vw,36px);padding-bottom:20px}
+.rvplan,.rvwho{padding:16px 18px;border-radius:20px;margin-bottom:14px}.rvplan summary{cursor:pointer;font-weight:600}.rvplan ol{padding-left:20px;display:grid;gap:8px;font-size:14px}
+.rvsecs{flex-wrap:nowrap;overflow-x:auto;padding-bottom:4px;margin-bottom:10px}.rvsecs button{flex:none;font-size:14px}.rvsecs span{font-size:11px;color:var(--muted);margin-left:4px}
+.rvsearch{margin-bottom:10px}
+.rvlist{list-style:none;padding:0;margin:0;display:grid;gap:10px}.rvlist li{padding:14px 16px;border-radius:18px}.rvlist p{margin:4px 0 10px;font-size:13.5px;color:var(--muted)}
+.rvtop{display:flex;justify-content:space-between;gap:10px}.cvi{font-size:12px;font-weight:700;padding:2px 8px;border-radius:10px;background:var(--aqua-soft);color:var(--aqua)}.cvi.low{background:var(--stop-soft);color:var(--stop)}
+.rvrate{display:grid;grid-template-columns:repeat(4,1fr);gap:6px}.rvrate button{min-height:52px;padding:6px;font-weight:700;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px}.rvrate small{font-weight:500;font-size:10.5px;line-height:1.15}
+.rvnote{margin-top:8px}
