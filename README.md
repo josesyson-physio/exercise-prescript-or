@@ -20,6 +20,18 @@ The Assess screen makes the phone a visible clinical instrument during the sessi
 
 From Assess, the physio downloads or shares a visual report for the client: page 1 has the movement index, plain-language findings, a body map with focus (pain) and weak zones, a pain meter and up to four key measurements. Pages 2–3 (optional) explain how the main body area works mechanically, with lever, pulley, spring, guy-rope or pressure-cylinder diagrams, a load-and-capacity chart and plain-language "why it hurts and what changes it", for neck, shoulder, elbow and hand, low back, hip, knee, and ankle and foot. It contains no exercise plan. The PDF is built on the device (report.js, no libraries) and carries its own measurements, so uploading it later turns the next download into a Session Progress Report with before-and-after changes.
 
+## Usage measurement (opt-in)
+
+Off by default. To turn it on: create a privacy-friendly counter (for example GoatCounter; check its terms for commercial use), set `METRICS.endpoint` in app.js to its count URL, and add that host to `img-src` in the Content-Security-Policy in index.html. Physios are then asked once for consent; only anonymous counts are sent (page opened, plan made, report downloaded, account created, pre-visit link sent) with the campaign source from links such as `?src=instagram`. No client data, names, device identifiers or cookies; client views never send anything. Consent can be withdrawn on the Privacy page.
+
+## Accounts and backup key
+
+Creating an account encrypts all client records on the device with a random data key, wrapped by the passcode and by a 24-character backup key shown once. Sign in with either. Encrypted backups (.epx) restore on a new phone from the Create account screen.
+
+## Clinical review
+
+The Clinical review page lets an expert panel rate 321 content items (special tests, exercises, guidance, avoid rules, measures, biomechanics pages, translations) from 1 to 4, export their ratings and combine them to compute the Content Validity Index. Update `REVIEW_STATUS` in app.js after sign-off.
+
 ## Special tests
 
 The handbook has a Special tests tab with 63 orthopaedic tests across neck, shoulder, elbow and hand, low back and SIJ, hip, knee, and ankle and foot. Each test gives the position, numbered steps, what counts as positive, what it suggests and whether it is better for ruling in or ruling out. The floating Handbook & tests button opens them on every page. For physiotherapists, a test linked to a condition offers "Prescribe for this", which sets the region and condition and opens the assessment for review. Tests support, never replace, a full assessment.

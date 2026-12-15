@@ -717,6 +717,7 @@ function go(n) {
   n = Math.max(0, Math.min(5, n));
   if (n > 0 && !f.region) { toast('Tap at least one painful point on the body first.'); return; }
   if (n > 1 && f.condition === 'other' && !f.conditionCat) { toast('Choose orthopaedic, musculoskeletal or sports injury first.'); step = 1; render(false); return; }
+  if (n === 5 && step !== 5) track('plan');
   step = n; qi = 0; interlude = false; buzz(n === 5 ? [12, 40, 24] : 8); render(); window.scrollTo({ top: 0, behavior: 'smooth' });
 }
 
@@ -851,6 +852,8 @@ function showRoute() {
   if (route === 'learn') renderLearn();
   if (route === 'assess') renderAssess();
   if (route === 'review') renderReview();
+  if (route === 'privacy') renderMetricsPref();
+  track('page/' + route);
   onRoute(route);
   window.scrollTo(0, 0);
 }
@@ -1397,7 +1400,7 @@ document.addEventListener('click', e => {
   if (b.dataset.flowpick) { focusMode = b.dataset.flowpick === 'focus'; LS.set('rx-flow', b.dataset.flowpick); qi = 0; interlude = false; buzz(); b.parentElement.querySelectorAll('button').forEach(x => x.setAttribute('aria-pressed', x === b)); if (route === 'prescribe') render(false); return; }
   if (b.dataset.findex) { lib.q = b.dataset.findex; lib.tab = 'all'; lib.fit = false; lib.region = ''; closeSheet(); if (route === 'library') renderLib(); else location.hash = 'library'; return; }
   if (b.hasAttribute('data-savetpl')) { saveTemplateSheet(); return; }
-  if (b.hasAttribute('data-clientlink')) { shareLink(); return; }
+  if (b.hasAttribute('data-clientlink')) { shareLink(); track('client-link'); return; }
   if (b.dataset.tpl) { const t = tpls()[Number(b.dataset.tpl)]; if (!t) return; const keep = { name: f.name, consent: f.consent }; f = { ...DEFAULTS, ...JSON.parse(JSON.stringify(t.f)), ...keep }; opts = { pinned: [], removed: [], levelShift: 0, countShift: 0, ...JSON.parse(JSON.stringify(t.opts || {})) }; touched = new Set(t.touched || []); caseKey = ''; review = { sig: '', by: '', on: '' }; lastVisit = null; buzz(20); render(false); toast(`Template “${t.name}” loaded. Check each answer for this client.`); return; }
   if (b.dataset.deltpl) { const i = Number(b.dataset.deltpl), t = tpls()[i]; if (!t) return; if (b.dataset.armed !== '1') { b.dataset.armed = '1'; b.textContent = 'Delete?'; b.classList.add('armed'); setTimeout(() => { if (b.isConnected) { b.dataset.armed = ''; b.textContent = '×'; b.classList.remove('armed'); } }, 2500); return; } tpls().splice(i, 1); Vault.save(); buzz(); render(false); toast('Template deleted.'); return; }
   if (b.dataset.followup) {
@@ -1868,7 +1871,7 @@ document.addEventListener('click', e => {
   if (b.hasAttribute('data-tdone')) { opts.trialOpen = null; buzz([12, 40, 24]); renderPlan(false); return; }
   if (b.dataset.strec) { const [id, r] = b.dataset.strec.split(':'); f.tests = f.tests || {}; if (r === 'clear' || f.tests[id] === r) delete f.tests[id]; else f.tests[id] = r; touched.add(3); buzz(r === 'pos' ? [20, 40, 20] : 10); if (panelST.test) renderPanelST(); else if (route === 'handbook') renderHB(); toast(f.tests[id] ? `${stName(id)}: ${f.tests[id] === 'pos' ? 'positive' : 'negative'}, added to ${f.name || 'this client'}’s findings.` : 'Result cleared.'); return; }
   if (b.dataset.recheck) { const n = b.dataset.recheck, c = store.get()[n]; if (!c) return; f = { ...DEFAULTS, ...JSON.parse(JSON.stringify(c.f)), assess: null }; touched = new Set(c.touched || []); opts = { pinned: [], removed: [], levelShift: 0, countShift: 0, ...JSON.parse(JSON.stringify(c.opts || {})) }; caseKey = ''; review = { sig: '', by: '', on: '' }; lastVisit = { name: n, d: c.savedOn || 'last visit', f: JSON.parse(JSON.stringify(c.f)) }; as.baseline = null; buzz(); location.hash = 'assess'; toast(`Re-check for ${n}: last visit’s results appear beside today’s.`); return; }
-  if (b.hasAttribute('data-sendintake')) { sendIntake(); return; }
+  if (b.hasAttribute('data-sendintake')) { sendIntake(); track('intake-sent'); return; }
   if (b.hasAttribute('data-ikimport') && intake.pending) { applyIntake(intake.pending); intake.pending = null; closeSheet(); buzz([12, 40, 24]); render(false); toast('Client answers added. Add their reference, mark the painful points and check every answer.'); return; }
   if (b.dataset.iknav) { const d = Number(b.dataset.iknav); if (d > 0 && intake.i === IQ.length - 1) { intake.sent = true; buzz([20, 50, 30]); } else intake.i = Math.max(0, Math.min(IQ.length - 1, intake.i + d)); buzz(8); renderIntake(); window.scrollTo(0, 0); return; }
   if (b.dataset.ika !== undefined) { const id = IQ[intake.i][0]; intake.a[id] = id === 'pain' ? Number(b.dataset.ika) : b.dataset.ika; buzz(10); renderIntake(); const at = intake.i; setTimeout(() => { if (route === 'intake' && intake.i === at && intake.i < IQ.length - 1) { intake.i++; renderIntake(); } }, 380); return; }
@@ -1877,7 +1880,7 @@ document.addEventListener('click', e => {
   if (b.hasAttribute('data-iknone')) { intake.a.redflags = []; intake.a.noflags = true; buzz(8); renderIntake(); return; }
   if (b.dataset.psdelta) { const [k, d] = b.dataset.psdelta.split(':').map(Number), r = intake.a.psfs[k]; r[1] = Math.max(0, Math.min(10, r[1] + d)); buzz(6); renderIntake(); return; }
   if (b.hasAttribute('data-iksend')) { sendIntakeReply(); return; }
-  if (b.hasAttribute('data-repdl')) { downloadReport(); return; }
+  if (b.hasAttribute('data-repdl')) { downloadReport(); track('report'); return; }
   if (b.hasAttribute('data-repshare')) { shareReport(); return; }
   if (b.hasAttribute('data-repclear')) { as.baseline = null; buzz(); renderAssess(); return; }
   if (b.hasAttribute('data-closeclient')) { b.closest('.clientshow').remove(); document.body.classList.remove('sheeton'); return; }
@@ -1919,7 +1922,7 @@ document.addEventListener('submit', async e => {
   try {
     if (!Vault.enabled()) Vault.readPlain();
     const key = await Vault.create(p1); LS.set('rx-account', JSON.stringify({ name, clinic, since: todayKey() })); LS.del('rx-acct-later');
-    armAutoLock(); buzz([12, 40, 24]); showAcct('key', { key });
+    armAutoLock(); buzz([12, 40, 24]); track('account'); showAcct('key', { key });
   } catch (err) { m.textContent = err.message; }
 });
 document.addEventListener('change', async e => {
@@ -2116,8 +2119,41 @@ document.addEventListener('change', async e => {
   LS.set('rx-review-panel', JSON.stringify(list)); toast(`${n} reviewer file${n === 1 ? '' : 's'} imported.`); renderReview();
 });
 
+/* ---------- Usage measurement: opt-in, anonymous, no cookies, no client data ----------
+   Off until METRICS.endpoint is set (a GoatCounter-style count URL such as https://<code>.goatcounter.com/count)
+   and that host is added to img-src in the Content-Security-Policy. Physio app only; client views never send anything. */
+const METRICS = { endpoint: '', version: 1 };
+const metricsOn = () => !!METRICS.endpoint && LS.get('rx-metrics') === 'yes' && route !== 'home' && route !== 'intake';
+(function campaignSource() { try { const q = new URLSearchParams(location.search), src = (q.get('src') || q.get('utm_source') || '').toLowerCase().replace(/[^a-z0-9-]/g, '').slice(0, 24); if (src && !LS.get('rx-src')) LS.set('rx-src', src); } catch {} })();
+function track(event) {
+  if (!metricsOn()) return;
+  const p = '/' + String(event).replace(/[^a-z0-9/_-]/gi, '').slice(0, 48), src = LS.get('rx-src') || 'direct';
+  const img = new Image(); img.referrerPolicy = 'no-referrer';
+  img.src = `${METRICS.endpoint}?p=${encodeURIComponent(p)}&t=${encodeURIComponent('v' + METRICS.version)}&r=${encodeURIComponent(src)}&rnd=${Math.random().toString(36).slice(2, 8)}`;
+}
+function metricsBanner() {
+  if (!METRICS.endpoint || LS.get('rx-metrics') || route === 'home' || route === 'intake') return;
+  const el = document.createElement('div'); el.className = 'metricsbar glass'; el.setAttribute('role', 'dialog'); el.setAttribute('aria-label', 'Usage measurement');
+  el.innerHTML = `<p><b>Help improve Exercise Prescriptor?</b> Share anonymous usage counts, such as how many plans are made. No client data, no names, no cookies. You can change this any time in Privacy.</p><div class="row"><button class="btn go small" type="button" data-metrics="yes">Allow</button><button class="btn small" type="button" data-metrics="no">No thanks</button></div>`;
+  document.body.append(el);
+}
+document.addEventListener('click', e => {
+  const b = e.target.closest('button'); if (!b || !b.dataset.metrics) return;
+  LS.set('rx-metrics', b.dataset.metrics); LS.set('rx-metrics-on', todayKey()); const c = b.closest('.metricsbar'); if (c) c.remove();
+  if (b.dataset.metrics === 'yes') { track('consent'); toast('Thank you. Only anonymous counts are shared.'); } else toast('Nothing will be shared.');
+  const pv = $('#metricsPref'); if (pv) renderMetricsPref();
+});
+function renderMetricsPref() {
+  const host = $('#metricsPref'); if (!host) return; const v = LS.get('rx-metrics');
+  host.innerHTML = `<h2>Usage measurement</h2>
+    <p>${METRICS.endpoint ? 'Exercise Prescriptor can count, anonymously, how it is used: pages opened, plans made, reports downloaded and which campaign link brought you here. It never sends client information, names, device identifiers or cookies, and client views never send anything.' : 'Usage measurement is switched off in this version: nothing about your use is sent anywhere.'}</p>
+    ${METRICS.endpoint ? `<p class="mini">Legal basis: your consent, asked once and recorded on this device${LS.get('rx-metrics-on') ? ' on ' + esc(LS.get('rx-metrics-on')) : ''}. You can withdraw it at any time; withdrawing is as easy as giving it.</p>
+    <div class="opts">${[['yes', 'Share anonymous counts'], ['no', 'Do not share']].map(([k, l]) => `<button type="button" data-metrics="${k}" aria-pressed="${v === k}">${l}</button>`).join('')}</div>` : ''}`;
+}
+
 const boot = d => { start(d); showRoute(); const clientView = route === 'home' || route === 'intake'; if (!clientView && !role) showRole(); else if (!clientView && role === 'physio') { if (!ackInfo()) showAck(); else if (!Vault.enabled() && !LS.get('rx-acct-later')) showAcct('create'); if (Vault.locked) showLock(); else armAutoLock(); }
   if ('serviceWorker' in navigator && location.protocol === 'https:' && window.top === window) { try { navigator.serviceWorker.register('sw.js').catch(() => {}); } catch {} } };
+const kickMetrics = () => setTimeout(metricsBanner, 2500);
 const kick = () => (window.claude?.hot?.ready ? window.claude.hot.ready(boot) : boot(window.claude?.hot?.data ?? {}));
-document.readyState === 'loading' ? document.addEventListener('DOMContentLoaded', kick) : kick();
+document.readyState === 'loading' ? document.addEventListener('DOMContentLoaded', () => { kick(); kickMetrics(); }) : (kick(), kickMetrics());
 }
