@@ -1193,7 +1193,7 @@ function applyTheme(t) {
   const r = document.documentElement;
   if (t && t !== 'auto') r.dataset.theme = t; else delete r.dataset.theme;
   const dark = t === 'dark' || ((!t || t === 'auto') && matchMedia('(prefers-color-scheme: dark)').matches);
-  const m = document.querySelector('meta[name=theme-color]'); if (m) m.content = t === 'contrast' ? '#ffffff' : dark ? '#171111' : '#fffaf0';
+  const m = document.querySelector('meta[name=theme-color]'); if (m) m.content = t === 'contrast' ? '#ffffff' : dark ? '#0b1522' : '#f4f6f9';
 }
 applyTheme(LS.get('rx-theme') || 'auto');
 

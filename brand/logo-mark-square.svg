@@ -1,14 +1,13 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512">
-  <title>Exercise Prescriptor</title>
+  <title>Exercise Prescriptor by MotionPlus Physio</title>
   <defs>
-    <linearGradient id="epBg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#FF5A5F"/><stop offset=".55" stop-color="#D7263D"/><stop offset="1" stop-color="#7E0E1C"/></linearGradient>
-    <radialGradient id="epGlow" cx=".22" cy=".12" r=".85"><stop offset="0" stop-color="#fff" stop-opacity=".30"/><stop offset=".55" stop-color="#fff" stop-opacity="0"/></radialGradient>
-    <linearGradient id="epSun" x1="0" y1="1" x2="1" y2="0"><stop offset="0" stop-color="#FFB300"/><stop offset="1" stop-color="#FFE27A"/></linearGradient>
-    <mask id="epCut"><rect width="512" height="512" fill="#fff"/><path d="M240 404 L370 250" stroke="#000" stroke-width="70" stroke-linecap="round"/></mask>
+    <linearGradient id="epBg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#1D3352"/><stop offset=".6" stop-color="#0E1B2B"/><stop offset="1" stop-color="#08111C"/></linearGradient>
+    <radialGradient id="epGlow" cx=".2" cy=".1" r=".9"><stop offset="0" stop-color="#fff" stop-opacity=".16"/><stop offset=".6" stop-color="#fff" stop-opacity="0"/></radialGradient>
+    <linearGradient id="epRed" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#FF4D5E"/><stop offset="1" stop-color="#C81E34"/></linearGradient>
   </defs>
-  <rect width="512" height="512" rx="0" fill="url(#epBg)"/>
-  <rect width="512" height="512" rx="0" fill="url(#epGlow)"/>
-  <path mask="url(#epCut)" d="M164 380 V136 H262 a62 62 0 0 1 0 124 H204 L352 384" fill="none" stroke="#FFFFFF" stroke-width="44" stroke-linecap="round" stroke-linejoin="round"/>
-  <path d="M240 404 L370 250" fill="none" stroke="url(#epSun)" stroke-width="44" stroke-linecap="round"/>
-  <circle cx="406" cy="204" r="29" fill="url(#epSun)"/>
+  <rect width="512" height="512" rx="118" fill="url(#epBg)"/>
+  <rect width="512" height="512" rx="118" fill="url(#epGlow)"/>
+  <path d="M160 388 V132 H262 a64 64 0 0 1 0 128 H232 L312 338" fill="none" stroke="#FFFFFF" stroke-width="46" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M330 284 V392 M276 338 H384" stroke="#0E1B2B" stroke-width="78" stroke-linecap="round"/>
+  <path d="M330 284 V392 M276 338 H384" stroke="url(#epRed)" stroke-width="44" stroke-linecap="round"/>
 </svg>

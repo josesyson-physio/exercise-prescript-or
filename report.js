@@ -13,7 +13,7 @@
   const mix = (a, b, t) => { const p = x => [0, 2, 4].map(i => parseInt(x.replace('#', '').slice(i, i + 2), 16)); const A = p(a), B = p(b); return '#' + A.map((v, i) => Math.round(v + (B[i] - v) * t).toString(16).padStart(2, '0')).join(''); };
   const f2 = n => (Math.round(n * 100) / 100).toString();
   const ALPHAS = [0.05, 0.1, 0.18, 0.3, 0.5, 0.75];
-  const C = { ink: '#1d1413', muted: '#7a6660', red: '#d7263d', red2: '#ff5a5f', sun: '#ffc824', sun2: '#ffe27a', night: '#160f0e', night2: '#241a19', line: '#eadfd6', soft: '#fbf6ef', white: '#ffffff', green: '#1f9d55' };
+  const C = { ink: '#0e1b2b', muted: '#566579', red: '#d7263d', red2: '#ff5a6b', sun: '#e8b04b', sun2: '#f5d28a', night: '#0e1b2b', night2: '#14253a', line: '#e1e7ef', soft: '#f4f6f9', white: '#ffffff', green: '#137a4b' };
 
   function Canvas() { this.o = []; }
   const P = Canvas.prototype;
@@ -149,83 +149,83 @@
     c.save().alpha(0.1); for (let gx = x + 12; gx < x + w; gx += 16) c.line(gx, y + 6, gx, y + h - 6, '#ffffff', 0.3); for (let gy = y + 12; gy < y + h; gy += 16) c.line(x + 6, gy, x + w - 6, gy, '#ffffff', 0.3); c.restore();
     if (title) c.text(x + 16, y + 22, title, 10.5, { bold: true, color: C.white });
   }
-  const tag = (c, x, y, s, col, align) => { const w = textW(s, 7.6, 'F1') + 12, X = align === 'right' ? x - w : align === 'center' ? x - w / 2 : x; c.rr(X, y - 9.5, w, 14, 7, '#3a2c2a'); c.text(X + 6, y, s, 7.6, { color: col || '#f3e6df' }); };
+  const tag = (c, x, y, s, col, align) => { const w = textW(s, 7.6, 'F1') + 12, X = align === 'right' ? x - w : align === 'center' ? x - w / 2 : x; c.rr(X, y - 9.5, w, 14, 7, '#22364f'); c.text(X + 6, y, s, 7.6, { color: col || '#e6edf5' }); };
   function drawLever(c, x, y, w, L) {
     const bx0 = x + 30, bx1 = x + w - 30, by = y + 92, px = t => bx0 + (bx1 - bx0) * t;
-    c.save(); c.rr(bx0, by - 5, bx1 - bx0, 10, 5, '#e9ddd6'); c.restore();
-    const fx = px(L.f[0]); c.fill(C.white).raw(`${f2(fx)} ${f2(H - (by + 5))} m ${f2(fx - 13)} ${f2(H - (by + 28))} l ${f2(fx + 13)} ${f2(H - (by + 28))} l h f`); c.line(fx - 22, by + 29, fx + 22, by + 29, '#8f7c76', 1.4);
+    c.save(); c.rr(bx0, by - 5, bx1 - bx0, 10, 5, '#e6edf5'); c.restore();
+    const fx = px(L.f[0]); c.fill(C.white).raw(`${f2(fx)} ${f2(H - (by + 5))} m ${f2(fx - 13)} ${f2(H - (by + 28))} l ${f2(fx + 13)} ${f2(H - (by + 28))} l h f`); c.line(fx - 22, by + 29, fx + 22, by + 29, '#6f86a3', 1.4);
     tag(c, fx, by + 44, L.f[1], C.white, 'center');
     const ex = px(L.e[0]), up = L.e[1] === 'up'; arrow(c, ex, up ? by - 6 : by - 62, ex, up ? by - 60 : by - 8, C.red2, 3.2);
-    tag(c, Math.min(Math.max(ex, x + 90), x + w - 90), by - 70, L.e[2], '#ffb3b8', 'center');
+    tag(c, Math.min(Math.max(ex, x + 90), x + w - 90), by - 70, L.e[2], '#ff9aa5', 'center');
     const lx = px(L.l[0]); arrow(c, lx, by + 8, lx, by + 58, C.sun, 3.2); tag(c, Math.min(lx, x + w - 20), by + 72, L.l[2], C.sun2, lx > x + w - 120 ? 'right' : 'center');
-    c.text(x + w / 2, by - 12, L.bar, 7.6, { color: '#a8948d', align: 'center' });
+    c.text(x + w / 2, by - 12, L.bar, 7.6, { color: '#8ea2ba', align: 'center' });
     const yb = by + 92, dim = (a, b2, label, col) => { const A = Math.min(a, b2), B = Math.max(a, b2); if (B - A < 8) return; c.line(A, yb, B, yb, col, 1); c.line(A, yb - 4, A, yb + 4, col, 1); c.line(B, yb - 4, B, yb + 4, col, 1); c.text((A + B) / 2, yb + 13, label, 7.4, { color: col, align: 'center' }); };
-    dim(fx, ex, 'effort arm', '#ffb3b8'); c.save().raw('1 0 0 1 0 -26 cm'); dim(fx, lx, 'load arm', C.sun2); c.restore();
+    dim(fx, ex, 'effort arm', '#ff9aa5'); c.save().raw('1 0 0 1 0 -26 cm'); dim(fx, lx, 'load arm', C.sun2); c.restore();
   }
   function drawComp(c, x, y, w, h, B) {
     const cx = x + w / 2, cy = y + h / 2 + 4;
     if (B.type === 'pulley') {
       const r = 24, P = cx + 10, Q = cy - 6;
-      c.circle(P, Q, r, '#3a2c2a', '#e9ddd6', 2); c.circle(P, Q, 5, '#e9ddd6');
-      c.rr(x + 18, Q - r - 9, 46, 18, 6, '#7a2630'); c.text(x + 41, Q - r + 3.5, 'muscle', 7, { color: '#ffd0d4', align: 'center' });
+      c.circle(P, Q, r, '#22364f', '#e6edf5', 2); c.circle(P, Q, 5, '#e6edf5');
+      c.rr(x + 18, Q - r - 9, 46, 18, 6, '#7a1f2c'); c.text(x + 41, Q - r + 3.5, 'muscle', 7, { color: '#ffd0d4', align: 'center' });
       const pts = [[x + 64, Q - r]]; for (let i = 0; i <= 12; i++) { const a = (-90 + 90 * i / 12) * Math.PI / 180; pts.push([P + r * Math.cos(a), Q + r * Math.sin(a)]); } pts.push([P + r, Q + 52]);
-      c.poly(pts, C.red2, 3); c.rr(P + r - 14, Q + 52, 28, 10, 4, '#e9ddd6');
+      c.poly(pts, C.red2, 3); c.rr(P + r - 14, Q + 52, 28, 10, 4, '#e6edf5');
       arrow(c, P - 30, Q - r - 14, P - 60, Q - r - 14, C.red2, 1.8); arrow(c, P + r + 12, Q + 20, P + r + 12, Q + 46, C.red2, 1.8);
       arrow(c, P + r + 26, Q - r - 26, P + 9, Q - 9, C.sun, 2.6);
-      tag(c, x + 18, Q - r - 22, B.rope, '#ffb3b8'); tag(c, P - r - 4, Q + 4, B.wheel, C.white, 'right'); tag(c, P + r + 20, Q + 60, B.anchor, '#f3e6df'); tag(c, P + r + 28, Q - r - 30, 'pressure', C.sun2);
+      tag(c, x + 18, Q - r - 22, B.rope, '#ff9aa5'); tag(c, P - r - 4, Q + 4, B.wheel, C.white, 'right'); tag(c, P + r + 20, Q + 60, B.anchor, '#e6edf5'); tag(c, P + r + 28, Q - r - 30, 'pressure', C.sun2);
     } else if (B.type === 'spring') {
-      c.rr(cx - 40, cy - 52, 80, 14, 5, '#e9ddd6'); c.rr(cx - 40, cy + 34, 80, 14, 5, '#e9ddd6');
+      c.rr(cx - 40, cy - 52, 80, 14, 5, '#e6edf5'); c.rr(cx - 40, cy + 34, 80, 14, 5, '#e6edf5');
       const pts = []; for (let i = 0; i <= 14; i++) pts.push([cx + (i === 0 || i === 14 ? 0 : (i % 2 ? -13 : 13)), cy - 38 + 72 * i / 14]); c.poly(pts, C.sun, 2.4);
-      arrow(c, cx - 58, cy - 72, cx - 58, cy - 44, C.sun, 2.4); tag(c, cx - 66, cy - 76, 'load', C.sun2, 'right'); arrow(c, cx + 58, cy + 2, cx + 58, cy - 26, C.red2, 2); arrow(c, cx + 58, cy + 2, cx + 58, cy + 30, C.red2, 2); tag(c, cx + 66, cy + 34, 'squash and recoil', '#ffb3b8');
-      tag(c, cx, cy - 58, B.top, '#f3e6df', 'center'); tag(c, cx, cy + 62, B.bottom, '#f3e6df', 'center'); tag(c, cx - 20, cy + 4, B.label, C.sun2, 'right');
+      arrow(c, cx - 58, cy - 72, cx - 58, cy - 44, C.sun, 2.4); tag(c, cx - 66, cy - 76, 'load', C.sun2, 'right'); arrow(c, cx + 58, cy + 2, cx + 58, cy - 26, C.red2, 2); arrow(c, cx + 58, cy + 2, cx + 58, cy + 30, C.red2, 2); tag(c, cx + 66, cy + 34, 'squash and recoil', '#ff9aa5');
+      tag(c, cx, cy - 58, B.top, '#e6edf5', 'center'); tag(c, cx, cy + 62, B.bottom, '#e6edf5', 'center'); tag(c, cx - 20, cy + 4, B.label, C.sun2, 'right');
     } else if (B.type === 'guy') {
-      c.rr(cx - 5, cy - 40, 10, 84, 4, '#e9ddd6'); c.circle(cx, cy - 46, 13, '#3a2c2a', '#e9ddd6', 2);
-      [[-62, 44], [62, 44], [-42, 44], [42, 44]].forEach(([dx, dy], i) => { c.line(cx + (i % 2 ? 4 : -4), cy - 30, cx + dx, cy + dy, i < 2 ? C.red2 : '#ff8a3d', 2); c.circle(cx + dx, cy + dy, 3, C.white); });
-      c.line(cx - 80, cy + 47, cx + 80, cy + 47, '#8f7c76', 1.2);
+      c.rr(cx - 5, cy - 40, 10, 84, 4, '#e6edf5'); c.circle(cx, cy - 46, 13, '#22364f', '#e6edf5', 2);
+      [[-62, 44], [62, 44], [-42, 44], [42, 44]].forEach(([dx, dy], i) => { c.line(cx + (i % 2 ? 4 : -4), cy - 30, cx + dx, cy + dy, i < 2 ? C.red2 : '#f08a5d', 2); c.circle(cx + dx, cy + dy, 3, C.white); });
+      c.line(cx - 80, cy + 47, cx + 80, cy + 47, '#6f86a3', 1.2);
       arrow(c, cx + 40, cy - 66, cx + 14, cy - 52, C.sun, 2); tag(c, cx + 98, cy - 72, 'pull to balance', C.sun2, 'right');
-      tag(c, cx, cy + 66, B.ropes, '#ffb3b8', 'center'); tag(c, cx - 14, cy - 2, B.mast, C.white, 'right');
+      tag(c, cx, cy + 66, B.ropes, '#ff9aa5', 'center'); tag(c, cx - 14, cy - 2, B.mast, C.white, 'right');
     } else if (B.type === 'cylinder') {
-      c.rr(cx - 44, cy - 50, 88, 104, 30, '#3a2c2a', '#e9ddd6', 1.6); c.rr(cx - 5, cy - 50, 10, 104, 4, '#e9ddd6');
+      c.rr(cx - 44, cy - 50, 88, 104, 30, '#22364f', '#e6edf5', 1.6); c.rr(cx - 5, cy - 50, 10, 104, 4, '#e6edf5');
       [-30, -6, 18, 40].forEach(dy => { c.save().stroke(C.red2, 1.6).raw(`${f2(cx - 44)} ${f2(H - (cy + dy))} m ${f2(cx - 44)} ${f2(H - (cy + dy + 9))} ${f2(cx + 44)} ${f2(H - (cy + dy + 9))} ${f2(cx + 44)} ${f2(H - (cy + dy))} c S`).restore(); });
       [[-70, 0, -48, 0], [70, 0, 48, 0], [0, -76, 0, -54], [0, 80, 0, 58]].forEach(([a, b2, c2, d2]) => arrow(c, cx + a, cy + b2, cx + c2, cy + d2, C.sun, 2.2));
-      tag(c, cx, cy + 92, B.label, '#ffb3b8', 'center'); tag(c, cx + 50, cy - 60, 'spine', C.white);
+      tag(c, cx, cy + 92, B.label, '#ff9aa5', 'center'); tag(c, cx + 50, cy - 60, 'spine', C.white);
     } else if (B.type === 'chart') {
       const x0 = x + 30, y0 = y + h - 30, gw = w - 60, gh = h - 70;
-      c.line(x0, y0, x0 + gw, y0, '#8f7c76', 1); c.line(x0, y0, x0, y0 - gh, '#8f7c76', 1);
+      c.line(x0, y0, x0 + gw, y0, '#6f86a3', 1); c.line(x0, y0, x0, y0 - gh, '#6f86a3', 1);
       const pts = []; for (let i = 0; i <= 20; i++) { const t = i / 20; pts.push([x0 + gw * t, y0 - gh * (0.15 + 0.8 * t * t)]); } c.poly(pts, C.sun, 2.4);
-      c.text(x0 + gw, y0 + 14, 'head further forward', 7.4, { color: '#a8948d', align: 'right' }); c.text(x0 + 6, y0 - gh - 4, 'load on neck muscles', 7.4, { color: '#a8948d' });
+      c.text(x0 + gw, y0 + 14, 'head further forward', 7.4, { color: '#8ea2ba', align: 'right' }); c.text(x0 + 6, y0 - gh - 4, 'load on neck muscles', 7.4, { color: '#8ea2ba' });
       c.circle(x0 + gw * 0.15, y0 - gh * 0.17, 4, C.white); tag(c, x0 + gw * 0.15 + 8, y0 - gh * 0.17 - 8, 'head over shoulders', C.white);
-      c.circle(x0 + gw * 0.75, y0 - gh * (0.15 + 0.8 * 0.5625), 4, C.red2); tag(c, x0 + gw * 0.75 - 6, y0 - gh * 0.6 - 10, 'forward head', '#ffb3b8', 'right');
+      c.circle(x0 + gw * 0.75, y0 - gh * (0.15 + 0.8 * 0.5625), 4, C.red2); tag(c, x0 + gw * 0.75 - 6, y0 - gh * 0.6 - 10, 'forward head', '#ff9aa5', 'right');
     }
   }
   function loadChart(c, x, y, w, h) {
     const x0 = x + 34, y0 = y + h - 34, gw = w - 60, gh = h - 74;
-    c.line(x0, y0, x0 + gw, y0, '#8f7c76', 1); c.line(x0, y0, x0, y0 - gh, '#8f7c76', 1);
-    c.text(x0 + gw, y0 + 15, 'weeks', 7.4, { color: '#a8948d', align: 'right' }); c.text(x0 + 6, y0 - gh - 6, 'load', 7.4, { color: '#a8948d' });
+    c.line(x0, y0, x0 + gw, y0, '#6f86a3', 1); c.line(x0, y0, x0, y0 - gh, '#6f86a3', 1);
+    c.text(x0 + gw, y0 + 15, 'weeks', 7.4, { color: '#8ea2ba', align: 'right' }); c.text(x0 + 6, y0 - gh - 6, 'load', 7.4, { color: '#8ea2ba' });
     const cap = t => 0.35 + 0.45 * t, load = t => 0.3 + 0.12 * Math.sin(t * 19) + (t > 0.18 && t < 0.26 ? 0.38 : 0) + 0.32 * t;
     const N = 80, P = t => [x0 + gw * t, 0];
     for (let i = 0; i < N; i++) { const t = i / N, t2 = (i + 1) / N; if (load(t) > cap(t)) { c.save().alpha(0.3); c.rect(x0 + gw * t, y0 - gh * load(t), gw / N + 0.5, gh * (load(t) - cap(t)), C.red2); c.restore(); } }
     const cp = [], lp = []; for (let i = 0; i <= N; i++) { const t = i / N; cp.push([x0 + gw * t, y0 - gh * cap(t)]); lp.push([x0 + gw * t, y0 - gh * Math.min(1, load(t))]); }
     c.poly(cp, C.white, 2.4); c.poly(lp, C.red2, 1.8);
     tag(c, x0 + gw * 0.6, y0 - gh * cap(0.6) - 14, 'your capacity grows with training', C.white);
-    tag(c, x0 + gw * 0.2, y0 - gh * 0.98, 'too much, too soon: pain', '#ffb3b8');
-    tag(c, x0 + gw * 0.55, y0 - gh * 0.22, 'daily load', '#ffb3b8');
+    tag(c, x0 + gw * 0.2, y0 - gh * 0.98, 'too much, too soon: pain', '#ff9aa5');
+    tag(c, x0 + gw * 0.55, y0 - gh * 0.22, 'daily load', '#ff9aa5');
     void P;
   }
   function bioPages(d) {
     const B = BIO[d.region]; if (!B) return [];
     const p1 = new Canvas(), p2 = new Canvas();
     [p1, p2].forEach((c, i) => {
-      c.rect(0, 0, W, 64, C.night); c.gradBar(0, 62, W, 3, [[0, C.red], [0.6, '#ff8a3d'], [1, C.sun]], 60);
+      c.rect(0, 0, W, 64, C.night); c.gradBar(0, 62, W, 3, [[0, C.red], [1, '#ff6b7a']], 40);
       c.text(36, 38, i ? 'Why it hurts, and what changes it' : `How your ${B.area} works: a mechanical view`, 15, { bold: true, color: C.white });
-      c.text(W - 36, 38, `${d.ref || ''} · page ${i + 2} of 3`, 8.5, { color: '#c9b9b3', align: 'right' });
+      c.text(W - 36, 38, `${d.ref || ''} · page ${i + 2} of 3`, 8.5, { color: '#b9c7d8', align: 'right' });
       c.line(36, 812, W - 36, 812, C.line, 0.8); c.text(36, 826, 'A simplified mechanical model to help you understand your body. Your physiotherapist will explain how it applies to you.', 7.2, { color: C.muted });
     });
     /* page 2 */
     let c = p1; c.wrap(36, 92, B.intro, 10.5, 523, 15, { color: C.ink });
     panel(c, 36, 130, 523, 300, '1  Levers: ' + B.lever.cls);
     drawLever(c, 36, 148, 523, B.lever);
-    c.wrap(52, 404, B.lever.note, 8.8, 491, 12, { color: '#e8d9d3' });
+    c.wrap(52, 404, B.lever.note, 8.8, 491, 12, { color: '#d8e2ee' });
     panel(c, 36, 446, 256, 250, '2  ' + B.b.title); drawComp(c, 36, 470, 256, 200, B.b);
     panel(c, 303, 446, 256, 250, '3  ' + B.c.title); drawComp(c, 303, 470, 256, 200, B.c);
     c.wrap(36, 716, B.b.text, 8.8, 250, 12, { color: C.ink }); c.wrap(303, 716, B.c.text, 8.8, 256, 12, { color: C.ink });
@@ -248,7 +248,7 @@
     yy += 12; c.text(36, yy, 'What changes it', 13, { bold: true }); yy += 20;
     B.helps.forEach(s => { c.circle(42, yy - 3.5, 4, C.green); yy = c.wrap(54, yy, s, 10, 505, 13.5) + 6; });
     yy += 10;
-    c.rr(36, yy, 523, 52, 14, '#fff6d6', '#f3dd8f', 0.8); c.text(52, yy + 21, 'Pain does not always mean damage.', 10.5, { bold: true }); c.text(52, yy + 37, 'It usually means the tissue is sensitive to its current load. Capacity can be built, step by step.', 9.2, { color: C.ink });
+    c.rr(36, yy, 523, 52, 14, '#fdf5e4', '#efd9a6', 0.8); c.text(52, yy + 21, 'Pain does not always mean damage.', 10.5, { bold: true }); c.text(52, yy + 37, 'It usually means the tissue is sensitive to its current load. Capacity can be built, step by step.', 9.2, { color: C.ink });
     yy += 66;
     const G = [['Lever', 'a rigid bar that turns about a pivot'], ['Pivot', 'the joint the bone turns around'], ['Effort', 'the pull of the muscle'], ['Load', 'the weight being moved'], ['Pulley', 'redirects a pull and creates pressure'], ['Spring', 'stores and returns energy']];
     c.rr(36, yy, 523, 72, 14, C.soft, C.line, 0.8);
@@ -261,15 +261,15 @@
     /* header */
     c.rect(0, 0, W, 168, C.night);
     c.save().alpha(0.1); for (let x = 0; x < W; x += 24) c.line(x, 0, x, 168, '#ffffff', 0.4); for (let y = 12; y < 168; y += 24) c.line(0, y, W, y, '#ffffff', 0.4); c.restore();
-    c.save().raw(`0 ${f2(H - 168)} ${f2(W)} 168 re W n`); c.save().alpha(0.3); c.circle(W - 40, 10, 130, C.red); c.restore(); c.save().alpha(0.1); c.circle(W - 190, 175, 95, C.sun); c.restore(); c.restore();
-    c.gradBar(0, 166, W, 4, [[0, C.red], [0.6, '#ff8a3d'], [1, C.sun]], 80);
-    c.rr(40, 38, 42, 42, 11, C.red); c.text(51, 69, 'R', 26, { bold: true, color: C.white }); c.line(62, 72, 75, 50, C.sun, 3.4); c.circle(76, 48, 2.6, C.sun2);
-    c.text(96, 54, 'MotionPlus Physio', 10, { color: '#c9b9b3' });
+    c.save().raw(`0 ${f2(H - 168)} ${f2(W)} 168 re W n`); c.save().alpha(0.18); c.circle(W - 40, 10, 130, C.red); c.restore(); c.save().alpha(0.06); c.circle(W - 190, 175, 95, '#9fc0e8'); c.restore(); c.restore();
+    c.gradBar(0, 166, W, 3, [[0, C.red], [1, '#ff6b7a']], 40);
+    c.rr(40, 38, 42, 42, 11, '#1d3352'); c.save().stroke(C.white, 3.8).raw('1 J 1 j'); c.raw(`${f2(53)} ${f2(H - 70)} m ${f2(53)} ${f2(H - 49)} l ${f2(61.5)} ${f2(H - 49)} l ${f2(61.5 + 2.9)} ${f2(H - 49)} ${f2(66.8)} ${f2(H - 51.4)} ${f2(66.8)} ${f2(H - 54.3)} c ${f2(66.8)} ${f2(H - 57.2)} ${f2(64.4)} ${f2(H - 59.6)} ${f2(61.5)} ${f2(H - 59.6)} c ${f2(59)} ${f2(H - 59.6)} l ${f2(65.6)} ${f2(H - 66.3)} l S`).restore(); c.line(67.5, 61.5, 67.5, 70.5, C.red, 3.8); c.line(63, 66, 72, 66, C.red, 3.8);
+    c.text(96, 54, 'MotionPlus Physio', 10, { color: '#b9c7d8' });
     c.text(96, 77, base ? 'Session Progress Report' : 'Movement Assessment Report', 21, { bold: true, color: C.white });
-    c.text(40, 122, 'CLIENT', 7.5, { color: '#a8948d', cs: 1.2 }); c.text(40, 140, d.ref || 'Client', 15, { bold: true, color: C.white });
-    c.text(190, 122, 'DATE', 7.5, { color: '#a8948d', cs: 1.2 }); c.text(190, 140, d.date, 12, { color: C.white });
-    c.text(320, 122, 'ASSESSED BY', 7.5, { color: '#a8948d', cs: 1.2 }); c.text(320, 140, d.physio || 'Physiotherapist', 12, { color: C.white });
-    if (d.area) { c.text(W - 40, 122, 'AREA', 7.5, { color: '#a8948d', cs: 1.2, align: 'right' }); c.text(W - 40, 140, d.area, 12, { color: C.sun2, align: 'right' }); }
+    c.text(40, 122, 'CLIENT', 7.5, { color: '#8ea2ba', cs: 1.2 }); c.text(40, 140, d.ref || 'Client', 15, { bold: true, color: C.white });
+    c.text(190, 122, 'DATE', 7.5, { color: '#8ea2ba', cs: 1.2 }); c.text(190, 140, d.date, 12, { color: C.white });
+    c.text(320, 122, 'ASSESSED BY', 7.5, { color: '#8ea2ba', cs: 1.2 }); c.text(320, 140, d.physio || 'Physiotherapist', 12, { color: C.white });
+    if (d.area) { c.text(W - 40, 122, 'AREA', 7.5, { color: '#8ea2ba', cs: 1.2, align: 'right' }); c.text(W - 40, 140, d.area, 12, { color: C.sun2, align: 'right' }); }
 
     /* hero: index ring + plain-language findings */
     const rx = 112, ry = 268, rr = 56;
@@ -279,7 +279,7 @@
     c.text(rx, ry + 8, sc != null ? String(sc) : '–', 34, { bold: true, align: 'center' });
     c.text(rx, ry + 24, 'out of 100', 8, { color: C.muted, align: 'center' });
     c.text(rx, ry + 52, 'Movement index', 9.5, { bold: true, align: 'center' });
-    if (base && sb != null && sc != null) { const dlt = sc - sb; c.rr(rx - 34, ry + 60, 68, 17, 8.5, dlt >= 0 ? '#e3f5ea' : '#fde3e6'); c.text(rx, ry + 72, `${dlt >= 0 ? '+' : ''}${dlt} this session`, 8.5, { bold: true, color: dlt >= 0 ? C.green : C.red, align: 'center' }); }
+    if (base && sb != null && sc != null) { const dlt = sc - sb; c.rr(rx - 34, ry + 60, 68, 17, 8.5, dlt >= 0 ? '#e3f3ea' : '#fbe3e6'); c.text(rx, ry + 72, `${dlt >= 0 ? '+' : ''}${dlt} this session`, 8.5, { bold: true, color: dlt >= 0 ? C.green : C.red, align: 'center' }); }
     c.text(200, 216, base ? 'What changed today' : 'What we found today', 13, { bold: true });
     let yy = 238;
     const lines = base ? progressLines(d, base) : sentences(d);
@@ -290,21 +290,21 @@
     c.rr(px, py, pw, ph, 18, C.night2);
     c.save().alpha(0.1); for (let x = px + 13; x < px + pw; x += 18) c.line(x, py + 8, x, py + ph - 8, '#ffffff', 0.35); for (let y = py + 13; y < py + ph; y += 18) c.line(px + 8, y, px + pw - 8, y, '#ffffff', 0.35); c.restore();
     const s = 0.5, fx = px + 26, bx = px + 142, by = py + 32;
-    c.text(fx + 52, py + 22, 'FRONT', 7.5, { color: '#a8948d', cs: 1.4, align: 'center' }); c.text(bx + 52, py + 22, 'BACK', 7.5, { color: '#a8948d', cs: 1.4, align: 'center' });
-    c.text(fx + 2, py + 22, 'R', 7.5, { color: '#a8948d' }); c.text(fx + 100, py + 22, 'L', 7.5, { color: '#a8948d', align: 'right' }); c.text(bx + 2, py + 22, 'L', 7.5, { color: '#a8948d' }); c.text(bx + 100, py + 22, 'R', 7.5, { color: '#a8948d', align: 'right' });
-    c.body(d.bodyPath, fx, by, s, '#3a2c2a', '#6b5450'); c.body(d.bodyPath, bx, by, s, '#3a2c2a', '#6b5450');
+    c.text(fx + 52, py + 22, 'FRONT', 7.5, { color: '#8ea2ba', cs: 1.4, align: 'center' }); c.text(bx + 52, py + 22, 'BACK', 7.5, { color: '#8ea2ba', cs: 1.4, align: 'center' });
+    c.text(fx + 2, py + 22, 'R', 7.5, { color: '#8ea2ba' }); c.text(fx + 100, py + 22, 'L', 7.5, { color: '#8ea2ba', align: 'right' }); c.text(bx + 2, py + 22, 'L', 7.5, { color: '#8ea2ba' }); c.text(bx + 100, py + 22, 'R', 7.5, { color: '#8ea2ba', align: 'right' });
+    c.body(d.bodyPath, fx, by, s, '#22364f', '#3e5672'); c.body(d.bodyPath, bx, by, s, '#22364f', '#3e5672');
     const wz = weakZones(d);
     wz.forEach(z => { const ox = z.v === 'front' ? fx : bx, x = z.v === 'back' ? 200 - z.x : z.x; c.glow(ox + x * s, by + z.y * s, 4.2, C.sun); });
     (d.spots || []).forEach(p => c.glow((p.v === 'front' ? fx : bx) + p.x * s, by + p.y * s, p.main ? 5.4 : 4.2, C.red2));
-    c.circle(px + 20, py + ph - 18, 4, C.red2); c.text(px + 29, py + ph - 15, 'Pain focus', 8, { color: '#e8d9d3' });
-    c.circle(px + 100, py + ph - 18, 4, C.sun); c.text(px + 109, py + ph - 15, 'Weak or limited', 8, { color: '#e8d9d3' });
+    c.circle(px + 20, py + ph - 18, 4, C.red2); c.text(px + 29, py + ph - 15, 'Pain focus', 8, { color: '#d8e2ee' });
+    c.circle(px + 100, py + ph - 18, 4, C.sun); c.text(px + 109, py + ph - 15, 'Weak or limited', 8, { color: '#d8e2ee' });
 
     /* zones list + pain meter */
     const zx = 316; let zy = 380;
     c.text(zx, zy, 'Focus zones', 12, { bold: true }); zy += 8;
     const fz = (d.spots || []).slice(0, 4);
     if (!fz.length) { zy += 14; c.text(zx, zy, 'No pain points marked.', 9.5, { color: C.muted }); }
-    fz.forEach(p => { zy += 19; c.circle(zx + 4, zy - 3.5, 3.6, C.red); c.text(zx + 14, zy, p.label, 10, { bold: p.main }); if (p.main) { const tw = 14 + 6 + require_w(p.label, 10, true); c.rr(zx + tw, zy - 10, 40, 13, 6.5, '#fde3e6'); c.text(zx + tw + 20, zy - 0.8, 'MAIN', 7, { bold: true, color: C.red, align: 'center', cs: 0.8 }); } });
+    fz.forEach(p => { zy += 19; c.circle(zx + 4, zy - 3.5, 3.6, C.red); c.text(zx + 14, zy, p.label, 10, { bold: p.main }); if (p.main) { const tw = 14 + 6 + require_w(p.label, 10, true); c.rr(zx + tw, zy - 10, 40, 13, 6.5, '#fbe3e6'); c.text(zx + tw + 20, zy - 0.8, 'MAIN', 7, { bold: true, color: C.red, align: 'center', cs: 0.8 }); } });
     if ((d.spots || []).length > 4) { zy += 16; c.text(zx + 14, zy, `+${d.spots.length - 4} more`, 9, { color: C.muted }); }
     zy += 30; c.text(zx, zy, 'Weak zones', 12, { bold: true }); zy += 8;
     const wl = wz.filter(z => z.label).slice(0, 4);
@@ -312,7 +312,7 @@
     wl.forEach(z => { zy += 19; c.circle(zx + 4, zy - 3.5, 3.6, C.sun); zy = c.wrap(zx + 14, zy, z.label, 10, 225, 13) - 13; });
     if (d.pain != null) {
       const my = 600; c.text(zx, my, 'Pain today', 12, { bold: true }); c.text(W - 40, my, `${d.pain}/10  ${PAIN_W[d.pain]}`, 10.5, { bold: true, align: 'right', color: d.pain >= 7 ? C.red : C.ink });
-      c.save(); c.rrPath(zx, my + 12, 239, 12, 6); c.raw('W n'); c.gradBar(zx, my + 12, 239, 12, [[0, '#fff1b8'], [0.45, C.sun], [0.75, '#ff8a3d'], [1, C.red]], 70); c.restore();
+      c.save(); c.rrPath(zx, my + 12, 239, 12, 6); c.raw('W n'); c.gradBar(zx, my + 12, 239, 12, [[0, '#fff1b8'], [0.45, C.sun], [0.75, '#f08a5d'], [1, C.red]], 70); c.restore();
       const mx = zx + 239 * d.pain / 10; c.circle(mx, my + 18, 8.5, C.white, C.ink, 2); c.circle(mx, my + 18, 3, C.ink);
       if (base && base.pain != null && base.pain !== d.pain) { const bx2 = zx + 239 * base.pain / 10; c.circle(bx2, my + 18, 4, C.white, C.muted, 1.2); c.text(bx2, my + 40, `start ${base.pain}`, 7.5, { color: C.muted, align: 'center' }); }
       c.text(zx, my + 40, '0', 7.5, { color: C.muted }); c.text(zx + 239, my + 40, '10', 7.5, { color: C.muted, align: 'right' });
@@ -327,7 +327,7 @@
       if (m.sub) c.text(x + 12, cy + 30, m.sub, 7.5, { color: C.muted });
       if (m.kind === 'gauge') { const gx = x + cw / 2, gy = cy + 76, r = 26; c.arc(gx, gy, r, 180, 360, C.line, 7); c.arc(gx, gy, r, 180, 180 + 180 * Math.min(1, m.pct), m.pct < 0.85 ? C.sun : C.red, 7); if (m.basePct != null) { const a = (180 + 180 * Math.min(1, m.basePct)) * Math.PI / 180; c.line(gx + (r - 3) * Math.cos(a), gy + (r - 3) * Math.sin(a), gx + (r + 8) * Math.cos(a), gy + (r + 8) * Math.sin(a), C.ink, 1.4); } c.text(gx, gy - 1, m.value, 13.5, { bold: true, align: 'center' }); }
       else if (m.kind === 'bar') { c.text(x + 12, cy + 62, m.value, 20, { bold: true }); c.rr(x + 12, cy + 74, cw - 24, 7, 3.5, C.line); c.rr(x + 12, cy + 74, Math.max(7, (cw - 24) * Math.min(1, m.pct)), 7, 3.5, m.pct < 0.34 ? C.sun : C.red); if (m.basePct != null) c.line(x + 12 + (cw - 24) * Math.min(1, m.basePct), cy + 71, x + 12 + (cw - 24) * Math.min(1, m.basePct), cy + 84, C.ink, 1.4); }
-      else if (m.kind === 'posture') { const ox = x + 34, oy = cy + 88, L = 38, th = m.angle * Math.PI / 180; c.line(ox, oy, ox, oy - L - 4, C.sun, 1.4, [3, 2.5]); const ex = ox + L * Math.sin(th), ey = oy - L * Math.cos(th); c.arc(ox, oy, 22, -90, -90 + m.angle, C.red, 1.2); c.line(ox, oy, ex, ey, C.red, 2.6); c.circle(ex, ey - 3, 7, C.white, C.red, 1.6); c.circle(ox, oy, 3.2, C.red); c.line(ox - 16, oy, ox + 16, oy, C.line, 2.4); c.text(x + cw - 12, cy + 66, m.value, 22, { bold: true, align: 'right' }); }
+      else if (m.kind === 'posture') { const ox = x + 34, oy = cy + 80, L = 32, th = m.angle * Math.PI / 180; c.line(ox, oy, ox, oy - L - 4, C.sun, 1.4, [3, 2.5]); const ex = ox + L * Math.sin(th), ey = oy - L * Math.cos(th); c.arc(ox, oy, 22, -90, -90 + m.angle, C.red, 1.2); c.line(ox, oy, ex, ey, C.red, 2.6); c.circle(ex, ey - 3, 7, C.white, C.red, 1.6); c.circle(ox, oy, 3.2, C.red); c.line(ox - 16, oy, ox + 16, oy, C.line, 2.4); c.text(x + cw - 12, cy + 66, m.value, 22, { bold: true, align: 'right' }); }
       else { c.text(x + 12, cy + 66, m.value, 24, { bold: true }); }
       if (m.foot) c.text(x + 12, cy + ch - 10, m.foot, 7.8, { color: m.footColor || C.muted, bold: !!m.footColor });
     });
