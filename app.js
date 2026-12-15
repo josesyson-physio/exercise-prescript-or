@@ -1312,20 +1312,21 @@ function drawHome() {
   const log = homeLog(), t = todayKey(), done = log[t] || {}, n = home.x.length, count = home.x.filter((_, i) => (done[i] || 0) >= setsOf(home.x[i][1])).length;
   let streak = 0; for (let d = new Date(); ; d.setDate(d.getDate() - 1)) { const k = dayKey(d), day = log[k]; if (day && home.x.every((x, i) => (day[i] || 0) >= setsOf(x[1]))) streak++; else if (k !== t) break; if (streak > 365) break; }
   const pct = n ? count / n : 0, C = 2 * Math.PI * 30;
-  $('#homePage').innerHTML = `<div class="homehead glass"><div class="ring2"><svg viewBox="0 0 72 72" aria-hidden="true"><circle cx="36" cy="36" r="30" class="bg"/><circle cx="36" cy="36" r="30" class="val" stroke-dasharray="${C}" stroke-dashoffset="${C * (1 - pct)}"/></svg><b>${count}/${n}</b></div>
-    <div><h1>${count === n && n ? 'All done today' : 'Today’s exercises'}</h1><p class="lead">${home.g ? 'Goal: ' + esc(home.g) + '. ' : ''}${streak ? `${streak}-day streak. ` : ''}Prescribed by ${esc(home.by)} on ${esc(home.on)}.</p></div></div>
+  $('#homePage').innerHTML = `<div class="homebar">${langPicker()}</div><div class="homehead glass"><div class="ring2"><svg viewBox="0 0 72 72" aria-hidden="true"><circle cx="36" cy="36" r="30" class="bg"/><circle cx="36" cy="36" r="30" class="val" stroke-dasharray="${C}" stroke-dashoffset="${C * (1 - pct)}"/></svg><b>${count}/${n}</b></div>
+    <div><h1>${count === n && n ? T('All done today') : T('Today’s exercises')}</h1><p class="lead">${home.g ? T('Goal') + ': ' + esc(home.g) + '. ' : ''}${streak ? `${streak} ${T('day streak')}. ` : ''}${T('Prescribed by')} ${esc(home.by)}, ${esc(home.on)}.</p></div></div>
+    ${clang !== 'en' ? `<p class="mini langnote">${T('Exercise names and instructions are in English, as written by your physiotherapist.')}</p>` : ''}
     <div class="homelist">${home.x.map(([name, dose, freq, cue, note], i) => { const sets = setsOf(dose), got = Math.min(done[i] || 0, sets), hold = holdOf(dose); return `<article class="glass hx ${got >= sets ? 'done' : ''}">
       <h3>${esc(name)}</h3><p class="dose2">${esc(dose)}</p><p class="mini">${esc(freq)}</p><p class="cue">${esc(cue)}</p>${note ? `<p class="note">${esc(note)}</p>` : ''}
-      <div class="row">${hold ? `<button class="btn" type="button" data-hold="${hold}" data-hi="${i}">Start ${hold} s hold</button>` : ''}<button class="btn ${got >= sets ? '' : 'go'}" type="button" data-setdone="${i}">${got >= sets ? '✓ Done' : `Set done (${got}/${sets})`}</button></div></article>`; }).join('')}</div>
-    <div class="glass pagecard"><h2>Pain rule</h2><p>${esc(home.pr)}</p><h2>Every day</h2><p>${esc(home.a)}</p><p class="mini">Next review: ${esc(home.r)}. Stop and contact your physiotherapist if pain is much worse, or if you feel unwell. Your ticks stay on this phone only.</p>
-    <div class="row"><button class="btn" type="button" data-checkin>Send today’s check-in</button><button class="btn" type="button" data-resetday>Reset today</button></div></div>`;
+      <div class="row">${hold ? `<button class="btn" type="button" data-hold="${hold}" data-hi="${i}">${T('Start hold')} ${hold} s</button>` : ''}<button class="btn ${got >= sets ? '' : 'go'}" type="button" data-setdone="${i}">${got >= sets ? '✓ ' + T('Done') : `${T('Set done')} (${got}/${sets})`}</button></div></article>`; }).join('')}</div>
+    <div class="glass pagecard"><h2>${T('Pain rule')}</h2><p>${esc(home.pr)}</p><h2>${T('Every day')}</h2><p>${esc(home.a)}</p><p class="mini">${T('Next review')}: ${esc(home.r)}. ${T('Stop and contact your physiotherapist if pain is much worse, or if you feel unwell. Your ticks stay on this phone only.')}</p>
+    <div class="row"><button class="btn" type="button" data-checkin>${T('Send today’s check-in')}</button><button class="btn" type="button" data-resetday>${T('Reset today')}</button></div></div>`;
 }
 const setsOf = dose => { const m = String(dose).match(/(\d+)\s*(?:sets?|rounds?|×|x\b)/i); return Math.max(1, Math.min(6, m ? Number(m[1]) : 1)); };
 const holdOf = dose => { const m = String(dose).match(/(\d+)\s*(?:s|sec|secs|seconds)\b/i); return m && Number(m[1]) >= 5 && Number(m[1]) <= 120 ? Number(m[1]) : 0; };
 let holdT = null;
 function runHold(btn, secs) {
   clearInterval(holdT); let left = secs; btn.disabled = true; btn.classList.add('timing'); btn.textContent = left + ' s';
-  holdT = setInterval(() => { left--; if (left > 0) { btn.textContent = left + ' s'; if (left <= 3) buzz(8); } else { clearInterval(holdT); buzz([40, 60, 40]); btn.disabled = false; btn.classList.remove('timing'); btn.textContent = 'Hold again'; toast('Hold complete. Rest, then go again.'); } }, 1000);
+  holdT = setInterval(() => { left--; if (left > 0) { btn.textContent = left + ' s'; if (left <= 3) buzz(8); } else { clearInterval(holdT); buzz([40, 60, 40]); btn.disabled = false; btn.classList.remove('timing'); btn.textContent = T('Hold again'); toast(T('Hold complete. Rest, then go again.')); } }, 1000);
 }
 
 /* ---------- Encrypted backup file ---------- */
@@ -1392,7 +1393,7 @@ document.addEventListener('click', e => {
   if (b.dataset.open !== undefined && route !== 'prescribe') location.hash = 'prescribe';
   if (b.dataset.open !== undefined || b.dataset.blank !== undefined || b.dataset.case !== undefined) lastVisit = null;
   if (b.dataset.hold) { runHold(b, Number(b.dataset.hold)); return; }
-  if (b.dataset.setdone !== undefined) { const i = Number(b.dataset.setdone), log = homeLog(), t = todayKey(), day = log[t] = log[t] || {}, sets = setsOf(home.x[i][1]); day[i] = (day[i] || 0) >= sets ? 0 : (day[i] || 0) + 1; LS.set(home.id, JSON.stringify(log)); buzz(day[i] >= sets ? [12, 40, 24] : 10); drawHome(); if (home.x.every((x, k) => (day[k] || 0) >= setsOf(x[1]))) toast('All done for today. Well done.'); return; }
+  if (b.dataset.setdone !== undefined) { const i = Number(b.dataset.setdone), log = homeLog(), t = todayKey(), day = log[t] = log[t] || {}, sets = setsOf(home.x[i][1]); day[i] = (day[i] || 0) >= sets ? 0 : (day[i] || 0) + 1; LS.set(home.id, JSON.stringify(log)); buzz(day[i] >= sets ? [12, 40, 24] : 10); drawHome(); if (home.x.every((x, k) => (day[k] || 0) >= setsOf(x[1]))) toast(T('All done for today. Well done.')); return; }
   if (b.hasAttribute('data-resetday')) { const log = homeLog(); delete log[todayKey()]; LS.set(home.id, JSON.stringify(log)); buzz(); drawHome(); return; }
   if (b.hasAttribute('data-checkin')) { const day = homeLog()[todayKey()] || {}; const lines = home.x.map((x, i) => `${(day[i] || 0) >= setsOf(x[1]) ? '✓' : '✗'} ${x[0]}`); copy(`Exercise check-in, ${new Date().toLocaleDateString('en-IN')}\n${lines.join('\n')}\nPain today (0-10): `, 'Check-in copied. Paste it to your physiotherapist and add your pain score.'); return; }
   if (b.id === 'bkSave') { doBackup(); return; }
@@ -1934,14 +1935,14 @@ async function openBlob(v, secret) {
 /* ---------- Client-facing languages (client app link and pre-visit questions) ---------- */
 const LANGS = [['en', 'English'], ['kn', 'ಕನ್ನಡ'], ['hi', 'हिन्दी'], ['te', 'తెలుగు'], ['ta', 'தமிழ்'], ['ml', 'മലയാളം']];
 let clang = LS.get('rx-clang') || 'en';
-const TR = {};
+const TR = window.EP_LANG || {};
 const T = s => (clang !== 'en' && TR[clang] && TR[clang][s]) || s;
 const langPicker = () => `<select class="field langsel" id="langSel" aria-label="Language">${LANGS.map(([k, n]) => `<option value="${k}" ${clang === k ? 'selected' : ''}>${n}</option>`).join('')}</select>`;
 
 /* ---------- Before the visit: the client answers their own questions ---------- */
 const IQ = [
   ['pain', 'How much pain do you have right now?', 'scale'],
-  ['region', 'Where is the main problem?', 'one', [['neck', 'Neck'], ['shoulder', 'Shoulder'], ['elbowhand', 'Elbow, wrist or hand'], ['back', 'Back'], ['hip', 'Hip or groin'], ['knee', 'Knee'], ['ankle', 'Ankle or foot']]],
+  ['region', 'Where is the main problem?', 'one', [['neck', 'Neck'], ['shoulder', 'Shoulder'], ['elbowhand', 'Elbow, wrist or hand'], ['back', 'Back or spine'], ['hip', 'Hip or groin'], ['knee', 'Knee'], ['ankle', 'Ankle or foot']]],
   ['irrit', 'How easily does it flare up?', 'one', [['low', 'Rarely, and it settles quickly'], ['moderate', 'Sometimes, it settles within a day'], ['high', 'Easily, and it takes days to settle']]],
   ['goals', 'What do you want to get back to?', 'many', null],
   ['goalCustom', 'Your goal in your own words', 'text', 'For example: walk to the temple without stopping'],
