@@ -1544,7 +1544,7 @@ const PROMPTS = {
 };
 const as = { tab: 'posture', view: 'side', img: null, w: 0, h: 0, pts: {}, mv: 'shflex', side: 'R', zero: null, g: null, live: 0, sensor: 'off', manual: '', tmr: null, sts: { run: false, n: 0, left: 30 }, bal: { run: false, side: 'R', t0: 0, t: 0 } };
 const asData = () => (f.assess = f.assess || { rom: [], sts: null, bal: {}, posture: {} });
-const prevAssess = () => (lastVisit && lastVisit.f && lastVisit.f.assess) || null;
+const prevAssess = () => as.baseline || (lastVisit && lastVisit.f && lastVisit.f.assess) || null;
 const deg = r => r * 180 / Math.PI;
 function postureCalc() {
   const p = as.pts, out = [];
@@ -1575,6 +1575,7 @@ function postureSVG() {
 function renderAssess() {
   const host = $('#assessPage'); if (!host) return;
   const tabs = [['posture', 'Posture'], ['rom', 'Range'], ['tests', 'Tests'], ['pain', 'Pain']];
+  loadReport().catch(() => {});
   const d = asData(), prev = prevAssess();
   let body = '';
   if (as.tab === 'posture') {
@@ -1621,6 +1622,7 @@ function renderAssess() {
     <div class="opts astabs" role="tablist">${tabs.map(([k, n]) => `<button type="button" role="tab" data-astab="${k}" aria-selected="${as.tab === k}" aria-pressed="${as.tab === k}">${n}</button>`).join('')}</div>
     <div class="glass ascard">${body}</div>
     ${sugg.length ? `<div class="glass suggest"><b>Your measurements suggest:</b> ${sugg.map(k => esc(Q.impair.o.find(o => o[0] === k)[1])).join(', ')}.<button class="btn small" type="button" data-addfindings>Add to findings</button></div>` : ''}
+    ${reportBox()}
     <div class="row asfoot"><button class="btn rx" type="button" data-asdone>Back to the assessment</button></div>`;
 }
 const ICON_CAM = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 8h3l2-3h6l2 3h3v11H4z"/><circle cx="12" cy="13" r="3.6"/></svg>';
@@ -1646,7 +1648,7 @@ function assessSummary() {
 }
 function assessCardHTML() {
   const s = assessSummary();
-  return s.length ? `<section class="glass since"><h4>Measured today</h4><ul class="summary">${s.map(x => { const i = x.indexOf(':'); return `<li><span>${esc(x.slice(0, i))}</span><b>${esc(x.slice(i + 1).trim())}</b></li>`; }).join('')}</ul><div class="row"><button class="btn small" type="button" data-showclient>Show client</button><a class="btn small" href="#assess">Measure again</a></div></section>` : '';
+  return s.length ? `<section class="glass since"><h4>Measured today</h4><ul class="summary">${s.map(x => { const i = x.indexOf(':'); return `<li><span>${esc(x.slice(0, i))}</span><b>${esc(x.slice(i + 1).trim())}</b></li>`; }).join('')}</ul><div class="row"><button class="btn small" type="button" data-showclient>Show client</button><button class="btn small" type="button" data-repdl>Assessment report (PDF)</button><a class="btn small" href="#assess">Measure again</a></div></section>` : '';
 }
 /* client-facing results screen */
 function showClient() {
@@ -1682,6 +1684,40 @@ function onMotion(e) {
   const li = $('#levelInd'); if (li) { const ok = Math.abs(as.roll) < 1.5; li.className = 'level' + (ok ? ' ok' : ''); li.textContent = `Phone tilt ${as.roll.toFixed(1)}° ${ok ? '· level' : '· straighten the phone'}`; }
 }
 as.roll = 0;
+/* ---------- Assessment report PDF: download, share, upload to compare ---------- */
+let repLoading = null;
+const loadReport = () => window.EPReport ? Promise.resolve() : (repLoading = repLoading || new Promise((ok, no) => { const sc = document.createElement('script'); sc.src = 'report.js'; sc.onload = ok; sc.onerror = no; document.body.append(sc); }));
+function reportData() {
+  const d = f.assess || { rom: [], sts: null, bal: {}, posture: {} }, ack = ackInfo() || {};
+  const b = as.baseline;
+  return { v: 1, ref: f.name || 'Client', date: new Date().toLocaleDateString('en-GB', { day: 'numeric', month: 'short', year: 'numeric' }), physio: review.by || ack.name || '', clinic: 'MotionPlus Physio', area: REGION_NAME[f.region] || '', code: 'EPX-' + Math.random().toString(36).slice(2, 6).toUpperCase(),
+    spots: (f.spots || []).filter(id => SPOT[id]).map((id, i) => ({ x: SPOT[id].x, y: SPOT[id].y, v: SPOT[id].v, label: SPOT[id].lab, main: i === 0 })),
+    pain: Number(f.pain), posture: d.posture && d.posture.items ? d.posture : null,
+    rom: d.rom.map(r => { const m = ROM_MV.find(x => x[0] === r.mv); return { mv: r.mv, name: m ? m[1] : r.mv, side: r.side, deg: r.deg, typ: m ? m[2] : 180 }; }),
+    bal: d.bal || {}, sts: d.sts, bodyPath: BODY_PATH, base: b ? { ...b } : null };
+}
+async function makeReport() { await loadReport(); const d = reportData(); return { d, file: new File([window.EPReport.buildReport(d)], `assessment-${(d.ref || 'client').replace(/[^A-Za-z0-9-]/g, '')}-${todayKey()}.pdf`, { type: 'application/pdf' }) }; }
+async function downloadReport() {
+  if (!hasAssess() && !(f.spots || []).length) { toast('Measure something or mark pain points first.'); return; }
+  try { const { file } = await makeReport(); const a = document.createElement('a'); a.href = URL.createObjectURL(file); a.download = file.name; document.body.append(a); a.click(); a.remove(); setTimeout(() => URL.revokeObjectURL(a.href), 5000); buzz([12, 40, 24]); toast(as.baseline ? 'Session progress report downloaded.' : 'Assessment report downloaded.'); } catch { toast('Could not create the report. Try again.'); }
+}
+async function shareReport() {
+  try { const { file } = await makeReport(); if (navigator.canShare && navigator.canShare({ files: [file] })) { await navigator.share({ files: [file], title: 'Your assessment report', text: 'Your assessment report from MotionPlus Physio.' }); return; } } catch (err) { if (err && err.name === 'AbortError') return; }
+  downloadReport();
+}
+async function uploadReport(fl) {
+  try { await loadReport(); const d = window.EPReport.readReport(new Uint8Array(await fl.arrayBuffer())); if (!d) throw new Error();
+    as.baseline = { rom: d.rom || [], sts: d.sts ?? null, bal: d.bal || {}, posture: d.posture || {}, pain: d.pain, date: d.date, code: d.code, ref: d.ref, spots: d.spots };
+    buzz([12, 40, 24]); renderAssess(); toast(`Report ${d.code || ''} from ${d.date} loaded. Re-measure, then download the progress report.`);
+  } catch { buzz([30, 40, 30]); toast('That file is not an Exercise Prescriptor report.'); }
+}
+function reportBox() {
+  const b = as.baseline;
+  return `<div class="glass repbox"><div class="repico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M7 3h7l5 5v13H7z"/><path d="M14 3v5h5M10 13h6M10 17h4"/></svg></div>
+    <div class="repmain"><b>${b ? 'Session progress report' : 'Assessment report'}</b><span>${b ? `Comparing with the report from ${esc(b.date || '')}${b.code ? ' (' + esc(b.code) + ')' : ''}. Re-measure, then download.` : 'A one-page visual summary for the client: focus zones, weak zones and key measurements. No exercise plan.'}</span>
+    <div class="row"><button class="btn go" type="button" data-repdl>Download PDF</button><button class="btn" type="button" data-repshare>Share</button>
+    <label class="btn"><input type="file" accept="application/pdf,.pdf" id="repUp" hidden>${b ? 'Load another report' : 'Upload a report to compare'}</label>${b ? '<button class="btn" type="button" data-repclear>Stop comparing</button>' : ''}</div></div></div>`;
+}
 function arcD(v) { const t = Math.max(0.5, Math.min(180, v)) / 180 * Math.PI; return `M20 110 A80 80 0 0 1 ${(100 - 80 * Math.cos(t)).toFixed(1)} ${(110 - 80 * Math.sin(t)).toFixed(1)}`; }
 function saveRom(v) {
   const d = asData(); v = Math.round(v); if (!(v >= 0 && v <= 200)) { toast('Enter a value between 0 and 200 degrees.'); return; }
@@ -1690,6 +1726,7 @@ function saveRom(v) {
 }
 document.addEventListener('change', e => {
   if (e.target.id === 'asMv') { as.mv = e.target.value; as.zero = null; renderAssess(); }
+  if (e.target.id === 'repUp' && e.target.files[0]) uploadReport(e.target.files[0]);
   if (e.target.id === 'asPhoto' && e.target.files[0]) {
     const fr = new FileReader(); fr.onload = () => { const im = new Image(); im.onload = () => { const k = Math.min(1, 1400 / Math.max(im.width, im.height)), c = document.createElement('canvas'); c.width = Math.round(im.width * k); c.height = Math.round(im.height * k); c.getContext('2d').drawImage(im, 0, 0, c.width, c.height); as.img = c.toDataURL('image/jpeg', 0.85); as.w = c.width; as.h = c.height; as.pts = {}; buzz(); renderAssess(); }; im.src = fr.result; }; fr.readAsDataURL(e.target.files[0]);
   }
@@ -1707,7 +1744,7 @@ document.addEventListener('click', e => {
   if (b.dataset.asview) { as.view = b.dataset.asview; as.img = null; as.pts = {}; buzz(); renderAssess(); return; }
   if (b.hasAttribute('data-asundo')) { const ks = Object.keys(as.pts); delete as.pts[ks[ks.length - 1]]; buzz(); renderAssess(); return; }
   if (b.hasAttribute('data-asclear')) { as.img = null; as.pts = {}; renderAssess(); return; }
-  if (b.hasAttribute('data-assaveposture')) { const r = postureCalc(), d = asData(); d.posture = { view: as.view, items: r.map(([l, v]) => [l, v]), flags: r.filter(x => x[2]).length }; touched.add(3); buzz([12, 40, 24]); renderAssess(); toast('Posture findings saved. The photo itself is not stored.'); return; }
+  if (b.hasAttribute('data-assaveposture')) { const r = postureCalc(), d = asData(); const M = Math.max(as.w, as.h); d.posture = { view: as.view, items: r.map(([l, v]) => [l, v]), flags: r.filter(x => x[2]).length, pts: PROMPTS[as.view].filter(([k]) => as.pts[k]).map(([k]) => [Math.round(as.pts[k].x / M * 1000) / 1000, Math.round(as.pts[k].y / M * 1000) / 1000]) }; touched.add(3); buzz([12, 40, 24]); renderAssess(); toast('Posture findings saved. The photo itself is not stored.'); return; }
   if (b.dataset.asside) { as.side = b.dataset.asside; buzz(); renderAssess(); return; }
   if (b.hasAttribute('data-assensor')) { enableMotion(); return; }
   if (b.hasAttribute('data-aszero')) { if (!as.g) { toast('Hold the phone still for a moment, then tap Zero.'); return; } as.zero = [...as.g]; as.live = 0; buzz(20); renderAssess(); return; }
@@ -1721,6 +1758,9 @@ document.addEventListener('click', e => {
   if (b.dataset.clientpain !== undefined) { f.pain = Number(b.dataset.clientpain); touched.add(Q.pain.n); buzz(Number(b.dataset.clientpain) > 6 ? [20, 40, 20] : 12); renderAssess(); return; }
   if (b.hasAttribute('data-addfindings')) { const s = suggestFindings(); f.impair = [...new Set([...f.impair, ...s])]; touched.add(3); buzz([12, 40, 24]); renderAssess(); toast('Added to “Found on examination”. Check them in the Body step.'); return; }
   if (b.hasAttribute('data-showclient')) { showClient(); return; }
+  if (b.hasAttribute('data-repdl')) { downloadReport(); return; }
+  if (b.hasAttribute('data-repshare')) { shareReport(); return; }
+  if (b.hasAttribute('data-repclear')) { as.baseline = null; buzz(); renderAssess(); return; }
   if (b.hasAttribute('data-closeclient')) { b.closest('.clientshow').remove(); document.body.classList.remove('sheeton'); return; }
   if (b.hasAttribute('data-asdone')) { location.hash = 'prescribe'; setTimeout(() => { if (step === 0) go(1); }, 30); return; }
 });

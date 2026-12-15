@@ -639,3 +639,8 @@ body[data-route=home] .studentnote{display:none}
 .cbar p{margin:0;font-size:14px;color:var(--muted)}
 .cspain b{font-size:48px;font-weight:300}
 .csfoot{margin-top:24px;font-size:13px;color:var(--muted);text-align:center}
+
+.repbox{display:flex;gap:14px;padding:16px 18px;border-radius:22px;margin-bottom:14px;border:1px solid var(--edge);background:linear-gradient(135deg,color-mix(in srgb,var(--sun) 14%,var(--glass2)),var(--glass2) 55%)}
+.repico{width:46px;height:46px;flex:none;display:grid;place-items:center;border-radius:14px;background:#160f0e;color:var(--sun)}.repico svg{width:24px;height:24px}
+.repmain{flex:1;min-width:0}.repmain b{display:block;font-size:16px}.repmain span{display:block;font-size:13px;color:var(--muted);margin-top:2px}.repmain .row{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}
+.repmain label.btn{cursor:pointer}

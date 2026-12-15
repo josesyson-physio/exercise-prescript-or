@@ -16,6 +16,10 @@ The factor framework comes from Cooper S, Ghanem C, Yamali M, Anderson J, Gillis
 
 The Assess screen makes the phone a visible clinical instrument during the session: a posture photo with tap-to-place landmarks (head position, plumb line, shoulder and pelvic level), the phone as an inclinometer goniometer for seven movements (with manual entry as fallback), a 30-second sit-to-stand counter, single-leg balance timer, and a 0–10 pain scale the client taps themselves. Measurements can suggest examination findings (the physio confirms), appear in the plan and notes, compare with the last visit, and can be shown to the client on a clean results screen. Photos are never stored.
 
+## Assessment report (PDF)
+
+From Assess, the physio downloads or shares a one-page visual report for the client: movement index, plain-language findings, a body map with focus (pain) and weak zones, a pain meter and up to four key measurements. It contains no exercise plan. The PDF is built on the device (report.js, no libraries) and carries its own measurements, so uploading it later turns the next download into a Session Progress Report with before-and-after changes.
+
 ## Special tests
 
 The handbook has a Special tests tab with 63 orthopaedic tests across neck, shoulder, elbow and hand, low back and SIJ, hip, knee, and ankle and foot. Each test gives the position, numbered steps, what counts as positive, what it suggests and whether it is better for ruling in or ruling out. The floating Handbook & tests button opens them on every page. For physiotherapists, a test linked to a condition offers "Prescribe for this", which sets the region and condition and opens the assessment for review. Tests support, never replace, a full assessment.
