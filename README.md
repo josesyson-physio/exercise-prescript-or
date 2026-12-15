@@ -43,6 +43,10 @@ On first open the app asks who is using it. The choice is stored on the device o
 - **Physiotherapist**: the full prescribing tool, after the professional acknowledgement.
 - **Student**: a Learn page with two games, Prescription Bingo (match clinical cases to the right prescription) and Factor Sort (sort the 23 factors into their four groups). Prescribing and client records are hidden, and every page carries the notice that students are not permitted to use the tool to prescribe for real clients.
 
+## First-open intro
+
+The first time the app opens on a device, a short power-on intro plays (about 25 seconds, skippable at any moment): Will AI replace physiotherapists? No. But it will replace physiotherapists who don't bring it into their work. Human capability + Artificial intelligence = Super intelligence. Then the Inclusive.Si eye opens, and Exercise Prescriptor powers on, signed by the MotionPlus Physio logo. Sound is made on the device (no files), can be muted, and phones that support it give a light vibration. With reduced motion turned on, one calm still card is shown instead. It never shows on client links or intake forms. Replay it from About › Watch the intro. Code: `intro.js`, styles at the end of `styles.css`.
+
 ## Brand
 
 The Exercise Prescriptor mark is **Rx with a person in it**: the x is a small figure jumping for joy, so the prescription physios write ends in a person moving again. Motion red and plus yellow come from the MotionPlus Physio logo, which signs every lockup as the parent brand and is used unchanged.
