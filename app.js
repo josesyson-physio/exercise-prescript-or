@@ -55,7 +55,7 @@ const STEPS = [
 
 const REGIONS = [['neck','Neck'],['shoulder','Shoulder'],['elbowhand','Elbow & hand'],['back','Low back'],['hip','Hip'],['knee','Knee'],['ankle','Ankle & foot']];
 
-const DEFAULTS = { name:'', region:'', condition:'nonspecific', stage:'subacute', age:45, comorb:[], redflags:[], spots:[], circles:[], cognition:'normal', impair:[], pain:4, irrit:'moderate', motivation:'medium', emotion:'calm', beliefs:'unsure', timeMin:'20', activity:'occasional', social:'family', setting:'home', dislikes:'', goals:[], goalCustom:'', expect:'realistic', ptExp:'mid', ptKnow:'good', ptConf:'medium', approach:'mixed', adherence:'medium', guideMode:'blend', response:'first', referral:'self', restrict:'', relation:'first', equip:[], equipCustom:[], visitDays:['mon'], conditionCat:'', conditionOther:'', rtsPhase:'', consent:false };
+const DEFAULTS = { name:'', region:'', condition:'nonspecific', assess:null, stage:'subacute', age:45, comorb:[], redflags:[], spots:[], circles:[], cognition:'normal', impair:[], pain:4, irrit:'moderate', motivation:'medium', emotion:'calm', beliefs:'unsure', timeMin:'20', activity:'occasional', social:'family', setting:'home', dislikes:'', goals:[], goalCustom:'', expect:'realistic', ptExp:'mid', ptKnow:'good', ptConf:'medium', approach:'mixed', adherence:'medium', guideMode:'blend', response:'first', referral:'self', restrict:'', relation:'first', equip:[], equipCustom:[], visitDays:['mon'], conditionCat:'', conditionOther:'', rtsPhase:'', consent:false };
 
 const CASES = [
   ['hamstring','Hamstring strain','Footballer, week 2', { region:'hip', condition:'hamstring', stage:'subacute', age:22, impair:['strength'], pain:3, irrit:'moderate', activity:'athlete', motivation:'high', goals:['sport'], rtsPhase:'strength', setting:'gym', timeMin:'30', equip:['band','weights','step'] }],
@@ -256,6 +256,7 @@ function stepStart() {
   const saved = Object.keys(store.get()).sort();
   return `<div class="start"><div>
     <div class="q"><label class="ql" for="q-name">Client reference<small>Use initials or your clinic ID, not the full name</small></label><input class="field" id="q-name" data-q="name" type="text" autocomplete="off" maxlength="40" placeholder="LR-0412" value="${esc(f.name)}"></div>
+    <a class="assessentry glass" href="#assess"><span class="aeicon" aria-hidden="true">${ICON_CAM}</span><span><b>Assess with your client</b><small>Posture photo, phone goniometer, timed tests and a pain scale they choose themselves</small></span></a>
     <label class="tick consent"><input type="checkbox" id="q-consent" ${f.consent ? 'checked' : ''}> The client has agreed to their assessment being stored on this device for their care</label>
     <div class="q"><span class="ql">Start from a typical case${caseKey ? '<small>Example case loaded. Change anything that differs, or start blank.</small>' : ''}</span><div class="cases"><button type="button" class="case" data-blank><b>Start blank</b><span>New client, no example</span></button>${CASES.map(([k, t, s]) => `<button type="button" class="case" data-case="${k}" aria-pressed="${caseKey === k}"><b>${esc(t)}</b><span>${esc(s)}</span></button>`).join('')}</div></div>
     ${tplRow()}
@@ -301,7 +302,7 @@ function focusHTML(qs) {
   const id = qs[qi], q = Q[id];
   const dots = qs.map((x, i) => `<i class="${i < qi ? 'done' : i === qi ? 'now' : ''}"></i>`).join('');
   const auto = q.t === 'one';
-  return `<div class="fhead"><span class="chapter">${esc(s.label)}</span><span class="mini">Question ${qi + 1} of ${qs.length}</span></div>
+  return `<div class="fhead"><span class="chapter">${esc(s.label)}</span><span class="mini">Question ${qi + 1} of ${qs.length}</span></div>${step === 1 ? `<a class="assesschip" href="#assess">${ICON_CAM}Measure with client${hasAssess() ? ' ✓' : ''}</a>` : ''}
     <div class="fdots" aria-hidden="true">${dots}</div>
     <div class="fq">${id === 'equip' ? qHTML(id) + equipExtra() : qHTML(id)}</div>
     <div class="fnav"><button type="button" class="btn" data-qnav="-1">Back</button>
@@ -425,6 +426,7 @@ function renderPlan(reveal) {
     <section class="glass"><h4>Evidence basis</h4><p>${esc(p.guideline)}</p>${hbTopic(f.condition, f.region) ? `<p><a class="hblink" href="#handbook" data-hbopen="${esc(hbTopic(f.condition, f.region))}">Cross-check in the handbook: ${esc(HB_T[hbTopic(f.condition, f.region)])}</a></p>` : ''}</section>
   </div>
   ${sinceLast()}
+  ${assessCardHTML()}
   ${confirmCard()}
   ${planTools()}
   <details class="why glass"><summary>Why these suggestions</summary><dl>${p.why.map(([k, v]) => `<dt>${esc(k)}</dt><dd>${esc(v)}</dd>`).join('')}</dl></details>
@@ -656,7 +658,7 @@ function waText() {
 }
 function notesText() {
   const p = plan;
-  return [`${f.name || 'Client'}, ${new Date().toLocaleDateString('en-IN')}`, ...((f.spots || []).length ? [`Pain points: ${f.spots.map(spotLabel).join(', ')} (main: ${spotLabel(f.spots[0])}).${(f.circles || []).length ? ` ${f.circles.length} area${f.circles.length > 1 ? 's' : ''} circled on the body chart.` : ''}`] : []), `Prescribed by ${review.by}, physiotherapist, after clinical review on ${review.on}. Exercise Prescriptor suggestions were used as decision support only; final decisions are the physiotherapist's.`, `Level ${p.level} (${p.levelName}); review ${p.review}.`, ...p.flags, 'Exercises:', ...p.exercises.map(e => `- ${e.name}: ${e.dose}; ${e.freq}`), `Activity: ${p.activity}`, `Pain rule: ${p.painRule}`, ...(p.precautions.length ? ['Precautions:', ...p.precautions.map(t => '- ' + t)] : []), 'Reasoning:', ...p.why.map(([k, v]) => `- ${k}: ${v}`)].join('\n');
+  return [`${f.name || 'Client'}, ${new Date().toLocaleDateString('en-IN')}`, ...(assessSummary().length ? ['Measured today: ' + assessSummary().join('; ') + '.'] : []), ...((f.spots || []).length ? [`Pain points: ${f.spots.map(spotLabel).join(', ')} (main: ${spotLabel(f.spots[0])}).${(f.circles || []).length ? ` ${f.circles.length} area${f.circles.length > 1 ? 's' : ''} circled on the body chart.` : ''}`] : []), `Prescribed by ${review.by}, physiotherapist, after clinical review on ${review.on}. Exercise Prescriptor suggestions were used as decision support only; final decisions are the physiotherapist's.`, `Level ${p.level} (${p.levelName}); review ${p.review}.`, ...p.flags, 'Exercises:', ...p.exercises.map(e => `- ${e.name}: ${e.dose}; ${e.freq}`), `Activity: ${p.activity}`, `Pain rule: ${p.painRule}`, ...(p.precautions.length ? ['Precautions:', ...p.precautions.map(t => '- ' + t)] : []), 'Reasoning:', ...p.why.map(([k, v]) => `- ${k}: ${v}`)].join('\n');
 }
 function go(n) {
   n = Math.max(0, Math.min(5, n));
@@ -771,7 +773,7 @@ const start = d => {
 };
 
 /* ---------- Web app: pages, clients, security controls, lock screen ---------- */
-const ROUTES = ['prescribe', 'learn', 'library', 'handbook', 'clients', 'resources', 'references', 'security', 'ethics', 'privacy', 'about'];
+const ROUTES = ['prescribe', 'assess', 'learn', 'library', 'handbook', 'clients', 'resources', 'references', 'security', 'ethics', 'privacy', 'about'];
 let route = 'prescribe';
 function showRoute() {
   const h = (location.hash || '').slice(1);
@@ -790,6 +792,7 @@ function showRoute() {
   if (route === 'handbook') renderHB();
   if (route === 'security') renderVault();
   if (route === 'learn') renderLearn();
+  if (route === 'assess') renderAssess();
   onRoute(route);
   window.scrollTo(0, 0);
 }
@@ -1143,7 +1146,7 @@ function closeSheet() { const w = $('#sheet'); w.classList.remove('on'); documen
 const grab = '<div class="grab" aria-hidden="true"></div>';
 
 /* ---------- Search everything ---------- */
-const PAGES = [['prescribe', 'Prescribe', 'Build a new plan'], ['learn', 'Learn', 'Games for students'], ['clients', 'Clients', 'Saved clients and progress'], ['library', 'Library', 'All exercises'], ['handbook', 'Handbook', 'Physiotherapy handbook and special tests'], ['resources', 'Resources', 'Outcome measures and guides'], ['references', 'References', 'Evidence behind the app'], ['security', 'Security', 'Passcode, backup and audit'], ['ethics', 'Ethics', 'How decisions stay with the physio'], ['privacy', 'Privacy', 'What is stored and why'], ['about', 'About', 'Exercise Prescriptor by MotionPlus Physio']];
+const PAGES = [['prescribe', 'Prescribe', 'Build a new plan'], ['assess', 'Assess', 'Posture photo, goniometer and timed tests'], ['learn', 'Learn', 'Games for students'], ['clients', 'Clients', 'Saved clients and progress'], ['library', 'Library', 'All exercises'], ['handbook', 'Handbook', 'Physiotherapy handbook and special tests'], ['resources', 'Resources', 'Outcome measures and guides'], ['references', 'References', 'Evidence behind the app'], ['security', 'Security', 'Passcode, backup and audit'], ['ethics', 'Ethics', 'How decisions stay with the physio'], ['privacy', 'Privacy', 'What is stored and why'], ['about', 'About', 'Exercise Prescriptor by MotionPlus Physio']];
 function openSearch() {
   loadHB().catch(() => {}); loadST().catch(() => {});
   openSheet(`${grab}<h2 id="sheetTitle" class="vh">Search</h2><div class="sbox"><input class="field" id="sq" type="search" placeholder="Exercise, client, condition or page" autocomplete="off" enterkeyhint="go" aria-label="Search everything"></div><div id="sres" class="sres"></div>`, '#sq');
@@ -1202,7 +1205,7 @@ document.addEventListener('submit', e => {
   if (e.target.id === 'tplForm') {
     e.preventDefault(); const name = $('#tplName').value.trim(); if (!name) return;
     if (Vault.locked) { closeSheet(); showLock(); return; }
-    const { name: _n, consent, redflags, ...rest } = f;
+    const { name: _n, consent, redflags, assess: _a, ...rest } = f;
     tpls().unshift({ name, f: { ...rest, redflags: [] }, opts: JSON.parse(JSON.stringify({ ...opts, editing: null })), touched: [...touched] });
     Vault.save(); closeSheet(); buzz([12, 40, 24]); toast(`Template “${name}” saved. Find it on the first step.`);
   }
@@ -1372,7 +1375,7 @@ function setRole(r) {
   if (r === 'physio') { if (!ackInfo()) showAck(); else document.body.classList.remove('locked'); if (Vault.locked) showLock(); location.hash = 'prescribe'; }
   else { document.body.classList.remove('locked'); $('#ack').hidden = true; $('#lock').hidden = true; location.hash = 'learn'; toast('Student mode. Learn by playing.'); }
 }
-const STUDENT_BLOCKED = ['prescribe', 'clients'];
+const STUDENT_BLOCKED = ['prescribe', 'clients', 'assess'];
 
 /* ---------- Learn: games for students ---------- */
 const BINGO = [
@@ -1524,6 +1527,203 @@ document.addEventListener('click', e => {
   if (b.dataset.bucket && game && game.kind === 'sort' && !game.picked) { sortTap(b.dataset.bucket, b); return; }
 });
 $('#role').addEventListener('keydown', e => { if (e.key === 'Escape') e.stopPropagation(); });
+
+/* ---------- Assess with the client: posture photo, phone goniometer, timed tests, client pain scale ---------- */
+const ROM_MV = [
+  ['shflex', 'Shoulder flexion', 180, 'Client standing, arm by the side. Hold the phone flat along the outside of the arm, screen facing you. Tap Zero, then ask them to raise the arm forwards as high as they can.'],
+  ['shabd', 'Shoulder abduction', 180, 'Client standing, arm by the side. Hold the phone along the outside of the arm. Tap Zero, then ask them to raise the arm out to the side.'],
+  ['elbflex', 'Elbow flexion', 150, 'Upper arm resting by the side, elbow straight. Hold the phone along the forearm. Tap Zero, then bend the elbow fully.'],
+  ['hipflex', 'Hip flexion (knee bent)', 120, 'Client lying on their back, legs flat. Place the phone along the front of the thigh. Tap Zero, then bend the hip and knee towards the chest.'],
+  ['slr', 'Straight leg raise', 80, 'Client lying on their back. Place the phone along the front of the shin. Tap Zero, then lift the straight leg until the first firm resistance or symptoms.'],
+  ['kneeflex', 'Knee flexion', 135, 'Client lying face down, legs straight. Place the phone along the back of the shin. Tap Zero, then bend the knee fully.'],
+  ['ankdf', 'Ankle dorsiflexion (knee-to-wall lunge)', 40, 'Hold the phone upright against a wall or door frame and tap Zero. Then place it along the front of the shin while the client lunges the knee towards the wall, heel down.'],
+];
+const PROMPTS = {
+  side: [['ear', 'Ear (tragus)'], ['sho', 'Shoulder (acromion)'], ['hip', 'Hip (greater trochanter)'], ['knee', 'Knee (side joint line)'], ['ank', 'Ankle (outer malleolus)']],
+  front: [['rsh', 'Client’s right shoulder (on your left)'], ['lsh', 'Client’s left shoulder (on your right)'], ['rasis', 'Client’s right front hip bone (ASIS)'], ['lasis', 'Client’s left front hip bone (ASIS)']],
+};
+const as = { tab: 'posture', view: 'side', img: null, w: 0, h: 0, pts: {}, mv: 'shflex', side: 'R', zero: null, g: null, live: 0, sensor: 'off', manual: '', tmr: null, sts: { run: false, n: 0, left: 30 }, bal: { run: false, side: 'R', t0: 0, t: 0 } };
+const asData = () => (f.assess = f.assess || { rom: [], sts: null, bal: {}, posture: {} });
+const prevAssess = () => (lastVisit && lastVisit.f && lastVisit.f.assess) || null;
+const deg = r => r * 180 / Math.PI;
+function postureCalc() {
+  const p = as.pts, out = [];
+  if (as.view === 'side' && p.ear && p.sho) {
+    const fh = deg(Math.atan2(p.ear.x - p.sho.x, p.sho.y - p.ear.y));
+    out.push(['Head position', `${Math.abs(fh).toFixed(0)}° ${Math.abs(fh) < 5 ? 'in line with the shoulder' : 'ahead of the shoulder'}`, Math.abs(fh) >= 10]);
+    if (p.ank) {
+      const H = Math.max(1, p.ank.y - p.ear.y), dir = Math.sign(p.ear.x - p.sho.x) || 1, line = k => { const d = (p[k].x - p.ank.x) / H * 100 * dir; return Math.abs(d) < 2.5 ? 'on the line' : `${d > 0 ? 'forward' : 'behind'} by ${Math.abs(d).toFixed(0)}% of height`; };
+      out.push(['Plumb line', ['ear', 'sho', 'hip', 'knee'].filter(k => p[k]).map(k => `${{ ear: 'ear', sho: 'shoulder', hip: 'hip', knee: 'knee' }[k]} ${line(k)}`).join(', '), false]);
+    }
+  }
+  if (as.view === 'front') {
+    const tilt = (a, b) => deg(Math.atan2(p[b].y - p[a].y, p[b].x - p[a].x));
+    if (p.rsh && p.lsh) { const t = tilt('rsh', 'lsh'); out.push(['Shoulder level', Math.abs(t) < 1.5 ? 'level' : `${Math.abs(t).toFixed(1)}°, ${t > 0 ? 'right' : 'left'} shoulder higher`, Math.abs(t) >= 3]); }
+    if (p.rasis && p.lasis) { const t = tilt('rasis', 'lasis'); out.push(['Pelvis level', Math.abs(t) < 1.5 ? 'level' : `${Math.abs(t).toFixed(1)}°, ${t > 0 ? 'right' : 'left'} side higher`, Math.abs(t) >= 3]); }
+  }
+  return out;
+}
+function postureSVG() {
+  if (!as.img) return '';
+  const p = as.pts, W = as.w, H = as.h, s = Math.max(W, H) / 400, L = [];
+  if (as.view === 'side' && p.ank) L.push(`<line class="plumb" x1="${p.ank.x}" y1="0" x2="${p.ank.x}" y2="${H}" stroke-width="${2 * s}"/>`);
+  if (as.view === 'side') { const chain = ['ear', 'sho', 'hip', 'knee', 'ank'].filter(k => p[k]); if (chain.length > 1) L.push(`<polyline class="chain" points="${chain.map(k => p[k].x + ',' + p[k].y).join(' ')}" stroke-width="${2.4 * s}"/>`); }
+  if (as.view === 'front') [['rsh', 'lsh'], ['rasis', 'lasis']].forEach(([a, b]) => { if (p[a] && p[b]) L.push(`<line class="chain" x1="${p[a].x}" y1="${p[a].y}" x2="${p[b].x}" y2="${p[b].y}" stroke-width="${2.4 * s}"/><line class="plumb" x1="${Math.min(p[a].x, p[b].x) - 30 * s}" y1="${p[a].y}" x2="${Math.max(p[a].x, p[b].x) + 30 * s}" y2="${p[a].y}" stroke-width="${1.4 * s}"/>`); });
+  const dots = Object.entries(p).map(([, q]) => `<circle class="lm" cx="${q.x}" cy="${q.y}" r="${6 * s}" stroke-width="${2 * s}"/>`).join('');
+  return `<svg id="postureSvg" viewBox="0 0 ${W} ${H}" class="posturesvg"><image href="${as.img}" width="${W}" height="${H}"/><g class="grid">${Array.from({ length: 7 }, (_, i) => `<line x1="${(i + 1) * W / 8}" y1="0" x2="${(i + 1) * W / 8}" y2="${H}" stroke-width="${s}"/>`).join('')}</g>${L.join('')}${dots}</svg>`;
+}
+function renderAssess() {
+  const host = $('#assessPage'); if (!host) return;
+  const tabs = [['posture', 'Posture'], ['rom', 'Range'], ['tests', 'Tests'], ['pain', 'Pain']];
+  const d = asData(), prev = prevAssess();
+  let body = '';
+  if (as.tab === 'posture') {
+    const pr = PROMPTS[as.view], next = pr.find(([k]) => !as.pts[k]), res = postureCalc();
+    body = `<div class="opts" role="group" aria-label="Photo view">${[['side', 'Side view'], ['front', 'Front view']].map(([k, n]) => `<button type="button" data-asview="${k}" aria-pressed="${as.view === k}">${n}</button>`).join('')}</div>
+      ${as.sensor === 'on' ? `<p class="level ${Math.abs(as.roll) < 1.5 ? 'ok' : ''}" id="levelInd">Phone tilt ${as.roll.toFixed(1)}° ${Math.abs(as.roll) < 1.5 ? '· level' : '· straighten the phone'}</p>` : ''}
+      ${as.img ? `<div class="photobox">${postureSVG()}</div>
+        <p class="lmprompt">${next ? `Tap: <b>${esc(next[1])}</b>` : 'All landmarks placed.'}</p>
+        <div class="row"><button class="btn" type="button" data-asundo ${Object.keys(as.pts).length ? '' : 'disabled'}>Undo point</button><button class="btn" type="button" data-asclear>New photo</button></div>
+        ${res.length ? `<ul class="summary asres">${res.map(([l, v, flag]) => `<li class="${flag ? 'flag' : ''}"><span>${esc(l)}</span><b>${esc(v)}</b></li>`).join('')}</ul>${next ? '' : '<button class="btn go" type="button" data-assaveposture>Save posture findings</button>'}` : ''}`
+      : `<label class="btn go big camerabtn"><input type="file" accept="image/*" capture="environment" id="asPhoto" hidden>${ICON_CAM}Take ${as.view} photo</label>
+        <p class="mini">Stand the client 2–3 m away against a plain wall, whole body in frame, phone upright at hip height. ${as.view === 'side' ? 'Photograph their side.' : 'Photograph them from the front.'}</p>`}
+      <p class="mini privacyline">The photo stays in this screen only. It is never saved or uploaded; only the measurements are kept with the client’s consent.</p>`;
+  } else if (as.tab === 'rom') {
+    const mv = ROM_MV.find(m => m[0] === as.mv), val = as.zero && as.g ? as.live : null;
+    const saved = d.rom.filter(r => r.mv === as.mv), prevR = prev && (prev.rom || []).filter(r => r.mv === as.mv);
+    body = `<div class="field-row"><select class="field" id="asMv" aria-label="Movement">${ROM_MV.map(([k, n]) => `<option value="${k}" ${as.mv === k ? 'selected' : ''}>${esc(n)}</option>`).join('')}</select>
+      <div class="opts sidepick">${['R', 'L'].map(s => `<button type="button" data-asside="${s}" aria-pressed="${as.side === s}">${s === 'R' ? 'Right' : 'Left'}</button>`).join('')}</div></div>
+      <p class="mini">${esc(mv[3])}</p>
+      <div class="gdial" aria-live="polite"><svg viewBox="0 0 200 120" aria-hidden="true"><path class="track" d="M20 110 A80 80 0 0 1 180 110"/><path class="val" d="${arcD(val || 0)}"/></svg>
+        <b id="romVal">${val === null ? '—' : Math.round(val) + '°'}</b><span>Typical about ${mv[2]}°</span></div>
+      ${as.sensor === 'on' ? `<div class="row"><button class="btn" type="button" data-aszero>${as.zero ? 'Zero again' : 'Zero'}</button><button class="btn go" type="button" data-assaverom ${as.zero ? '' : 'disabled'}>Save reading</button></div>`
+        : `<div class="row"><button class="btn go" type="button" data-assensor>${as.sensor === 'denied' ? 'Motion sensor not available' : 'Use phone as goniometer'}</button></div>
+           <div class="row manualrow"><input class="field" id="asManual" type="number" min="0" max="200" inputmode="numeric" placeholder="Or type degrees" value="${esc(as.manual)}" aria-label="Degrees measured with a goniometer"><button class="btn" type="button" data-assavemanual>Save</button></div>`}
+      ${saved.length || (prevR && prevR.length) ? `<ul class="summary asres">${saved.map(r => `<li><span>${r.side === 'R' ? 'Right' : 'Left'} today</span><b>${r.deg}°</b></li>`).join('')}${(prevR || []).map(r => `<li class="prev"><span>${r.side === 'R' ? 'Right' : 'Left'}, last visit</span><b>${r.deg}°</b></li>`).join('')}</ul>` : ''}`;
+  } else if (as.tab === 'tests') {
+    const s = as.sts, b = as.bal, pv = prev || {};
+    body = `<section class="tcard"><h3>30-second sit-to-stand</h3><p class="mini">Chair without arms, arms crossed on the chest. Count full stands in 30 seconds.</p>
+      ${s.run ? `<div class="timer"><b id="stsLeft">${s.left}</b><span>seconds</span></div><button class="btn go huge" type="button" data-ststap>+1 stand <span id="stsN">${s.n}</span></button>`
+        : `<div class="row"><button class="btn go" type="button" data-ststart>Start 30 s</button>${d.sts !== null ? `<span class="result">Today: <b>${d.sts}</b> stands${pv.sts != null ? ` · last visit ${pv.sts}` : ''}</span>` : ''}</div>`}</section>
+      <section class="tcard"><h3>Single-leg balance</h3><p class="mini">Hands on hips, eyes open. Stop when the lifted foot touches down or the stance foot moves. Up to 30 seconds.</p>
+      <div class="opts sidepick">${['R', 'L'].map(x => `<button type="button" data-balside="${x}" aria-pressed="${b.side === x}">${x === 'R' ? 'Right leg' : 'Left leg'}</button>`).join('')}</div>
+      ${b.run ? `<div class="timer"><b id="balT">0.0</b><span>seconds</span></div><button class="btn go huge" type="button" data-balstop>Stop</button>`
+        : `<div class="row"><button class="btn go" type="button" data-balstart>Start</button>${Object.keys(d.bal).length ? `<span class="result">${['R', 'L'].filter(x => d.bal[x] != null).map(x => `${x === 'R' ? 'Right' : 'Left'} <b>${d.bal[x]} s</b>`).join(' · ')}</span>` : ''}</div>`}</section>`;
+  } else {
+    body = `<section class="painhand"><p class="mini">Hand the phone to your client and let them choose.</p>
+      <h2>How much pain do you feel right now?</h2>
+      <div class="painscale">${Array.from({ length: 11 }, (_, i) => `<button type="button" class="pb p${i}" data-clientpain="${i}" aria-pressed="${Number(f.pain) === i}">${i}</button>`).join('')}</div>
+      <div class="painends"><span>No pain</span><span>Worst pain imaginable</span></div>
+      <p class="painnow">${['No pain', 'Very mild', 'Mild', 'Mild', 'Moderate', 'Moderate', 'Moderate', 'Severe', 'Severe', 'Very severe', 'Worst imaginable'][Number(f.pain)] || ''}</p></section>`;
+  }
+  const sugg = suggestFindings();
+  host.innerHTML = `<div class="ashead"><div><h1>Assess</h1><p class="lead">${f.name ? esc(f.name) + '. ' : ''}Measure with your client, then use the results in the plan.</p></div><button class="btn" type="button" data-showclient ${hasAssess() ? '' : 'disabled'}>Show client</button></div>
+    <div class="opts astabs" role="tablist">${tabs.map(([k, n]) => `<button type="button" role="tab" data-astab="${k}" aria-selected="${as.tab === k}" aria-pressed="${as.tab === k}">${n}</button>`).join('')}</div>
+    <div class="glass ascard">${body}</div>
+    ${sugg.length ? `<div class="glass suggest"><b>Your measurements suggest:</b> ${sugg.map(k => esc(Q.impair.o.find(o => o[0] === k)[1])).join(', ')}.<button class="btn small" type="button" data-addfindings>Add to findings</button></div>` : ''}
+    <div class="row asfoot"><button class="btn rx" type="button" data-asdone>Back to the assessment</button></div>`;
+}
+const ICON_CAM = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 8h3l2-3h6l2 3h3v11H4z"/><circle cx="12" cy="13" r="3.6"/></svg>';
+const hasAssess = () => { const d = f.assess; return !!d && (d.rom.length || d.sts !== null || Object.keys(d.bal).length || Object.keys(d.posture).length); };
+function suggestFindings() {
+  const d = f.assess; if (!d) return [];
+  const s = new Set();
+  d.rom.forEach(r => { const m = ROM_MV.find(x => x[0] === r.mv); if (m && r.deg < m[2] * 0.8) s.add('mobility'); });
+  ['R', 'L'].forEach(x => { if (d.bal[x] != null && d.bal[x] < 10) s.add('balance'); });
+  if (d.bal.R != null && d.bal.L != null && Math.min(d.bal.R, d.bal.L) < 0.6 * Math.max(d.bal.R, d.bal.L)) s.add('balance');
+  if (d.sts !== null && d.sts < 12) s.add('strength');
+  if ((d.posture.flags || 0) > 0) s.add('control');
+  return [...s].filter(k => !f.impair.includes(k));
+}
+function assessSummary() {
+  const d = f.assess; if (!d || !hasAssess()) return [];
+  const out = [];
+  (d.posture.items || []).forEach(([l, v]) => out.push(`${l}: ${v}`));
+  d.rom.forEach(r => { const m = ROM_MV.find(x => x[0] === r.mv); out.push(`${r.side === 'R' ? 'Right' : 'Left'} ${m ? m[1].toLowerCase() : r.mv}: ${r.deg}°${m ? ` (typical about ${m[2]}°)` : ''}`); });
+  if (d.sts !== null) out.push(`30-second sit-to-stand: ${d.sts} stands`);
+  ['R', 'L'].forEach(x => { if (d.bal[x] != null) out.push(`Single-leg balance, ${x === 'R' ? 'right' : 'left'}: ${d.bal[x]} s`); });
+  return out;
+}
+function assessCardHTML() {
+  const s = assessSummary();
+  return s.length ? `<section class="glass since"><h4>Measured today</h4><ul class="summary">${s.map(x => { const i = x.indexOf(':'); return `<li><span>${esc(x.slice(0, i))}</span><b>${esc(x.slice(i + 1).trim())}</b></li>`; }).join('')}</ul><div class="row"><button class="btn small" type="button" data-showclient>Show client</button><a class="btn small" href="#assess">Measure again</a></div></section>` : '';
+}
+/* client-facing results screen */
+function showClient() {
+  const d = f.assess, prev = prevAssess() || {}; if (!d) return;
+  const bars = d.rom.map(r => { const m = ROM_MV.find(x => x[0] === r.mv) || [, r.mv, 180]; const pr = (prev.rom || []).find(x => x.mv === r.mv && x.side === r.side); const pct = v => Math.min(100, Math.round(v / m[2] * 100));
+    return `<div class="cbar"><div class="cbl"><span>${esc(m[1])}, ${r.side === 'R' ? 'right' : 'left'}</span><b>${r.deg}°</b></div><div class="cbt"><i style="width:${pct(r.deg)}%"></i>${pr ? `<em style="left:${pct(pr.deg)}%" title="Last visit"></em>` : ''}<s style="left:100%"></s></div><p>${pr ? (r.deg > pr.deg ? `Up ${r.deg - pr.deg}° since last visit` : r.deg < pr.deg ? `${pr.deg - r.deg}° less than last visit` : 'Same as last visit') : `Typical is about ${m[2]}°`}</p></div>`; }).join('');
+  const el = document.createElement('div'); el.className = 'clientshow'; el.setAttribute('role', 'dialog'); el.setAttribute('aria-modal', 'true');
+  el.innerHTML = `<div class="csin"><div class="cshead"><img src="icon.svg" alt="" width="40" height="40"><div><b>Your assessment today</b><span>${new Date().toLocaleDateString('en-IN', { day: 'numeric', month: 'long' })}</span></div><button class="btn" type="button" data-closeclient>Done</button></div>
+    ${as.img && Object.keys(as.pts).length ? `<div class="photobox">${postureSVG()}</div>` : ''}
+    ${(d.posture.items || []).length ? `<h3>Posture</h3><ul class="cslist">${d.posture.items.map(([l, v]) => `<li><span>${esc(l)}</span><b>${esc(v)}</b></li>`).join('')}</ul>` : ''}
+    ${bars ? `<h3>Movement</h3>${bars}` : ''}
+    ${d.sts !== null || Object.keys(d.bal).length ? `<h3>Strength and balance</h3><ul class="cslist">${d.sts !== null ? `<li><span>Sit-to-stand in 30 s</span><b>${d.sts}${prev.sts != null ? ` <small>(last ${prev.sts})</small>` : ''}</b></li>` : ''}${['R', 'L'].filter(x => d.bal[x] != null).map(x => `<li><span>Balance on ${x === 'R' ? 'right' : 'left'} leg</span><b>${d.bal[x]} s</b></li>`).join('')}</ul>` : ''}
+    <h3>Pain today</h3><p class="cspain"><b>${esc(String(f.pain))}/10</b></p>
+    <p class="csfoot">Measured by your physiotherapist. Your programme is built around these results.</p></div>`;
+  document.body.append(el); document.body.classList.add('sheeton'); buzz([12, 40, 24]);
+}
+/* motion sensor */
+let motionOn = false;
+async function enableMotion() {
+  try { if (typeof DeviceMotionEvent !== 'undefined' && typeof DeviceMotionEvent.requestPermission === 'function') { const r = await DeviceMotionEvent.requestPermission(); if (r !== 'granted') throw new Error(); } } catch { as.sensor = 'denied'; renderAssess(); toast('Motion sensor permission was not given. Type the goniometer reading instead.'); return; }
+  if (!motionOn) { window.addEventListener('devicemotion', onMotion); motionOn = true; }
+  as.sensor = 'waiting'; setTimeout(() => { if (as.sensor === 'waiting') { as.sensor = 'denied'; renderAssess(); toast('No motion sensor on this device. Type the goniometer reading instead.'); } }, 1500);
+}
+let lastPaint = 0;
+function onMotion(e) {
+  const a = e.accelerationIncludingGravity; if (!a || a.x == null) return;
+  const g = as.g ? [as.g[0] * 0.8 + a.x * 0.2, as.g[1] * 0.8 + a.y * 0.2, as.g[2] * 0.8 + a.z * 0.2] : [a.x, a.y, a.z];
+  as.g = g; as.roll = deg(Math.atan2(g[0], Math.hypot(g[1], g[2]))) * (g[1] < 0 ? 1 : -1);
+  if (as.sensor === 'waiting') { as.sensor = 'on'; if (route === 'assess') renderAssess(); return; }
+  if (as.zero) { const z = as.zero, dot = g[0] * z[0] + g[1] * z[1] + g[2] * z[2], m = Math.hypot(...g) * Math.hypot(...z); as.live = deg(Math.acos(Math.max(-1, Math.min(1, dot / m)))); }
+  const now = performance.now(); if (now - lastPaint < 90 || route !== 'assess') return; lastPaint = now;
+  const v = $('#romVal'); if (v && as.zero) { v.textContent = Math.round(as.live) + '°'; const arc = document.querySelector('.gdial .val'); if (arc) arc.setAttribute('d', arcD(as.live)); }
+  const li = $('#levelInd'); if (li) { const ok = Math.abs(as.roll) < 1.5; li.className = 'level' + (ok ? ' ok' : ''); li.textContent = `Phone tilt ${as.roll.toFixed(1)}° ${ok ? '· level' : '· straighten the phone'}`; }
+}
+as.roll = 0;
+function arcD(v) { const t = Math.max(0.5, Math.min(180, v)) / 180 * Math.PI; return `M20 110 A80 80 0 0 1 ${(100 - 80 * Math.cos(t)).toFixed(1)} ${(110 - 80 * Math.sin(t)).toFixed(1)}`; }
+function saveRom(v) {
+  const d = asData(); v = Math.round(v); if (!(v >= 0 && v <= 200)) { toast('Enter a value between 0 and 200 degrees.'); return; }
+  d.rom = d.rom.filter(r => !(r.mv === as.mv && r.side === as.side)).concat([{ mv: as.mv, side: as.side, deg: v }]);
+  touched.add(3); as.manual = ''; buzz([12, 40, 24]); renderAssess(); toast(`${ROM_MV.find(m => m[0] === as.mv)[1]}, ${as.side === 'R' ? 'right' : 'left'}: ${v}° saved.`);
+}
+document.addEventListener('change', e => {
+  if (e.target.id === 'asMv') { as.mv = e.target.value; as.zero = null; renderAssess(); }
+  if (e.target.id === 'asPhoto' && e.target.files[0]) {
+    const fr = new FileReader(); fr.onload = () => { const im = new Image(); im.onload = () => { const k = Math.min(1, 1400 / Math.max(im.width, im.height)), c = document.createElement('canvas'); c.width = Math.round(im.width * k); c.height = Math.round(im.height * k); c.getContext('2d').drawImage(im, 0, 0, c.width, c.height); as.img = c.toDataURL('image/jpeg', 0.85); as.w = c.width; as.h = c.height; as.pts = {}; buzz(); renderAssess(); }; im.src = fr.result; }; fr.readAsDataURL(e.target.files[0]);
+  }
+});
+document.addEventListener('input', e => { if (e.target.id === 'asManual') as.manual = e.target.value; });
+document.addEventListener('click', e => {
+  const svg = e.target.closest && e.target.closest('#postureSvg');
+  if (svg && route === 'assess' && !e.target.closest('.clientshow')) {
+    const next = PROMPTS[as.view].find(([k]) => !as.pts[k]); if (!next) return;
+    const p = svg.createSVGPoint(); p.x = e.clientX; p.y = e.clientY; const q = p.matrixTransform(svg.getScreenCTM().inverse());
+    as.pts[next[0]] = { x: Math.round(q.x), y: Math.round(q.y) }; buzz(10); renderAssess(); return;
+  }
+  const b = e.target.closest('button, a'); if (!b) return;
+  if (b.dataset.astab) { as.tab = b.dataset.astab; buzz(); renderAssess(); return; }
+  if (b.dataset.asview) { as.view = b.dataset.asview; as.img = null; as.pts = {}; buzz(); renderAssess(); return; }
+  if (b.hasAttribute('data-asundo')) { const ks = Object.keys(as.pts); delete as.pts[ks[ks.length - 1]]; buzz(); renderAssess(); return; }
+  if (b.hasAttribute('data-asclear')) { as.img = null; as.pts = {}; renderAssess(); return; }
+  if (b.hasAttribute('data-assaveposture')) { const r = postureCalc(), d = asData(); d.posture = { view: as.view, items: r.map(([l, v]) => [l, v]), flags: r.filter(x => x[2]).length }; touched.add(3); buzz([12, 40, 24]); renderAssess(); toast('Posture findings saved. The photo itself is not stored.'); return; }
+  if (b.dataset.asside) { as.side = b.dataset.asside; buzz(); renderAssess(); return; }
+  if (b.hasAttribute('data-assensor')) { enableMotion(); return; }
+  if (b.hasAttribute('data-aszero')) { if (!as.g) { toast('Hold the phone still for a moment, then tap Zero.'); return; } as.zero = [...as.g]; as.live = 0; buzz(20); renderAssess(); return; }
+  if (b.hasAttribute('data-assaverom')) { saveRom(as.live); return; }
+  if (b.hasAttribute('data-assavemanual')) { saveRom(Number(as.manual)); return; }
+  if (b.hasAttribute('data-ststart')) { as.sts = { run: true, n: 0, left: 30 }; buzz([20, 60, 20]); renderAssess(); clearInterval(as.tmr); as.tmr = setInterval(() => { as.sts.left--; const el = $('#stsLeft'); if (el) el.textContent = as.sts.left; if (as.sts.left <= 3 && as.sts.left > 0) buzz(10); if (as.sts.left <= 0) { clearInterval(as.tmr); as.sts.run = false; asData().sts = as.sts.n; touched.add(3); buzz([60, 80, 60]); renderAssess(); toast(`Time. ${as.sts.n} stands.`); } }, 1000); return; }
+  if (b.hasAttribute('data-ststap')) { as.sts.n++; buzz(12); const el = $('#stsN'); if (el) el.textContent = as.sts.n; return; }
+  if (b.dataset.balside) { as.bal.side = b.dataset.balside; buzz(); renderAssess(); return; }
+  if (b.hasAttribute('data-balstart')) { as.bal.run = true; as.bal.t0 = performance.now(); buzz(20); renderAssess(); clearInterval(as.tmr); as.tmr = setInterval(() => { const t = (performance.now() - as.bal.t0) / 1000, el = $('#balT'); if (el) el.textContent = Math.min(30, t).toFixed(1); if (t >= 30) { $('[data-balstop]') && $('[data-balstop]').click(); } }, 100); return; }
+  if (b.hasAttribute('data-balstop')) { clearInterval(as.tmr); const t = Math.min(30, (performance.now() - as.bal.t0) / 1000); as.bal.run = false; asData().bal[as.bal.side] = Math.round(t * 10) / 10; touched.add(3); buzz([30, 50, 30]); renderAssess(); return; }
+  if (b.dataset.clientpain !== undefined) { f.pain = Number(b.dataset.clientpain); touched.add(Q.pain.n); buzz(Number(b.dataset.clientpain) > 6 ? [20, 40, 20] : 12); renderAssess(); return; }
+  if (b.hasAttribute('data-addfindings')) { const s = suggestFindings(); f.impair = [...new Set([...f.impair, ...s])]; touched.add(3); buzz([12, 40, 24]); renderAssess(); toast('Added to “Found on examination”. Check them in the Body step.'); return; }
+  if (b.hasAttribute('data-showclient')) { showClient(); return; }
+  if (b.hasAttribute('data-closeclient')) { b.closest('.clientshow').remove(); document.body.classList.remove('sheeton'); return; }
+  if (b.hasAttribute('data-asdone')) { location.hash = 'prescribe'; setTimeout(() => { if (step === 0) go(1); }, 30); return; }
+});
 
 const boot = d => { start(d); showRoute(); const clientView = route === 'home'; if (!clientView && !role) showRole(); else if (!clientView && role === 'physio') { if (!ackInfo()) showAck(); if (Vault.locked) showLock(); else armAutoLock(); }
   if ('serviceWorker' in navigator && location.protocol === 'https:' && window.top === window) { try { navigator.serviceWorker.register('sw.js').catch(() => {}); } catch {} } };
