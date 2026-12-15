@@ -45,7 +45,7 @@ On first open the app asks who is using it. The choice is stored on the device o
 
 ## First-open intro
 
-The first time the app opens on a device, a short power-on intro plays (about 25 seconds, skippable at any moment): Will AI replace physiotherapists? No. But it will replace physiotherapists who don't bring it into their work. Human capability + Artificial intelligence = Super intelligence. Then the Inclusive.Si eye opens, and Exercise Prescriptor powers on, signed by the MotionPlus Physio logo. Sound is made on the device (no files), can be muted, and phones that support it give a light vibration. With reduced motion turned on, one calm still card is shown instead. It never shows on client links or intake forms. Replay it from About › Watch the intro. Code: `intro.js`, styles at the end of `styles.css`.
+The first time the app opens on a device, a short power-on intro plays (about 25 seconds, skippable at any moment): Will AI replace physiotherapists? No. But it will replace physiotherapists who don't bring it into their work. Human capability + Artificial intelligence = Super intelligence. Then the Inclusive.Si eye opens, and Exercise Prescriptor powers on, signed by the MotionPlus Physio logo. The cinematic score (deep bass, a slow pad, a "braam" on "No.", a rise into a major-chord lift on "Super intelligence" and a final impact with a long hall tail) is synthesised on the device with no audio files, and can be muted, and phones that support it give a light vibration. With reduced motion turned on, one calm still card is shown instead. It never shows on client links or intake forms. Replay it from About › Watch the intro. Code: `intro.js`, styles at the end of `styles.css`.
 
 ## Brand
 
