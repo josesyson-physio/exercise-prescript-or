@@ -785,3 +785,7 @@ h2{font-weight:600;letter-spacing:-.02em}
 .hbpanel a:not(.btn),.hblink{color:var(--brand-ink)}
 .metricsbar{position:fixed;left:50%;transform:translateX(-50%);bottom:calc(96px + env(safe-area-inset-bottom));z-index:40;width:min(560px,calc(100vw - 24px));padding:16px 18px;border-radius:18px}.metricsbar p{margin:0 0 10px;font-size:14px}.metricsbar .row{display:flex;gap:8px}
 @media(min-width:1025px){.metricsbar{bottom:24px}}
+
+/* parent brand: original MotionPlus Physio logo */
+.parentbrand{display:flex;gap:14px;align-items:center}.parentbrand img{flex:none;height:61px;width:auto}
+.footbrand{display:flex;gap:10px;align-items:center}.footbrand img{flex:none;height:33px;width:auto}

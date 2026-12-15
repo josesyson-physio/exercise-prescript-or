@@ -43,6 +43,17 @@ On first open the app asks who is using it. The choice is stored on the device o
 - **Physiotherapist**: the full prescribing tool, after the professional acknowledgement.
 - **Student**: a Learn page with two games, Prescription Bingo (match clinical cases to the right prescription) and Factor Sort (sort the 23 factors into their four groups). Prescribing and client records are hidden, and every page carries the notice that students are not permitted to use the tool to prescribe for real clients.
 
+## Brand
+
+The Exercise Prescriptor mark is **Rx with a person in it**: the x is a small figure jumping for joy, so the prescription physios write ends in a person moving again. Motion red and plus yellow come from the MotionPlus Physio logo, which signs every lockup as the parent brand and is used unchanged.
+
+- `icon.svg`: app icon (navy), used in the header and About page
+- `logo.svg`, `brand/logo-mark.svg`: the Rx mark alone
+- `brand/logo-horizontal.svg` / `.png`, `brand/logo-horizontal-reverse.*`, `brand/logo-stacked.svg`: full logo with "by" and the MotionPlus Physio logo
+- `brand/app-icon-red.svg`: red icon variant
+- `brand/motionplus-physio.png`: the original MotionPlus Physio logo
+- `icon-192.png`, `icon-512.png`, `apple-touch-icon.png`: home-screen icons; `og-image.png`: link preview
+
 ## The 23 factors and how the engine uses them
 
 | Category | Factor | Effect on the plan |

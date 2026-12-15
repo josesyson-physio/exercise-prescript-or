@@ -256,6 +256,16 @@
     return [p1.o.join('\n'), p2.o.join('\n')];
   }
 
+  /* Exercise Prescriptor mark: an R whose x is a person jumping (512-unit design grid) */
+  function rxMark(c, x, y, size, rCol, fCol) {
+    const k = size / 512, t = (X, Y) => [x + (46 + 0.82 * X) * k, y + (34 + 0.82 * Y) * k], P = (X, Y) => { const q = t(X, Y); return `${f2(q[0])} ${f2(H - q[1])}`; }, K = 50.8;
+    c.save().stroke(rCol, 58 * 0.82 * k).raw('1 J 1 j');
+    c.raw(`${P(100, 414)} m ${P(100, 104)} l ${P(206, 104)} l ${P(206 + K, 104)} ${P(298, 196 - K)} ${P(298, 196)} c ${P(298, 196 + K)} ${P(206 + K, 288)} ${P(206, 288)} c ${P(100, 288)} l S`);
+    c.raw(`${P(196, 288)} m ${P(268, 414)} l S`).restore();
+    c.save().stroke(fCol, 50 * 0.82 * k).raw('1 J');
+    c.raw(`${P(340, 316)} m ${P(450, 426)} l S ${P(456, 316)} m ${P(346, 426)} l S`).restore();
+    const h = t(398, 260); c.circle(h[0], h[1], 30 * 0.82 * k, fCol);
+  }
   function buildReport(d) {
     const c = new Canvas(), base = d.base || null, sc = score(d), sb = base ? score(base) : null;
     /* header */
@@ -263,7 +273,7 @@
     c.save().alpha(0.1); for (let x = 0; x < W; x += 24) c.line(x, 0, x, 168, '#ffffff', 0.4); for (let y = 12; y < 168; y += 24) c.line(0, y, W, y, '#ffffff', 0.4); c.restore();
     c.save().raw(`0 ${f2(H - 168)} ${f2(W)} 168 re W n`); c.save().alpha(0.18); c.circle(W - 40, 10, 130, C.red); c.restore(); c.save().alpha(0.06); c.circle(W - 190, 175, 95, '#9fc0e8'); c.restore(); c.restore();
     c.gradBar(0, 166, W, 3, [[0, C.red], [1, '#ff6b7a']], 40);
-    c.rr(40, 38, 42, 42, 11, '#1d3352'); c.save().stroke(C.white, 3.8).raw('1 J 1 j'); c.raw(`${f2(53)} ${f2(H - 70)} m ${f2(53)} ${f2(H - 49)} l ${f2(61.5)} ${f2(H - 49)} l ${f2(61.5 + 2.9)} ${f2(H - 49)} ${f2(66.8)} ${f2(H - 51.4)} ${f2(66.8)} ${f2(H - 54.3)} c ${f2(66.8)} ${f2(H - 57.2)} ${f2(64.4)} ${f2(H - 59.6)} ${f2(61.5)} ${f2(H - 59.6)} c ${f2(59)} ${f2(H - 59.6)} l ${f2(65.6)} ${f2(H - 66.3)} l S`).restore(); c.line(67.5, 61.5, 67.5, 70.5, C.red, 3.8); c.line(63, 66, 72, 66, C.red, 3.8);
+    c.rr(40, 38, 42, 42, 11, '#1d3352'); rxMark(c, 40, 38, 42, '#ef3b43', '#f7b500');
     c.text(96, 54, 'MotionPlus Physio', 10, { color: '#b9c7d8' });
     c.text(96, 77, base ? 'Session Progress Report' : 'Movement Assessment Report', 21, { bold: true, color: C.white });
     c.text(40, 122, 'CLIENT', 7.5, { color: '#8ea2ba', cs: 1.2 }); c.text(40, 140, d.ref || 'Client', 15, { bold: true, color: C.white });
