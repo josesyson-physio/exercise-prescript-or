@@ -1,4 +1,6 @@
 {
+/* Student mode is paused for now: everyone uses the physiotherapist app. Set STUDENTS_ON to true to bring it back. */
+const STUDENTS_ON = false;
 const LIB = window.EX_LIBRARY, Rx = window.RxEngine;
 const $ = s => document.querySelector(s);
 const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({ '&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;' }[c]));
@@ -256,6 +258,7 @@ function stepStart() {
   const saved = Object.keys(store.get()).sort();
   return `<div class="start"><div>
     <div class="q"><label class="ql" for="q-name">Client reference<small>Use initials or your clinic ID, not the full name</small></label><input class="field" id="q-name" data-q="name" type="text" autocomplete="off" maxlength="40" placeholder="LR-0412" value="${esc(f.name)}"></div>
+    <button type="button" class="assessentry glass intakeentry" data-sendintake><span class="aeicon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M4 5h16v11H8l-4 4z"/><path d="M8 9h8M8 12h5"/></svg></span><span><b>Send pre-visit questions</b><small>The client answers their own questions on their phone before the visit and sends them back. Saves about 5 minutes in the session.</small></span></button>
     <a class="assessentry glass" href="#assess"><span class="aeicon" aria-hidden="true">${ICON_CAM}</span><span><b>Assess with your client</b><small>Posture photo, phone goniometer, timed tests and a pain scale they choose themselves</small></span></a>
     <label class="tick consent"><input type="checkbox" id="q-consent" ${f.consent ? 'checked' : ''}> The client has agreed to their assessment being stored on this device for their care</label>
     <div class="q"><span class="ql">Start from a typical case${caseKey ? '<small>Example case loaded. Change anything that differs, or start blank.</small>' : ''}</span><div class="cases"><button type="button" class="case" data-blank><b>Start blank</b><span>New client, no example</span></button>${CASES.map(([k, t, s]) => `<button type="button" class="case" data-case="${k}" aria-pressed="${caseKey === k}"><b>${esc(t)}</b><span>${esc(s)}</span></button>`).join('')}</div></div>
@@ -427,6 +430,7 @@ function renderPlan(reveal) {
   </div>
   ${sinceLast()}
   ${assessCardHTML()}
+  ${protocolHTML(p)}
   ${confirmCard()}
   ${planTools()}
   <details class="why glass"><summary>Why these suggestions</summary><dl>${p.why.map(([k, v]) => `<dt>${esc(k)}</dt><dd>${esc(v)}</dd>`).join('')}</dl></details>
@@ -658,7 +662,7 @@ function waText() {
 }
 function notesText() {
   const p = plan;
-  return [`${f.name || 'Client'}, ${new Date().toLocaleDateString('en-IN')}`, ...(assessSummary().length ? ['Measured today: ' + assessSummary().join('; ') + '.'] : []), ...((f.spots || []).length ? [`Pain points: ${f.spots.map(spotLabel).join(', ')} (main: ${spotLabel(f.spots[0])}).${(f.circles || []).length ? ` ${f.circles.length} area${f.circles.length > 1 ? 's' : ''} circled on the body chart.` : ''}`] : []), `Prescribed by ${review.by}, physiotherapist, after clinical review on ${review.on}. Exercise Prescriptor suggestions were used as decision support only; final decisions are the physiotherapist's.`, `Level ${p.level} (${p.levelName}); review ${p.review}.`, ...p.flags, 'Exercises:', ...p.exercises.map(e => `- ${e.name}: ${e.dose}; ${e.freq}`), `Activity: ${p.activity}`, `Pain rule: ${p.painRule}`, ...(p.precautions.length ? ['Precautions:', ...p.precautions.map(t => '- ' + t)] : []), 'Reasoning:', ...p.why.map(([k, v]) => `- ${k}: ${v}`)].join('\n');
+  return [`${f.name || 'Client'}, ${new Date().toLocaleDateString('en-IN')}`, ...(assessSummary().length ? ['Measured today: ' + assessSummary().join('; ') + '.'] : []), ...(plan ? (() => { const { ph, cur } = protocolPhases(plan); return [`Protocol: phase ${cur + 1} of 3 (${ph[cur].name}, weeks ${ph[cur].weeks[0]}–${ph[cur].weeks[1]}). Move on when: ${ph[cur].next}`]; })() : []), ...((f.spots || []).length ? [`Pain points: ${f.spots.map(spotLabel).join(', ')} (main: ${spotLabel(f.spots[0])}).${(f.circles || []).length ? ` ${f.circles.length} area${f.circles.length > 1 ? 's' : ''} circled on the body chart.` : ''}`] : []), `Prescribed by ${review.by}, physiotherapist, after clinical review on ${review.on}. Exercise Prescriptor suggestions were used as decision support only; final decisions are the physiotherapist's.`, `Level ${p.level} (${p.levelName}); review ${p.review}.`, ...p.flags, 'Exercises:', ...p.exercises.map(e => `- ${e.name}: ${e.dose}; ${e.freq}`), `Activity: ${p.activity}`, `Pain rule: ${p.painRule}`, ...(p.precautions.length ? ['Precautions:', ...p.precautions.map(t => '- ' + t)] : []), 'Reasoning:', ...p.why.map(([k, v]) => `- ${k}: ${v}`)].join('\n');
 }
 function go(n) {
   n = Math.max(0, Math.min(5, n));
@@ -777,6 +781,8 @@ const ROUTES = ['prescribe', 'assess', 'learn', 'library', 'handbook', 'clients'
 let route = 'prescribe';
 function showRoute() {
   const h = (location.hash || '').slice(1);
+  if (h === 'intake') { route = 'intake'; document.querySelectorAll('.page').forEach(p => { p.hidden = p.dataset.page !== 'intake'; }); document.body.dataset.route = 'home'; renderIntake(); window.scrollTo(0, 0); return; }
+  if (h.startsWith('intake-reply=')) { const code = h.slice(13); history.replaceState(null, '', '#prescribe'); setTimeout(() => importIntake(code), 300); }
   if (h.startsWith('home=')) { route = 'home'; document.querySelectorAll('.page').forEach(p => { p.hidden = p.dataset.page !== 'home'; }); document.body.dataset.route = 'home'; showHome(h.slice(5)); window.scrollTo(0, 0); return; }
   route = ROUTES.includes(h) ? h : (role === 'student' ? 'learn' : 'prescribe');
   if (role === 'student' && STUDENT_BLOCKED.includes(route)) { route = 'learn'; history.replaceState(null, '', '#learn'); toast('Prescribing and client records are for qualified physiotherapists.'); }
@@ -1146,7 +1152,7 @@ function closeSheet() { const w = $('#sheet'); w.classList.remove('on'); documen
 const grab = '<div class="grab" aria-hidden="true"></div>';
 
 /* ---------- Search everything ---------- */
-const PAGES = [['prescribe', 'Prescribe', 'Build a new plan'], ['assess', 'Assess', 'Posture photo, goniometer and timed tests'], ['learn', 'Learn', 'Games for students'], ['clients', 'Clients', 'Saved clients and progress'], ['library', 'Library', 'All exercises'], ['handbook', 'Handbook', 'Physiotherapy handbook and special tests'], ['resources', 'Resources', 'Outcome measures and guides'], ['references', 'References', 'Evidence behind the app'], ['security', 'Security', 'Passcode, backup and audit'], ['ethics', 'Ethics', 'How decisions stay with the physio'], ['privacy', 'Privacy', 'What is stored and why'], ['about', 'About', 'Exercise Prescriptor by MotionPlus Physio']];
+const PAGES = [['prescribe', 'Prescribe', 'Build a new plan'], ['assess', 'Assess', 'Posture photo, goniometer and timed tests'], ...(STUDENTS_ON ? [['learn', 'Learn', 'Games for students']] : []), ['clients', 'Clients', 'Saved clients and progress'], ['library', 'Library', 'All exercises'], ['handbook', 'Handbook', 'Physiotherapy handbook and special tests'], ['resources', 'Resources', 'Outcome measures and guides'], ['references', 'References', 'Evidence behind the app'], ['security', 'Security', 'Passcode, backup and audit'], ['ethics', 'Ethics', 'How decisions stay with the physio'], ['privacy', 'Privacy', 'What is stored and why'], ['about', 'About', 'Exercise Prescriptor by MotionPlus Physio']];
 function openSearch() {
   loadHB().catch(() => {}); loadST().catch(() => {});
   openSheet(`${grab}<h2 id="sheetTitle" class="vh">Search</h2><div class="sbox"><input class="field" id="sq" type="search" placeholder="Exercise, client, condition or page" autocomplete="off" enterkeyhint="go" aria-label="Search everything"></div><div id="sres" class="sres"></div>`, '#sq');
@@ -1185,7 +1191,7 @@ function openMore() {
   const cur = LS.get('rx-theme') || 'auto';
   openSheet(`${grab}<h2 id="sheetTitle">More</h2>
     <div class="moregrid">${PAGES.filter(p => !(role === 'student' ? ['prescribe', 'clients', 'library', 'learn', 'handbook'] : ['prescribe', 'clients', 'library']).includes(p[0])).map(([r, n, d]) => `<a class="sitem" href="#${r}" data-closesheet><b>${esc(n)}</b><span>${esc(d)}</span></a>`).join('')}</div>
-    <h3>Mode</h3><div class="opts">${[['physio', 'Physiotherapist'], ['student', 'Student']].map(([k, n]) => `<button type="button" data-rolepick="${k}" aria-pressed="${role === k}">${n}</button>`).join('')}</div>
+    ${STUDENTS_ON ? `<h3>Mode</h3><div class="opts">${[['physio', 'Physiotherapist'], ['student', 'Student']].map(([k, n]) => `<button type="button" data-rolepick="${k}" aria-pressed="${role === k}">${n}</button>`).join('')}</div>` : ''}
     <h3>Theme</h3><div class="opts themepick">${THEMES.map(([k, n]) => `<button type="button" data-theme-pick="${k}" aria-pressed="${cur === k}">${n}</button>`).join('')}</div>
     <h3>Question style</h3><div class="opts">${[['focus', 'One at a time'], ['all', 'All on one page']].map(([k, n]) => `<button type="button" data-flowpick="${k}" aria-pressed="${(focusMode ? 'focus' : 'all') === k}">${n}</button>`).join('')}</div>
     <p class="mini">Tip: on a laptop press Ctrl K to search, and number keys to answer.</p>`);
@@ -1366,7 +1372,7 @@ function onRoute(r) {
 onRoute(route);
 
 /* ---------- Roles: physiotherapist or student (stored on this device only) ---------- */
-let role = LS.get('rx-role') || (ackInfo() ? 'physio' : '');
+let role = STUDENTS_ON ? (LS.get('rx-role') || (ackInfo() ? 'physio' : '')) : 'physio';
 function applyRole() { document.body.dataset.role = role || 'none'; }
 applyRole();
 function showRole() { $('#role').hidden = false; document.body.classList.add('locked'); }
@@ -1733,7 +1739,8 @@ document.addEventListener('change', e => {
     const fr = new FileReader(); fr.onload = () => { const im = new Image(); im.onload = () => { const k = Math.min(1, 1400 / Math.max(im.width, im.height)), c = document.createElement('canvas'); c.width = Math.round(im.width * k); c.height = Math.round(im.height * k); c.getContext('2d').drawImage(im, 0, 0, c.width, c.height); as.img = c.toDataURL('image/jpeg', 0.85); as.w = c.width; as.h = c.height; as.pts = {}; buzz(); renderAssess(); }; im.src = fr.result; }; fr.readAsDataURL(e.target.files[0]);
   }
 });
-document.addEventListener('input', e => { if (e.target.id === 'asManual') as.manual = e.target.value; });
+document.addEventListener('input', e => { if (e.target.id === 'asManual') as.manual = e.target.value; if (e.target.id === 'ikText') intake.a.goalCustom = e.target.value; if (e.target.dataset && e.target.dataset.psname !== undefined) intake.a.psfs[Number(e.target.dataset.psname)][0] = e.target.value; });
+document.addEventListener('change', e => { if (e.target.id === 'langSel') { clang = e.target.value; LS.set('rx-clang', clang); if (route === 'intake') renderIntake(); else if (route === 'home') drawHome(); } });
 document.addEventListener('click', e => {
   const svg = e.target.closest && e.target.closest('#postureSvg');
   if (svg && route === 'assess' && !e.target.closest('.clientshow')) {
@@ -1760,6 +1767,15 @@ document.addEventListener('click', e => {
   if (b.dataset.clientpain !== undefined) { f.pain = Number(b.dataset.clientpain); touched.add(Q.pain.n); buzz(Number(b.dataset.clientpain) > 6 ? [20, 40, 20] : 12); renderAssess(); return; }
   if (b.hasAttribute('data-addfindings')) { const s = suggestFindings(); f.impair = [...new Set([...f.impair, ...s])]; touched.add(3); buzz([12, 40, 24]); renderAssess(); toast('Added to “Found on examination”. Check them in the Body step.'); return; }
   if (b.hasAttribute('data-showclient')) { showClient(); return; }
+  if (b.hasAttribute('data-sendintake')) { sendIntake(); return; }
+  if (b.hasAttribute('data-ikimport') && intake.pending) { applyIntake(intake.pending); intake.pending = null; closeSheet(); buzz([12, 40, 24]); render(false); toast('Client answers added. Add their reference, mark the painful points and check every answer.'); return; }
+  if (b.dataset.iknav) { const d = Number(b.dataset.iknav); if (d > 0 && intake.i === IQ.length - 1) { intake.sent = true; buzz([20, 50, 30]); } else intake.i = Math.max(0, Math.min(IQ.length - 1, intake.i + d)); buzz(8); renderIntake(); window.scrollTo(0, 0); return; }
+  if (b.dataset.ika !== undefined) { const id = IQ[intake.i][0]; intake.a[id] = id === 'pain' ? Number(b.dataset.ika) : b.dataset.ika; buzz(10); renderIntake(); const at = intake.i; setTimeout(() => { if (route === 'intake' && intake.i === at && intake.i < IQ.length - 1) { intake.i++; renderIntake(); } }, 380); return; }
+  if (b.dataset.ikm) { const g = intake.a.goals, k = b.dataset.ikm; intake.a.goals = g.includes(k) ? g.filter(x => x !== k) : [...g, k]; buzz(8); renderIntake(); return; }
+  if (b.dataset.ikf) { const g = intake.a.redflags, k = b.dataset.ikf; intake.a.redflags = g.includes(k) ? g.filter(x => x !== k) : [...g, k]; intake.a.noflags = false; buzz(12); renderIntake(); return; }
+  if (b.hasAttribute('data-iknone')) { intake.a.redflags = []; intake.a.noflags = true; buzz(8); renderIntake(); return; }
+  if (b.dataset.psdelta) { const [k, d] = b.dataset.psdelta.split(':').map(Number), r = intake.a.psfs[k]; r[1] = Math.max(0, Math.min(10, r[1] + d)); buzz(6); renderIntake(); return; }
+  if (b.hasAttribute('data-iksend')) { sendIntakeReply(); return; }
   if (b.hasAttribute('data-repdl')) { downloadReport(); return; }
   if (b.hasAttribute('data-repshare')) { shareReport(); return; }
   if (b.hasAttribute('data-repclear')) { as.baseline = null; buzz(); renderAssess(); return; }
@@ -1767,7 +1783,105 @@ document.addEventListener('click', e => {
   if (b.hasAttribute('data-asdone')) { location.hash = 'prescribe'; setTimeout(() => { if (step === 0) go(1); }, 30); return; }
 });
 
-const boot = d => { start(d); showRoute(); const clientView = route === 'home'; if (!clientView && !role) showRole(); else if (!clientView && role === 'physio') { if (!ackInfo()) showAck(); if (Vault.locked) showLock(); else armAutoLock(); }
+/* ---------- Client-facing languages (client app link and pre-visit questions) ---------- */
+const LANGS = [['en', 'English'], ['kn', 'ಕನ್ನಡ'], ['hi', 'हिन्दी'], ['te', 'తెలుగు'], ['ta', 'தமிழ்'], ['ml', 'മലയാളം']];
+let clang = LS.get('rx-clang') || 'en';
+const TR = {};
+const T = s => (clang !== 'en' && TR[clang] && TR[clang][s]) || s;
+const langPicker = () => `<select class="field langsel" id="langSel" aria-label="Language">${LANGS.map(([k, n]) => `<option value="${k}" ${clang === k ? 'selected' : ''}>${n}</option>`).join('')}</select>`;
+
+/* ---------- Before the visit: the client answers their own questions ---------- */
+const IQ = [
+  ['pain', 'How much pain do you have right now?', 'scale'],
+  ['region', 'Where is the main problem?', 'one', [['neck', 'Neck'], ['shoulder', 'Shoulder'], ['elbowhand', 'Elbow, wrist or hand'], ['back', 'Back'], ['hip', 'Hip or groin'], ['knee', 'Knee'], ['ankle', 'Ankle or foot']]],
+  ['irrit', 'How easily does it flare up?', 'one', [['low', 'Rarely, and it settles quickly'], ['moderate', 'Sometimes, it settles within a day'], ['high', 'Easily, and it takes days to settle']]],
+  ['goals', 'What do you want to get back to?', 'many', null],
+  ['goalCustom', 'Your goal in your own words', 'text', 'For example: walk to the temple without stopping'],
+  ['psfs', 'Three activities you find hard because of this problem', 'psfs'],
+  ['motivation', 'How keen are you to do exercises at home?', 'one', [['low', 'Not very'], ['medium', 'Fairly keen'], ['high', 'Very keen']]],
+  ['beliefs', 'Do you think exercise will help?', 'one', [['confident', 'Yes'], ['unsure', 'Not sure'], ['fearful', 'I worry it may make it worse']]],
+  ['emotion', 'How have you been feeling about it?', 'one', [['calm', 'Settled'], ['anxious', 'Worried'], ['low', 'Low'], ['frustrated', 'Frustrated']]],
+  ['expect', 'How quickly do you expect to get better?', 'one', [['realistic', 'In a few weeks, step by step'], ['quick', 'Very quickly'], ['pessimistic', 'I doubt it will get better']]],
+  ['timeMin', 'How much time can you give each day?', 'one', [['10', '10 minutes'], ['20', '20 minutes'], ['30', '30 minutes'], ['45', '45 minutes or more']]],
+  ['activity', 'How active are you now?', 'one', [['sedentary', 'Mostly sitting'], ['occasional', 'Sometimes active'], ['regular', 'Regularly active'], ['athlete', 'I train for sport']]],
+  ['social', 'Who is with you at home?', 'one', [['alone', 'I live alone'], ['family', 'Family who can help'], ['group', 'I enjoy exercising with others']]],
+  ['setting', 'Where would you like to exercise?', 'one', [['home', 'At home'], ['gym', 'Gym'], ['clinic', 'At the clinic'], ['group', 'In a group class']]],
+  ['redflags', 'Do any of these apply to you now?', 'flags', [['cauda', 'Numbness around the groin, or new problems with bladder or bowel'], ['night', 'Severe pain at night that does not ease in any position'], ['weight', 'Losing weight without trying'], ['cancer', 'History of cancer'], ['fever', 'Fever or feeling unwell'], ['dvt', 'Calf swelling, warm and red'], ['chest', 'Chest pain or breathlessness on effort'], ['trauma', 'A recent bad fall or accident']]],
+];
+const intake = { a: { goals: [], redflags: [], psfs: [['', 5], ['', 5], ['', 5]] }, i: 0, sent: false };
+function intakeLink() { return location.origin + location.pathname + '#intake'; }
+async function sendIntake() {
+  const url = intakeLink(), text = 'Before your physiotherapy visit, please answer a few short questions about your problem. It takes about 3 minutes and helps us plan your care. Tap to start:';
+  try { if (navigator.share) { await navigator.share({ title: 'Questions before your visit', text, url }); return; } } catch (err) { if (err && err.name === 'AbortError') return; }
+  copy(text + '\n' + url, 'Link copied. Paste it into WhatsApp for your client.');
+}
+function renderIntake() {
+  const host = $('#intakePage'), a = intake.a;
+  if (intake.sent) { host.innerHTML = `<div class="glass ikdone"><div class="ring2 big" aria-hidden="true">✓</div><h1>${T('Thank you')}</h1><p class="lead">${T('Send your answers to your physiotherapist so they can plan your care.')}</p><button class="btn go huge" type="button" data-iksend>${T('Send answers on WhatsApp')}</button><p class="mini">${T('Your answers go only to the person you send them to. Nothing is stored online.')}</p></div>`; return; }
+  const [id, q, type, opts] = IQ[intake.i], n = IQ.length;
+  let body = '';
+  if (type === 'scale') body = `<div class="painscale">${Array.from({ length: 11 }, (_, k) => `<button type="button" class="pb p${k}" data-ika="${k}" aria-pressed="${a.pain === k}">${k}</button>`).join('')}</div><div class="painends"><span>${T('No pain')}</span><span>${T('Worst pain')}</span></div>`;
+  else if (type === 'one') body = `<div class="ikopts">${opts.map(([k, l]) => `<button type="button" data-ika="${k}" aria-pressed="${a[id] === k}">${T(l)}</button>`).join('')}</div>`;
+  else if (type === 'many') body = `<div class="ikopts">${Q.goals.o.map(([k, l]) => `<button type="button" data-ikm="${k}" aria-pressed="${a.goals.includes(k)}">${T(l)}</button>`).join('')}</div>`;
+  else if (type === 'flags') body = `<div class="ikopts">${opts.map(([k, l]) => `<button type="button" class="flagopt" data-ikf="${k}" aria-pressed="${a.redflags.includes(k)}">${T(l)}</button>`).join('')}<button type="button" data-iknone aria-pressed="${a.noflags === true}">${T('None of these')}</button></div>${a.redflags.length ? `<p class="ikwarn">${T('Please contact your physiotherapist before you start any exercise.')}</p>` : ''}`;
+  else if (type === 'text') body = `<textarea class="field" id="ikText" rows="3" maxlength="140" placeholder="${esc(T(opts))}">${esc(a.goalCustom || '')}</textarea>`;
+  else if (type === 'psfs') body = `<p class="mini">${T('Write each activity, then rate how well you can do it now: 0 = cannot do it, 10 = as well as before the problem.')}</p>${a.psfs.map(([t, s], k) => `<div class="psrow"><input class="field" data-psname="${k}" maxlength="50" value="${esc(t)}" placeholder="${esc(T(['Climbing stairs', 'Sitting for an hour', 'Carrying shopping'][k]))}"><div class="psnum"><button type="button" data-psdelta="${k}:-1" aria-label="Less">−</button><b>${s}</b><button type="button" data-psdelta="${k}:1" aria-label="More">+</button></div></div>`).join('')}`;
+  host.innerHTML = `<div class="ikhead"><div><b>${T('Before your visit')}</b><span>MotionPlus Physio</span></div>${langPicker()}</div>
+    <div class="fdots" aria-hidden="true">${IQ.map((_, k) => `<i class="${k < intake.i ? 'done' : k === intake.i ? 'now' : ''}"></i>`).join('')}</div>
+    <section class="glass ikcard"><p class="chapter">${T('Question')} ${intake.i + 1} / ${n}</p><h1>${T(q)}</h1>${body}
+      <div class="fnav"><button type="button" class="btn" data-iknav="-1" ${intake.i ? '' : 'disabled'}>${T('Back')}</button><button type="button" class="btn go" data-iknav="1">${intake.i === n - 1 ? T('Finish') : T('Next')}</button></div></section>
+    <p class="mini center">${T('There are no right or wrong answers. Skip any question you prefer not to answer.')}</p>`;
+}
+function intakeReplyLink() {
+  const a = { ...intake.a, psfs: intake.a.psfs.filter(([t]) => t.trim()) }; delete a.noflags;
+  return location.origin + location.pathname + '#intake-reply=' + b64u(JSON.stringify({ v: 1, on: todayKey(), a }));
+}
+async function sendIntakeReply() {
+  const url = intakeReplyLink(), text = T('My answers before my physiotherapy visit:');
+  try { if (navigator.share) { await navigator.share({ title: T('My answers'), text, url }); return; } } catch (err) { if (err && err.name === 'AbortError') return; }
+  copy(text + '\n' + url, T('Copied. Paste it into WhatsApp to your physiotherapist.'));
+}
+function importIntake(code) {
+  let r; try { r = JSON.parse(unb64u(code)); } catch { toast('This link is incomplete. Ask the client to send it again.'); return; }
+  const a = r.a || {}, rows = [];
+  const lab = (id, v) => { const q = Q[id]; if (!q || !q.o) return String(v); return (q.o.find(o => o[0] === String(v)) || [, v])[1]; };
+  Object.entries(a).forEach(([k, v]) => { if (k === 'psfs') v.forEach(([t, s]) => rows.push(['Hard activity', `${t}: ${s}/10`])); else if (k === 'goals' || k === 'redflags') { if (v.length) rows.push([Q[k].label, v.map(x => lab(k, x)).join(', ')]); } else if (k === 'region') rows.push(['Main area', REGION_NAME[v] || v]); else if (k === 'goalCustom') { if (v) rows.push(['Goal in their words', v]); } else if (Q[k]) rows.push([Q[k].label, k === 'pain' ? v + '/10' : lab(k, v)]); });
+  openSheet(`${grab}<h2 id="sheetTitle">Answers from your client</h2><p class="mini">Sent on ${esc(r.on || '')}. Review them, then use them as the starting point for this assessment.</p>
+    ${(a.redflags || []).length ? '<div class="flag" role="alert">The client ticked possible red flags. Screen these before any exercise.</div>' : ''}
+    <ul class="summary">${rows.map(([l, v]) => `<li><span>${esc(l)}</span><b>${esc(v)}</b></li>`).join('')}</ul>
+    <div class="row"><button class="btn go" type="button" data-ikimport>Use these answers</button><button class="btn" type="button" data-closesheet>Not now</button></div>`);
+  intake.pending = a;
+}
+function applyIntake(a) {
+  const keep = { name: f.name, consent: f.consent };
+  f = { ...DEFAULTS, ...f, ...keep };
+  ['pain', 'irrit', 'motivation', 'beliefs', 'emotion', 'expect', 'timeMin', 'activity', 'social', 'setting', 'goalCustom'].forEach(k => { if (a[k] !== undefined && a[k] !== '') { f[k] = k === 'pain' ? Number(a[k]) : a[k]; if (Q[k]) touched.add(Q[k].n); } });
+  if (a.goals && a.goals.length) { f.goals = a.goals; touched.add(12); }
+  if (a.redflags && a.redflags.length) { f.redflags = a.redflags; touched.add(1); }
+  if (a.region && a.region !== f.region) { f.region = a.region; f.spots = []; touched.add(1); }
+  if (a.psfs && a.psfs.length) { f.outcomes = { ...(f.outcomes || {}), psfs: a.psfs.map(([t, s]) => [t, Number(s)]) }; }
+  caseKey = ''; review = { sig: '', by: '', on: '' };
+}
+
+/* ---------- 2–3 month protocol timeline ---------- */
+function protocolPhases(p) {
+  const c = f.condition, tendon = c === 'tendon' || c === 'pfp' || c === 'plantar' || c === 'sapain', slow = ['postop', 'fracture', 'acl'].includes(c);
+  const W = slow ? [[1, 4], [5, 8], [9, 12]] : [[1, 2], [3, 6], [7, 12]];
+  const ph = [
+    { name: 'Settle and protect', weeks: W[0], goal: tendon ? 'Calm the sensitive tissue with steady holds and keep moving.' : 'Reduce pain, keep the range and start gentle activation.', focus: tendon ? 'Isometric holds, pain-free range, walking' : 'Range of motion, activation, light walking', next: 'Pain during exercise 3/10 or less and settled by the next morning; daily tasks easier.' },
+    { name: 'Build strength', weeks: W[1], goal: 'Build strength and control so daily tasks use less of the client’s capacity.', focus: tendon ? 'Slow heavy strength, controlled lowering' : 'Progressive strength, balance and control', next: 'Strength close to the other side, good control, PSFS up by 2 points or more.' },
+    { name: 'Load and return', weeks: W[2], goal: 'Return to full activity, work or sport with confidence.', focus: f.goals.includes('sport') ? 'Power, speed, sport-specific drills' : 'Function, endurance and the client’s own goal tasks', next: 'Goal achieved; move to a self-managed maintenance plan.' },
+  ];
+  const cur = Math.max(0, Math.min(2, p.level - 1));
+  return { ph, cur, reviewEvery: p.review };
+}
+function protocolHTML(p) {
+  const { ph, cur, reviewEvery } = protocolPhases(p);
+  return `<section class="glass protocol"><div class="prhead"><h4>2–3 month protocol</h4><span class="mini">Review every ${esc(reviewEvery)} · you confirm each phase change</span></div>
+    <div class="prline">${ph.map((x, i) => `<div class="prph ${i < cur ? 'past' : i === cur ? 'now' : ''}"><span class="prw">Weeks ${x.weeks[0]}–${x.weeks[1]}</span><b>${i + 1}. ${esc(x.name)}</b>${i === cur ? '<em>Starting here</em>' : ''}<p>${esc(x.goal)}</p><p class="prf"><span>Focus</span>${esc(x.focus)}</p><p class="prn"><span>Move on when</span>${esc(x.next)}</p></div>`).join('')}</div></section>`;
+}
+
+const boot = d => { start(d); showRoute(); const clientView = route === 'home' || route === 'intake'; if (!clientView && !role) showRole(); else if (!clientView && role === 'physio') { if (!ackInfo()) showAck(); if (Vault.locked) showLock(); else armAutoLock(); }
   if ('serviceWorker' in navigator && location.protocol === 'https:' && window.top === window) { try { navigator.serviceWorker.register('sw.js').catch(() => {}); } catch {} } };
 const kick = () => (window.claude?.hot?.ready ? window.claude.hot.ready(boot) : boot(window.claude?.hot?.data ?? {}));
 document.readyState === 'loading' ? document.addEventListener('DOMContentLoaded', kick) : kick();
