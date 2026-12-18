@@ -1,4 +1,4 @@
-/* Client-facing translations for Exercise Prescriptor (client app link and pre-visit questions).
+/* Client-facing translations for Exercise Prescriptor (intake questions read with the client).
    Common clinical words keep the English term in brackets, as clients and physios use them.
    Machine-assisted drafts: have a native speaker review before wide use. */
 window.EP_LANG = {

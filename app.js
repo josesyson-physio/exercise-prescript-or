@@ -296,7 +296,7 @@ function stepStart() {
   const saved = Object.keys(store.get()).sort();
   return `<div class="start"><div>
     <div class="q"><label class="ql" for="q-name">Client reference<small>Use initials or your clinic ID, not the full name</small></label><input class="field" id="q-name" data-q="name" type="text" autocomplete="off" maxlength="40" placeholder="LR-0412" value="${esc(f.name)}"></div>
-    <button type="button" class="assessentry glass intakeentry" data-sendintake><span class="aeicon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M4 5h16v11H8l-4 4z"/><path d="M8 9h8M8 12h5"/></svg></span><span><b>Send pre-visit questions</b><small>The client answers their own questions on their phone before the visit and sends them back. Saves about 5 minutes in the session.</small></span></button>
+    <a class="assessentry glass intakeentry" href="#intake" data-startintake><span class="aeicon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M4 5h16v11H8l-4 4z"/><path d="M8 9h8M8 12h5"/></svg></span><span><b>Quick intake with your client</b><small>15 short questions, in the client’s language. Read them out or hand over your phone; the answers fill this plan.</small></span></a>
     <a class="assessentry glass" href="#assess"><span class="aeicon" aria-hidden="true">${ICON_CAM}</span><span><b>Assess with your client</b><small>Posture photo, phone goniometer, timed tests and a pain scale they choose themselves</small></span></a>
     <label class="tick consent"><input type="checkbox" id="q-consent" ${f.consent ? 'checked' : ''}> The client has agreed to their assessment being stored on this device for their care</label>
     <div class="q"><span class="ql">Start from a typical case${caseKey ? '<small>Example case loaded. Change anything that differs, or start blank.</small>' : ''}</span><div class="cases"><button type="button" class="case" data-blank><b>Start blank</b><span>New client, no example</span></button>${CASES.map(([k, t, s]) => `<button type="button" class="case" data-case="${k}" aria-pressed="${caseKey === k}"><b>${esc(t)}</b><span>${esc(s)}</span></button>`).join('')}</div></div>
@@ -702,10 +702,15 @@ function confirmCard() {
     <div class="confirmrow"><div class="q"><label class="ql" for="rv-physio">Prescribing physiotherapist</label><input class="field" id="rv-physio" maxlength="80" value="${esc(name)}" placeholder="Dr Syson Jose"></div>
     <label class="tick"><input type="checkbox" id="rv-ok" ${ok ? 'checked' : ''}> I have reviewed this plan with my own clinical judgement, adapted it where needed, and I take responsibility for prescribing it.</label></div></section>`;
 }
+async function sendWa(text) {
+  track('plan-sent');
+  try { if (navigator.share && matchMedia('(pointer: coarse)').matches) { await navigator.share({ text }); return; } } catch (err) { if (err && err.name === 'AbortError') return; }
+  copy(text, 'Plan copied. Paste it into your client’s WhatsApp chat.');
+}
 function waText() {
   const p = plan, L = [`*Your exercise plan${f.name ? ', ' + f.name : ''}*`, ''];
   if (p.goalText) L.push(`Goal: ${p.goalText}`, '');
-  p.exercises.forEach((e, i) => L.push(`*${i + 1}. ${e.name}*`, e.dose, e.freq, `Tip: ${e.cue}`, ''));
+  p.exercises.forEach((e, i) => L.push(`*${i + 1}. ${e.name}*`, e.dose, e.freq, `Tip: ${e.cue}`, ...(e.note ? [`Note from your physio: ${e.note}`] : []), ''));
   L.push('*Daily activity*', p.activity, '', '*Pain rule*', p.painRule, '', `See you for review in ${p.review}.`, '', `Prescribed by ${review.by}, physiotherapist, ${review.on}. Contact your physiotherapist before changing this plan, and stop and call if pain is much worse.`);
   return L.join('\n');
 }
@@ -782,7 +787,7 @@ document.addEventListener('click', e => {
   else if (b.dataset.swap) { opts.pinned = opts.pinned.filter(x => x !== id); opts.removed.push(id); buzz(); renderPlan(false); toast('Swapped for the next best fit.'); }
   else if (b.dataset.remove) { opts.pinned = opts.pinned.filter(x => x !== id); opts.removed.push(id); opts.countShift--; buzz(); renderPlan(false); }
   else if (b.dataset.add) { opts.countShift++; opts.pinned.push(id); opts.removed = opts.removed.filter(x => x !== id); buzz(); renderPlan(false); }
-  else if (b.id === 'copyWa') { if (!reviewed()) { toast('Confirm your review first.'); return; } copy(waText(), 'Plan copied. Paste it into WhatsApp.'); }
+  else if (b.id === 'copyWa') { if (!reviewed()) { toast('Confirm your review first.'); return; } sendWa(waText()); }
   else if (b.id === 'copyNotes') { if (!reviewed()) { toast('Confirm your review first.'); return; } copy(notesText(), 'Clinical notes copied.'); }
   else if (b.id === 'save') {
     if (!f.name.trim()) { toast('Add a client reference on the first step to save.'); return; }
@@ -833,7 +838,7 @@ const ROUTES = ['prescribe', 'assess', 'review', 'learn', 'library', 'handbook',
 let route = 'prescribe';
 function showRoute() {
   const h = (location.hash || '').slice(1);
-  if (h === 'intake') { route = 'intake'; document.querySelectorAll('.page').forEach(p => { p.hidden = p.dataset.page !== 'intake'; }); document.body.dataset.route = 'home'; renderIntake(); window.scrollTo(0, 0); return; }
+  if (h === 'intake') { route = 'intake'; document.querySelectorAll('.page').forEach(p => { p.hidden = p.dataset.page !== 'intake'; }); document.body.dataset.route = 'intake'; document.querySelectorAll('.sitenav a').forEach(a => a.toggleAttribute('aria-current', a.dataset.route === 'prescribe')); renderIntake(); window.scrollTo(0, 0); return; }
   if (h.startsWith('intake-reply=')) { const code = h.slice(13); history.replaceState(null, '', '#prescribe'); setTimeout(() => importIntake(code), 300); }
   if (h.startsWith('home=')) { route = 'home'; document.querySelectorAll('.page').forEach(p => { p.hidden = p.dataset.page !== 'home'; }); document.body.dataset.route = 'home'; showHome(h.slice(5)); window.scrollTo(0, 0); return; }
   route = ROUTES.includes(h) ? h : (role === 'student' ? 'learn' : 'prescribe');
@@ -1301,24 +1306,12 @@ function weekStats(all) {
 function planTools() {
   const ok = reviewed();
   return `<section class="glass tools" id="planTools"><h4>Plan tools</h4><div class="row">
-    <button class="btn" type="button" data-savetpl>Save as template</button>
-    <button class="btn go" type="button" data-clientlink ${ok ? '' : 'disabled'}>Send client app link</button></div>
-    <p class="mini">${ok ? 'The client opens the link on their phone and gets a daily checklist with timers. The link carries no client details.' : 'Confirm the plan above to send the client app link.'}</p></section>`;
+    <button class="btn" type="button" data-savetpl>Save as template</button></div>
+    <p class="mini">${ok ? 'Send the plan with <b>WhatsApp</b> below: exercises, doses, your notes and the pain rule as a message. Your client never needs this app.' : 'Confirm the plan above, then send it to your client on WhatsApp.'}</p></section>`;
 }
 const b64u = str => btoa(String.fromCharCode(...enc.encode(str))).replace(/\+/g, '-').replace(/\//g, '_').replace(/=+$/, '');
 const unb64u = s => dec.decode(Uint8Array.from(atob(s.replace(/-/g, '+').replace(/_/g, '/')), c => c.charCodeAt(0)));
-function clientLink() {
-  const p = plan, data = { v: 1, by: review.by, on: review.on, g: p.goalText || '', r: p.review, pr: p.painRule, a: p.activity, x: p.exercises.map(e => [e.name, e.dose, e.freq, e.cue, e.note || '']) };
-  return location.origin + location.pathname + '#home=' + b64u(JSON.stringify(data));
-}
-async function shareLink() {
-  if (!reviewed()) { toast('Confirm your review first.'); return; }
-  const url = clientLink(), text = `Your home exercise plan from ${review.by}. Open it on your phone and tick each exercise when done:`;
-  try { if (navigator.share) { await navigator.share({ title: 'Your exercise plan', text, url }); return; } } catch (err) { if (err && err.name === 'AbortError') return; }
-  copy(text + '\n' + url, 'Client link copied. Paste it into WhatsApp.');
-}
-
-/* ---------- Client view (opened from the link) ---------- */
+/* ---------- Client view: only for older plan links already sent; the app no longer creates them ---------- */
 let home = null;
 const fnv = s => { let h = 2166136261; for (let i = 0; i < s.length; i++) { h ^= s.charCodeAt(i); h = Math.imul(h, 16777619); } return (h >>> 0).toString(36); };
 const dayKey = d => `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`, todayKey = () => dayKey(new Date());
@@ -1400,7 +1393,6 @@ document.addEventListener('click', e => {
   if (b.dataset.flowpick) { focusMode = b.dataset.flowpick === 'focus'; LS.set('rx-flow', b.dataset.flowpick); qi = 0; interlude = false; buzz(); b.parentElement.querySelectorAll('button').forEach(x => x.setAttribute('aria-pressed', x === b)); if (route === 'prescribe') render(false); return; }
   if (b.dataset.findex) { lib.q = b.dataset.findex; lib.tab = 'all'; lib.fit = false; lib.region = ''; closeSheet(); if (route === 'library') renderLib(); else location.hash = 'library'; return; }
   if (b.hasAttribute('data-savetpl')) { saveTemplateSheet(); return; }
-  if (b.hasAttribute('data-clientlink')) { shareLink(); track('client-link'); return; }
   if (b.dataset.tpl) { const t = tpls()[Number(b.dataset.tpl)]; if (!t) return; const keep = { name: f.name, consent: f.consent }; f = { ...DEFAULTS, ...JSON.parse(JSON.stringify(t.f)), ...keep }; opts = { pinned: [], removed: [], levelShift: 0, countShift: 0, ...JSON.parse(JSON.stringify(t.opts || {})) }; touched = new Set(t.touched || []); caseKey = ''; review = { sig: '', by: '', on: '' }; lastVisit = null; buzz(20); render(false); toast(`Template “${t.name}” loaded. Check each answer for this client.`); return; }
   if (b.dataset.deltpl) { const i = Number(b.dataset.deltpl), t = tpls()[i]; if (!t) return; if (b.dataset.armed !== '1') { b.dataset.armed = '1'; b.textContent = 'Delete?'; b.classList.add('armed'); setTimeout(() => { if (b.isConnected) { b.dataset.armed = ''; b.textContent = '×'; b.classList.remove('armed'); } }, 2500); return; } tpls().splice(i, 1); Vault.save(); buzz(); render(false); toast('Template deleted.'); return; }
   if (b.dataset.followup) {
@@ -1871,15 +1863,15 @@ document.addEventListener('click', e => {
   if (b.hasAttribute('data-tdone')) { opts.trialOpen = null; buzz([12, 40, 24]); renderPlan(false); return; }
   if (b.dataset.strec) { const [id, r] = b.dataset.strec.split(':'); f.tests = f.tests || {}; if (r === 'clear' || f.tests[id] === r) delete f.tests[id]; else f.tests[id] = r; touched.add(3); buzz(r === 'pos' ? [20, 40, 20] : 10); if (panelST.test) renderPanelST(); else if (route === 'handbook') renderHB(); toast(f.tests[id] ? `${stName(id)}: ${f.tests[id] === 'pos' ? 'positive' : 'negative'}, added to ${f.name || 'this client'}’s findings.` : 'Result cleared.'); return; }
   if (b.dataset.recheck) { const n = b.dataset.recheck, c = store.get()[n]; if (!c) return; f = { ...DEFAULTS, ...JSON.parse(JSON.stringify(c.f)), assess: null }; touched = new Set(c.touched || []); opts = { pinned: [], removed: [], levelShift: 0, countShift: 0, ...JSON.parse(JSON.stringify(c.opts || {})) }; caseKey = ''; review = { sig: '', by: '', on: '' }; lastVisit = { name: n, d: c.savedOn || 'last visit', f: JSON.parse(JSON.stringify(c.f)) }; as.baseline = null; buzz(); location.hash = 'assess'; toast(`Re-check for ${n}: last visit’s results appear beside today’s.`); return; }
-  if (b.hasAttribute('data-sendintake')) { sendIntake(); track('intake-sent'); return; }
   if (b.hasAttribute('data-ikimport') && intake.pending) { applyIntake(intake.pending); intake.pending = null; closeSheet(); buzz([12, 40, 24]); render(false); toast('Client answers added. Add their reference, mark the painful points and check every answer.'); return; }
-  if (b.dataset.iknav) { const d = Number(b.dataset.iknav); if (d > 0 && intake.i === IQ.length - 1) { intake.sent = true; buzz([20, 50, 30]); } else intake.i = Math.max(0, Math.min(IQ.length - 1, intake.i + d)); buzz(8); renderIntake(); window.scrollTo(0, 0); return; }
+  if (b.dataset.iknav) { if (intake.sent) { intake.sent = false; renderIntake(); return; } const d = Number(b.dataset.iknav); if (d > 0 && intake.i === IQ.length - 1) { intake.sent = true; buzz([20, 50, 30]); } else intake.i = Math.max(0, Math.min(IQ.length - 1, intake.i + d)); buzz(8); renderIntake(); window.scrollTo(0, 0); return; }
   if (b.dataset.ika !== undefined) { const id = IQ[intake.i][0]; intake.a[id] = id === 'pain' ? Number(b.dataset.ika) : b.dataset.ika; buzz(10); renderIntake(); const at = intake.i; setTimeout(() => { if (route === 'intake' && intake.i === at && intake.i < IQ.length - 1) { intake.i++; renderIntake(); } }, 380); return; }
   if (b.dataset.ikm) { const g = intake.a.goals, k = b.dataset.ikm; intake.a.goals = g.includes(k) ? g.filter(x => x !== k) : [...g, k]; buzz(8); renderIntake(); return; }
   if (b.dataset.ikf) { const g = intake.a.redflags, k = b.dataset.ikf; intake.a.redflags = g.includes(k) ? g.filter(x => x !== k) : [...g, k]; intake.a.noflags = false; buzz(12); renderIntake(); return; }
   if (b.hasAttribute('data-iknone')) { intake.a.redflags = []; intake.a.noflags = true; buzz(8); renderIntake(); return; }
   if (b.dataset.psdelta) { const [k, d] = b.dataset.psdelta.split(':').map(Number), r = intake.a.psfs[k]; r[1] = Math.max(0, Math.min(10, r[1] + d)); buzz(6); renderIntake(); return; }
-  if (b.hasAttribute('data-iksend')) { sendIntakeReply(); return; }
+  if (b.hasAttribute('data-ikuse')) { const a = { ...intake.a, psfs: intake.a.psfs.filter(([t]) => t.trim()) }; delete a.noflags; applyIntake(a); intake.a = { goals: [], redflags: [], psfs: [['', 5], ['', 5], ['', 5]] }; intake.i = 0; intake.sent = false; location.hash = 'prescribe'; setTimeout(() => { render(); toast('Intake added. Review each factor before you confirm.'); }, 60); track('intake-used'); return; }
+  if (b.hasAttribute('data-startintake')) { intake.a = { goals: [], redflags: [], psfs: [['', 5], ['', 5], ['', 5]] }; intake.i = 0; intake.sent = false; }
   if (b.hasAttribute('data-repdl')) { downloadReport(); track('report'); return; }
   if (b.hasAttribute('data-repshare')) { shareReport(); return; }
   if (b.hasAttribute('data-repclear')) { as.baseline = null; buzz(); renderAssess(); return; }
@@ -1977,15 +1969,9 @@ const IQ = [
   ['redflags', 'Do any of these apply to you now?', 'flags', [['cauda', 'Numbness around the groin, or new problems with bladder or bowel'], ['night', 'Severe pain at night that does not ease in any position'], ['weight', 'Losing weight without trying'], ['cancer', 'History of cancer'], ['fever', 'Fever or feeling unwell'], ['dvt', 'Calf swelling, warm and red'], ['chest', 'Chest pain or breathlessness on effort'], ['trauma', 'A recent bad fall or accident']]],
 ];
 const intake = { a: { goals: [], redflags: [], psfs: [['', 5], ['', 5], ['', 5]] }, i: 0, sent: false };
-function intakeLink() { return location.origin + location.pathname + '#intake'; }
-async function sendIntake() {
-  const url = intakeLink(), text = 'Before your physiotherapy visit, please answer a few short questions about your problem. It takes about 3 minutes and helps us plan your care. Tap to start:';
-  try { if (navigator.share) { await navigator.share({ title: 'Questions before your visit', text, url }); return; } } catch (err) { if (err && err.name === 'AbortError') return; }
-  copy(text + '\n' + url, 'Link copied. Paste it into WhatsApp for your client.');
-}
 function renderIntake() {
   const host = $('#intakePage'), a = intake.a;
-  if (intake.sent) { host.innerHTML = `<div class="glass ikdone"><div class="ring2 big" aria-hidden="true">✓</div><h1>${T('Thank you')}</h1><p class="lead">${T('Send your answers to your physiotherapist so they can plan your care.')}</p><button class="btn go huge" type="button" data-iksend>${T('Send answers on WhatsApp')}</button><p class="mini">${T('Your answers go only to the person you send them to. Nothing is stored online.')}</p></div>`; return; }
+  if (intake.sent) { const fl = (a.redflags || []).length; host.innerHTML = `<div class="glass ikdone"><div class="ring2 big" aria-hidden="true">✓</div><h1>Intake done</h1><p class="lead">The answers will fill this client’s plan. Check each factor as you go.</p>${fl ? '<div class="flag" role="alert">Possible red flags were ticked. Screen these before any exercise.</div>' : ''}<div class="row center"><button class="btn go" type="button" data-ikuse>Use these answers</button><button class="btn" type="button" data-iknav="-1">Back to the questions</button></div></div>`; return; }
   const [id, q, type, opts] = IQ[intake.i], n = IQ.length;
   let body = '';
   if (type === 'scale') body = `<div class="painscale">${Array.from({ length: 11 }, (_, k) => `<button type="button" class="pb p${k}" data-ika="${k}" aria-pressed="${a.pain === k}">${k}</button>`).join('')}</div><div class="painends"><span>${T('No pain')}</span><span>${T('Worst pain')}</span></div>`;
@@ -1994,20 +1980,11 @@ function renderIntake() {
   else if (type === 'flags') body = `<div class="ikopts">${opts.map(([k, l]) => `<button type="button" class="flagopt" data-ikf="${k}" aria-pressed="${a.redflags.includes(k)}">${T(l)}</button>`).join('')}<button type="button" data-iknone aria-pressed="${a.noflags === true}">${T('None of these')}</button></div>${a.redflags.length ? `<p class="ikwarn">${T('Please contact your physiotherapist before you start any exercise.')}</p>` : ''}`;
   else if (type === 'text') body = `<textarea class="field" id="ikText" rows="3" maxlength="140" placeholder="${esc(T(opts))}">${esc(a.goalCustom || '')}</textarea>`;
   else if (type === 'psfs') body = `<p class="mini">${T('Write each activity, then rate how well you can do it now: 0 = cannot do it, 10 = as well as before the problem.')}</p>${a.psfs.map(([t, s], k) => `<div class="psrow"><input class="field" data-psname="${k}" maxlength="50" value="${esc(t)}" placeholder="${esc(T(['Climbing stairs', 'Sitting for an hour', 'Carrying shopping'][k]))}"><div class="psnum"><button type="button" data-psdelta="${k}:-1" aria-label="Less">−</button><b>${s}</b><button type="button" data-psdelta="${k}:1" aria-label="More">+</button></div></div>`).join('')}`;
-  host.innerHTML = `<div class="ikhead"><div><b>${T('Before your visit')}</b><span>MotionPlus Physio</span></div>${langPicker()}</div>
+  host.innerHTML = `<div class="ikhead"><div><b>Intake with your client</b><span>Language for the questions</span></div>${langPicker()}</div>
     <div class="fdots" aria-hidden="true">${IQ.map((_, k) => `<i class="${k < intake.i ? 'done' : k === intake.i ? 'now' : ''}"></i>`).join('')}</div>
     <section class="glass ikcard"><p class="chapter">${T('Question')} ${intake.i + 1} / ${n}</p><h1>${T(q)}</h1>${body}
       <div class="fnav"><button type="button" class="btn" data-iknav="-1" ${intake.i ? '' : 'disabled'}>${T('Back')}</button><button type="button" class="btn go" data-iknav="1">${intake.i === n - 1 ? T('Finish') : T('Next')}</button></div></section>
-    <p class="mini center">${T('There are no right or wrong answers. Skip any question you prefer not to answer.')}</p>`;
-}
-function intakeReplyLink() {
-  const a = { ...intake.a, psfs: intake.a.psfs.filter(([t]) => t.trim()) }; delete a.noflags;
-  return location.origin + location.pathname + '#intake-reply=' + b64u(JSON.stringify({ v: 1, on: todayKey(), a }));
-}
-async function sendIntakeReply() {
-  const url = intakeReplyLink(), text = T('My answers before my physiotherapy visit:');
-  try { if (navigator.share) { await navigator.share({ title: T('My answers'), text, url }); return; } } catch (err) { if (err && err.name === 'AbortError') return; }
-  copy(text + '\n' + url, T('Copied. Paste it into WhatsApp to your physiotherapist.'));
+    <p class="mini center">Read each question to your client, or hand them your phone. Skip any question they prefer not to answer. <a href="#prescribe">Leave intake</a></p>`;
 }
 function importIntake(code) {
   let r; try { r = JSON.parse(unb64u(code)); } catch { toast('This link is incomplete. Ask the client to send it again.'); return; }
@@ -2151,7 +2128,7 @@ function renderMetricsPref() {
     <div class="opts">${[['yes', 'Share anonymous counts'], ['no', 'Do not share']].map(([k, l]) => `<button type="button" data-metrics="${k}" aria-pressed="${v === k}">${l}</button>`).join('')}</div>` : ''}`;
 }
 
-const boot = d => { start(d); showRoute(); const clientView = route === 'home' || route === 'intake'; if (!clientView && !role) showRole(); else if (!clientView && role === 'physio') { if (!ackInfo()) showAck(); else if (!Vault.enabled() && !LS.get('rx-acct-later')) showAcct('create'); if (Vault.locked) showLock(); else armAutoLock(); }
+const boot = d => { start(d); showRoute(); const clientView = route === 'home'; if (!clientView && !role) showRole(); else if (!clientView && role === 'physio') { if (!ackInfo()) showAck(); else if (!Vault.enabled() && !LS.get('rx-acct-later')) showAcct('create'); if (Vault.locked) showLock(); else armAutoLock(); }
   if ('serviceWorker' in navigator && location.protocol === 'https:' && window.top === window) { try { navigator.serviceWorker.register('sw.js').catch(() => {}); } catch {} } };
 const kickMetrics = () => setTimeout(metricsBanner, 2500);
 const kick = () => (window.claude?.hot?.ready ? window.claude.hot.ready(boot) : boot(window.claude?.hot?.data ?? {}));

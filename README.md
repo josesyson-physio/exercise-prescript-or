@@ -10,7 +10,9 @@ The factor framework comes from Cooper S, Ghanem C, Yamali M, Anderson J, Gillis
 2. Move through five short steps (Client, Body, Mind & life, Goals, You & care), changing only what differs. The ring shows how many of the 23 factors you have set; you can prescribe at any step.
 3. The plan updates live: level (Protect, Build, Load), exercises with sets, reps, holds and frequency, daily activity, pain rule, progression, precautions, patient education and review date.
 4. Adjust: Easier or Harder, Keep, Swap (next best option), Remove, or add from the suggestions.
-5. Copy for WhatsApp, copy clinical notes, or save the client on this device.
+5. Send the plan on WhatsApp (a plain message with the exercises, doses, your notes and the pain rule), copy clinical notes, or save the client on this device.
+
+Only the physiotherapist uses the app. It is not a two-way app: clients receive their plan, your notes and any assessment PDF on WhatsApp and never need to open it. The quick intake (15 questions in the client's language) is done together in the session, on the physio's phone.
 
 ## Assess with your client
 

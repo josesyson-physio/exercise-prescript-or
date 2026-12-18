@@ -884,3 +884,4 @@ html.ix-lock,html.ix-lock body{overflow:hidden}
 .ix-rx-s{width:110px}.ix-static .ix-rpath,.ix-static .ix-rleg{stroke-dashoffset:0;opacity:1}.ix-static .ix-fig{opacity:1;transform:none}
 .ix-static .ix-name,.ix-static .ix-by,.ix-static .ix-go{opacity:1;transform:none;filter:none}
 @media(max-width:600px){.ix-isitag{letter-spacing:.28em;padding-left:.28em;font-size:11px}}
+.ikdone .row{justify-content:center;flex-wrap:wrap}
