@@ -713,7 +713,7 @@ function waNum(ref) {
 }
 const isPhoneRef = ref => !!waNum(ref);
 async function sendWa(text, ref = f.name, what = 'plan') {
-  track(what + '-sent');
+  track(what + '-sent'); setTimeout(maybeSupport, 0);
   const n = waNum(ref);
   if (n) { const w = window.open(`https://wa.me/${n}?text=${encodeURIComponent(text)}`, '_blank', 'noopener'); if (w) { toast('Opening your client’s WhatsApp chat…'); return; } }
   try { if (navigator.share && matchMedia('(pointer: coarse)').matches) { await navigator.share({ text }); return; } } catch (err) { if (err && err.name === 'AbortError') return; }
@@ -1429,6 +1429,7 @@ document.addEventListener('click', e => { if (e.target.closest('[data-closesheet
 function onRoute(r) {
   document.querySelectorAll('#tabbar [data-tab]').forEach(a => a.toggleAttribute('aria-current', a.dataset.tab === r));
   if (r === 'security') renderBackup();
+  if (r === 'about') renderSupportCard();
   if (!$('#sheet').hidden) closeSheet();
 }
 onRoute(route);
@@ -2195,6 +2196,50 @@ document.addEventListener('click', e => {
 });
 document.addEventListener('change', e => { const t = e.target; if (t.dataset.sessdone !== undefined) { sess.done[t.dataset.sessdone] = t.checked; buzz(8); t.closest('li').classList.toggle('on', t.checked); const n = Object.values(sess.done).filter(Boolean).length, btn = $('[data-sessend]'); if (btn) btn.textContent = n ? `Complete session (${n}/${sess.p.exercises.length}) and send notes` : 'Complete session and send notes'; } else if (t.id === 'sessPain') sess.pain = t.value; });
 document.addEventListener('input', e => { const t = e.target; if (t.dataset.sessnote !== undefined) sess.notes[t.dataset.sessnote] = t.value; else if (t.id === 'sessNote') sess.note = t.value; });
+
+/* ---------- Support the tools: a gentle, voluntary UPI contribution ----------
+   Shown only after the physio has had real value (3+ plans sent), never more than once every 14 days,
+   never during intake, a session, the intro or the lock screen. The app stays fully free either way.
+   Payment goes straight from the physio's UPI app to the account below; this app never sees it. */
+const SUPPORT = { upi: '', payee: 'MotionPlus Physio Pvt Ltd', amounts: [99, 199, 499], everyDays: 14, afterPlans: 3 };
+const supportOn = () => !!SUPPORT.upi;
+const sState = () => { try { return JSON.parse(LS.get('rx-support') || '{}'); } catch { return {}; } };
+const sSave = st => LS.set('rx-support', JSON.stringify(st));
+let sAmt = 0;
+function upiLink(amt) {
+  const q = [`pa=${encodeURIComponent(SUPPORT.upi).replace(/%40/g, '@')}`, `pn=${encodeURIComponent(SUPPORT.payee)}`, 'cu=INR', `tn=${encodeURIComponent('Support Exercise Prescriptor')}`];
+  if (amt) q.push(`am=${amt}`);
+  return 'upi://pay?' + q.join('&');
+}
+function supportHTML(compact) {
+  const phone = matchMedia('(pointer: coarse)').matches;
+  return `<div class="sup ${compact ? 'compact' : ''}">
+    <div class="suphead"><img src="icon.svg" alt="" width="40" height="40"><div><b>Help us build more physio tools</b><span>Exercise Prescriptor is free for every physiotherapist, and it stays free.</span></div></div>
+    <p class="supwhy">If it saves you time with your clients, a small contribution keeps new tools coming: more exercise videos, more conditions and better reports.</p>
+    <div class="supamt" role="group" aria-label="Choose an amount">${SUPPORT.amounts.map(a => `<button type="button" data-supamt="${a}" aria-pressed="${sAmt === a}">₹${a}</button>`).join('')}<button type="button" data-supamt="0" aria-pressed="${!sAmt}">Any amount</button></div>
+    ${phone ? `<a class="btn go supgo" href="${esc(upiLink(sAmt))}" data-suppay>Pay with a UPI app${sAmt ? ' · ₹' + sAmt : ''}</a>` : ''}
+    <div class="supqr">${window.EP_QR ? window.EP_QR.svg(upiLink(sAmt), { size: 188 }) : ''}<div class="supqrtxt"><b>${sAmt ? '₹' + sAmt : 'Scan with any UPI app'}</b><span>${esc(SUPPORT.payee)}</span><span class="upiid">${esc(SUPPORT.upi)}</span><button type="button" class="linkbtn" data-supcopy>Copy UPI ID</button></div></div>
+    <p class="mini supfine">Voluntary, one-time, and it unlocks nothing: every feature is free. Paid to ${esc(SUPPORT.payee)}, a registered company, so it is not tax-deductible. This app never sees your payment.</p>
+    ${compact ? '<div class="row"><button type="button" class="btn" data-supdone>I’ve contributed</button><button type="button" class="btn" data-supnot>Not now</button></div>' : ''}
+  </div>`;
+}
+function maybeSupport() {
+  if (!supportOn() || Vault.locked || route === 'intake' || document.querySelector('.ix') || !$('#sheet').hidden) return;
+  const st = sState(); st.plans = (st.plans || 0) + 1; sSave(st);
+  const now = Date.now(), gap = (st.done ? 180 : SUPPORT.everyDays) * 864e5;
+  if (st.plans < SUPPORT.afterPlans || (st.last && now - st.last < gap)) return;
+  st.last = now; sSave(st);
+  setTimeout(() => { if (!$('#sheet').hidden) return; sAmt = 0; openSheet(`${grab}<h2 id="sheetTitle" class="sr">Support Exercise Prescriptor</h2>${supportHTML(true)}`); track('support-shown'); }, 2500);
+}
+function renderSupportCard() { const h = $('#supportCard'), t = $('#support'); if (!h) return; h.hidden = t.hidden = !supportOn(); h.innerHTML = supportOn() ? supportHTML(false) : ''; }
+document.addEventListener('click', e => {
+  const b = e.target.closest('[data-supamt],[data-supcopy],[data-supdone],[data-supnot],[data-suppay]'); if (!b) return;
+  if (b.dataset.supamt !== undefined) { sAmt = Number(b.dataset.supamt); buzz(8); const box = b.closest('.sup'), compact = box.classList.contains('compact'); box.outerHTML = supportHTML(compact); return; }
+  if (b.hasAttribute('data-supcopy')) { copy(SUPPORT.upi, 'UPI ID copied.'); return; }
+  if (b.hasAttribute('data-suppay')) { track('support-tap'); return; }
+  if (b.hasAttribute('data-supdone')) { const st = sState(); st.done = Date.now(); st.last = Date.now(); sSave(st); closeSheet(); buzz([12, 40, 24]); toast('Thank you. That helps us build the next tool.'); track('support-thanks'); return; }
+  if (b.hasAttribute('data-supnot')) { closeSheet(); return; }
+});
 
 const boot = d => { start(d); showRoute(); const clientView = route === 'home'; if (!clientView && !role) showRole(); else if (!clientView && role === 'physio') { if (!ackInfo()) showAck(); else if (!Vault.enabled() && !LS.get('rx-acct-later')) showAcct('create'); if (Vault.locked) showLock(); else armAutoLock(); }
   if ('serviceWorker' in navigator && location.protocol === 'https:' && window.top === window) { try { navigator.serviceWorker.register('sw.js').catch(() => {}); } catch {} } };

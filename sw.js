@@ -1,6 +1,6 @@
 /* Offline support for Exercise Prescriptor. Caches only the app's own files; never caches client data. */
-const CACHE = 'prescriptor-v24';
-const FILES = ['./', 'index.html', 'styles.css', 'app.js', 'engine.js', 'library.js', 'handbook.js', 'specialtests.js', 'report.js', 'lang.js', 'intro.js', 'icon.svg', 'logo.svg', 'icon-192.png', 'icon-512.png', 'apple-touch-icon.png', 'manifest.webmanifest', 'brand/motionplus-physio.png'];
+const CACHE = 'prescriptor-v25';
+const FILES = ['./', 'index.html', 'styles.css', 'app.js', 'engine.js', 'library.js', 'handbook.js', 'specialtests.js', 'report.js', 'lang.js', 'intro.js', 'qr.js', 'icon.svg', 'logo.svg', 'icon-192.png', 'icon-512.png', 'apple-touch-icon.png', 'manifest.webmanifest', 'brand/motionplus-physio.png'];
 self.addEventListener('install', e => e.waitUntil(caches.open(CACHE).then(c => c.addAll(FILES)).then(() => self.skipWaiting())));
 self.addEventListener('activate', e => e.waitUntil(caches.keys().then(ks => Promise.all(ks.filter(k => k !== CACHE).map(k => caches.delete(k)))).then(() => self.clients.claim())));
 self.addEventListener('fetch', e => {

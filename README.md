@@ -51,6 +51,10 @@ On first open the app asks who is using it. The choice is stored on the device o
 
 The first time the app opens on a device, a short power-on intro plays (about 25 seconds, skippable at any moment): Will AI replace physiotherapists? No. But it will replace physiotherapists who don't bring it into their work. Human capability + Artificial intelligence = Super intelligence. Then the Inclusive.Si eye opens, and Exercise Prescriptor powers on, signed by the MotionPlus Physio logo. The cinematic score (deep bass, a slow pad, a "braam" on "No.", a rise into a major-chord lift on "Super intelligence" and a final impact with a long hall tail) is synthesised on the device with no audio files, and can be muted, and phones that support it give a light vibration. With reduced motion turned on, one calm still card is shown instead. It never shows on client links or intake forms. Replay it from About › Watch the intro. Code: `intro.js`, styles at the end of `styles.css`.
 
+## Support the tools (voluntary UPI)
+
+Set `SUPPORT.upi` in app.js to the company's UPI ID to switch it on (empty = off, nothing shows). A small card with a UPI QR code (drawn on the device by `qr.js`, no image file) and a "Pay with a UPI app" button appears only after the physio has sent 3 plans, at most once every 14 days (180 days after "I've contributed"), never during intake, a session, the intro or the lock screen. It is voluntary and unlocks nothing. It is also always available under About › Support the tools.
+
 ## Brand
 
 The Exercise Prescriptor mark is **Rx with a person in it**: the x is a small figure jumping for joy, so the prescription physios write ends in a person moving again. Motion red and plus yellow come from the MotionPlus Physio logo, which signs every lockup as the parent brand and is used unchanged.

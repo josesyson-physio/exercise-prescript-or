@@ -898,3 +898,15 @@ html.ix-lock,html.ix-lock body{overflow:hidden}
 .sessnote{min-height:40px;font-size:15px}
 .sessrow{display:flex;gap:10px;align-items:center;justify-content:space-between;flex-wrap:wrap}.sessrow select{max-width:180px}
 .sesspast summary{cursor:pointer;min-height:44px;display:flex;align-items:center;font-weight:600}.sesspast ul{margin:0;padding-left:18px;color:var(--muted,#566579)}
+
+/* Support card */
+.sup{display:grid;gap:12px}
+.suphead{display:flex;gap:12px;align-items:center}.suphead img{border-radius:10px;flex:none}.suphead b{display:block;font-size:18px}.suphead span{display:block;color:var(--muted,#566579);font-size:14px;line-height:1.4}.suphead b{line-height:1.25}
+.supwhy{margin:0;font-size:15px;line-height:1.5}
+.supamt{display:flex;gap:8px;flex-wrap:wrap}.supamt button{min-height:44px;padding:0 16px;border-radius:22px;border:1px solid var(--line,#d9e0ea);background:var(--card,#fff);color:inherit;font:600 15px/1 inherit;cursor:pointer}
+.supamt button[aria-pressed=true]{background:var(--ink,#0e1b2b);color:#fff;border-color:transparent}
+.supqr{display:flex;gap:16px;align-items:center;flex-wrap:wrap;padding:12px;border-radius:18px;background:#fff;border:1px solid var(--line,#e3e8ef);color:#0e1b2b}
+.supqr svg{flex:none;border-radius:8px}.supqrtxt{display:grid;gap:4px}.supqrtxt b{font-size:20px}.supqrtxt span{font-size:14px;color:#566579}.upiid{font-family:ui-monospace,Menlo,monospace}
+.supgo{text-align:center;text-decoration:none}
+.supfine{margin:0}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
