@@ -57,7 +57,7 @@ The first time the app opens on a device, a short power-on intro plays (about 25
 
 ## Support the tools (voluntary UPI)
 
-Contributions go to Inclusive.Si's founder by UPI (`SUPPORT` in app.js; set `upi` to '' to switch it off). A small card with a UPI QR code (drawn on the device by `qr.js`, no image file) and a "Pay with a UPI app" button appears only after the physio has sent 3 plans, at most once every 14 days (180 days after "I've contributed"), never during intake, a session, the intro or the lock screen. It is voluntary and unlocks nothing. It is also always available under About › Support the tools.
+Contributions go to Inclusive.Si's founder by UPI (`SUPPORT` in app.js; set `upi` to '' to switch it off). A small card with a UPI QR code (drawn on the device by `qr.js`, no image file) and a "Pay with a UPI app" button appears only after the physio has sent 3 plans, at most once every 14 days (180 days after "I've contributed"), never during intake, a session, the intro or the lock screen. It is voluntary and unlocks nothing. The card also shows what the support builds: MotionPlus Pro, Posture Analysis, Learn Anywhere (with live links) and Cricket Copilot (private beta), with screenshots in `brand/projects/` and animated graphics. It is also always available under About › Support the tools.
 
 ## Brand
 

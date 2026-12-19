@@ -971,3 +971,25 @@ html.ix-lock,html.ix-lock body{overflow:hidden}
 .btn:active,.case:active,.opts button:active,.sxeff button:active,.sxpick button:active,.supamt button:active{transform:scale(.97)}
 html{scroll-behavior:smooth}
 @media (prefers-reduced-motion:reduce){.page.entering>.wrap,.page.entering .glass,.page.entering::before{animation:none!important;clip-path:none!important}html{scroll-behavior:auto}}
+
+/* Projects rail inside the support card */
+.pjwrap{display:grid;gap:8px;margin:4px 0}
+.pjhead{margin:0;font-size:18px;font-weight:700;letter-spacing:-.01em}
+.pjsub,.pjnote{margin:0;font-size:13px;color:var(--muted,#566579)}
+.pjrail{display:grid;grid-auto-flow:column;grid-auto-columns:minmax(232px,78%);gap:12px;overflow-x:auto;scroll-snap-type:x mandatory;padding:4px 2px 10px;-webkit-overflow-scrolling:touch;scrollbar-width:thin}
+.pj{scroll-snap-align:start;display:grid;grid-template-rows:auto 1fr;border-radius:20px;overflow:hidden;border:1px solid var(--line,#e3e8ef);background:var(--card,#fff)}
+.pjmedia{height:220px;position:relative;overflow:hidden;background:linear-gradient(160deg,#eef2f8,#dfe6f1)}
+.pjphone{position:absolute;left:50%;top:16px;width:128px;margin-left:-64px;border-radius:20px;border:5px solid #0e1116;overflow:hidden;box-shadow:0 18px 40px rgba(14,27,43,.28);background:#fff}
+.pjphone img{display:block;width:100%;height:auto;animation:pjPan 9s ease-in-out infinite alternate}
+@keyframes pjPan{0%,15%{transform:translateY(0)}85%,100%{transform:translateY(-30%)}}
+.pjdark{position:absolute;inset:0;background:radial-gradient(circle at 50% 45%,#23262d,#0d0e11 70%);display:grid;place-items:center}
+.pjdark svg{width:200px;height:200px;font-family:ui-monospace,Menlo,monospace}
+.pjbody{display:grid;gap:6px;padding:12px 14px 14px;align-content:start}
+.pjbody h4{margin:0;font-size:17px;letter-spacing:-.01em}
+.pjbody p{margin:0;font-size:13.5px;line-height:1.45}
+.pjtag{justify-self:start;font-size:11px;font-weight:700;padding:3px 9px;border-radius:999px;background:rgba(14,27,43,.07);color:var(--ink,#0e1b2b)}
+.pjtag.live{background:rgba(19,122,75,.12);color:#0f6b41}.pjtag.live::before{content:"";display:inline-block;width:6px;height:6px;border-radius:50%;background:#16a35f;margin-right:5px;vertical-align:1px;animation:pjLive 1.6s ease-in-out infinite}
+@keyframes pjLive{50%{opacity:.25}}
+.pjlink{justify-self:start;margin-top:2px;font-size:14px;font-weight:600;color:#3b45ff;text-decoration:none;min-height:32px;display:inline-flex;align-items:center}
+.pjlink.off{color:var(--muted,#566579);font-weight:500}
+@media (prefers-reduced-motion:reduce){.pjphone img,.pjtag.live::before{animation:none}}
