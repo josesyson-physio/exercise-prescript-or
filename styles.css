@@ -993,3 +993,4 @@ html{scroll-behavior:smooth}
 .pjlink{justify-self:start;margin-top:2px;font-size:14px;font-weight:600;color:#3b45ff;text-decoration:none;min-height:32px;display:inline-flex;align-items:center}
 .pjlink.off{color:var(--muted,#566579);font-weight:500}
 @media (prefers-reduced-motion:reduce){.pjphone img,.pjtag.live::before{animation:none}}
+.pjtag.soon{background:rgba(227,176,75,.18);color:#8a5a00}
