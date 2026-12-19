@@ -2201,26 +2201,32 @@ document.addEventListener('input', e => { const t = e.target; if (t.dataset.sess
    Shown only after the physio has had real value (3+ plans sent), never more than once every 14 days,
    never during intake, a session, the intro or the lock screen. The app stays fully free either way.
    Payment goes straight from the physio's UPI app to the account below; this app never sees it. */
-const SUPPORT = { upi: '', payee: 'MotionPlus Physio Pvt Ltd', amounts: [99, 199, 499], everyDays: 14, afterPlans: 3 };
+const SUPPORT = { upi: 'jose496@ybl', payee: 'SYSON JOSE S', shown: 'Syson Jose S, founder of Inclusive.Si', amounts: [99, 199, 499], everyDays: 14, afterPlans: 3 };
 const supportOn = () => !!SUPPORT.upi;
 const sState = () => { try { return JSON.parse(LS.get('rx-support') || '{}'); } catch { return {}; } };
 const sSave = st => LS.set('rx-support', JSON.stringify(st));
 let sAmt = 0;
 function upiLink(amt) {
-  const q = [`pa=${encodeURIComponent(SUPPORT.upi).replace(/%40/g, '@')}`, `pn=${encodeURIComponent(SUPPORT.payee)}`, 'cu=INR', `tn=${encodeURIComponent('Support Exercise Prescriptor')}`];
+  const q = [`pa=${encodeURIComponent(SUPPORT.upi).replace(/%40/g, '@')}`, `pn=${encodeURIComponent(SUPPORT.payee)}`, 'cu=INR', `tn=${encodeURIComponent('Inclusive.Si - Exercise Prescriptor')}`];
   if (amt) q.push(`am=${amt}`);
   return 'upi://pay?' + q.join('&');
 }
+const ISI_EYE = `<svg class="supeye" viewBox="-200 -110 400 220" aria-hidden="true"><defs><radialGradient id="supP" cx="38%" cy="32%" r="75%"><stop offset="0" stop-color="#c3c9ff"/><stop offset="1" stop-color="#5560ff"/></radialGradient></defs><path d="M-156 0 C-100 -52 -52 -81 0 -81 C52 -81 100 -52 156 0 C100 52 52 81 0 81 C-52 81 -100 52 -156 0Z" fill="none" stroke="currentColor" stroke-width="34"/><g fill="none" stroke="currentColor" stroke-width="15" stroke-linecap="round"><path d="M-11.39 -42.5 A44 44 0 0 1 41.85 13.6"/><path d="M25.86 35.6 A44 44 0 0 1 -29.44 32.7"/><path d="M-43.04 9.15 A44 44 0 0 1 -32.7 -29.44"/></g><circle r="20" fill="url(#supP)"/></svg>`;
+const SUP_TIERS = { 99: 'Say thank you', 199: 'Back the next tool', 499: 'Founding supporter' };
 function supportHTML(compact) {
-  const phone = matchMedia('(pointer: coarse)').matches;
+  const phone = matchMedia('(pointer: coarse)').matches, sent = sState().plans || 0;
   return `<div class="sup ${compact ? 'compact' : ''}">
-    <div class="suphead"><img src="icon.svg" alt="" width="40" height="40"><div><b>Help us build more physio tools</b><span>Exercise Prescriptor is free for every physiotherapist, and it stays free.</span></div></div>
-    <p class="supwhy">If it saves you time with your clients, a small contribution keeps new tools coming: more exercise videos, more conditions and better reports.</p>
-    <div class="supamt" role="group" aria-label="Choose an amount">${SUPPORT.amounts.map(a => `<button type="button" data-supamt="${a}" aria-pressed="${sAmt === a}">₹${a}</button>`).join('')}<button type="button" data-supamt="0" aria-pressed="${!sAmt}">Any amount</button></div>
-    ${phone ? `<a class="btn go supgo" href="${esc(upiLink(sAmt))}" data-suppay>Pay with a UPI app${sAmt ? ' · ₹' + sAmt : ''}</a>` : ''}
-    <div class="supqr">${window.EP_QR ? window.EP_QR.svg(upiLink(sAmt), { size: 188 }) : ''}<div class="supqrtxt"><b>${sAmt ? '₹' + sAmt : 'Scan with any UPI app'}</b><span>${esc(SUPPORT.payee)}</span><span class="upiid">${esc(SUPPORT.upi)}</span><button type="button" class="linkbtn" data-supcopy>Copy UPI ID</button></div></div>
-    <p class="mini supfine">Voluntary, one-time, and it unlocks nothing: every feature is free. Paid to ${esc(SUPPORT.payee)}, a registered company, so it is not tax-deductible. This app never sees your payment.</p>
-    ${compact ? '<div class="row"><button type="button" class="btn" data-supdone>I’ve contributed</button><button type="button" class="btn" data-supnot>Not now</button></div>' : ''}
+    <div class="supbrand">${ISI_EYE}<span>Inclusive<i>.</i><b>Si</b></span></div>
+    ${sent >= 2 ? `<p class="supcount">You’ve sent <b>${sent} home plans</b> with Exercise Prescriptor. Free. No ads. No catch.</p>` : ''}
+    <h3 class="suptitle">Built by one physio, for every physio.</h3>
+    <p class="supstory">This app began with a ₹7 lakh quote from a developer that I couldn’t justify for one clinic. So I built it myself, at night, after seeing patients. Today it’s free for every physiotherapist, and it will stay free.</p>
+    <p class="supstory">Inclusive.Si builds tools for the people technology usually forgets: physios in small towns, students, and patients held back by money, distance or disability. If this app has given you back even one evening, help us build the next one.</p>
+    <p class="supsign">Dr. Syson Jose S<span>Founder, Inclusive.Si</span></p>
+    <div class="supamt" role="group" aria-label="Choose an amount">${SUPPORT.amounts.map(a => `<button type="button" data-supamt="${a}" aria-pressed="${sAmt === a}"><b>₹${a}</b><small>${SUP_TIERS[a] || ''}</small></button>`).join('')}<button type="button" data-supamt="0" aria-pressed="${!sAmt}"><b>Your amount</b><small>Any amount helps</small></button></div>
+    ${phone ? `<a class="btn go supgo" href="${esc(upiLink(sAmt))}" data-suppay>${sAmt ? `Back it with ₹${sAmt} on UPI` : 'Back it on UPI'}</a>` : ''}
+    <div class="supqr">${window.EP_QR ? window.EP_QR.svg(upiLink(sAmt), { size: 176 }) : ''}<div class="supqrtxt"><b>${sAmt ? '₹' + sAmt : 'Scan with any UPI app'}</b><span>${esc(SUPPORT.shown)}</span><span class="upiid">${esc(SUPPORT.upi)}</span><button type="button" class="linkbtn" data-supcopy>Copy UPI ID</button></div></div>
+    <p class="mini supfine">Voluntary and one-time. It unlocks nothing: every feature stays free for everyone. Paid by UPI to ${esc(SUPPORT.shown)}. Not tax-deductible. This app never sees your payment.</p>
+    ${compact ? '<div class="row"><button type="button" class="btn" data-supdone>I’ve backed it</button><button type="button" class="btn" data-supnot>Maybe later</button></div>' : ''}
   </div>`;
 }
 function maybeSupport() {
@@ -2229,7 +2235,7 @@ function maybeSupport() {
   const now = Date.now(), gap = (st.done ? 180 : SUPPORT.everyDays) * 864e5;
   if (st.plans < SUPPORT.afterPlans || (st.last && now - st.last < gap)) return;
   st.last = now; sSave(st);
-  setTimeout(() => { if (!$('#sheet').hidden) return; sAmt = 0; openSheet(`${grab}<h2 id="sheetTitle" class="sr">Support Exercise Prescriptor</h2>${supportHTML(true)}`); track('support-shown'); }, 2500);
+  setTimeout(() => { if (!$('#sheet').hidden) return; sAmt = 0; openSheet(`${grab}<h2 id="sheetTitle" class="sr">Back Inclusive.Si</h2>${supportHTML(true)}`); track('support-shown'); }, 2500);
 }
 function renderSupportCard() { const h = $('#supportCard'), t = $('#support'); if (!h) return; h.hidden = t.hidden = !supportOn(); h.innerHTML = supportOn() ? supportHTML(false) : ''; }
 document.addEventListener('click', e => {
@@ -2237,7 +2243,7 @@ document.addEventListener('click', e => {
   if (b.dataset.supamt !== undefined) { sAmt = Number(b.dataset.supamt); buzz(8); const box = b.closest('.sup'), compact = box.classList.contains('compact'); box.outerHTML = supportHTML(compact); return; }
   if (b.hasAttribute('data-supcopy')) { copy(SUPPORT.upi, 'UPI ID copied.'); return; }
   if (b.hasAttribute('data-suppay')) { track('support-tap'); return; }
-  if (b.hasAttribute('data-supdone')) { const st = sState(); st.done = Date.now(); st.last = Date.now(); sSave(st); closeSheet(); buzz([12, 40, 24]); toast('Thank you. That helps us build the next tool.'); track('support-thanks'); return; }
+  if (b.hasAttribute('data-supdone')) { const st = sState(); st.done = Date.now(); st.last = Date.now(); sSave(st); closeSheet(); buzz([12, 40, 24]); toast('Thank you. You’re part of what we build next.'); track('support-thanks'); return; }
   if (b.hasAttribute('data-supnot')) { closeSheet(); return; }
 });
 

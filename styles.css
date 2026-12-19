@@ -910,3 +910,13 @@ html.ix-lock,html.ix-lock body{overflow:hidden}
 .supgo{text-align:center;text-decoration:none}
 .supfine{margin:0}
 .sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
+
+.supbrand{display:flex;align-items:center;gap:10px;color:var(--ink,#0e1b2b)}.supeye{width:46px;height:auto}
+.supbrand span{font-family:"Poppins",-apple-system,sans-serif;font-size:20px;font-weight:300;letter-spacing:-.01em}.supbrand i{font-style:normal;color:#5560ff;font-weight:700}.supbrand b{font-weight:700}
+.supcount{margin:0;padding:10px 14px;border-radius:14px;background:rgba(85,96,255,.08);font-size:15px}
+.suptitle{margin:2px 0 0;font-size:24px;line-height:1.2;letter-spacing:-.02em}
+.supstory{margin:0;font-size:16px;line-height:1.55}
+.supsign{margin:0;font-weight:700;font-size:15px}.supsign span{display:block;font-weight:400;color:var(--muted,#566579);font-size:13px}
+.supamt button{display:grid;gap:2px;text-align:left;min-height:56px;padding:8px 14px;border-radius:16px;flex:1 1 calc(50% - 8px)}
+.supamt button b{font-size:17px}.supamt button small{font-size:12px;font-weight:500;opacity:.75}
+@media(prefers-color-scheme:dark){.supbrand{color:#e8eef6}}
