@@ -8,9 +8,9 @@ const buzz = (ms = 8) => { try { navigator.vibrate && navigator.vibrate(ms); } c
 
 /* Questions. n = factor number from Cooper et al., JOSPT Open 2026 (23 factors, 4 categories). */
 const Q = {
-  condition:{ n:1, label:'Condition', t:'one', groups:[['Orthopaedic and musculoskeletal', [['nonspecific','Non-specific pain'],['tendon','Tendinopathy'],['oa','Osteoarthritis'],['sprain','Ligament sprain'],['ligament','Ligament tear (ACL, MCL)'],['strain','Muscle strain'],['frozen','Frozen or stiff joint'],['radicular','Disc or nerve root pain'],['postop','Post-surgery'],['fracture','Healed fracture']]], ['Sports injuries', [['hamstring','Hamstring strain'],['groin','Groin or adductor strain'],['acl','ACL reconstruction rehab'],['meniscus','Meniscus injury'],['pfp','Runner’s knee (patellofemoral pain)'],['itb','IT band pain'],['mtss','Shin splints'],['plantar','Plantar heel pain'],['sapain','Shoulder impingement or cuff pain'],['instability','Shoulder instability or dislocation'],['fai','Hip impingement (FAI)']]], ['Something else', [['other','Other']]]] },
+  condition:{ n:1, label:'Condition', t:'one', groups:[['Orthopaedic: joints, spine and soft tissue', [['nonspecific','Non-specific pain'],['tendon','Tendinopathy'],['oa','Osteoarthritis'],['sprain','Ligament sprain'],['ligament','Ligament tear (ACL, MCL)'],['strain','Muscle strain'],['frozen','Frozen or stiff joint'],['radicular','Disc or nerve root pain'],['postop','Post-surgery'],['fracture','Healed fracture']]], ['Sports injuries', [['hamstring','Hamstring strain'],['groin','Groin or adductor strain'],['acl','ACL reconstruction rehab'],['meniscus','Meniscus injury'],['pfp','Runner’s knee (patellofemoral pain)'],['itb','IT band pain'],['mtss','Shin splints'],['plantar','Plantar heel pain'],['sapain','Shoulder impingement or cuff pain'],['instability','Shoulder instability or dislocation'],['fai','Hip impingement (FAI)']]], ['Something else', [['other','Other']]]] },
   rtsPhase:{ n:1, label:'Return-to-sport stage', hint:'Where the athlete is now; it sets how hard the plan can be', t:'one', o:[['protect','1 Protect'],['restore','2 Restore movement'],['strength','3 Strength and control'],['running','4 Running and drills'],['sport','5 Back to sport']] },
-  conditionCat:{ n:1, label:'Type of condition', hint:'Exercise Prescriptor covers these three areas only', t:'one', o:[['orthopaedic','Orthopaedic'],['musculoskeletal','Musculoskeletal'],['sports','Sports injury']] },
+  conditionCat:{ n:1, label:'Type of condition', hint:'Exercise Prescriptor covers orthopaedic and sports conditions only', t:'one', o:[['orthopaedic','Orthopaedic (joints, spine, soft tissue)'],['sports','Sports injury']] },
   conditionOther:{ n:1, label:'Name the condition', t:'text', ph:'Plantar fasciitis' },
   stage:{ n:1, label:'Stage', t:'one', o:[['acute','Acute, under 2 wk'],['subacute','Subacute, 2–12 wk'],['chronic','Chronic, 12 wk+']] },
   age:{ n:1, label:'Age', t:'num' },
@@ -734,7 +734,7 @@ function notesText() {
 function go(n) {
   n = Math.max(0, Math.min(5, n));
   if (n > 0 && !f.region) { toast('Tap at least one painful point on the body first.'); return; }
-  if (n > 1 && f.condition === 'other' && !f.conditionCat) { toast('Choose orthopaedic, musculoskeletal or sports injury first.'); step = 1; render(false); return; }
+  if (n > 1 && f.condition === 'other' && !f.conditionCat) { toast('Choose orthopaedic or sports injury first.'); step = 1; render(false); return; }
   if (n === 5 && step !== 5) track('plan');
   step = n; qi = 0; interlude = false; buzz(n === 5 ? [12, 40, 24] : 8); render(); window.scrollTo({ top: 0, behavior: 'smooth' });
 }
@@ -851,7 +851,7 @@ const ROUTES = ['prescribe', 'assess', 'review', 'learn', 'library', 'handbook',
 let route = 'prescribe';
 function showRoute() {
   const h = (location.hash || '').slice(1);
-  if (h === 'intake') { route = 'intake'; document.querySelectorAll('.page').forEach(p => { p.hidden = p.dataset.page !== 'intake'; }); document.body.dataset.route = 'intake'; document.querySelectorAll('.sitenav a').forEach(a => a.toggleAttribute('aria-current', a.dataset.route === 'prescribe')); renderIntake(); window.scrollTo(0, 0); return; }
+  if (h === 'intake') { route = 'intake'; document.querySelectorAll('.page').forEach(p => { p.hidden = p.dataset.page !== 'intake'; }); document.body.dataset.route = 'intake'; document.querySelectorAll('.sitenav a').forEach(a => a.toggleAttribute('aria-current', a.dataset.route === 'prescribe')); renderIntake(); ensureGuide('intake'); enterAnim('intake'); window.scrollTo(0, 0); return; }
   if (h.startsWith('intake-reply=')) { const code = h.slice(13); history.replaceState(null, '', '#prescribe'); setTimeout(() => importIntake(code), 300); }
   if (h.startsWith('home=')) { route = 'home'; document.querySelectorAll('.page').forEach(p => { p.hidden = p.dataset.page !== 'home'; }); document.body.dataset.route = 'home'; showHome(h.slice(5)); window.scrollTo(0, 0); return; }
   route = ROUTES.includes(h) ? h : (role === 'student' ? 'learn' : 'prescribe');
@@ -1425,11 +1425,36 @@ document.addEventListener('click', e => {
 });
 document.addEventListener('click', e => { if (e.target.closest('[data-closesheet]')) closeSheet(); });
 
+/* ---------- Small step-by-step guide at the bottom of every page ---------- */
+const GUIDES = {
+  prescribe: ['Enter the client’s WhatsApp number or a reference, and tick consent.', 'Tap the painful points on the body, or start from a typical case.', 'Answer the factor questions; anything you skip stays on a typical default.', 'Prescribe: check doses, the avoid list and the 2–3 month protocol. Edit anything.', 'Confirm with your name, then send on WhatsApp and save the client.'],
+  assess: ['Pick a tool: posture photo, goniometer or tape, timed tests, outcome measures or pain scale.', 'Measure with your client in front of you; results fill the plan.', 'Download the client report (PDF). Upload an old one later to compare progress.'],
+  clients: ['Search, or filter by review due, drafts or pain rising.', 'Session: send the prescription at the start; record sets, effort and pain as you treat.', 'Accept or change the next-visit suggestion, then complete to save and send notes.', 'Follow-up updates only what changed; Re-check repeats your measures.'],
+  library: ['Filter to exercises that suit this client; each shows what to avoid.', 'Add your own exercise only with a template and a cited article.', 'Pin or remove exercises from the plan; you always decide.'],
+  handbook: ['Search a condition or topic to cross-check your plan.', 'Open Special tests for step-by-step technique and interpretation.'],
+  intake: ['Read each question to your client, or hand them your phone.', 'Change the language for the client if needed.', 'Use these answers: they fill the plan for you to check.'],
+  review: ['Invite at least 6 physiotherapists to rate each item.', 'Export ratings; items below the agreement cut-off are revised.', 'Record the panel and date when the review is complete.'],
+  security: ['Client records are encrypted on this device with your passcode.', 'Keep your backup key safe; export an encrypted backup regularly.'],
+  privacy: ['Nothing about clients leaves this device unless you send it on WhatsApp.', 'Usage counting, if switched on, needs your consent and holds no client data.'],
+  ethics: ['You make every clinical decision; the app only suggests.', 'Orthopaedic and sports conditions in adults only.'],
+  resources: ['Share these explanations with clients in your own words.'],
+  references: ['Every rule and dose range traces back to these sources.'],
+  about: ['Prescribe › Assess › Session › Follow-up: that is the whole loop.', 'Watch the intro again, or back Inclusive.Si below.']
+};
+function enterAnim(r) { const sec = document.querySelector(`.page[data-page="${r}"]`); if (!sec) return; sec.classList.remove('entering'); void sec.offsetWidth; sec.classList.add('entering'); clearTimeout(sec._et); sec._et = setTimeout(() => sec.classList.remove('entering'), 1400); }
+function ensureGuide(r) {
+  const sec = document.querySelector(`.page[data-page="${r}"]`), steps = GUIDES[r]; if (!sec || !steps || sec.querySelector('.pageguide')) return;
+  const w = document.createElement('div'); w.className = 'wrap pageguide';
+  w.innerHTML = `<p class="pgtitle">How this page works</p><ol>${steps.map(t => `<li>${esc(t)}</li>`).join('')}</ol><p class="pgscope">Exercise Prescriptor supports the physiotherapist treating the client in person. Orthopaedic and sports conditions only. Not video therapy.</p>`;
+  sec.appendChild(w);
+}
+
 /* ---------- Route hook: tab bar state, backup card ---------- */
 function onRoute(r) {
   document.querySelectorAll('#tabbar [data-tab]').forEach(a => a.toggleAttribute('aria-current', a.dataset.tab === r));
   if (r === 'security') renderBackup();
   if (r === 'about') renderSupportCard();
+  ensureGuide(r); enterAnim(r);
   if (!$('#sheet').hidden) closeSheet();
 }
 onRoute(route);
@@ -2143,58 +2168,108 @@ function renderMetricsPref() {
 }
 
 
-/* ---------- Today's session: send the prescription at the start, tick and annotate at the end ---------- */
-const sess = { n: '', p: null, done: {}, notes: {}, pain: '', note: '', sentStart: false };
+/* ---------- Today's session: the physio treats in the client's home; the app tracks and suggests ----------
+   Start: send the prescription. During: sets done, effort and pain for each exercise, with a rest timer.
+   End: the engine suggests progress / keep / ease for each exercise at the next visit (pain-monitoring model:
+   pain during exercise up to 5/10 is acceptable if it settles by the next morning). The physio decides. */
+const sess = { n: '', p: null, sets: {}, eff: {}, pd: {}, notes: {}, next: {}, pain: '', note: '', sentStart: false, last: null };
+const EFF = [['easy', 'Easy', 'Could do many more'], ['right', 'Just right', '2–3 reps left'], ['hard', 'Hard', 'Struggled at the end']];
+const NEXT = { progress: ['Progress', 'Add 2–3 reps or 1 set, or about 5–10% more load. Move to the harder version if form stays clean.', 'step it up a little'], keep: ['Keep', 'Same dose. Aim for cleaner form and slower lowering.', 'keep the same'], ease: ['Ease', 'Drop 1 set or reduce range or load. Check pain the next morning.', 'make it a little easier'] };
 function savedPlan(c) { return Rx.buildPlan({ ...c.f, timeMin: Number(c.f.timeMin), visits: (c.f.visitDays || []).length }, allLib(), { pinned: [], removed: [], levelShift: 0, countShift: 0, ...(c.opts || {}) }); }
+const sessDone = i => (sess.sets[i] || 0) > 0;
+function suggest(i) {
+  const e = sess.p.exercises[i], target = setsOf(e.dose), done = sess.sets[i] || 0, eff = sess.eff[i], pd = sess.pd[i];
+  if (!done && pd === undefined && !eff) return null;
+  if ((pd !== undefined && pd !== '' && Number(pd) > 5) || (done && done < Math.ceil(target / 2))) return 'ease';
+  if (!eff) return null;
+  if (eff === 'hard' || (pd !== undefined && pd !== '' && Number(pd) >= 4)) return 'keep';
+  if (eff === 'easy' && done >= target && (pd === undefined || pd === '' || Number(pd) <= 3)) return 'progress';
+  return 'keep';
+}
+const why = k => ({ progress: 'All sets done, felt easy, pain low.', keep: 'Right level of challenge for now.', ease: 'Pain above 5/10 or fewer than half the sets done.' })[k] || '';
 function openSession(n) {
   const c = store.get()[n]; if (!c) return;
   if (!c.confirmedBy) { toast('Confirm this client’s plan first: open the plan, review it and confirm.'); return; }
-  const today = todayKey(), prev = (c.sessions || []).find(x => x.d === today);
-  Object.assign(sess, { n, p: savedPlan(c), done: {}, notes: {}, pain: '', note: '', sentStart: false });
-  if (prev) { (prev.done || []).forEach(k => { sess.done[k] = true; }); Object.assign(sess.notes, prev.notes || {}); sess.pain = prev.pain ?? ''; sess.note = prev.note || ''; }
+  const today = todayKey(), list = c.sessions || [], prev = list.find(x => x.d === today), before = list.filter(x => x.d !== today).slice(-1)[0] || null;
+  Object.assign(sess, { n, p: savedPlan(c), sets: {}, eff: {}, pd: {}, notes: {}, next: {}, pain: '', note: '', sentStart: false, last: before });
+  if (prev) {
+    Object.assign(sess.sets, prev.sets || {}); (prev.done || []).forEach(k => { if (!sess.sets[k]) sess.sets[k] = 1; });
+    Object.assign(sess.eff, prev.eff || {}); Object.assign(sess.pd, prev.pd || {}); Object.assign(sess.notes, prev.notes || {}); Object.assign(sess.next, prev.next || {});
+    sess.pain = prev.pain ?? ''; sess.note = prev.note || '';
+  }
   drawSession();
 }
+function sxCard(i) {
+  const e = sess.p.exercises[i], target = setsOf(e.dose), done = sess.sets[i] || 0, sug = suggest(i), pick = sess.next[i] || sug, lastNext = sess.last && sess.last.next && sess.last.next[i];
+  return `<li class="sx ${done ? 'on' : ''}" data-sx="${i}">
+    <div class="sxtop"><div class="sxname"><b>${esc(e.name)}</b><small>${esc(e.dose)}</small>${lastNext ? `<span class="sxlast">Last visit: ${NEXT[lastNext][0].toLowerCase()}</span>` : ''}</div>
+      <div class="sxsets" role="group" aria-label="Sets done for ${esc(e.name)}"><button type="button" class="sxb" data-sxset="${i}:-1" aria-label="One set fewer">−</button><span><span class="sxn"><b>${done}</b>/${target}</span><small>sets</small></span><button type="button" class="sxb" data-sxset="${i}:1" aria-label="One more set">+</button></div></div>
+    <div class="sxeff" role="group" aria-label="Effort">${EFF.map(([k, l, t]) => `<button type="button" data-sxeff="${i}:${k}" aria-pressed="${sess.eff[i] === k}" title="${t}">${l}</button>`).join('')}</div>
+    <div class="sxrow"><label class="sxpain">Pain during<select data-sxpd="${i}" aria-label="Pain during ${esc(e.name)}"><option value="">–</option>${Array.from({ length: 11 }, (_, k) => `<option value="${k}" ${String(sess.pd[i] ?? '') === String(k) ? 'selected' : ''}>${k}/10</option>`).join('')}</select></label>
+      <button type="button" class="sxrest" data-sxrest="${i}">Rest 60 s</button></div>
+    <input class="field sessnote" type="text" maxlength="120" data-sessnote="${i}" value="${esc(sess.notes[i] || '')}" placeholder="${i ? 'Note (optional)' : 'Note, e.g. knee wobbles on the last reps'}" aria-label="Note for ${esc(e.name)}">
+    ${pick ? `<div class="sxnext ${pick}"><span>Next visit</span><div class="sxpick" role="group" aria-label="Next visit for ${esc(e.name)}">${Object.keys(NEXT).map(k => `<button type="button" data-sxnext="${i}:${k}" aria-pressed="${pick === k}">${NEXT[k][0]}</button>`).join('')}</div><p>${esc(NEXT[pick][1])}${sug && !sess.next[i] ? ` <i>Suggested: ${esc(why(sug))}</i>` : sess.next[i] && sess.next[i] !== sug && sug ? ' <i>Your choice.</i>' : ''}</p></div>` : '<p class="mini sxhint">Record sets, effort and pain to get a next-visit suggestion.</p>'}
+  </li>`;
+}
+function sessCount() { return sess.p.exercises.filter((e, i) => sessDone(i)).length; }
 function drawSession() {
-  const c = store.get()[sess.n], p = sess.p, ph = isPhoneRef(sess.n), count = p.exercises.filter((e, i) => sess.done[i]).length;
+  const c = store.get()[sess.n], p = sess.p, ph = isPhoneRef(sess.n), count = sessCount();
   const past = (c.sessions || []).slice(-3).reverse();
   openSheet(`${grab}<h2 id="sheetTitle">Session · ${esc(sess.n)}</h2>
     <p class="mini">${ph ? 'WhatsApp opens straight to this client’s chat.' : 'Tip: use the client’s phone number as their reference to open their WhatsApp chat directly.'}</p>
     <section class="sstep"><div class="sshead"><span class="ssnum">1</span><div><h3>Start of session</h3><p class="mini">Send today’s prescription: ${p.exercises.length} exercises, doses, your notes and the pain rule.</p></div></div>
       <button class="btn rx" type="button" data-sessstart>${sess.sentStart ? 'Sent ✓ Send again' : 'Send prescription on WhatsApp'}</button></section>
-    <section class="sstep"><div class="sshead"><span class="ssnum">2</span><div><h3>End of session</h3><p class="mini">Tick what was done today and add a note to any exercise.</p></div></div>
-      <ul class="sesslist">${p.exercises.map((e, i) => `<li class="${sess.done[i] ? 'on' : ''}"><label class="sessck"><input type="checkbox" data-sessdone="${i}" ${sess.done[i] ? 'checked' : ''}><span><b>${esc(e.name)}</b><small>${esc(e.dose)}</small></span></label>
-        <input class="field sessnote" type="text" maxlength="120" data-sessnote="${i}" value="${esc(sess.notes[i] || '')}" placeholder="${i ? 'Note (optional)' : 'Note, e.g. 2 sets only, good form'}" aria-label="Note for ${esc(e.name)}"></li>`).join('')}</ul>
+    <section class="sstep"><div class="sshead"><span class="ssnum">2</span><div><h3>During the session</h3><p class="mini">As you treat: sets done, how hard it felt and pain during. The engine suggests the next visit’s dose; you decide.</p></div></div>
+      <ul class="sesslist">${p.exercises.map((e, i) => sxCard(i)).join('')}</ul></section>
+    <section class="sstep"><div class="sshead"><span class="ssnum">3</span><div><h3>End of session</h3><p class="mini">Pain after, a note for the day, then send the summary.</p></div></div>
       <div class="sessrow"><label class="ql" for="sessPain">Pain after the session</label><select class="field" id="sessPain"><option value="">Not recorded</option>${Array.from({ length: 11 }, (_, k) => `<option value="${k}" ${String(sess.pain) === String(k) ? 'selected' : ''}>${k} / 10</option>`).join('')}</select></div>
       <label class="ql" for="sessNote">Note for today</label><textarea class="field" id="sessNote" rows="2" maxlength="300" placeholder="What you worked on, what to watch at home">${esc(sess.note)}</textarea>
-      <div class="row"><button class="btn go" type="button" data-sessend>${count ? `Complete session (${count}/${p.exercises.length}) and send notes` : 'Complete session and send notes'}</button><button class="btn" type="button" data-sesscopy>Copy notes</button></div></section>
+      <div class="row"><button class="btn go" type="button" data-sessend>${endLabel(count)}</button><button class="btn" type="button" data-sesscopy>Copy notes</button></div></section>
     ${past.length ? `<details class="sesspast"><summary>Earlier sessions</summary><ul>${past.map(x => `<li><b>${esc(x.d)}</b> · ${(x.done || []).length} done${x.pain !== '' && x.pain != null ? ` · pain ${esc(String(x.pain))}/10` : ''}${x.note ? ` · ${esc(x.note)}` : ''}</li>`).join('')}</ul></details>` : ''}
+    <p class="guide">Pain during exercise up to 5/10 is acceptable if it settles to the usual level by the next morning (pain-monitoring model). Suggestions follow that rule plus effort and sets completed; they never change the plan by themselves.</p>
     <div class="row"><button class="btn" type="button" data-closesheet>Close</button></div>`);
 }
+const endLabel = n => n ? `Complete session (${n}/${sess.p.exercises.length}) and send notes` : 'Complete session and send notes';
+function redrawEx(i) { const li = document.querySelector(`[data-sx="${i}"]`); if (li) li.outerHTML = sxCard(i); const b = $('[data-sessend]'); if (b) b.textContent = endLabel(sessCount()); }
 function sessionWa() {
   const c = store.get()[sess.n], p = sess.p, ph = isPhoneRef(sess.n);
   const L = [`*Today’s session${ph ? '' : ', ' + sess.n}*`, new Date().toLocaleDateString('en-IN', { day: 'numeric', month: 'short', year: 'numeric' }), ''];
-  p.exercises.forEach((e, i) => { L.push(`${sess.done[i] ? '✅' : '▫️'} ${e.name}${sess.notes[i] ? ` – ${sess.notes[i]}` : ''}`); });
+  p.exercises.forEach((e, i) => {
+    const d = sess.sets[i] || 0, t = setsOf(e.dose), nx = sess.next[i] || suggest(i);
+    L.push(`${d ? '✅' : '▫️'} *${e.name}*${d ? ` – ${d}/${t} sets` : ''}${sess.notes[i] ? `\n   ${sess.notes[i]}` : ''}${nx ? `\n   Next time: we’ll ${NEXT[nx][2]}` : ''}`);
+  });
   if (sess.pain !== '') L.push('', `Pain after the session: ${sess.pain}/10`);
   if (sess.note.trim()) L.push('', `*Note from your physio*`, sess.note.trim());
-  L.push('', 'Keep doing your home exercises as prescribed. Stop and call if pain is much worse.', '', `${c.confirmedBy}, physiotherapist`);
+  L.push('', 'Some discomfort while exercising is fine if it settles by the next morning. If pain is much worse the next day, message your physio before doing more.', '', `${c.confirmedBy}, physiotherapist`);
   return L.join('\n');
 }
 function saveSession() {
   const all = store.get(), c = all[sess.n]; if (!c) return false;
-  const d = todayKey(), done = Object.keys(sess.done).filter(k => sess.done[k]).map(Number);
-  c.sessions = (c.sessions || []).filter(x => x.d !== d).concat([{ d, done, notes: { ...sess.notes }, pain: sess.pain === '' ? '' : Number(sess.pain), note: sess.note.trim() }]).slice(-60);
+  const d = todayKey(), done = sess.p.exercises.map((e, i) => i).filter(sessDone), next = {};
+  sess.p.exercises.forEach((e, i) => { const k = sess.next[i] || suggest(i); if (k) next[i] = k; });
+  c.sessions = (c.sessions || []).filter(x => x.d !== d).concat([{ d, done, sets: { ...sess.sets }, eff: { ...sess.eff }, pd: { ...sess.pd }, next, notes: { ...sess.notes }, pain: sess.pain === '' ? '' : Number(sess.pain), note: sess.note.trim() }]).slice(-60);
   if (sess.pain !== '') { const v = (c.visits || []).filter(x => x.d !== d); c.visits = v.concat([{ d, pain: Number(sess.pain), level: (sess.p || {}).level, n: sess.p.exercises.length }]); }
   c.savedOn = d;
   return store.set(all);
 }
+let restT = null;
+function rest(btn) {
+  if (restT) { clearInterval(restT.id); if (restT.btn.isConnected) restT.btn.textContent = 'Rest 60 s'; if (restT.btn === btn) { restT = null; return; } }
+  let left = 60; btn.textContent = `Rest ${left} s · stop`; buzz(10);
+  restT = { btn, id: setInterval(() => { left--; if (!btn.isConnected) { clearInterval(restT.id); restT = null; return; } btn.textContent = left > 0 ? `Rest ${left} s · stop` : 'Rest 60 s'; if (left <= 0) { clearInterval(restT.id); restT = null; buzz([40, 60, 40]); toast('Rest done. Next set.'); } }, 1000) };
+}
 document.addEventListener('click', e => {
   const b = e.target.closest('button'); if (!b) return;
   if (b.dataset.session) { if (Vault.locked) { showLock(); return; } openSession(b.dataset.session); return; }
-  if (b.hasAttribute('data-sessstart')) { const c = store.get()[sess.n]; sess.sentStart = true; sendWa(planWa(sess.p, sess.n, c.confirmedBy, c.confirmedOn), sess.n, 'plan'); drawSession(); return; }
-  if (b.hasAttribute('data-sessend')) { if (!Object.values(sess.done).some(Boolean) && !sess.note.trim()) { toast('Tick at least one exercise or add a note first.'); return; } saveSession(); buzz([12, 40, 24]); sendWa(sessionWa(), sess.n, 'session'); closeSheet(); if (route === 'clients') renderClients(); return; }
+  if (b.dataset.sxset) { const [i, d] = b.dataset.sxset.split(':').map(Number), t = setsOf(sess.p.exercises[i].dose); sess.sets[i] = Math.max(0, Math.min(t + 2, (sess.sets[i] || 0) + d)); buzz(sess.sets[i] >= t && d > 0 ? [12, 40, 24] : 8); redrawEx(i); return; }
+  if (b.dataset.sxeff) { const [i, k] = b.dataset.sxeff.split(':'); sess.eff[i] = sess.eff[i] === k ? undefined : k; if (!sess.eff[i]) delete sess.eff[i]; buzz(8); delete sess.next[i]; redrawEx(i); return; }
+  if (b.dataset.sxnext) { const [i, k] = b.dataset.sxnext.split(':'); sess.next[i] = k; buzz(10); redrawEx(i); return; }
+  if (b.dataset.sxrest !== undefined) { rest(b); return; }
+  if (b.hasAttribute('data-sessstart')) { const c = store.get()[sess.n]; sess.sentStart = true; sendWa(planWa(sess.p, sess.n, c.confirmedBy, c.confirmedOn), sess.n, 'plan'); b.textContent = 'Sent ✓ Send again'; return; }
+  if (b.hasAttribute('data-sessend')) { if (!sessCount() && !sess.note.trim()) { toast('Record at least one exercise or add a note first.'); return; } saveSession(); buzz([12, 40, 24]); sendWa(sessionWa(), sess.n, 'session'); closeSheet(); if (route === 'clients') renderClients(); return; }
   if (b.hasAttribute('data-sesscopy')) { copy(sessionWa(), 'Session notes copied. Paste them into WhatsApp.'); return; }
 });
-document.addEventListener('change', e => { const t = e.target; if (t.dataset.sessdone !== undefined) { sess.done[t.dataset.sessdone] = t.checked; buzz(8); t.closest('li').classList.toggle('on', t.checked); const n = Object.values(sess.done).filter(Boolean).length, btn = $('[data-sessend]'); if (btn) btn.textContent = n ? `Complete session (${n}/${sess.p.exercises.length}) and send notes` : 'Complete session and send notes'; } else if (t.id === 'sessPain') sess.pain = t.value; });
+document.addEventListener('change', e => { const t = e.target; if (t.dataset.sxpd !== undefined) { const i = t.dataset.sxpd; if (t.value === '') delete sess.pd[i]; else sess.pd[i] = Number(t.value); delete sess.next[i]; buzz(8); redrawEx(i); } else if (t.id === 'sessPain') sess.pain = t.value; });
 document.addEventListener('input', e => { const t = e.target; if (t.dataset.sessnote !== undefined) sess.notes[t.dataset.sessnote] = t.value; else if (t.id === 'sessNote') sess.note = t.value; });
 
 /* ---------- Support the tools: a gentle, voluntary UPI contribution ----------
