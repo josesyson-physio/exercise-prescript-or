@@ -920,3 +920,5 @@ html.ix-lock,html.ix-lock body{overflow:hidden}
 .supamt button{display:grid;gap:2px;text-align:left;min-height:56px;padding:8px 14px;border-radius:16px;flex:1 1 calc(50% - 8px)}
 .supamt button b{font-size:17px}.supamt button small{font-size:12px;font-weight:500;opacity:.75}
 @media(prefers-color-scheme:dark){.supbrand{color:#e8eef6}}
+
+.sheet .sup .suptitle,.sup .suptitle{margin:2px 0 0;font-size:24px;font-weight:700;line-height:1.2;letter-spacing:-.02em;color:var(--ink,#0e1b2b);text-transform:none}
