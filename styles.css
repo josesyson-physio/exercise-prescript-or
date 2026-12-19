@@ -885,3 +885,16 @@ html.ix-lock,html.ix-lock body{overflow:hidden}
 .ix-static .ix-name,.ix-static .ix-by,.ix-static .ix-go{opacity:1;transform:none;filter:none}
 @media(max-width:600px){.ix-isitag{letter-spacing:.28em;padding-left:.28em;font-size:11px}}
 .ikdone .row{justify-content:center;flex-wrap:wrap}
+
+/* Today's session sheet */
+.sstep{border-top:1px solid var(--line,#e3e8ef);padding:14px 0 4px;display:grid;gap:10px}
+.sshead{display:flex;gap:12px;align-items:flex-start}.sshead h3{margin:0;font-size:17px}.sshead p{margin:2px 0 0}
+.ssnum{flex:none;width:28px;height:28px;border-radius:50%;background:var(--ink,#0e1b2b);color:#fff;display:grid;place-items:center;font-weight:700;font-size:14px}
+.sesslist{list-style:none;margin:0;padding:0;display:grid;gap:8px}
+.sesslist li{display:grid;gap:6px;padding:10px;border-radius:14px;border:1px solid var(--line,#e3e8ef);transition:background .2s,border-color .2s}
+.sesslist li.on{background:rgba(19,122,75,.07);border-color:rgba(19,122,75,.35)}
+.sessck{display:flex;gap:10px;align-items:center;min-height:44px;cursor:pointer}.sessck input{width:22px;height:22px;accent-color:#137a4b;flex:none}
+.sessck span{display:grid}.sessck small{color:var(--muted,#566579)}
+.sessnote{min-height:40px;font-size:15px}
+.sessrow{display:flex;gap:10px;align-items:center;justify-content:space-between;flex-wrap:wrap}.sessrow select{max-width:180px}
+.sesspast summary{cursor:pointer;min-height:44px;display:flex;align-items:center;font-weight:600}.sesspast ul{margin:0;padding-left:18px;color:var(--muted,#566579)}

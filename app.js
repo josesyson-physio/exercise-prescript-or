@@ -295,7 +295,7 @@ function setSpots(sp) {
 function stepStart() {
   const saved = Object.keys(store.get()).sort();
   return `<div class="start"><div>
-    <div class="q"><label class="ql" for="q-name">Client reference<small>Use initials or your clinic ID, not the full name</small></label><input class="field" id="q-name" data-q="name" type="text" autocomplete="off" maxlength="40" placeholder="LR-0412" value="${esc(f.name)}"></div>
+    <div class="q"><label class="ql" for="q-name">Client’s phone number or reference<small>Use their WhatsApp number to send plans and session notes straight to their chat. It stays encrypted on this device only. Avoid full names.</small></label><input class="field" id="q-name" data-q="name" type="text" inputmode="text" autocomplete="off" maxlength="40" placeholder="98765 43210 or LR-0412" value="${esc(f.name)}"></div>
     <a class="assessentry glass intakeentry" href="#intake" data-startintake><span class="aeicon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M4 5h16v11H8l-4 4z"/><path d="M8 9h8M8 12h5"/></svg></span><span><b>Quick intake with your client</b><small>15 short questions, in the client’s language. Read them out or hand over your phone; the answers fill this plan.</small></span></a>
     <a class="assessentry glass" href="#assess"><span class="aeicon" aria-hidden="true">${ICON_CAM}</span><span><b>Assess with your client</b><small>Posture photo, phone goniometer, timed tests and a pain scale they choose themselves</small></span></a>
     <label class="tick consent"><input type="checkbox" id="q-consent" ${f.consent ? 'checked' : ''}> The client has agreed to their assessment being stored on this device for their care</label>
@@ -702,16 +702,29 @@ function confirmCard() {
     <div class="confirmrow"><div class="q"><label class="ql" for="rv-physio">Prescribing physiotherapist</label><input class="field" id="rv-physio" maxlength="80" value="${esc(name)}" placeholder="Dr Syson Jose"></div>
     <label class="tick"><input type="checkbox" id="rv-ok" ${ok ? 'checked' : ''}> I have reviewed this plan with my own clinical judgement, adapted it where needed, and I take responsibility for prescribing it.</label></div></section>`;
 }
-async function sendWa(text) {
-  track('plan-sent');
+/* A client reference that is a phone number opens that client's WhatsApp chat directly */
+function waNum(ref) {
+  const r = String(ref || '').trim(); if (!/^[+\d][\d\s()-]{8,}$/.test(r)) return '';
+  const d = r.replace(/\D/g, '');
+  if (d.length === 10 && /^[6-9]/.test(d)) return '91' + d;
+  if (d.length === 11 && d[0] === '0') return '91' + d.slice(1);
+  if (d.length >= 11 && d.length <= 15) return d;
+  return '';
+}
+const isPhoneRef = ref => !!waNum(ref);
+async function sendWa(text, ref = f.name, what = 'plan') {
+  track(what + '-sent');
+  const n = waNum(ref);
+  if (n) { const w = window.open(`https://wa.me/${n}?text=${encodeURIComponent(text)}`, '_blank', 'noopener'); if (w) { toast('Opening your client’s WhatsApp chat…'); return; } }
   try { if (navigator.share && matchMedia('(pointer: coarse)').matches) { await navigator.share({ text }); return; } } catch (err) { if (err && err.name === 'AbortError') return; }
   copy(text, 'Plan copied. Paste it into your client’s WhatsApp chat.');
 }
-function waText() {
-  const p = plan, L = [`*Your exercise plan${f.name ? ', ' + f.name : ''}*`, ''];
+function waText() { return planWa(plan, f.name, review.by, review.on); }
+function planWa(p, ref, by, on) {
+  const L = [`*Your exercise plan${ref && !isPhoneRef(ref) ? ', ' + ref : ''}*`, ''];
   if (p.goalText) L.push(`Goal: ${p.goalText}`, '');
   p.exercises.forEach((e, i) => L.push(`*${i + 1}. ${e.name}*`, e.dose, e.freq, `Tip: ${e.cue}`, ...(e.note ? [`Note from your physio: ${e.note}`] : []), ''));
-  L.push('*Daily activity*', p.activity, '', '*Pain rule*', p.painRule, '', `See you for review in ${p.review}.`, '', `Prescribed by ${review.by}, physiotherapist, ${review.on}. Contact your physiotherapist before changing this plan, and stop and call if pain is much worse.`);
+  L.push('*Daily activity*', p.activity, '', '*Pain rule*', p.painRule, '', `See you for review in ${p.review}.`, '', `Prescribed by ${by}, physiotherapist, ${on}. Contact your physiotherapist before changing this plan, and stop and call if pain is much worse.`);
   return L.join('\n');
 }
 function notesText() {
@@ -892,7 +905,7 @@ function clientsList(all) {
       <dl class="cfacts"><div><dt>Last visit</dt><dd>${esc(ago(r.when))}</dd></div><div><dt>Visits</dt><dd>${r.v.length || 1}</dd></div><div><dt>Pain now</dt><dd>${esc(String(r.last ? r.last.pain : r.c.f.pain))}/10</dd></div></dl>
       ${r.v.length > 1 ? sparkline(r.v) : ''}
       <div class="cfoot">${due(r)}${r.c.f.consent ? '' : '<span class="due over">Consent missing</span>'}</div>
-      <div class="cact"><button class="btn go" type="button" data-followup="${esc(r.n)}">Follow-up</button><button class="btn" type="button" data-recheck="${esc(r.n)}">Re-check</button><button class="btn" type="button" data-open="${esc(r.n)}">Open plan</button>
+      <div class="cact"><button class="btn go" type="button" data-session="${esc(r.n)}">Session</button><button class="btn" type="button" data-followup="${esc(r.n)}">Follow-up</button><button class="btn" type="button" data-recheck="${esc(r.n)}">Re-check</button><button class="btn" type="button" data-open="${esc(r.n)}">Open plan</button>
         <button class="btn icon" type="button" data-delclient="${esc(r.n)}" aria-label="Delete ${esc(r.n)}" title="Delete">${ICON.remove}</button></div>
     </article>`).join('');
   return `<div class="cltools"><div class="clsearch"><input class="field" id="clQ" type="search" value="${esc(cl.q)}" placeholder="Search by reference, region or condition" aria-label="Search clients" autocomplete="off"></div>
@@ -2127,6 +2140,61 @@ function renderMetricsPref() {
     ${METRICS.endpoint ? `<p class="mini">Legal basis: your consent, asked once and recorded on this device${LS.get('rx-metrics-on') ? ' on ' + esc(LS.get('rx-metrics-on')) : ''}. You can withdraw it at any time; withdrawing is as easy as giving it.</p>
     <div class="opts">${[['yes', 'Share anonymous counts'], ['no', 'Do not share']].map(([k, l]) => `<button type="button" data-metrics="${k}" aria-pressed="${v === k}">${l}</button>`).join('')}</div>` : ''}`;
 }
+
+
+/* ---------- Today's session: send the prescription at the start, tick and annotate at the end ---------- */
+const sess = { n: '', p: null, done: {}, notes: {}, pain: '', note: '', sentStart: false };
+function savedPlan(c) { return Rx.buildPlan({ ...c.f, timeMin: Number(c.f.timeMin), visits: (c.f.visitDays || []).length }, allLib(), { pinned: [], removed: [], levelShift: 0, countShift: 0, ...(c.opts || {}) }); }
+function openSession(n) {
+  const c = store.get()[n]; if (!c) return;
+  if (!c.confirmedBy) { toast('Confirm this client’s plan first: open the plan, review it and confirm.'); return; }
+  const today = todayKey(), prev = (c.sessions || []).find(x => x.d === today);
+  Object.assign(sess, { n, p: savedPlan(c), done: {}, notes: {}, pain: '', note: '', sentStart: false });
+  if (prev) { (prev.done || []).forEach(k => { sess.done[k] = true; }); Object.assign(sess.notes, prev.notes || {}); sess.pain = prev.pain ?? ''; sess.note = prev.note || ''; }
+  drawSession();
+}
+function drawSession() {
+  const c = store.get()[sess.n], p = sess.p, ph = isPhoneRef(sess.n), count = p.exercises.filter((e, i) => sess.done[i]).length;
+  const past = (c.sessions || []).slice(-3).reverse();
+  openSheet(`${grab}<h2 id="sheetTitle">Session · ${esc(sess.n)}</h2>
+    <p class="mini">${ph ? 'WhatsApp opens straight to this client’s chat.' : 'Tip: use the client’s phone number as their reference to open their WhatsApp chat directly.'}</p>
+    <section class="sstep"><div class="sshead"><span class="ssnum">1</span><div><h3>Start of session</h3><p class="mini">Send today’s prescription: ${p.exercises.length} exercises, doses, your notes and the pain rule.</p></div></div>
+      <button class="btn rx" type="button" data-sessstart>${sess.sentStart ? 'Sent ✓ Send again' : 'Send prescription on WhatsApp'}</button></section>
+    <section class="sstep"><div class="sshead"><span class="ssnum">2</span><div><h3>End of session</h3><p class="mini">Tick what was done today and add a note to any exercise.</p></div></div>
+      <ul class="sesslist">${p.exercises.map((e, i) => `<li class="${sess.done[i] ? 'on' : ''}"><label class="sessck"><input type="checkbox" data-sessdone="${i}" ${sess.done[i] ? 'checked' : ''}><span><b>${esc(e.name)}</b><small>${esc(e.dose)}</small></span></label>
+        <input class="field sessnote" type="text" maxlength="120" data-sessnote="${i}" value="${esc(sess.notes[i] || '')}" placeholder="${i ? 'Note (optional)' : 'Note, e.g. 2 sets only, good form'}" aria-label="Note for ${esc(e.name)}"></li>`).join('')}</ul>
+      <div class="sessrow"><label class="ql" for="sessPain">Pain after the session</label><select class="field" id="sessPain"><option value="">Not recorded</option>${Array.from({ length: 11 }, (_, k) => `<option value="${k}" ${String(sess.pain) === String(k) ? 'selected' : ''}>${k} / 10</option>`).join('')}</select></div>
+      <label class="ql" for="sessNote">Note for today</label><textarea class="field" id="sessNote" rows="2" maxlength="300" placeholder="What you worked on, what to watch at home">${esc(sess.note)}</textarea>
+      <div class="row"><button class="btn go" type="button" data-sessend>${count ? `Complete session (${count}/${p.exercises.length}) and send notes` : 'Complete session and send notes'}</button><button class="btn" type="button" data-sesscopy>Copy notes</button></div></section>
+    ${past.length ? `<details class="sesspast"><summary>Earlier sessions</summary><ul>${past.map(x => `<li><b>${esc(x.d)}</b> · ${(x.done || []).length} done${x.pain !== '' && x.pain != null ? ` · pain ${esc(String(x.pain))}/10` : ''}${x.note ? ` · ${esc(x.note)}` : ''}</li>`).join('')}</ul></details>` : ''}
+    <div class="row"><button class="btn" type="button" data-closesheet>Close</button></div>`);
+}
+function sessionWa() {
+  const c = store.get()[sess.n], p = sess.p, ph = isPhoneRef(sess.n);
+  const L = [`*Today’s session${ph ? '' : ', ' + sess.n}*`, new Date().toLocaleDateString('en-IN', { day: 'numeric', month: 'short', year: 'numeric' }), ''];
+  p.exercises.forEach((e, i) => { L.push(`${sess.done[i] ? '✅' : '▫️'} ${e.name}${sess.notes[i] ? ` – ${sess.notes[i]}` : ''}`); });
+  if (sess.pain !== '') L.push('', `Pain after the session: ${sess.pain}/10`);
+  if (sess.note.trim()) L.push('', `*Note from your physio*`, sess.note.trim());
+  L.push('', 'Keep doing your home exercises as prescribed. Stop and call if pain is much worse.', '', `${c.confirmedBy}, physiotherapist`);
+  return L.join('\n');
+}
+function saveSession() {
+  const all = store.get(), c = all[sess.n]; if (!c) return false;
+  const d = todayKey(), done = Object.keys(sess.done).filter(k => sess.done[k]).map(Number);
+  c.sessions = (c.sessions || []).filter(x => x.d !== d).concat([{ d, done, notes: { ...sess.notes }, pain: sess.pain === '' ? '' : Number(sess.pain), note: sess.note.trim() }]).slice(-60);
+  if (sess.pain !== '') { const v = (c.visits || []).filter(x => x.d !== d); c.visits = v.concat([{ d, pain: Number(sess.pain), level: (sess.p || {}).level, n: sess.p.exercises.length }]); }
+  c.savedOn = d;
+  return store.set(all);
+}
+document.addEventListener('click', e => {
+  const b = e.target.closest('button'); if (!b) return;
+  if (b.dataset.session) { if (Vault.locked) { showLock(); return; } openSession(b.dataset.session); return; }
+  if (b.hasAttribute('data-sessstart')) { const c = store.get()[sess.n]; sess.sentStart = true; sendWa(planWa(sess.p, sess.n, c.confirmedBy, c.confirmedOn), sess.n, 'plan'); drawSession(); return; }
+  if (b.hasAttribute('data-sessend')) { if (!Object.values(sess.done).some(Boolean) && !sess.note.trim()) { toast('Tick at least one exercise or add a note first.'); return; } saveSession(); buzz([12, 40, 24]); sendWa(sessionWa(), sess.n, 'session'); closeSheet(); if (route === 'clients') renderClients(); return; }
+  if (b.hasAttribute('data-sesscopy')) { copy(sessionWa(), 'Session notes copied. Paste them into WhatsApp.'); return; }
+});
+document.addEventListener('change', e => { const t = e.target; if (t.dataset.sessdone !== undefined) { sess.done[t.dataset.sessdone] = t.checked; buzz(8); t.closest('li').classList.toggle('on', t.checked); const n = Object.values(sess.done).filter(Boolean).length, btn = $('[data-sessend]'); if (btn) btn.textContent = n ? `Complete session (${n}/${sess.p.exercises.length}) and send notes` : 'Complete session and send notes'; } else if (t.id === 'sessPain') sess.pain = t.value; });
+document.addEventListener('input', e => { const t = e.target; if (t.dataset.sessnote !== undefined) sess.notes[t.dataset.sessnote] = t.value; else if (t.id === 'sessNote') sess.note = t.value; });
 
 const boot = d => { start(d); showRoute(); const clientView = route === 'home'; if (!clientView && !role) showRole(); else if (!clientView && role === 'physio') { if (!ackInfo()) showAck(); else if (!Vault.enabled() && !LS.get('rx-acct-later')) showAcct('create'); if (Vault.locked) showLock(); else armAutoLock(); }
   if ('serviceWorker' in navigator && location.protocol === 'https:' && window.top === window) { try { navigator.serviceWorker.register('sw.js').catch(() => {}); } catch {} } };

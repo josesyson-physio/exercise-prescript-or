@@ -12,7 +12,9 @@ The factor framework comes from Cooper S, Ghanem C, Yamali M, Anderson J, Gillis
 4. Adjust: Easier or Harder, Keep, Swap (next best option), Remove, or add from the suggestions.
 5. Send the plan on WhatsApp (a plain message with the exercises, doses, your notes and the pain rule), copy clinical notes, or save the client on this device.
 
-Only the physiotherapist uses the app. It is not a two-way app: clients receive their plan, your notes and any assessment PDF on WhatsApp and never need to open it. The quick intake (15 questions in the client's language) is done together in the session, on the physio's phone.
+Only the physiotherapist uses the app. It is not a two-way app: clients receive their plan, your notes and any assessment PDF on WhatsApp and never need to open it. **Sessions.** On the Clients page, **Session** opens today's session for a saved client: at the start, send the prescription on WhatsApp; at the end, tick the exercises done in clinic, add a note to any exercise, the pain after the session and a note for the day, then **Complete session** saves it on the device and sends the notes on WhatsApp. If the client reference is their phone number (for example 98765 43210), WhatsApp opens straight to their chat; otherwise the message is shared or copied for you to paste.
+
+The quick intake (15 questions in the client's language) is done together in the session, on the physio's phone.
 
 ## Assess with your client
 
