@@ -1,10 +1,11 @@
-/* Offline support for Exercise Prescriptor. Caches only the app's own files; never caches client data. */
-const CACHE = 'prescriptor-v31';
-const FILES = ['./', 'index.html', 'styles.css', 'app.js', 'engine.js', 'library.js', 'handbook.js', 'specialtests.js', 'report.js', 'lang.js', 'intro.js', 'qr.js', 'icon.svg', 'logo.svg', 'icon-192.png', 'icon-512.png', 'apple-touch-icon.png', 'manifest.webmanifest', 'brand/motionplus-physio.png'];
-self.addEventListener('install', e => e.waitUntil(caches.open(CACHE).then(c => c.addAll(FILES)).then(() => self.skipWaiting())));
-self.addEventListener('activate', e => e.waitUntil(caches.keys().then(ks => Promise.all(ks.filter(k => k !== CACHE).map(k => caches.delete(k)))).then(() => self.clients.claim())));
-self.addEventListener('fetch', e => {
-  if (e.request.method !== 'GET' || new URL(e.request.url).origin !== location.origin) return;
-  // Network first so updates reach everyone; the cached copy is used only when offline.
-  e.respondWith(fetch(e.request).then(res => { const copy = res.clone(); caches.open(CACHE).then(c => c.put(e.request, copy)); return res; }).catch(() => caches.match(e.request)));
+const version='ep-main-home-visits-1';
+const files=['./','index.html','studio/atlas.webp','studio/ep.png','studio/motionplus.png','manifest.webmanifest','ep-192.png','ep-512.png'];
+const targets=new Set(files.map(s=>new URL(s,self.registration.scope).href));
+self.addEventListener('install',e=>e.waitUntil(caches.open(version).then(c=>c.addAll(files)).then(()=>self.skipWaiting())));
+self.addEventListener('activate',e=>e.waitUntil(self.clients.claim()));
+self.addEventListener('fetch',event=>{
+ const req=event.request,url=new URL(req.url);
+ url.search='';url.hash='';
+ if(req.method!=='GET'||!targets.has(url.href))return;
+ event.respondWith(fetch(req).catch(()=>caches.open(version).then(c=>c.match(url.href))));
 });

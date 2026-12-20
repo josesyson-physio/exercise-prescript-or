@@ -1,14 +1,11 @@
 {
-  "name": "Exercise Prescriptor by MotionPlus Physio",
-  "short_name": "Prescriptor",
-  "description": "Evidence-based exercise prescription for physiotherapists.",
-  "start_url": "./#prescribe",
-  "display": "standalone",
-  "background_color": "#0e1b2b",
-  "theme_color": "#0e1b2b",
-  "icons": [
-    { "src": "icon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any maskable" },
-    { "src": "icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any maskable" },
-    { "src": "icon.svg", "sizes": "any", "type": "image/svg+xml", "purpose": "any" }
-  ]
+  "name":"Exercise Prescriptor Studio by MotionPlus Physio",
+  "short_name":"Prescriptor",
+  "description":"Home visit planning and exercise prescription for physiotherapists.",
+  "start_url":"./#prescribe",
+  "scope":"./",
+  "display":"standalone",
+  "theme_color":"#0e1b2b",
+  "background_color":"#02032b",
+  "icons":[{"src":"ep-192.png","sizes":"192x192","type":"image/png"},{"src":"ep-512.png","sizes":"512x512","type":"image/png"}]
 }
