@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'sha256-dtNUbHC43BybrQoRaEI3prhjUBwv9MGygUrjB3vTy4Y=' 'sha256-uV8JkH3HpCaDMIU+KTV9jqJgotuxwwJ5mlePVlqVTPM=' 'sha256-XQrpMAKlpU53lTOMyHUtRC/35SRMHBGd+IYtctpy/QY=' 'sha256-cnF3zXkrYaRI0eg0MKsFikk2kE+N+46y3Y29oTmNY3Y=' 'sha256-i1Llb27X/A34VR+cpJX6mL1OUfU1gXCTVT28Z2X/mbQ=' 'sha256-EUGt8KhQEXqwKD6CLfEbsRdS55k0U88taVPBUfe9eKE=' 'sha256-vrA9wM9024E2I4YP5XvBq3zcpW/7bySKsjCPSJYhHAI=' 'sha256-jNaPpUC76Qv9Jc+3gWDzIG/YB9ppfdCbg418rb5Pnuo=' 'sha256-EiA5R4RDTDIASQIF+2e2yGxvp6pg/LY0ZEmt69ujwn4=' 'sha256-FPNN/8YppsYrb1WONHXTyN/uDpy+2hjK7RIc2ENt7mg=' 'sha256-VYI+FbYVuFIQUAS3xsf0fM6DYqujJH0YgmTwiV9IjZw='; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; media-src 'self' blob:; connect-src 'self'; font-src 'self'; manifest-src 'self'; worker-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'; upgrade-insecure-requests">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'sha256-dtNUbHC43BybrQoRaEI3prhjUBwv9MGygUrjB3vTy4Y=' 'sha256-uV8JkH3HpCaDMIU+KTV9jqJgotuxwwJ5mlePVlqVTPM=' 'sha256-XQrpMAKlpU53lTOMyHUtRC/35SRMHBGd+IYtctpy/QY=' 'sha256-cnF3zXkrYaRI0eg0MKsFikk2kE+N+46y3Y29oTmNY3Y=' 'sha256-i1Llb27X/A34VR+cpJX6mL1OUfU1gXCTVT28Z2X/mbQ=' 'sha256-EUGt8KhQEXqwKD6CLfEbsRdS55k0U88taVPBUfe9eKE=' 'sha256-vrA9wM9024E2I4YP5XvBq3zcpW/7bySKsjCPSJYhHAI=' 'sha256-jNaPpUC76Qv9Jc+3gWDzIG/YB9ppfdCbg418rb5Pnuo=' 'sha256-C+eCtHg5YxKcDGD50RoH9RCHn22sofdfKioyAVLFpSc=' 'sha256-FPNN/8YppsYrb1WONHXTyN/uDpy+2hjK7RIc2ENt7mg=' 'sha256-VYI+FbYVuFIQUAS3xsf0fM6DYqujJH0YgmTwiV9IjZw='; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; media-src 'self' blob:; connect-src 'self'; font-src 'self'; manifest-src 'self'; worker-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'; upgrade-insecure-requests">
 <meta name="referrer" content="no-referrer">
 <meta name="description" content="Exercise Prescriptor by MotionPlus Physio: a precision tool for physiotherapists treating orthopaedic and sports conditions in the client’s home. Built on 23 clinical-reasoning factors.">
 <meta name="theme-color" content="#0e1b2b">
@@ -1372,7 +1372,32 @@ body{background:radial-gradient(ellipse at 12% 12%,#3ebcf01a,transparent 42%),ra
 #epFilm>div{position:absolute;left:18px;right:18px;top:calc(14px + env(safe-area-inset-top));display:flex;justify-content:space-between}
 #epFilm button{color:white;background:#17264cc9;border:1px solid #fff4;font-size:14px;font-weight:600;border-radius:32px;padding:0 18px;min-height:44px;cursor:pointer}
 #epPlay{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%)}
-</style><link rel="apple-touch-icon" href="ep.png"></head>
+</style><link rel="apple-touch-icon" href="ep.png"><style>.visitBox,#vLive{background:linear-gradient(125deg,#080f37,#112958 66%,#10404c);color:white;border-radius:22px;padding:clamp(16px,3vw,26px);margin:0 0 20px;box-shadow:0 9px 24px #112c661c;overflow-wrap:anywhere}
+.vTop,.vLine,.vActions,.vLabels,.vBar,.vChoices{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.vTop,.vLine{justify-content:space-between}
+.visitBox .vTop h3,#vLive h2,#vLive h3{color:white;font-weight:700;margin:6px 0;font-size:clamp(19px,3vw,26px);line-height:1.18;letter-spacing:-.035em}
+.visitBox p,#vLive p{color:#dce9ff;font-size:14px;margin:12px 0 0;line-height:1.5}
+.visitBox small,#vLive small{color:#60f9db;letter-spacing:.15em;font-size:11px;font-weight:750}
+.vBar{height:10px;gap:4px;margin:18px 0 14px;flex-wrap:nowrap}.vBar i{border-radius:10px;height:100%}
+.vLabels{gap:8px 18px;color:#e9f0ff;font-size:13px}.vLabels span:before{content:"";display:inline-block;width:8px;height:8px;border-radius:50%;background:var(--dot);margin-right:6px}
+.vActions{margin-top:16px}.vActions button{flex:1}
+.visitBox button,#vLive button,.vChoices button{background:#ffffff12;color:white;border:1px solid #ffffff50;border-radius:14px;padding:9px 14px;font-size:14px;font-weight:650;min-height:44px;cursor:pointer}
+.visitBox .vGo,#vLive .vGo{background:#46f4cd;color:#07203e;border-color:transparent}
+#vLive button:disabled{opacity:.45}.vChoices button{background:var(--glass);color:var(--ink);border-color:var(--edge);min-width:45px}
+.vChoices button[aria-pressed=true]{background:#1457ce;color:white}
+.vEditor label{font-size:15px;font-weight:600;display:grid;gap:7px;min-width:0}
+.vEditor .field{min-width:0;width:100%;max-width:100%;box-sizing:border-box}
+.vEditor .vPair{border-top:1px solid var(--rule);padding:14px 0;grid-template-columns:minmax(0,1fr)}.vPair small{font-size:14px;font-weight:400;line-height:1.5;color:var(--muted)}
+.vSum{margin-top:18px;background:var(--aqua-soft);padding:17px;border-radius:16px}.vLine{font-size:14px;padding:6px 0}.vApply{position:sticky;bottom:0;padding:10px 0;background:var(--glass2);z-index:2}.vApply button{width:100%}
+#vLive{margin:12px 0 0;padding-top:32px}#vLive h3{font-size:18px;margin-top:24px}#vLive .tick{margin-top:16px;color:white;background:#ffffff0c}
+#vClock{text-align:center;font-size:clamp(48px,15vw,92px);font-variant-numeric:tabular-nums;letter-spacing:-.05em;font-weight:650}
+.vTrack{height:6px;background:#ffffff29;border-radius:8px}.vTrack i{display:block;height:100%;background:#46f4cd;border-radius:8px}
+#vLive blockquote{color:#60f9db;font-size:clamp(19px,3vw,26px);line-height:1.35;letter-spacing:-.02em;margin:22px 0;font-weight:600}
+#vLive .vMap{border-left:2px solid #51dac3;padding-left:10px}
+#sheetBody:has(#vLive){background:#0b1738;padding:8px;max-height:96dvh}#sheetBody:has(#vLive) .epX{position:absolute;right:16px;top:15px;background:#1d365e;color:white}
+#sheetBody:has(#vLive) small{display:block;padding-right:30px}
+@media(max-width:520px){.visitBox .vTop{align-items:start}.vTop h3{max-width:190px}.vChoices{gap:5px}.vChoices button{padding:8px 10px}.vActions button,#vLive button{padding-inline:10px}.vEditor .field{font-size:16px}.vLabels{font-size:12px;gap:6px 12px}}
+</style></head>
 <body><noscript>Download the HTML file and open it in a browser with JavaScript enabled.</noscript><div id="paper"></div>
 <a class="skip" href="#main">Skip to content</a>
 <header class="topbar">
@@ -3223,7 +3248,7 @@ const Q = {
   motivation:{ n:5, label:'Motivation', t:'one', o:[['low','Low'],['medium','Medium'],['high','High']] },
   emotion:{ n:6, label:'How they are feeling', t:'one', o:[['calm','Settled'],['anxious','Anxious'],['low','Low mood'],['frustrated','Frustrated']] },
   beliefs:{ n:7, label:'Beliefs about exercise', t:'one', o:[['confident','Sure it helps'],['unsure','Unsure'],['fearful','Afraid of harm']] },
-  timeMin:{ n:8, label:'Time they can give each day', t:'one', o:[['10','10 min'],['20','20 min'],['30','30 min'],['45','45 min+']] },
+  timeMin:{ n:8, label:'Time for independent home practice each day', t:'one', o:[['10','10 min'],['20','20 min'],['30','30 min'],['45','45 min+']] },
   activity:{ n:9, label:'Current activity', t:'one', o:[['sedentary','Mostly sitting'],['occasional','Sometimes active'],['regular','Regularly active'],['athlete','Trains for sport']] },
   social:{ n:10, label:'Support at home', t:'one', o:[['alone','Lives alone'],['family','Family support'],['group','Enjoys a group']] },
   expect:{ n:13, label:'Expectations of recovery', t:'one', o:[['realistic','Realistic'],['quick','Wants a quick fix'],['pessimistic','Pessimistic']] },
@@ -3523,7 +3548,7 @@ function setSpots(sp) {
 
 function stepStart() {
   const saved = Object.keys(store.get()).sort();
-  return `<div class="epShort"><button data-regions>Choose region</button><button data-examples>Example cases</button><button data-startintake type="button" id="fastIntake">Intake</button></div><div class="start"><div>
+  return `${vBox(f,null)}<div class="epShort"><button data-regions>Choose region</button><button data-examples>Example cases</button><button data-startintake type="button" id="fastIntake">Intake</button></div><div class="start"><div>
     <div class="q"><label class="ql" for="q-name">Client’s phone number or reference<small>Use a short code for privacy. A phone number is optional for WhatsApp.</small></label><input class="field" id="q-name" data-q="name" type="text" inputmode="text" autocomplete="off" maxlength="40" placeholder="98765 43210 or LR-0412" value="${esc(f.name)}"></div>
     <a class="labLaunch" href="#assess" data-lab><span class="labGlyph">${labIcon('rom')}</span><span><small>MEASUREMENT LAB</small><b>Measure joint range</b></span><span class="labGo">→</span></a>
     <a class="assessentry glass photoEntry" href="#assess" data-cameraangle><span class="aeicon">${ICON_CAM}</span><span><b>Photo &amp; video angles</b><small>Mark three points or compare two video positions.</small></span></a>
@@ -3690,6 +3715,7 @@ function exCard(e, i, reveal) {
     : `<h3>${esc(e.name)}</h3>
        <button type="button" class="dose" data-edit="${e.id}" title="Tap to edit dose">${esc(e.dose)} ${ICON.edit}</button>
        <div class="freq">${esc(e.freq)}</div><div class="cue">${esc(e.cue)}</div>${movementGuide(e)}
+       ${(()=>{const a=vSetup(f,plan),r=a.tasks[i];return r&&r.choice!=='off'?'<details class="match"><summary>Daily task &amp; conversation</summary><p>'+esc(a.name(r))+'</p><p>“'+esc(r.opts[2])+'”</p><button class="btn small" data-visit-action="edit">Change pairing</button></details>':''})()}
        <details class="match"><summary>Why this exercise?</summary>${esc([opts.pinned.includes(e.id) ? "Kept by clinician" : "Engine selection", e.cond?.includes(f.condition) ? COND_NAME[f.condition] : "", ...(e.forGoal || []), EQ_NAME[e.eq], "Level " + e.lvl].filter(Boolean).join(" · "))}</details>
        ${e.note ? `<div class="note">${esc(e.note)}</div>` : ''}
        ${caution ? '<div class="caution">Use with caution for this client; see Avoid.</div>' : ''}
@@ -3708,7 +3734,7 @@ function renderPlan(reveal) {
   const list = a => `<ul>${a.map(t => `<li>${esc(t)}</li>`).join('')}</ul>`;
   st.innerHTML = `
   ${p.flags.map(t => `<div class="flag" role="alert">${esc(t)}</div>`).join('')}
-  <div class="planhead">
+  ${vBox(f,p)}<div class="planhead">
   <section class="hero glass">
     <div class="dial"><svg viewBox="0 0 150 150" aria-hidden="true"><defs><linearGradient id="dialGrad" x1="0" x2="1"><stop offset="0" stop-color="var(--aqua)"/><stop offset="1" stop-color="var(--peach)"/></linearGradient></defs>
       <circle class="arc bg" cx="75" cy="75" r="62" stroke-dasharray="${arc} ${C}"/>
@@ -3716,7 +3742,7 @@ function renderPlan(reveal) {
       <div class="c"><div><b>${p.level}</b><span>${esc(p.levelName)}</span></div></div></div>
     <div><h2>Suggested plan for ${esc(f.name || 'your client')}</h2>
       <p class="lead" style="margin:6px 0 0">${(f.spots || []).length ? `Main complaint: ${esc(spotLabel(f.spots[0]))}${f.spots.length > 1 ? ` (+${f.spots.length - 1} more)` : ''}. ` : ''}${p.goalText ? `Built around: ${esc(p.goalText)}. ` : ''}Suggestions for your review; you make every decision.</p>
-      <div class="facts"><div><b>${p.exercises.length}</b>exercises</div><div><b>about ${mins} min</b>a day</div><div><b>${esc(p.review)}</b>to review</div></div>
+      <div class="facts"><div><b>${p.exercises.length}</b>exercises</div><div><b>about ${mins} min</b>home practice</div><div><b>${esc(p.review)}</b>to review</div></div>
       <div class="lvl"><button class="btn" type="button" id="lvlDown" ${p.level === 1 ? 'disabled' : ''}>Easier</button><button class="btn" type="button" id="lvlUp" ${p.level === 3 ? 'disabled' : ''}>Harder</button><button class="btn go" type="button" id="openLib">${ICON.book} Library</button></div>
     </div>
   </section>
@@ -3953,7 +3979,7 @@ function setVal(id, v, multi) {
 }
 function applyCase(k) {
   const c = CASES.find(x => x[0] === k); if (!c) return;
-  caseKey = k; f = { ...DEFAULTS, name: f.name, ...c[3] };
+  caseKey = k; f = { ...DEFAULTS, name: f.name, visit:f.visit?{...f.visit,tasks:{}}:undefined, ...c[3] };
   touched = new Set(Object.keys(c[3]).filter(id => Q[id]).map(id => Q[id].n)); touched.add(1);
   opts = { pinned:[], removed:[], levelShift:0, countShift:0 };
 }
@@ -4094,7 +4120,7 @@ document.addEventListener('click', e => {
     if (Vault.locked) { showLock(); return; }
     const all = store.get(), key = f.name.trim(), today = todayKey();
     const visits = ((all[key] || {}).visits || []).filter(v => v.d !== today).concat([{ d: today, pain: Number(f.pain), level: plan.level, n: plan.exercises.length }]);
-    all[key] = { f, touched: [...touched], opts, savedOn: today, confirmedBy: reviewed() ? review.by : '', confirmedOn: reviewed() ? review.on : '', visits, due: addDays(today, plan.review === '1 week' ? 7 : 14) };
+    all[key] = { sessions:all[key]?.sessions||[], f:JSON.parse(JSON.stringify(f)), touched: [...touched], opts:JSON.parse(JSON.stringify(opts)), savedOn: today, confirmedBy: reviewed() ? review.by : '', confirmedOn: reviewed() ? review.on : '', visits, due: addDays(today, plan.review === '1 week' ? 7 : 14) };
     toast(store.set(all) ? (Vault.enabled() ? 'Saved, encrypted on this device.' : 'Saved on this device.') : 'Saving is not available in this browser.'); buzz(20);
   }
 });
@@ -4252,7 +4278,7 @@ function renderVault() {
    <button class="btn linkbtn" type="button" id="vaultOff">Delete account encryption (stores data unencrypted)</button>`;
 }
 
-function showLock(msg = '') {
+function showLock(msg = '') {if(!$('#sheet').hidden)closeSheet();
   closeCapture();
   if (role === 'student') return;
   const l = $('#lock'); l.hidden = false; document.body.classList.add('locked');
@@ -4487,12 +4513,12 @@ function applyTheme(t) {
 applyTheme(LS.get('rx-theme') || 'auto');
 
 /* ---------- Bottom sheet (search, more, naming) ---------- */
-let sheetTimer; function openSheet(html, focusSel) { clearTimeout(sheetTimer);delete $('#sheetBody').dataset.dest;
+let sheetTimer; function openSheet(html, focusSel) {if(vRun&&!html.includes('id="vLive"'))vStop(); clearTimeout(sheetTimer);delete $('#sheetBody').dataset.dest;
   const w = $('#sheet'); $('#sheetBody').innerHTML = '<button class="epX" aria-label="Close panel" data-closesheet>×</button>'+html; $('#sheet .sheet').scrollTop=0; w.hidden = false; document.body.classList.add('sheeton');
   requestAnimationFrame(() => w.classList.add('on'));
   setTimeout(() => { const el = focusSel && $(focusSel); if (el) el.focus(); }, 60);
 }
-function closeSheet() { const w = $('#sheet'); w.classList.remove('on'); document.body.classList.remove('sheeton'); clearTimeout(sheetTimer);sheetTimer=setTimeout(() => { w.hidden = true; }, 180); }
+function closeSheet() {vStop();vDraft=null; const w = $('#sheet'); w.classList.remove('on'); document.body.classList.remove('sheeton'); clearTimeout(sheetTimer);sheetTimer=setTimeout(() => { w.hidden = true; }, 180); }
 const grab = '<div class="grab" aria-hidden="true"></div>';
 
 /* ---------- Search everything ---------- */
@@ -5589,7 +5615,7 @@ function renderMetricsPref() {
 const sess = { n: '', p: null, sets: {}, eff: {}, pd: {}, notes: {}, next: {}, pain: '', note: '', sentStart: false, last: null };
 const EFF = [['easy', 'Easy', 'Could do many more'], ['right', 'Just right', '2–3 reps left'], ['hard', 'Hard', 'Struggled at the end']];
 const NEXT = { progress: ['Progress', 'Add 2–3 reps or 1 set, or about 5–10% more load. Move to the harder version if form stays clean.', 'step it up a little'], keep: ['Keep', 'Same dose. Aim for cleaner form and slower lowering.', 'keep the same'], ease: ['Ease', 'Drop 1 set or reduce range or load. Check pain the next morning.', 'make it a little easier'] };
-function savedPlan(c) { return Rx.buildPlan({ ...c.f, timeMin: Number(c.f.timeMin), visits: (c.f.visitDays || []).length }, allLib(), { pinned: [], removed: [], levelShift: 0, countShift: 0, ...(c.opts || {}) }); }
+function savedPlan(c) { const p=Rx.buildPlan({ ...c.f, timeMin: Number(c.f.timeMin), visits: (c.f.visitDays || []).length }, allLib(), { pinned: [], removed: [], levelShift: 0, countShift: 0, ...(c.opts || {}) });const edits=c.opts?.edits||{},order=c.opts?.order||[];const rank=e=>order.includes(e.id)?order.indexOf(e.id):999;p.exercises=p.exercises.map(e=>({...e,...edits[e.id]})).sort((a,b)=>rank(a)-rank(b));return p; }
 const sessDone = i => (sess.sets[i] || 0) > 0;
 function suggest(i) {
   const e = sess.p.exercises[i], target = setsOf(e.dose), done = sess.sets[i] || 0, eff = sess.eff[i], pd = sess.pd[i];
@@ -5629,7 +5655,7 @@ function sessCount() { return sess.p.exercises.filter((e, i) => sessDone(i)).len
 function drawSession() {
   const c = store.get()[sess.n], p = sess.p, ph = isPhoneRef(sess.n), count = sessCount();
   const past = (c.sessions || []).slice(-3).reverse();
-  openSheet(`${grab}<h2 id="sheetTitle">Session · ${esc(sess.n)}</h2>
+  openSheet(`${grab}<h2 id="sheetTitle">Session · ${esc(sess.n)}</h2><div class="visitBox"><small>HOME VISIT · ${vRead(c.f).duration} MIN</small><h3>${vSetup(c.f,p).range}</h3><button class="vGo" data-visit-action="saved">Session view →</button></div>
     <p class="mini">${ph ? 'WhatsApp opens straight to this client’s chat.' : 'Tip: use the client’s phone number as their reference to open their WhatsApp chat directly.'}</p>
     <section class="sstep"><div class="sshead"><span class="ssnum">1</span><div><h3>Start of session</h3><p class="mini">Send today’s prescription: ${p.exercises.length} exercises, doses, your notes and the pain rule.</p></div></div>
       <button class="btn rx" type="button" data-sessstart>${sess.sentStart ? 'Sent ✓ Send again' : 'Send prescription on WhatsApp'}</button></section>
@@ -5691,6 +5717,156 @@ document.addEventListener('input', e => { const t = e.target; if (t.dataset.sess
    never during intake, a session, the intro or the lock screen. The app stays fully free either way.
    Payment goes straight from the physio's UPI app to the account below; this app never sees it. */
 function maybeSupport(){} function renderSupportCard(){}
+/* Supervised visit planning. Home dose is independent. */
+const vPairs=[
+[/^slr$|^short-arc$/,'Rehearse guiding the leg onto a bed with assistance','Practise moving the foot past a low door sill while seated','How do you usually get your leg onto the bed?'],
+[/^tke$|quad-set|kext/,'Practise finding a steady position at a supported counter','Rehearse preparing the leg for a supported transfer','What helps you feel steady when standing?'],
+[/heel-prop/,'Practise positioning the leg on a footrest while seated','Rehearse sitting comfortably with the leg supported','How do you rest your leg when sitting?'],
+[/ankle-pump|desk-toes|ankle-alpha|tib-raise/,'Rehearse lifting the toes to clear a slipper while seated','Practise positioning the foot on a seated pedal','Where does your foot tend to catch?'],
+[/towel-scrunch|short-foot/,'Rehearse settling the foot into a shoe while seated','Practise finding even foot contact before standing','Which footwear feels easiest to use?'],
+[/pendulum|table-slide/,'Slide a napkin along a dining table','Practise wiping a small area on a table','What feels comfortable when the arm is supported?'],
+[/wall-walk|wand-flex|oh-press|side-raise/,'Rehearse reaching toward a towel at a comfortable height','Point to an item on a shelf within the agreed range','Which shelf would you like to reach?'],
+[/open-book|thoracic|wall-angel/,'Practise turning toward a person seated beside you','Rehearse turning to look at a second screen','When would turning more comfortably help you?'],
+[/band-pf|band-ev|band-df|knee-wall/,'Rehearse lining the foot up with a floor marker while seated','Position the foot for putting on a shoe','What part of your step feels awkward?'],
+[/plank|pallof|bird-dog|dead-bug|abd-brace/,'Move a light object between two points on a table','Practise reaching for a towel from a supported seat','Which daily task makes you tense up?'],
+[/thumb|finger|grip|tendon-glides|towel-wring/,'Sort a few coins into a cup','Practise fastening a large button','Which small items are hardest to handle?'],
+[/wrist|wext|wflex|radial-dev|pro-sup/,'Turn an empty cup upright on a table','Turn a loose lid on an empty jar','What do you notice when you turn your palm?'],
+[/elbow|biceps|triceps/,'Bring an empty cup toward the mouth','Slide a plate closer across a table','Where does a cup feel easiest to hold?'],
+[/neck|chin|dnf|trap-stretch|levator/,'Look between two seated conversation partners','Look from a book to a clock ahead','When do you notice the most difficulty looking around?'],
+[/shrug|scap|row|pull|band-apart|pushup|ball-circles/,'Draw a light towel toward you on a table','Slide a light door or drawer a short distance','Which part of opening a drawer feels difficult?'],
+[/wand-er|towel-ir|iso-er|iso-ir|band-er|band-ir|sl-er|cross-body|sleeper/,'Rehearse guiding one arm into a loose sleeve','Move a folded scarf across your lap','Which part of dressing would you like to make easier?'],
+[/squat|sit-stand|leg-press|wall-sit|spanish-sq|decline-sq/,'Rehearse rising from a stable chair with support','Practise controlling the return to a high seat','Which chair at home is hardest to get out of?'],
+[/step-|lunge|hip-hike|band-walk|stand-abd|skater/,'Rehearse foot placement at a supported doorstep','Practise a supported side step beside a counter','Which step at home would you like to feel more confident on?'],
+[/heel-slide|knee-flex|ham-curl|kflex|hip-march|desk-heelout/,'Rehearse moving a foot under a chair while seated','Practise positioning a foot for a slipper','What do you notice when you bring the foot back?'],
+[/bridge|pelvic|clam|bed|knee-rock|glute-set/,'Rehearse turning in bed with agreed assistance','Practise repositioning on a firm bed','Which part of moving in bed takes the most effort?'],
+[/hinge|deadlift|lift-practice|suitcase|farmer|rdl/,'Rehearse moving an empty bag between waist-high surfaces','Move a light towel from a chair to a table','What would you like to carry more comfortably?'],
+[/calf|soleus|toe-walk|heel-drop|plantar|rathleff/,'Rehearse push-off during a supported step','Practise reaching toward a shelf with stable support','When do you notice the most effort as you step forward?'],
+[/sls|tandem|stance|bal-ec|star-reach|jump|hop|cutting|walk-run|^walk$|cycle/,'Rehearse stopping and turning with appropriate support','Practise changing direction along a clear supported route','Where would you like to feel steadier?']
+];
+const vRegion={
+ shoulder:['Slide a cloth across a table','Move an empty cup to a nearby shelf','What do you reach for most often?'],
+ elbowhand:['Fold a small hand towel','Move a spoon between two bowls','Which hand task matters most to you?'],
+ neck:['Look toward a seated partner','Rehearse reading at a comfortable height','What helps you look up from your work?'],
+ back:['Rehearse adjusting position at a desk','Practise turning toward the edge of a bed','Which daily position would you like to change more easily?'],
+ hip:['Rehearse positioning the legs for getting into a car','Practise shifting on a firm chair','Where is getting seated most challenging?'],
+ knee:['Position the foot for standing from a chair','Practise sliding the foot into a slipper','When does your knee feel most supported?'],
+ ankle:['Rehearse clearing the toes over a floor marking with support','Practise placing the foot into a slipper while seated','Where do you notice your foot catching?']
+};
+function vOptions(x,person){
+ const match=vPairs.find(a=>a[0].test(x.id));
+ return match?match.slice(1):vRegion[x.r?.includes(person.region)?person.region:x.r?.[0]]||['Discuss the client’s priority task','Demonstrate the task for the client','What would make today useful?']
+}
+function vRead(person){
+ const old=person.visit||{}, duration=Number(old.duration)||60;
+ return {duration,start:old.start||'',active:old.active||45,electric:old.electric||0,position:old.position||'after',tasks:{...old.tasks}}
+}
+const vClock=(t,d=0)=>{if(!t)return '';let [h,m]=t.split(':').map(Number),a=h*60+m+d;return (Math.floor(a/60)%12||12)+':'+String(a%60).padStart(2,'0')+(a%1440>=720?' pm':' am')+(a>=1440?' (+1 day)':'')};
+function vSetup(person,program){
+ const v=vRead(person),list=program?.exercises||[];
+ const reserve=v.duration-10-v.electric,ex=Math.min(v.active,reserve-5),fun=reserve-ex;
+ const seen=new Set();
+ const tasks=list.map((x,i)=>{const opts=vOptions(x,person),choice=v.tasks[x.id]??(seen.has(opts[0])?'1':'0');if(+choice>=0)seen.add(opts[+choice]);return {x,i,opts,choice}});
+ const use=tasks.filter(r=>r.choice!=='off'),name=r=>r.choice==='talk'?'Discuss only':r.opts[+r.choice]||r.opts[0];
+ let n=0;const blocks=[],add=(title,min,body,prompt,c,kind='')=>{if(min>0){blocks.push({title,min,body,prompt,c,kind,at:n});n+=min}};
+ const extra=()=>add('Electrotherapy · reserved',v.electric,'Use your device’s own controls and timer. This slot covers setup, monitoring and checks.','Explain the purpose, confirm consent and agree on a stop signal.','#ffa773','electric');
+ add('Check in',5,'Agree on one meaningful task. Check symptoms and restrictions.','I’ll use this screen as our session clock. What would you most like to do more easily today?','#91abff');
+ if(v.position==='before')extra();
+ add('Exercise & recovery',ex,'Include coaching, setup and rest. Follow the reviewed dose.','What feels different on this attempt?','#30dfc0','exercise');
+ add(use.length||!list.length?'Functional practice':'Goal discussion',fun,'Choose only suitable activities. Demonstrate or discuss when practice is inappropriate.','How would this fit into your day?','#b39aff','function');
+ if(v.position==='after')extra();
+ add('Review together',5,'Compare with the starting task and agree on the home plan.','Could you show me how you’ll do this at home and tell me when you would stop?','#ffda80');
+ return {v,ex,fun,tasks,use,name,blocks,range:v.start?vClock(v.start)+' – '+vClock(v.start,v.duration):'Set start time'}
+}
+function vBox(person,program){
+ const {v,blocks,range,ex,fun}=vSetup(person,program);
+ return '<section class="visitBox"><div class="vTop"><div><small>HOME VISIT</small><h3>'+v.duration+' min · '+(v.start?range:'Flexible start')+'</h3></div><button data-visit-action="edit">'+(v.start?'Edit':'Set time')+'</button></div>'+vBar(blocks)+'<div class="vLabels">'+blocks.map(z=>'<span style="--dot:'+z.c+'">'+z.title.split(' ·')[0]+' <b>'+z.min+'m</b></span>').join('')+'</div>'+(program?'<div class="vActions"><button data-visit-action="edit">Pair activities</button><button class="vGo" data-visit-action="preview">Session view →</button></div>':'<p>Choose your preferred start and visit length. Home practice is planned separately.</p>')+'</section>'
+}
+function vBar(blocks){return '<div class="vBar">'+blocks.map(z=>'<i style="background:'+z.c+';flex:'+z.min+'"></i>').join('')+'</div>'}
+let vDraft=null,vRun=null,vTimer=0,vSound,vWake;
+function vEdit(){
+ const {v,blocks,range,ex,fun,tasks}=vSetup({...f,visit:vDraft},step===5?plan:null);
+ const switches=(key,values)=>'<div class="vChoices">'+values.map(x=>'<button data-choice="'+key+'" data-num="'+x+'" aria-pressed="'+(v[key]===x)+'">'+(x||'Off')+'</button>').join('')+'</div>';
+ return '<div class="vEditor"><h2 id="sheetTitle">Plan a home visit</h2><label>Preferred start<input class="field" type="time" id="vStart" value="'+esc(v.start)+'"></label><h3>Visit length · minutes</h3>'+switches('duration',[45,60,75,90])+'<h3>Exercise time including rest · target minutes</h3>'+switches('active',[20,30,35,40,45,50,60])+'<h3>Optional electrotherapy · reserved minutes</h3>'+switches('electric',[0,5,10,15,20,25])+
+ (v.electric?(f.condition==='oa'?'<p class="flag">For osteoarthritis, check <a href="https://www.nice.org.uk/guidance/ng226/chapter/Recommendations" target="_blank" rel="noopener">NICE NG226, section 1.3.9</a> before reserving time. Several electrotherapy options are discouraged.</p>':'')+'<label>Placement<select id="vPosition" class="field"><option value="after">After functional practice</option><option value="before" '+(v.position==='before'?'selected':'')+'>After check-in</option></select></label><p class="mini">Scheduling only. Check indication, precautions, consent and device instructions separately. This includes setup and supervision.</p>':'')+
+ '<div class="vSum"><b id="vHours">'+range+'</b>'+vBar(blocks)+blocks.map(z=>'<div class="vLine"><span>'+z.title+'</span><b>'+z.min+' min</b></div>').join('')+'</div>'+
+ (ex!==v.active?'<p class="mini">Exercise time adjusted to '+ex+' min to keep 5 minutes each for check-in, daily tasks and review. Extend the visit or reduce the reserved slot to fit your target.</p>':'')+
+ (tasks.length?'<h3>Pair each exercise with a daily task</h3><p class="mini">Choose what fits the client’s goals, restrictions, balance and support. These are supervised options, never automatic additions to the home dose. Pick only what fits in '+fun+' minutes.</p>'+tasks.map(r=>'<label class="vPair">'+esc(r.x.name)+'<select class="field" data-pair="'+r.i+'">'+[...r.opts.slice(0,2).map((z,i)=>[i,z]),['talk','Discuss only'],['off','Skip this pairing']].map(([k,z])=>'<option value="'+k+'" '+(String(k)===r.choice?'selected':'')+'>'+esc(z)+'</option>').join('')+'</select><small>'+esc(r.choice==='off'?'Pairing skipped':r.choice==='talk'?r.opts[2]:r.opts[+r.choice])+'</small></label>').join(''):'<p class="mini">After building a plan, open Pair activities to select daily tasks for each exercise.</p>')+
+ '<div class="vApply"><button class="btn go" data-visit-action="apply">Apply '+v.duration+' min visit</button></div></div>'
+}
+function vBegin(client){
+ const person=client?store.get()[sess.n].f:f,program=client?sess.p:plan;
+ if(!program.exercises.length||person.redflags?.length||Number(person.age)<18){toast('Review the client and exercise selection first.');return}
+ const setup=vSetup(person,program);
+ const cards=[];
+ for(const b of setup.blocks){
+ let rows=b.kind==='exercise'?setup.tasks:b.kind==='function'?setup.use:[];
+ if(!rows.length){cards.push({...b,sec:b.min*60});continue}
+ rows.forEach((r,i)=>{
+ const active=b.kind==='exercise',m=rows.length,sec=Math.floor((i+1)*b.min*60/m)-Math.floor(i*b.min*60/m);
+ cards.push({...b,sec,heading:active?r.x.name:setup.name(r),body:active?r.x.dose+' · '+r.x.cue:'Linked to '+r.x.name,prompt:active?['Would you like me to show you first?','What do you notice as you move?','Where do you feel the effort?','Would a pause or a different cue help?'][r.i%4]:r.opts[2]})
+ })
+ }
+ vRun={client,setup,cards,i:-1,ms:0,running:false,auto:false,audio:false,finished:false,approved:client||reviewed()};
+ openSheet('<div id="vLive"></div>');vDraw()
+}
+function vStop(){clearInterval(vTimer);vRun=null;if(vWake){vWake.release().catch(()=>{});vWake=null}}
+async function vAwake(){const r=vRun;if(!r||vWake||!navigator.wakeLock)return;try{const w=await navigator.wakeLock.request('screen');if(vRun!==r){w.release();return}vWake=w;w.onrelease=()=>{if(vWake===w)vWake=null}}catch{}}
+document.addEventListener('visibilitychange',()=>{const r=vRun;if(!r||!r.running||!document.hidden)return;r.ms=Math.max(0,r.until-Date.now());r.running=false;vDraw()});
+function vDraw(){
+ const r=vRun;if(!r||!$('#vLive'))return;
+ const {setup:a,cards,i}=r,b=cards[i],btn=(k,t,main=false)=>'<button data-visit-action="'+k+'" class="'+(main?'vGo':'')+'">'+t+'</button>';
+ let h='';
+ if(i<0)h='<small>SESSION VIEW · '+a.v.duration+' MIN</small><h2 id="sheetTitle">Plan together</h2><p>“Let’s choose one task that matters to you. I’ll put the phone where we can both see our progress.”</p>'+(r.approved?'':'<p><b>Draft walkthrough</b> · Confirm the plan before treating a client.</p>')+vBar(a.blocks)+a.blocks.map(z=>'<div class="vLine"><span>'+(a.v.start?vClock(a.v.start,z.at)+' · ':'')+z.title+'</span><b>'+z.min+'m</b></div>').join('')+'<h3>Everyday tasks · '+a.fun+' min shared</h3>'+a.use.map(u=>'<p class="vMap">'+esc(u.x.name)+' → <b>'+esc(a.name(u))+'</b></p>').join('')+'<p>Timings include rest. Discuss or omit anything unsuitable. The clock never changes the prescription.</p><label class="tick"><input type="checkbox" id="vCheck"> I reviewed the exercises, activities, support needs and any equipment use.</label><div class="vActions">'+btn('start','Start session',true)+'</div>';
+ else if(!b)h='<small>VISIT REVIEW</small><h2 id="sheetTitle">What changed today?</h2><p>Ask the client to describe one improvement, one difficulty and the next home task.</p><p>Record only what was performed. Timing alone does not count as completed treatment.</p>'+btn('exit',r.client?'Return to notes':'Return to plan',true);
+ else h='<small>'+esc(b.title.toUpperCase())+' · '+(i+1)+' / '+cards.length+'</small><h2 id="sheetTitle">'+esc(b.heading||b.title)+'</h2><div id="vClock"></div><div class="vTrack"><i id="vProgress"></i></div><p>'+esc(b.body)+'</p><blockquote>“'+esc(b.prompt)+'”</blockquote><div class="vActions">'+btn('back','Back')+btn('pause',r.running?'Pause':r.ms===0?'Reset':'Resume',true)+btn('next',i===cards.length-1?'Finish':'Next')+'</div><div class="vActions">'+btn('audio','Chime '+(r.audio?'on':'off'))+btn('auto','Auto cues '+(r.auto?'on':'off'))+'</div><p class="vHint" id="vHint"></p>';
+ $('#vLive').innerHTML=h;
+ if(i<0)$('#vLive [data-visit-action=start]').disabled=true;
+ if(b){$('#vLive [data-visit-action=back]').disabled=i===0;vPaint()}
+ $('#sheetBody').scrollTop=0
+}
+function vPaint(){
+ const r=vRun,b=r?.cards[r.i];if(!b||!$('#vClock'))return;
+ const left=Math.max(0,Math.ceil((r.running?r.until-Date.now():r.ms)/1000));
+ $('#vClock').textContent=String(Math.floor(left/60)).padStart(2,'0')+':'+String(left%60).padStart(2,'0');
+ $('#vProgress').style.width=100*(1-left/b.sec)+'%';
+ $('#vHint').textContent=!left?'Time to check in. Continue when ready.':!r.running?'Paused · resume when ready':b.kind==='electric'?'Reserved time only · use the device timer':r.auto?'Cues advance automatically within this block.':'Tap Next when ready. Rest as needed.';
+}
+function vMove(d,run=true){
+ const r=vRun;r.i+=d;if(r.i===r.cards.length&&vWake){vWake.release().catch(()=>{});vWake=null}const b=r.cards[r.i];r.ms=(b?.sec||0)*1000;r.running=!!b&&run&&b.kind!=='electric';r.until=Date.now()+r.ms;vDraw()
+}
+function vTick(){
+ const r=vRun;if(!r||!r.running)return;
+ if(Date.now()>=r.until){
+ r.running=false;r.ms=0;
+ if(r.audio&&vSound){const o=vSound.createOscillator(),g=vSound.createGain();o.frequency.value=660;g.gain.value=.075;g.gain.exponentialRampToValueAtTime(.001,vSound.currentTime+.42);o.connect(g);g.connect(vSound.destination);o.start();o.stop(vSound.currentTime+.45)}
+ if(r.auto&&r.cards[r.i+1]?.kind===r.cards[r.i].kind&&['exercise','function'].includes(r.cards[r.i].kind)&&!document.hidden)vMove(1);else vDraw()
+ }else vPaint()
+}
+document.addEventListener('change',e=>{
+ const t=e.target;
+ if(t.id==='vCheck')$('#vLive [data-visit-action=start]').disabled=!t.checked;
+ if(!vDraft)return;
+ if(t.id==='vStart'){vDraft.start=t.value;$('#vHours').textContent=vSetup({visit:vDraft}).range}
+ if(t.id==='vPosition')vDraft.position=t.value;
+ if(t.dataset.pair!==undefined){vDraft.tasks[plan.exercises[+t.dataset.pair].id]=t.value;t.nextElementSibling.textContent=t.value==='talk'?vOptions(plan.exercises[+t.dataset.pair],f)[2]:t.selectedOptions[0].textContent}
+});
+document.addEventListener('click',e=>{
+ const t=e.target.closest('[data-visit-action],[data-choice]');if(!t)return;
+ if(t.dataset.choice){vDraft[t.dataset.choice]=Number(t.dataset.num);const y=$('#sheetBody').scrollTop;$('.vEditor').outerHTML=vEdit();$('#sheetBody').scrollTop=y;return}
+ const k=t.dataset.visitAction;
+ if(k==='edit'){if(opts.editing){toast('Save or cancel the dose edit first.');return}vDraft=vRead(f);openSheet(vEdit());return}
+ if(k==='apply'){if(!vDraft)return;f.visit=vDraft;vDraft=null;closeSheet();render(false);toast('Visit timing applied. Home dose unchanged.');return}
+ if(k==='preview'&&opts.editing){toast('Save or cancel the dose edit first.');return}if(k==='preview'||k==='saved'){vBegin(k==='saved');return}
+ const r=vRun;if(!r)return;
+ if(k==='start'&&$('#vCheck')?.checked){vAwake();vMove(1);vTimer=setInterval(vTick,250)}
+ if(k==='back'&&r.i>0)vMove(-1,false);
+ if(k==='next')vMove(1);
+ if(k==='pause'){vAwake();if(!r.ms&&!r.running){vMove(0,false);return} r.ms=r.running?Math.max(0,r.until-Date.now()):r.ms;r.until=Date.now()+r.ms;r.running=!r.running;vDraw()}
+ if(k==='audio'){try{vSound=vSound||new (window.AudioContext||window.webkitAudioContext)();vSound.resume();r.audio=!r.audio;vDraw()}catch{toast('Sound unavailable on this device.')}}
+ if(k==='auto'){r.auto=!r.auto;vDraw()}
+ if(k==='exit'){const back=r.client;vStop();if(back)drawSession();else closeSheet()}
+});
+
 const boot = d => { start(d); showRoute(); const clientView = route === 'home'; if (!clientView && !role) showRole(); else if (!clientView && role === 'physio') { if (!ackInfo()) showAck();  if (Vault.locked) showLock(); else armAutoLock(); }
   if ('serviceWorker' in navigator && location.protocol === 'https:' && window.top === window) { try { navigator.serviceWorker.register('./sw.js').catch(() => {}); } catch {} } };
 const kickMetrics = () => setTimeout(metricsBanner, 2500);
