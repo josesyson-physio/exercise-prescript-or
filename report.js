@@ -92,6 +92,7 @@
     if (d.sts != null && d.sts < 12) out.push(['sun', `You stood up ${d.sts} times in 30 seconds. Your legs need more strength for daily tasks.`]);
     const pf = d.posture && (d.posture.items || []).find(i => /ahead|higher/.test(i[1]));
     if (pf && out.length < 4) out.push(['sun', `${pf[0]}: ${pf[1]}.`]);
+    if(d.mediaAngles?.length&&!out.length)out.push(['sun','Photo and video estimates require review by your physiotherapist.']);
     if (!out.length) out.push(['sun', 'Your measurements today are within the usual ranges.']);
     return out.slice(0, 4);
   }
@@ -218,7 +219,7 @@
     [p1, p2].forEach((c, i) => {
       c.rect(0, 0, W, 64, C.night); c.gradBar(0, 62, W, 3, [[0, C.red], [1, '#ff6b7a']], 40);
       c.text(36, 38, i ? 'Why it hurts, and what changes it' : `How your ${B.area} works: a mechanical view`, 15, { bold: true, color: C.white });
-      c.text(W - 36, 38, `${d.ref || ''} · page ${i + 2} of 3`, 8.5, { color: '#b9c7d8', align: 'right' });
+      c.text(W - 36, 38, `${d.ref || ''} · page ${i + 2} of ${3+Math.ceil((d.mediaAngles||[]).length/8)}`, 8.5, { color: '#b9c7d8', align: 'right' });
       c.line(36, 812, W - 36, 812, C.line, 0.8); c.text(36, 826, 'A simplified mechanical model to help you understand your body. Your physiotherapist will explain how it applies to you.', 7.2, { color: C.muted });
     });
     /* page 2 */
@@ -239,6 +240,7 @@
     if (d.sts != null && d.sts < 12) mine.push(['sun', `${d.sts} sit-to-stands in 30 s: less effort is available, so everyday loads use more of your capacity.`]);
     const pf = d.posture && (d.posture.items || []).find(i => /ahead|higher/.test(i[1])); if (pf) mine.push(['sun', `${pf[0]}: ${pf[1]}. This lengthens the lever the muscles must hold against.`]);
     c.text(36, 96, 'What your measurements show', 13, { bold: true });
+    if(!mine.length&&d.mediaAngles?.length)mine.push(['sun','Check the projected angles with your physiotherapist.']);
     let yy = 118; (mine.length ? mine : [['sun', 'Your measurements today are close to the usual ranges.']]).slice(0, 4).forEach(([t, s]) => { c.circle(42, yy - 3.5, 4, t === 'red' ? C.red : C.sun); yy = c.wrap(54, yy, s, 10, 505, 13.5) + 6; });
     yy = Math.max(yy + 8, 200);
     panel(c, 36, yy, 523, 230, '4  Load and capacity'); loadChart(c, 36, yy + 26, 523, 200);
@@ -350,6 +352,25 @@
 
     const extra = d.explain === false ? [] : bioPages(d);
     if (extra.length) c.text(W - 36, 835, 'Continued: how your body works, pages 2–3', 7, { color: C.muted, align: 'right' });
+    const readings=d.mediaAngles||[];
+    for(let i=0;i<readings.length;i+=8){
+      const a=new Canvas();
+      a.rect(0,0,W,68,C.night);
+      a.text(36,40,'Photo and video angle estimates',17,{bold:true,color:C.white});
+      a.text(W-36,40,'Page '+(extra.length+2),10,{color:C.white,align:'right'});
+      a.text(36,95,(d.ref||'Client')+' · '+d.date,11,{bold:true});
+      a.wrap(36,118,'These are 2D estimates from clinician-marked points. They do not affect the assessment score. Confirm with a goniometer before clinical use.',10,515,14,{color:C.muted});
+      readings.slice(i,i+8).forEach((r,j)=>{
+        const y=155+j*79;
+        a.rr(36,y,523,70,10,C.soft,C.line,.5);
+        a.text(50,y+20,(r.side==='R'?'Right':'Left')+' · '+r.name,11,{bold:true});
+        a.text(50,y+38,(r.source==='video'?'Video at '+r.time+' s':'Photo')+' · '+(r.mode==='straight'?'Straight limb = 0°':'Inside angle'),10,{color:C.muted});
+        a.text(50,y+55,r.delta==null?'Single position':'Start '+r.start+'° at '+r.startTime+' s   ·   Absolute change '+r.delta+'°',10,{color:C.muted});
+        a.text(538,y+43,r.deg+'°',21,{bold:true,align:'right',color:'#115bbe'});
+      });
+      a.text(36,810,'The original photos and videos are excluded from this report.',9,{color:C.muted});
+      extra.push(a.o.join('\n'));
+    }
     return assemble([c.o.join('\n'), ...extra], d);
   }
   function require_w(s, size, bold) { return textW(s, size, bold ? 'F2' : 'F1'); }
@@ -361,6 +382,7 @@
       const pr = (B.rom || []).find(x => x.mv === r.mv && x.side === r.side), dl = pr ? r.deg - pr.deg : null;
       out.push({ kind: 'gauge', title: r.name.replace(/ \(.*\)/, ''), sub: (r.side === 'R' ? 'Right' : 'Left') + (r.est ? ' · estimate' : ` · usual about ${r.typ}°`), value: r.deg + '°', pct: r.deg / r.typ, basePct: pr ? pr.deg / r.typ : null, foot: dl != null ? `${dl >= 0 ? '+' : ''}${dl}° since start` : `${Math.round(r.deg / r.typ * 100)}% of usual range`, footColor: dl != null ? (dl >= 0 ? C.green : C.red) : null });
     });
+    (d.mediaAngles||[]).forEach(r=>out.push({kind:'num',title:r.name.split(' (')[0],sub:(r.side==='R'?'Right':'Left')+' · '+r.source+' estimate',value:r.deg+'°',foot:(r.mode==='straight'?'Straight = 0°':'Inside angle')+(r.delta!=null?' · change '+r.delta+'°':'')}));
     (d.tape || []).forEach(r => { const pr = (B.tape || []).find(x => x.t === r.t && x.side === r.side), lowerBetter = r.t === 'ftf' || r.t === 'ctc', dl = pr ? r.cm - pr.cm : null, better = dl != null && (lowerBetter ? dl <= 0 : dl >= 0);
       out.push({ kind: 'num', title: r.name.replace(/ \(.*\)/, ''), sub: (r.side ? (r.side === 'R' ? 'Right · ' : 'Left · ') : '') + 'tape measure', value: r.cm + ' cm', foot: dl != null ? `${dl >= 0 ? '+' : ''}${Math.round(dl * 10) / 10} cm since start` : (r.name.match(/\((.*)\)/) || [, ''])[1], footColor: dl != null ? (better ? C.green : C.red) : null }); });
     ['R', 'L'].forEach(s => { if (d.bal && d.bal[s] != null) { const pv = B.bal && B.bal[s]; out.push({ kind: 'bar', title: 'Balance', sub: (s === 'R' ? 'Right' : 'Left') + ' leg · goal 30 s', value: d.bal[s] + ' s', pct: d.bal[s] / 30, basePct: pv != null ? pv / 30 : null, foot: pv != null ? `${d.bal[s] - pv >= 0 ? '+' : ''}${Math.round((d.bal[s] - pv) * 10) / 10} s since start` : d.bal[s] < 10 ? 'Needs work' : 'Good control', footColor: pv != null ? (d.bal[s] >= pv ? C.green : C.red) : null }); } });

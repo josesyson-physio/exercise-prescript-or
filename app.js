@@ -326,6 +326,7 @@ function stepStart() {
   return `<div class="start"><div>
     <div class="q"><label class="ql" for="q-name">Client’s phone number or reference<small>Use their WhatsApp number to send plans and session notes straight to their chat. It stays encrypted on this device only. Avoid full names.</small></label><input class="field" id="q-name" data-q="name" type="text" inputmode="text" autocomplete="off" maxlength="40" placeholder="98765 43210 or LR-0412" value="${esc(f.name)}"></div>
     <a class="labLaunch" href="#assess" data-lab><span class="labGlyph">${labIcon('rom')}</span><span><small>MEASUREMENT LAB</small><b>Measure joint range</b></span><span class="labGo">→</span></a>
+    <a class="assessentry glass photoEntry" href="#assess" data-cameraangle><span class="aeicon">${ICON_CAM}</span><span><b>Photo &amp; video angles</b><small>Mark three points or compare two video positions.</small></span></a>
     <a class="assessentry glass intakeentry" href="#intake" data-startintake><span class="aeicon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M4 5h16v11H8l-4 4z"/><path d="M8 9h8M8 12h5"/></svg></span><span><b>Quick intake with your client</b><small>15 short questions, in the client’s language. Read them out or hand over your phone; the answers fill this plan.</small></span></a>
     <a class="assessentry glass" href="#assess"><span class="aeicon" aria-hidden="true">${ICON_CAM}</span><span><b>Assess with your client</b><small>Posture photo, phone goniometer, timed tests and a pain scale they choose themselves</small></span></a>
     <label class="tick consent"><input type="checkbox" id="q-consent" ${f.consent ? 'checked' : ''}> The client has agreed to their assessment being stored on this device for their care</label>
@@ -926,6 +927,7 @@ const start = d => {
 const ROUTES = ['prescribe', 'assess', 'review', 'learn', 'library', 'handbook', 'clients', 'resources', 'references', 'security', 'ethics', 'privacy', 'about'];
 let route = 'prescribe';
 function showRoute() {
+  closeCapture();
   const h = (location.hash || '').slice(1);
   if (h === 'intake') { route = 'intake'; document.querySelectorAll('.page').forEach(p => { p.hidden = p.dataset.page !== 'intake'; }); document.body.dataset.route = 'intake'; document.querySelectorAll('.sitenav a').forEach(a => a.toggleAttribute('aria-current', a.dataset.route === 'prescribe')); renderIntake(); ensureGuide('intake'); enterAnim('intake'); window.scrollTo(0, 0); return; }
   if (h.startsWith('intake-reply=')) { const code = h.slice(13); history.replaceState(null, '', '#prescribe'); setTimeout(() => importIntake(code), 300); }
@@ -1036,6 +1038,7 @@ function renderVault() {
 }
 
 function showLock(msg = '') {
+  closeCapture();
   if (role === 'student') return;
   const l = $('#lock'); l.hidden = false; document.body.classList.add('locked');
   const ac = account(); $('#lockTitle').textContent = ac ? `Welcome back, ${ac.name}` : 'Sign in'; $('#lockMsg').textContent = msg; $('#lockPin').value = ''; setTimeout(() => $('#lockPin').focus(), 50);
@@ -1754,6 +1757,7 @@ function postureSVG() {
 // This dial mirrors a clinician-entered reading. It never supplies a default result.
 const labIcon = name => {
   const paths = {
+    capture:'M3 7h4l2-3h6l2 3h4v13H3zM8 13a4 4 0 1 0 8 0a4 4 0 1 0-8 0',
     posture:'M3 8V4h4M17 4h4v4M3 16v4h4M17 20h4v-4M8 10a4 4 0 1 0 8 0a4 4 0 1 0-8 0M7 18q5-6 10 0',
     rom:'M3 19h18M3 19L14 3M7 13a8 8 0 0 1 7 6M10 9a12 12 0 0 1 8 10',
     tests:'M10 2h4M12 2v3M18 7l2-2M4 13a8 8 0 1 0 16 0a8 8 0 1 0-16 0M12 13l3-4',
@@ -1807,7 +1811,20 @@ document.addEventListener('input',e=>{
  if(e.target.id==='asManual')paintAngle();
 });
 
+let releaseMedia;
+function closeCapture(){
+  if(releaseMedia){releaseMedia();releaseMedia=null;const el=$('#captureLab');if(el)el.replaceChildren();}
+}
+window.addEventListener('pagehide',closeCapture);
+window.addEventListener('pageshow',e=>{if(e.persisted&&route==='assess')renderAssess()});
+function estimateText(r){
+  const m=ROM_MV.find(x=>x[0]===r.mv);
+  const via=r.source==='video'?'video':'photo';
+  const convention=r.mode==='straight'?'straight = 0°':'inside angle';
+  return `${r.side==='R'?'Right':'Left'} ${m?.[1]||'joint'} · ${via} estimate (${convention}) · ${r.deg}°${r.time!=null?' at '+r.time+' s':''}${r.delta!=null?' · start '+r.start+'° at '+r.startTime+' s · change '+r.delta+'°':''}`;
+}
 function renderAssess() {
+  closeCapture();
   const host = $('#assessPage'); if (!host) return;
   const tabs = [['posture', 'Posture'], ['rom', 'Range'], ['tests', 'Tests'], ['outcomes', 'Function'], ['pain', 'Pain']];
   loadReport().catch(() => {});
@@ -1826,7 +1843,7 @@ function renderAssess() {
       <p class="mini privacyline">The photo stays in this screen only. It is never saved or uploaded; only the measurements are kept with the client’s consent.</p>`;
   } else if (as.tab === 'rom') {
     const meth = as.meth || 'gonio';
-    const methods = `<div class="opts methpick" role="group" aria-label="How to measure">${[['gonio', 'Goniometer'], ['tape', 'Tape measure'], ['phone', 'Phone estimate']].map(([k, n]) => `<button type="button" data-asmeth="${k}" aria-pressed="${meth === k}">${labIcon(k)}${n}</button>`).join('')}</div>`;
+    const methods = `<div class="opts methpick" role="group" aria-label="How to measure">${[['gonio', 'Goniometer'], ['capture','Photo & video'], ['tape', 'Tape measure'], ['phone', 'Phone estimate']].map(([k, n]) => `<button type="button" data-asmeth="${k}" aria-pressed="${meth === k}">${labIcon(k)}${n}</button>`).join('')}</div>`;
     if (meth === 'tape') {
       const tt = TAPE.find(t => t[0] === as.tape) || TAPE[0], saved = (d.tape || []).filter(r => r.t === tt[0]), prevT = prev && (prev.tape || []).filter(r => r.t === tt[0]);
       body = `${methods}<div class="field-row"><select class="field" id="asTape" aria-label="Tape test">${TAPE.map(([k, n]) => `<option value="${k}" ${tt[0] === k ? 'selected' : ''}>${esc(n)}</option>`).join('')}</select>
@@ -1839,7 +1856,7 @@ function renderAssess() {
     const saved = d.rom.filter(r => r.mv === as.mv), prevR = prev && (prev.rom || []).filter(r => r.mv === as.mv);
     body = `${methods}<div class="field-row"><select class="field" id="asMv" aria-label="Movement">${ROM_MV.map(([k, n]) => `<option value="${k}" ${as.mv === k ? 'selected' : ''}>${esc(n)}</option>`).join('')}</select>
       <div class="opts sidepick">${['R', 'L'].map(s => `<button type="button" data-asside="${s}" aria-pressed="${as.side === s}">${s === 'R' ? 'Right' : 'Left'}</button>`).join('')}</div></div>
-      ${meth === 'gonio' ? `<p class="mini">Standard universal goniometer: align the axis with the joint centre, the fixed arm with the stable segment and the moving arm with the moving segment. Read at end range.</p>
+      ${meth==='capture' ? '<section id="captureLab"></section><div id="cpRecords"></div>' : meth === 'gonio' ? `<p class="mini">Standard universal goniometer: align the axis with the joint centre, the fixed arm with the stable segment and the moving arm with the moving segment. Read at end range.</p>
         ${anglePanel(mv,saved)}`
       : `<p class="estimate">Estimate only. Phone readings are not a validated measurement; confirm with a goniometer before using them for decisions.</p><p class="mini">${esc(mv[3])}</p>
       <div class="gdial" aria-live="polite"><svg viewBox="0 0 200 120" aria-hidden="true"><path class="track" d="M20 110 A80 80 0 0 1 180 110"/><path class="val" d="${arcD(val || 0)}"/></svg>
@@ -1888,9 +1905,32 @@ function renderAssess() {
     ${reportBox()}
     <div class="row asfoot"><button class="btn rx" type="button" data-asdone>Back to the assessment</button></div>`;
   paintAngle();
+  const editor=$('#captureLab');
+  if(editor){
+    const movement=as.mv, side=as.side;
+    const records=$('#cpRecords');
+    function list(){
+      records.innerHTML=(d.mediaAngles||[]).map((r,i)=>`<div class="cpRecord"><span>${esc(estimateText(r))}</span><button class="btn" type="button" data-dropangle="${i}">Remove</button></div>`).join('');
+    }
+    records.onclick=e=>{
+      const b=e.target.closest('[data-dropangle]');if(!b)return;
+      d.mediaAngles.splice(Number(b.dataset.dropangle),1);list();$('#assessPage [data-showclient]').disabled=!hasAssess();
+    };
+    list();
+    releaseMedia=MotionCapture.mount(editor,reading=>{
+      if(!editor.isConnected||d!==f.assess||movement!==as.mv||side!==as.side)return;
+      d.mediaAngles=d.mediaAngles||[];
+      const item={...reading,mv:movement,side};
+      if(d.mediaAngles.some(r=>JSON.stringify(r)===JSON.stringify(item)))return toast('Already added.');
+      d.mediaAngles.push(item);list();buzz(12);
+      $('#assessPage [data-showclient]').disabled=false;
+      const box=$('#assessPage .repbox');if(box)box.outerHTML=reportBox();
+      toast('2D estimate added. Media stays out of the record.');
+    });
+  }
 }
 const ICON_CAM = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 8h3l2-3h6l2 3h3v11H4z"/><circle cx="12" cy="13" r="3.6"/></svg>';
-const hasAssess = () => { const d = f.assess; return !!d && (d.fiveTime != null || d.rom.length || d.sts !== null || Object.keys(d.bal).length || Object.keys(d.posture).length || (d.tape || []).length || psfsAvg(d.psfs) != null || d.sane != null || d.groc != null); };
+const hasAssess = () => { const d = f.assess; return !!d && (d.mediaAngles?.length || d.fiveTime != null || d.rom.length || d.sts !== null || Object.keys(d.bal).length || Object.keys(d.posture).length || (d.tape || []).length || psfsAvg(d.psfs) != null || d.sane != null || d.groc != null); };
 function suggestFindings() {
   const d = f.assess; if (!d) return [];
   const s = new Set();
@@ -1904,6 +1944,7 @@ function suggestFindings() {
 function assessSummary() {
   const d = f.assess; if (!d || !hasAssess()) return [];
   const out = [];
+  (d.mediaAngles||[]).forEach(r=>out.push(estimateText(r)));
   (d.posture.items || []).forEach(([l, v]) => out.push(`${l}: ${v}`));
   d.rom.forEach(r => { const m = ROM_MV.find(x => x[0] === r.mv); out.push(`${r.side === 'R' ? 'Right' : 'Left'} ${m ? m[1].toLowerCase() : r.mv}: ${r.deg}°${m ? ` (typical about ${m[2]}°)` : ''}`); });
   (d.tape || []).forEach(r => { const t = TAPE.find(x => x[0] === r.t); out.push(`${r.side ? (r.side === 'R' ? 'Right ' : 'Left ') : ''}${t ? t[1].replace(/ \(.*\)/, '').toLowerCase() : r.t}: ${r.cm} cm`); });
@@ -1928,6 +1969,7 @@ function showClient() {
   el.innerHTML = `<div class="csin"><div class="cshead"><img src="icon.svg" alt="" width="40" height="40"><div><b>Your assessment today</b><span>${new Date().toLocaleDateString('en-IN', { day: 'numeric', month: 'long' })}</span></div><button class="btn" type="button" data-closeclient>Done</button></div>
     ${as.img && Object.keys(as.pts).length ? `<div class="photobox">${postureSVG()}</div>` : ''}
     ${(d.posture.items || []).length ? `<h3>Posture</h3><ul class="cslist">${d.posture.items.map(([l, v]) => `<li><span>${esc(l)}</span><b>${esc(v)}</b></li>`).join('')}</ul>` : ''}
+    ${d.mediaAngles?.length?`<h3>Photo and video estimates</h3><ul class="cslist">${d.mediaAngles.map(r=>`<li>${esc(estimateText(r))}</li>`).join('')}</ul>`:''}
     ${bars ? `<h3>Movement</h3>${bars}` : ''}
     ${d.sts !== null || Object.keys(d.bal).length ? `<h3>Strength and balance</h3><ul class="cslist">${d.sts !== null ? `<li><span>Sit-to-stand in 30 s</span><b>${d.sts}${prev.sts != null ? ` <small>(last ${prev.sts})</small>` : ''}</b></li>` : ''}${['R', 'L'].filter(x => d.bal[x] != null).map(x => `<li><span>Balance on ${x === 'R' ? 'right' : 'left'} leg</span><b>${d.bal[x]} s</b></li>`).join('')}</ul>` : ''}
     <h3>Pain today</h3><p class="cspain"><b>${esc(String(f.pain))}/10</b></p>
@@ -1962,6 +2004,7 @@ function reportData() {
   return { v: 1, ref: f.name || 'Client', date: new Date().toLocaleDateString('en-GB', { day: 'numeric', month: 'short', year: 'numeric' }), physio: review.by || ack.name || '', clinic: 'MotionPlus Physio', area: REGION_NAME[f.region] || '', region: f.region || '', explain: LS.get('rx-rep-explain') !== 'off', code: 'EPX-' + Math.random().toString(36).slice(2, 6).toUpperCase(),
     spots: (f.spots || []).filter(id => SPOT[id]).map((id, i) => ({ x: SPOT[id].x, y: SPOT[id].y, v: SPOT[id].v, label: SPOT[id].lab, main: i === 0 })),
     pain: Number(f.pain), posture: d.posture && d.posture.items ? d.posture : null,
+    mediaAngles:(d.mediaAngles||[]).map(r=>({...r,name:ROM_MV.find(m=>m[0]===r.mv)?.[1]||"Joint"})),
     rom: d.rom.map(r => { const m = ROM_MV.find(x => x[0] === r.mv); return { mv: r.mv, name: m ? m[1] : r.mv, side: r.side, deg: r.deg, typ: m ? m[2] : 180, est: r.src === 'phone' }; }),
     bal: d.bal || {}, sts: d.sts, tape: (d.tape || []).map(r => ({ ...r, name: (TAPE.find(x => x[0] === r.t) || [, r.t])[1] })), psfs: (d.psfs || []).filter(([t]) => String(t).trim()), sane: d.sane ?? null, groc: d.groc ?? null, bodyPath: BODY_PATH, base: b ? { ...b } : null };
 }
@@ -2020,6 +2063,7 @@ document.addEventListener('click', e => {
     renderAssess(); toast(b.dataset.five === 'save' ? 'Recorded in assessment' : 'Measurement cleared'); return;
   }
   if(b.dataset.adjust){setAngle(($('#asManual').valueAsNumber || 0)+Number(b.dataset.adjust));return;}
+  if(b.hasAttribute('data-cameraangle')){as.tab='rom';as.meth='capture';as.manual='';}
   if(b.hasAttribute('data-lab')){as.tab='rom';as.meth='gonio';as.manual='';}
   if (b.dataset.astab) { as.tab = b.dataset.astab; buzz(); renderAssess(); return; }
   if (b.dataset.asview) { as.view = b.dataset.asview; as.img = null; as.pts = {}; buzz(); renderAssess(); return; }

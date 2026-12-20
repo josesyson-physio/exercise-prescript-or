@@ -68,4 +68,14 @@ assert(homeKnee.eligibleIds.every(id => {
   const e = LIB.find(x => x.id === id);
   return e.eq === 'none' && e.lvl <= homeKnee.level && !homeKnee.avoidIds.includes(id);
 }));
+
+const { angle } = require('./capture.js');
+const points = (x,y)=>[{x:3,y:0},{x:0,y:0},{x,y}];
+assert.strictEqual(angle(points(0,4)),90);
+assert.strictEqual(angle(points(-5,0)),180);
+assert.strictEqual(angle(points(-5,0),'straight'),0);
+assert.strictEqual(angle(points(5,0)),0);
+assert.strictEqual(angle(points(2,-2),'straight'),135);
+assert.strictEqual(angle(points(0,0)),null);
+assert.strictEqual(angle([]),null);
 console.log('All checks passed');

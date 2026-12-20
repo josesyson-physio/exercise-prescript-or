@@ -162,3 +162,10 @@ This is decision support, not a substitute for clinical judgement. Dosing rules 
 The illustrated atlas uses paired anterior and posterior views in anatomy.png with selectable joint regions. It is a visual locator, not a diagnostic image or a rotatable model. Older freehand drawings retain their original outline. The Measurement lab shortcut opens manual joint angle entry. The dial reflects input from a clinician, with no camera inference. Verify measured values, side and movement before saving. The previous phone estimate option remains separate.
 
 The six extra seated exercises are manual choices. Review their suitability and doses before sharing. New automated checks run with node test.js. Clinical validation remains separate.
+
+## Photo and video goniometry
+Open Photo & video angles on the Client screen or Measurement lab → Range → Photo & video. Confirm consent before selecting media. Mobile capture buttons use the native picker where supported. Desktop users can open a local file. Choose movement and side before loading media.
+
+Mark a fixed-arm point, joint centre, then a moving-arm point. Drag markers to refine them. Inside angle is the unsigned 2D angle at the centre. Straight limb mode uses 180° minus that angle. Neither establishes movement direction. For video, mark a start angle, scrub forward and mark the new position. The change is the absolute difference, rounded after calculation. Seeking is time-based, not frame-indexed. No automated anatomical tracking or clinical validation is implied.
+
+Add estimate to assessment records numbers and labels only. Save the client as usual to retain them. The app does not upload or persist source media. Your device camera may retain its own copy. Media estimates are excluded from scoring and automatic treatment suggestions. Inspect PDF notes and verify readings before clinical use.

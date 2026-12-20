@@ -185,3 +185,48 @@ body{background:radial-gradient(ellipse at 12% 12%,#3ebcf01a,transparent 42%),ra
 .stage .start{gap:16px}
 .start .assessentry{margin:0}
 }
+@media screen{
+.cpIntro,.cpActions,.cpTimeline>div,.cpRecord{display:flex;align-items:center;justify-content:space-between;gap:8px}
+.cpIntro{margin-top:24px}
+.cpIntro small,.cpRead small{font-size:11px;color:var(--aqua);font-weight:750;letter-spacing:.12em}
+.cpIntro h3{font-size:25px;letter-spacing:-.04em;margin:4px 0}
+.cpIntro>span{background:#d9fbf0;color:#096953;padding:7px 12px;border-radius:20px;font-size:12px;font-weight:650}
+.cpSources,.cpSteps{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:9px}
+.cpSources button,.cpActions button,.cpTimeline button{border:1px solid var(--edge);background:var(--glass2);font:inherit;font-size:14px;font-weight:600;cursor:pointer;min-height:42px;border-radius:12px;padding:8px 12px;color:var(--ink)}
+.cpSources button{display:flex;align-items:center;justify-content:center;gap:9px;min-height:54px;background:var(--aqua-soft);color:var(--aqua)}
+.cpSources button:first-child{background:linear-gradient(110deg,#174cdc,#007cd1);color:white}
+.cpSources button:nth-child(2){background:linear-gradient(105deg,#4130b4,#7659d7);color:white}
+.cpSources button svg{width:23px;height:23px;flex:none}
+.cpSources button:hover,.cpActions button:hover,.cpTimeline button:hover{box-shadow:0 4px 16px #226cb630;border-color:#439bf0}
+.cpGrid{display:grid;grid-template-columns:minmax(0,1.7fr) minmax(270px,1fr);gap:18px;align-items:start}
+.cpView{background:#071a31;border:1px solid #274563;padding:10px;border-radius:20px;min-width:0;color:white}
+.cpScreen{position:relative;display:grid;place-items:center;overflow:hidden;border-radius:12px;background:#031226}
+#cpCanvas{display:block;max-width:100%;width:auto;max-height:58vh;height:auto;touch-action:none;cursor:crosshair;min-width:0;object-fit:contain}
+#cpLoupe{position:absolute;top:8px;width:103px;height:103px;border-radius:50%;border:2px solid #78ffe6;box-shadow:0 4px 20px #00163499;pointer-events:none}
+.cpActions{justify-content:center;margin-top:10px}
+.cpActions button,.cpTimeline button{background:#133353;color:white;border-color:#295079;font-size:13px}
+.cpActions button:disabled{opacity:.48}
+.cpTimeline{margin-top:10px}
+.cpTimeline input{width:100%;accent-color:#51ffe0;height:34px}
+#cpTime{font-size:13px;font-variant-numeric:tabular-nums}
+.cpRead{min-width:0;background:var(--glass2);border:1px solid var(--edge);padding:18px;border-radius:20px}
+#cpValue{display:block;font-size:clamp(46px,6vw,68px);font-weight:620;letter-spacing:-.06em;line-height:1.15;font-variant-numeric:tabular-nums;margin:3px 0 12px}
+.cpRead .field,.cpRead .btn{width:100%;font-size:14px}
+.cpSteps{margin:15px 0 8px;gap:6px}
+.cpSteps span{font-size:12px;line-height:1.25;color:var(--muted)}
+.cpSteps b{display:grid;place-items:center;width:25px;height:25px;border-radius:50%;margin-bottom:6px;background:var(--edge);color:var(--ink)}
+.cpSteps .done b{background:#64f7dc;color:#052949}
+.cpSteps .done:nth-child(2) b{background:#ffcb65}
+.cpRecord{font-size:14px;background:var(--aqua-soft);padding:12px;border-radius:14px;margin:10px 0}
+.cpRecord .btn{font-size:12px;padding:8px}
+#captureLab [hidden]{display:none!important}
+@media(max-width:800px){
+.cpGrid{grid-template-columns:minmax(0,1fr);gap:10px}
+#assessPage .ascard .methpick{display:grid;grid-template-columns:repeat(2,minmax(0,1fr))}
+#assessPage .methpick button{flex-direction:row;gap:6px;font-size:12px}
+.cpSources button{flex-direction:column;font-size:12px;padding:10px 2px;gap:4px}
+.cpActions button,.cpTimeline button{font-size:12px;padding:6px}
+.cpActions{gap:4px}.cpView{padding:7px}.cpRead{padding:13px}
+.cpIntro h3{font-size:20px}.cpIntro>span{font-size:11px;padding:7px}
+}
+}
