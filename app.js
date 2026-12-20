@@ -202,13 +202,38 @@ const PTS = {
     ['low-back','Low back (centre)','back',100,170,0],['low-back-side','Low back (side)','back',86,168,1],['si','Sacroiliac joint','back',91,190,1],['buttock','Buttock','hip',79,206,1],
     ['hamstring','Back of thigh (hamstring)','hip',84,250,1],['knee-back','Back of knee','knee',83,302,1],['calf','Calf','ankle',84,336,1],['achilles','Achilles tendon','ankle',85,378,1],['heel','Heel','ankle',85,404,1]],
 };
-const SPOT = {};
+let SPOT = {};
 for (const v of ['front', 'back']) PTS[v].forEach(([id, lab, reg, x, y, sided]) => {
   if (!sided) { SPOT[v[0] + '-' + id] = { v, lab, reg, x, y }; return; }
   const left = v === 'front' ? 'Right' : 'Left', right = v === 'front' ? 'Left' : 'Right';
   SPOT[v[0] + '-' + id + '-' + left[0]] = { v, lab: `${left} ${lab.charAt(0).toLowerCase() + lab.slice(1)}`, reg, x, y };
   SPOT[v[0] + '-' + id + '-' + right[0]] = { v, lab: `${right} ${lab.charAt(0).toLowerCase() + lab.slice(1)}`, reg, x: 200 - x, y };
 });
+// Keep the original coordinate system when reopening older freehand annotations.
+const outlinePoints=SPOT;
+const atlasXY={ 'mid-back':[100,134],
+  jaw:[87,42],'neck-front':[100,62],fingers:[44,239],'shoulder-top':[66,79],
+  'shoulder-front':[64,95],'upper-arm':[52,119],'elbow-outer':[44,147],
+  'elbow-inner':[56,148],forearm:[42,168],wrist:[40,203],hand:[43,219],
+  'hip-outer':[63,206],'hip-front':[76,190],groin:[92,212],'thigh-front':[79,254],
+  'knee-outer':[69,295],kneecap:[78,290],'knee-inner':[88,295],
+  'below-kneecap':[78,305],shin:[77,344],'ankle-front':[78,385],
+  'ankle-outer':[70,395],'ankle-inner':[85,395],foot:[76,407],
+  'neck-back':[100,59],'upper-trap':[83,73],'between-blades':[100,103],
+  ribs:[79,134],'shoulder-back':[62,96],'shoulder-blade':[81,107],
+  'elbow-back':[52,148],'wrist-back':[40,203],'low-back':[100,163],
+  'low-back-side':[84,163],si:[91,184],buttock:[81,206],hamstring:[79,255],
+  'knee-back':[78,292],calf:[77,326],achilles:[78,376],heel:[77,405]
+};
+const atlasPoints=Object.fromEntries(Object.entries(outlinePoints).map(([key,s])=>{
+  const [x,y]=atlasXY[key.slice(2).replace(/-[LR]$/,'')];
+  return [key,{...s,x:s.x>100?200-x:x,y}];
+}));
+let atlasZoom='full';
+const atlasViews={full:'0 0 200 432',upper:'14 0 172 225',lower:'14 177 172 255'};
+function atlasArt(v){
+  return `<svg x="26.7" y="6" width="146.6" height="440" overflow="hidden" aria-hidden="true" style="pointer-events:none;mix-blend-mode:screen" viewBox="${v==='front'?0:512} 0 512 1536"><image href="anatomy.png" width="1024" height="1536"/></svg>`;
+}
 const spotLabel = id => (SPOT[id] || {}).lab || '';
 const BODY_PATH = "M100 12 C97 12 93.3 12.8 91 14.5 C88.7 16.2 87 19.2 86 22 C85 24.8 85.2 28 85.3 31 C85.4 34 85.8 37.3 86.5 40 C87.2 42.7 88.4 45.1 89.5 47 C90.6 48.9 92.3 49.8 93 51.5 C93.7 53.2 93.8 55.3 93.8 57 C93.8 58.7 94.3 60.2 93.2 61.5 C92.1 62.8 89.5 63.5 87 64.5 C84.5 65.5 80.8 66.5 78 67.5 C75.2 68.5 72.2 69.3 70 70.5 C67.8 71.7 66 72.9 64.5 74.5 C63 76.1 61.9 77.8 61 80 C60.1 82.2 59.5 85.2 59 88 C58.5 90.8 58.5 94 58.2 97 C57.9 100 57.6 102.5 57.2 106 C56.8 109.5 56.4 113.8 56 118 C55.6 122.2 55.1 126.8 54.6 131 C54.1 135.2 53.3 139.8 52.8 143 C52.3 146.2 52 146.8 51.5 150 C51 153.2 50.2 157.3 49.6 162 C49 166.7 48.3 172.7 47.6 178 C46.9 183.3 46.2 189.3 45.6 194 C45 198.7 44.5 203 43.8 206 C43.1 209 42.3 209.7 41.5 212 C40.7 214.3 39.7 217.2 39.2 220 C38.7 222.8 38.4 226 38.4 229 C38.4 232 38.6 235.5 39 238 C39.4 240.5 40 242.6 40.8 244 C41.6 245.4 42.9 246.4 44 246.5 C45.1 246.6 46.6 245.9 47.4 244.5 C48.2 243.1 48.5 240.4 48.8 238 C49.1 235.6 48.9 232.7 49.3 230 C49.7 227.3 51 224.7 51.2 222 C51.4 219.3 50.5 217 50.6 214 C50.7 211 51.4 208.3 52 204 C52.6 199.7 53.5 193.3 54.2 188 C54.9 182.7 55.8 176.8 56.4 172 C57 167.2 57.5 162.7 58 159 C58.5 155.3 58.7 153.5 59.2 150 C59.7 146.5 60.4 142.2 61 138 C61.6 133.8 62.1 129.3 62.6 125 C63.1 120.7 63.5 116 63.8 112 C64.1 108 64 101.3 64.4 101 C64.8 100.7 65.7 106.5 66.2 110 C66.7 113.5 67.2 118 67.6 122 C68 126 68.2 130 68.6 134 C69 138 69.6 142 69.8 146 C70 150 69.9 154 69.6 158 C69.3 162 68.7 166 68.2 170 C67.7 174 67 178 66.6 182 C66.2 186 66 190 66 194 C66 198 66.1 202 66.4 206 C66.7 210 67.1 213.3 67.6 218 C68.1 222.7 68.7 228.7 69.2 234 C69.7 239.3 70.3 244.7 70.8 250 C71.3 255.3 71.8 261 72.2 266 C72.6 271 72.9 275.7 73.2 280 C73.5 284.3 73.7 288.3 73.8 292 C73.9 295.7 73.7 298.3 73.9 302 C74.1 305.7 74.5 310 74.8 314 C75.1 318 75.7 322 76 326 C76.3 330 76.4 333.7 76.6 338 C76.8 342.3 76.8 347.3 77 352 C77.2 356.7 77.5 361.3 77.8 366 C78.1 370.7 78.7 376 78.8 380 C78.9 384 78.6 387 78.4 390 C78.2 393 77.5 395.3 77.4 398 C77.3 400.7 77.2 403.8 77.6 406 C78 408.2 78.6 410.3 80 411.5 C81.4 412.7 83.9 413.3 86 413.4 C88.1 413.5 91.1 413.2 92.4 412 C93.7 410.8 93.8 408.2 94 406 C94.2 403.8 94 401.5 93.8 399 C93.6 396.5 93.1 394.5 93 391 C92.9 387.5 93.2 382.8 93.4 378 C93.6 373.2 93.9 367.3 94.2 362 C94.5 356.7 94.8 351.3 95 346 C95.2 340.7 95.4 335 95.6 330 C95.8 325 95.9 320.3 96 316 C96.1 311.7 96.1 307.7 96 304 C95.9 300.3 95.6 298 95.6 294 C95.6 290 96 285.3 96.2 280 C96.4 274.7 96.7 268 97 262 C97.3 256 97.7 249.7 98 244 C98.3 238.3 98.7 232 99 228 C99.3 224 99.7 220 100 220 C100.3 220 100.7 224 101 228 C101.3 232 101.7 238.3 102 244 C102.3 249.7 102.7 256 103 262 C103.3 268 103.6 274.7 103.8 280 C104 285.3 104.4 290 104.4 294 C104.4 298 104.1 300.3 104 304 C103.9 307.7 103.9 311.7 104 316 C104.1 320.3 104.2 325 104.4 330 C104.6 335 104.8 340.7 105 346 C105.2 351.3 105.5 356.7 105.8 362 C106.1 367.3 106.4 373.2 106.6 378 C106.8 382.8 107.1 387.5 107 391 C106.9 394.5 106.4 396.5 106.2 399 C106 401.5 105.8 403.8 106 406 C106.2 408.2 106.3 410.8 107.6 412 C108.9 413.2 111.9 413.5 114 413.4 C116.1 413.3 118.6 412.7 120 411.5 C121.4 410.3 122 408.2 122.4 406 C122.8 403.8 122.7 400.7 122.6 398 C122.5 395.3 121.8 393 121.6 390 C121.4 387 121.1 384 121.2 380 C121.3 376 121.9 370.7 122.2 366 C122.5 361.3 122.8 356.7 123 352 C123.2 347.3 123.2 342.3 123.4 338 C123.6 333.7 123.7 330 124 326 C124.3 322 124.9 318 125.2 314 C125.5 310 125.9 305.7 126.1 302 C126.3 298.3 126.1 295.7 126.2 292 C126.3 288.3 126.5 284.3 126.8 280 C127.1 275.7 127.4 271 127.8 266 C128.2 261 128.7 255.3 129.2 250 C129.7 244.7 130.3 239.3 130.8 234 C131.3 228.7 131.9 222.7 132.4 218 C132.9 213.3 133.3 210 133.6 206 C133.9 202 134 198 134 194 C134 190 133.8 186 133.4 182 C133 178 132.3 174 131.8 170 C131.3 166 130.7 162 130.4 158 C130.1 154 130 150 130.2 146 C130.4 142 131 138 131.4 134 C131.8 130 132 126 132.4 122 C132.8 118 133.3 113.5 133.8 110 C134.3 106.5 135.2 100.7 135.6 101 C136 101.3 135.9 108 136.2 112 C136.5 116 136.9 120.7 137.4 125 C137.9 129.3 138.4 133.8 139 138 C139.6 142.2 140.3 146.5 140.8 150 C141.3 153.5 141.5 155.3 142 159 C142.5 162.7 143 167.2 143.6 172 C144.2 176.8 145.1 182.7 145.8 188 C146.5 193.3 147.4 199.7 148 204 C148.6 208.3 149.3 211 149.4 214 C149.5 217 148.6 219.3 148.8 222 C149 224.7 150.3 227.3 150.7 230 C151.1 232.7 150.9 235.6 151.2 238 C151.5 240.4 151.8 243.1 152.6 244.5 C153.4 245.9 154.9 246.6 156 246.5 C157.1 246.4 158.4 245.4 159.2 244 C160 242.6 160.6 240.5 161 238 C161.4 235.5 161.6 232 161.6 229 C161.6 226 161.3 222.8 160.8 220 C160.3 217.2 159.3 214.3 158.5 212 C157.7 209.7 156.9 209 156.2 206 C155.5 203 155 198.7 154.4 194 C153.8 189.3 153.1 183.3 152.4 178 C151.7 172.7 151.1 166.7 150.4 162 C149.8 157.3 149 153.2 148.5 150 C148 146.8 147.7 146.2 147.2 143 C146.7 139.8 145.9 135.2 145.4 131 C144.9 126.8 144.4 122.2 144 118 C143.6 113.8 143.2 109.5 142.8 106 C142.4 102.5 142.1 100 141.8 97 C141.5 94 141.5 90.8 141 88 C140.5 85.2 139.9 82.2 139 80 C138.1 77.8 137 76.1 135.5 74.5 C134 72.9 132.2 71.7 130 70.5 C127.8 69.3 124.8 68.5 122 67.5 C119.2 66.5 115.5 65.5 113 64.5 C110.5 63.5 107.9 62.8 106.8 61.5 C105.7 60.2 106.2 58.7 106.2 57 C106.2 55.3 106.3 53.2 107 51.5 C107.7 49.8 109.4 48.9 110.5 47 C111.6 45.1 112.8 42.7 113.5 40 C114.2 37.3 114.6 34 114.7 31 C114.8 28 115 24.8 114 22 C113 19.2 111.3 16.2 109 14.5 C106.7 12.8 103 12 100 12Z";
 function figureSVG(v) {
@@ -224,16 +249,20 @@ function figureSVG(v) {
 }
 function bodyMap() {
   const v = mapView, sp = f.spots || [];
-  const pts = Object.entries(SPOT).filter(([, s]) => s.v === v).map(([id, s]) => {
+  const legacy=(f.circles||[]).some(c=>c.atlas!==1);
+  SPOT=legacy?outlinePoints:atlasPoints;
+  const crop=legacy?'full':atlasZoom;
+  const pts = Object.entries(SPOT).filter(([, s]) => s.v === v && (crop==='full'||(crop==='upper'?s.y<225:s.y>=177))).map(([id, s]) => {
     const on = sp.includes(id), main = sp[0] === id;
-    return `<g class="spot${on ? ' on' : ''}${main ? ' main' : ''}" data-spot="${id}" role="button" tabindex="0" aria-label="${esc(s.lab)}" aria-pressed="${on}"><title>${esc(s.lab)}</title><circle class="hit" cx="${s.x}" cy="${s.y}" r="9"/>${on ? `<circle class="ring" cx="${s.x}" cy="${s.y}" r="8"/>` : ''}<circle class="dot" cx="${s.x}" cy="${s.y}" r="${on ? 4.6 : 3.4}"/></g>`;
+    return `<g class="spot${on ? ' on' : ''}${main ? ' main' : ''}" data-spot="${id}" role="button" tabindex="0" aria-label="${esc(s.lab)}" aria-pressed="${on}"><title>${esc(s.lab)}</title>${main ? `<g transform="translate(${s.x} ${s.y})"><path class="sight" d="M-12 -6v-6h6M6 -12h6v6M12 6v6H6M-6 12h-6V6"/></g>` : ''}<circle class="hit" cx="${s.x}" cy="${s.y}" r="9"/>${on ? `<circle class="ring" cx="${s.x}" cy="${s.y}" r="8"/>` : ''}<circle class="dot" cx="${s.x}" cy="${s.y}" r="${on ? 4.6 : 3.4}"/></g>`;
   }).join('');
   const other = v === 'front' ? sp.filter(id => SPOT[id] && SPOT[id].v === 'back').length : sp.filter(id => SPOT[id] && SPOT[id].v === 'front').length;
   const chips = sp.filter(id => SPOT[id]).map((id, i) => `<span class="pt${i === 0 ? ' main' : ''}">${i === 0 ? '<em>Main</em>' : `<button type="button" class="ptmain" data-mainspot="${id}" title="Make this the main complaint">Make main</button>`}<b>${esc(spotLabel(id))}</b><button type="button" class="ptx" data-unspot="${id}" aria-label="Remove ${esc(spotLabel(id))}">×</button></span>`).join('');
   const regionOnly = !sp.length && f.region ? `<p class="mapnote">Area from the example case: <b>${esc(REGION_NAME[f.region] || f.region)}</b>. Tap the exact points to be precise.</p>` : '';
   return `<div class="bodymap"><div class="views opts" role="group" aria-label="Body view"><button type="button" data-view="front" aria-pressed="${v === 'front'}">Front</button><button type="button" data-view="back" aria-pressed="${v === 'back'}">Back${other && v === 'front' ? ` <span class="cnt">${other}</span>` : ''}</button><button type="button" class="circlebtn" data-circlemode aria-pressed="${circleMode}"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" aria-hidden="true"><path d="M5 13c-1-5 4-9 9-8s6 6 3 10-9 4-11 0"/></svg>${circleMode ? 'Drawing' : 'Circle an area'}</button></div>
   <p class="sidecue" aria-hidden="true"><span>${v === 'front' ? 'Right' : 'Left'}</span><span>${v === 'front' ? 'Left' : 'Right'}</span></p>
-  <svg viewBox="0 0 200 432" id="bodySvg" class="${circleMode ? 'drawing' : ''}" role="group" aria-label="Tap each painful point">${figureSVG(v)}<g class="circles">${(f.circles || []).filter(c => c.v === v).map(c => `<path d="${c.d}"/>`).join('')}</g>${pts}<g id="spotTip" class="tip" aria-hidden="true"></g><path id="drawPath" class="drawpath" d=""/></svg>
+  ${legacy?'<p class="mapnote">Original map for saved markings</p>':`<div class="atlasNav" role="group" aria-label="Anatomy zoom">${[['full','Full body'],['upper','Upper'],['lower','Lower']].map(([k,n])=>`<button type="button" data-zoom="${k}" aria-pressed="${crop===k}">${n}</button>`).join('')}</div>`}
+  <svg viewBox="${atlasViews[crop]}" data-crop="${crop}" id="bodySvg" class="${circleMode ? 'drawing' : ''}" role="group" aria-label="Tap each painful point">${legacy?figureSVG(v):atlasArt(v)}<g class="circles">${(f.circles || []).filter(c => c.v === v).map(c => `<path d="${c.d}"/>`).join('')}</g>${pts}<g id="spotTip" class="tip" aria-hidden="true"></g><path id="drawPath" class="drawpath" d=""/></svg>
   ${circleMode ? '<p class="mapnote drawnote">Draw a loop around the painful area with your finger. Every point inside it is marked.</p>' : ''}${(f.circles || []).length ? `<button type="button" class="linkbtn" data-clearcircles>Clear ${f.circles.length} circled area${f.circles.length > 1 ? 's' : ''}</button>` : ''}
   ${sp.length ? `<div class="pts">${chips}</div><p class="mapnote">Main area: <b>${esc(REGION_NAME[f.region] || '')}</b>. The plan is built for the main complaint.</p>
     <div class="ptype"><span class="mini">What does the main pain feel like?</span><div class="opts">${PAIN_TYPES.map(([k, l]) => `<button type="button" data-ptype="${k}" aria-pressed="${(f.painType || []).includes(k)}">${l}</button>`).join('')}</div>
@@ -270,7 +299,7 @@ document.addEventListener('pointerup', () => {
   const xs = pts.map(p => p[0]), ys = pts.map(p => p[1]);
   if (pts.length < 6 || Math.max(...xs) - Math.min(...xs) < 6 || Math.max(...ys) - Math.min(...ys) < 6) { $('#drawPath').setAttribute('d', ''); toast('Draw a loop around the painful area.'); return; }
   const hits = Object.entries(SPOT).filter(([, s]) => s.v === mapView && inside([s.x, s.y], pts)).map(([id]) => id);
-  f.circles = [...(f.circles || []), { v: mapView, d: 'M' + pts.map(q => q.join(' ')).join(' L') + ' Z' }].slice(-8);
+  f.circles = [...(f.circles || []), { v: mapView, atlas: SPOT===atlasPoints?1:0, d: 'M' + pts.map(q => q.join(' ')).join(' L') + ' Z' }].slice(-8);
   const sp = [...(f.spots || [])]; hits.forEach(id => { if (!sp.includes(id)) sp.push(id); }); setSpots(sp);
   buzz([12, 40, 24]); circleMode = false; render(false);
   toast(hits.length ? `${hits.length} point${hits.length > 1 ? 's' : ''} marked: ${hits.slice(0, 3).map(spotLabel).join(', ')}${hits.length > 3 ? '…' : ''}` : 'Area circled. Tap the nearest point too, so the plan knows the region.');
@@ -296,6 +325,7 @@ function stepStart() {
   const saved = Object.keys(store.get()).sort();
   return `<div class="start"><div>
     <div class="q"><label class="ql" for="q-name">Client’s phone number or reference<small>Use their WhatsApp number to send plans and session notes straight to their chat. It stays encrypted on this device only. Avoid full names.</small></label><input class="field" id="q-name" data-q="name" type="text" inputmode="text" autocomplete="off" maxlength="40" placeholder="98765 43210 or LR-0412" value="${esc(f.name)}"></div>
+    <a class="labLaunch" href="#assess" data-lab><span class="labGlyph">${labIcon('rom')}</span><span><small>MEASUREMENT LAB</small><b>Measure joint range</b></span><span class="labGo">→</span></a>
     <a class="assessentry glass intakeentry" href="#intake" data-startintake><span class="aeicon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M4 5h16v11H8l-4 4z"/><path d="M8 9h8M8 12h5"/></svg></span><span><b>Quick intake with your client</b><small>15 short questions, in the client’s language. Read them out or hand over your phone; the answers fill this plan.</small></span></a>
     <a class="assessentry glass" href="#assess"><span class="aeicon" aria-hidden="true">${ICON_CAM}</span><span><b>Assess with your client</b><small>Posture photo, phone goniometer, timed tests and a pain scale they choose themselves</small></span></a>
     <label class="tick consent"><input type="checkbox" id="q-consent" ${f.consent ? 'checked' : ''}> The client has agreed to their assessment being stored on this device for their care</label>
@@ -310,7 +340,7 @@ function render(animate = true) {
   const st = $('#stage');
   $('#rail').innerHTML = STEPS.map((s, i) => `<button type="button" data-step="${i}" class="${i < step || (i === 0 && f.region) ? 'done' : ''}" ${i === step ? 'aria-current="step"' : ''}><i>${i < step ? '✓' : i + 1}</i><span>${esc(s.label)}</span></button>`).join('') + `<button type="button" data-step="5" ${step === 5 ? 'aria-current="step"' : ''} ${f.region ? '' : 'disabled'}><i>Rx</i><span>Plan</span></button>`;
   st.classList.toggle('plain', step === 5);
-  if (step === 5) { renderPlan(true); renderDock(); updateRing(); return; }
+  if (step === 5) { st.classList.remove('focus'); renderPlan(true); renderDock(); updateRing(); return; }
   const s = STEPS[step];
   const qs = visibleQs(step);
   st.classList.toggle('focus', focusMode && step > 0);
@@ -413,6 +443,29 @@ function trialHTML(e) {
   if (t) { const warn = t.pain > 5 || t.feel === 'hard', easy = t.feel === 'easy'; return `<button type="button" class="trialbadge ${warn ? 'warn' : easy ? 'easy' : 'ok'}" data-trial="${e.id}">Tried in clinic: pain ${t.pain ?? '–'}/10, ${t.feel ? FEEL.find(x => x[0] === t.feel)[1].toLowerCase() : 'not rated'}${warn ? '. Consider an easier option (swap) or a lower dose.' : easy ? '. Consider progressing the dose.' : '.'}</button>`; }
   return `<button type="button" class="trialbtn" data-trial="${e.id}">Try it with the client</button>`;
 }
+// Side-view movement diagrams. Each pose uses the same chair and joint landmarks.
+function movementGuide(e) {
+  const poses = {
+    'seated-kext':[104,66,123,66,'Straighten the knee'],
+    'knee-flex-slide':[50,94,69,94,'Slide the heel back'],
+    'desk-heelout':[89,89,105,79,'Reach the heel forward'],
+    'desk-toes':[65,94,81,84,'Raise the forefoot'],
+    'desk-heel':[68,84,84,94,'Raise the heel'],
+    'hip-march':[64,78,83,78,'Lift one knee']
+  };
+  if (!Object.hasOwn(poses,e.id) || e.src === 'mine') return '';
+  const [x,y,u,v,title] = poses[e.id];
+  const pose = (a,b,c,d,k) => `<svg viewBox="0 0 132 104" aria-hidden="true">
+    <path d="M10 98H126M20 96V25M20 69H55V96" fill="none" stroke="#91a7be" stroke-width="3"/>
+    <circle cx="33" cy="13" r="9" fill="currentColor"/>
+    <g stroke-width="8" stroke-linecap="round" stroke-linejoin="round" fill="none">
+    <path stroke="currentColor" d="M33 28V62L65 ${k}"/><path stroke="#8195ad" stroke-width="5" d="M34 31L39 48L55 50"/>
+    <path stroke="#11988d" d="M65 ${k}L${a} ${b}L${c} ${d}"/></g>
+    <circle cx="65" cy="${k}" r="3" fill="white"/></svg>`;
+  const name = esc(title);
+  return `<details class="match"><summary>Movement guide</summary><div class="poses"><div>${pose(65,94,84,94,62)}Start</div><div>${pose(x,y,u,v,e.id==='hip-march'?46:62)}${name}</div></div>Return slowly to start. Follow the range agreed with your physio.</details>`;
+}
+
 function exCard(e, i, reveal) {
   const p = plan, editing = opts.editing === e.id, caution = p.cautionIds.includes(e.id);
   const head = `<div class="top"><span class="pill">${esc(e.typeLabel || TYPE_NAME[e.type])}</span>${e.src === 'mine' ? '<span class="pill mine">My library</span>' : ''}<div class="icons">
@@ -423,13 +476,20 @@ function exCard(e, i, reveal) {
       <button type="button" data-remove="${e.id}" title="Remove" aria-label="Remove ${esc(e.name)}">${ICON.remove}</button></div></div>`;
   const body = editing
     ? `<h3>${esc(e.name)}</h3>
+       <details class="match"><summary>Build a dose</summary><div class="rxfields">
+       <label>Sets<input class="field" id="dsets" type="number" min="1" max="99" required></label>
+       <label>Per set<input class="field" id="dcount" type="number" min="1" max="999" required></label>
+       <label>Unit<select class="field" id="dunit"><option>reps</option><option>s hold</option></select></label>
+       <label>Rest (s)<input class="field" id="drest" type="number" min="0" max="3600"></label></div>
+       <button type="button" class="btn" data-dosebuild>Replace dose text</button><p class="mini">Review effort, tempo and precautions before saving.</p></details>
        <label class="mini" for="ed-dose">Dose</label><input class="field" id="ed-dose" value="${esc(e.dose)}">
        <label class="mini" for="ed-freq">How often</label><input class="field" id="ed-freq" value="${esc(e.freq)}">
        <label class="mini" for="ed-note">Note for the patient</label><input class="field" id="ed-note" value="${esc(e.note || '')}" placeholder="Use the kitchen counter for support">
        <div class="row"><button class="btn go" type="button" data-saveedit="${e.id}">Save</button><button class="btn" type="button" data-canceledit>Cancel</button>${(opts.edits || {})[e.id] ? `<button class="btn" type="button" data-resetedit="${e.id}">Reset</button>` : ''}</div>`
     : `<h3>${esc(e.name)}</h3>
        <button type="button" class="dose" data-edit="${e.id}" title="Tap to edit dose">${esc(e.dose)} ${ICON.edit}</button>
-       <div class="freq">${esc(e.freq)}</div><div class="cue">${esc(e.cue)}</div>
+       <div class="freq">${esc(e.freq)}</div><div class="cue">${esc(e.cue)}</div>${movementGuide(e)}
+       <details class="match"><summary>Why this exercise?</summary>${esc([opts.pinned.includes(e.id) ? "Kept by clinician" : "Engine selection", e.cond?.includes(f.condition) ? COND_NAME[f.condition] : "", ...(e.forGoal || []), EQ_NAME[e.eq], "Level " + e.lvl].filter(Boolean).join(" · "))}</details>
        ${e.note ? `<div class="note">${esc(e.note)}</div>` : ''}
        ${caution ? '<div class="caution">Use with caution for this client; see Avoid.</div>' : ''}
        ${(e.forGoal || []).length ? `<div class="for">Helps them ${esc(e.forGoal.join(', '))}</div>` : ''}
@@ -501,7 +561,8 @@ function libItems() {
     if (lib.region && !e.r.includes(lib.region)) return false;
     if (lib.type && e.type !== lib.type) return false;
     if (lib.eq && e.eq !== lib.eq) return false;
-    if (lib.fit && lib.tab !== 'mine') { const s = Rx.suitability(e, f, plan); if (s === 'avoid' || s === 'other') return false; const c = e.cond || ['*']; if (!c.includes('*') && !c.includes(f.condition) && f.condition !== 'other') return false; }
+    if (lib.fit && !(plan.eligibleIds || []).includes(e.id)) return false;
+    if (lib.fit) { const s = Rx.suitability(e, f, plan); if (s === 'avoid' || s === 'other') return false; const c = e.cond || ['*']; if (!c.includes('*') && !c.includes(f.condition) && f.condition !== 'other') return false; }
     return true;
   }).sort((a, b) => Number(b.cond?.includes(f.condition)) - Number(a.cond?.includes(f.condition)) || a.lvl - b.lvl || a.name.localeCompare(b.name));
 }
@@ -511,12 +572,20 @@ function renderLib() {
   const d = $('#libDrawer'), pageMode = route === 'library';
   d.hidden = pageMode || !lib.open; document.body.classList.toggle('locked', !pageMode && lib.open);
   if (!lib.open && !pageMode) return;
-  if (!plan) compute();
+  compute();
   const host = pageMode ? $('#libPage') : d.querySelector('.panel');
   const inPlan = new Set(plan.exercises.map(e => e.id));
   if (lib.form) { host.innerHTML = libForm(); return; }
   const items = libItems();
-  const badge = e => { const s = Rx.suitability(e, f, plan); return s === 'avoid' ? '<span class="tagb bad">Avoid</span>' : s === 'caution' ? '<span class="tagb warnb">Caution</span>' : s === 'harder' ? '<span class="tagb">Harder level</span>' : s === 'fits' && (e.cond || []).includes(f.condition) ? '<span class="tagb good">For this condition</span>' : ''; };
+  const related = e => {
+    const matches = allLib().filter(x => x.id !== e.id && x.type === e.type &&
+      x.r.some(r => e.r.includes(r)) && plan.eligibleIds.includes(x.id) &&
+      !plan.cautionIds.includes(x.id) && !inPlan.has(x.id))
+      .sort((a,b) => plan.eligibleIds.indexOf(a.id) - plan.eligibleIds.indexOf(b.id)).slice(0,2);
+    if (!matches.length) return '';
+    return `<details class="match"><summary>Compare alternatives</summary>${matches.map(x => `<p><b>${esc(x.name)}</b> · Level ${x.lvl} · ${esc(EQ_NAME[x.eq] || x.eq)}<br>${esc(x.cue)}</p>`).join('')}</details>`;
+  };
+  const badge = e => { if (e.manualOnly) return '<span class="tagb">Manual selection · review first</span>'; const s = Rx.suitability(e, f, plan); return s === 'avoid' ? '<span class="tagb bad">Avoid</span>' : s === 'caution' ? '<span class="tagb warnb">Caution</span>' : s === 'harder' ? '<span class="tagb">Harder level</span>' : s === 'fits' && (e.cond || []).includes(f.condition) ? '<span class="tagb good">For this condition</span>' : ''; };
   host.innerHTML = `
    <div class="libhead"><h2>Exercise library</h2><button class="btn" type="button" data-closelib aria-label="Close library">${ICON.remove}</button></div>
    <div class="tabs2 opts" role="tablist">${[['all', `All (${allLib().length})`], ['ours', 'Prescriptor'], ['mine', `My library (${myLib.length})`], ['favs', `Favourites (${favs.length})`]].map(([k, t]) => `<button type="button" role="tab" data-libtab="${k}" aria-pressed="${lib.tab === k}">${esc(t)}</button>`).join('')}</div>
@@ -526,16 +595,16 @@ function renderLib() {
      <div>${sel('libType', 'Type', lib.type, [['', 'All types'], ...Object.entries(TYPE_NAME)])}</div>
      <div>${sel('libEq', 'Equipment', lib.eq, [['', 'Any'], ...Object.entries(EQ_NAME)])}</div>
    </div>
-   <div class="row"><button type="button" class="toggle" data-libfit aria-pressed="${lib.fit}"><i></i>Only exercises that suit ${esc(f.name || 'this client')} (${esc(COND_NAME[f.condition] || '')}, ${esc(REGION_NAME[f.region] || '')})</button></div>
+   <div class="row"><button type="button" class="toggle" data-libfit aria-pressed="${lib.fit}"><i></i>Ranked matches for ${esc(f.name || 'this client')} (${esc(COND_NAME[f.condition] || '')}, ${esc(REGION_NAME[f.region] || '')})</button></div>
    <p class="mini">${items.length} exercise${items.length === 1 ? '' : 's'}</p>
    <ul class="liblist">${items.map(e => `<li class="glass">
       <div class="li-main"><b>${esc(e.name)}</b>${badge(e)}${e.src === 'mine' ? `<span class="tagb good">Evidence-approved, ${esc((EVIDENCE.find(v => v[0] === e.evidence) || [, 'reference'])[1].toLowerCase())}</span>` : ''}
         <span class="meta">${esc(e.r.map(r => REGION_NAME[r]).join(', '))}; ${esc(TYPE_NAME[e.type])}; level ${e.lvl}; ${esc(EQ_NAME[e.eq] || e.eq)}</span>
-        <span class="cue">${esc(e.cue)}</span></div>
+        <span class="cue">${esc(e.cue)}</span>${movementGuide(e)}${related(e)}</div>
       <div class="li-act">
         <button type="button" class="star" data-fav="${esc(e.id)}" aria-pressed="${favs.includes(e.id)}" aria-label="Favourite ${esc(e.name)}">${ICON.star}</button>
         ${e.src === 'mine' ? `<button type="button" class="btn small" data-editmine="${esc(e.id)}">Edit</button>` : ''}
-        ${`<button type="button" class="btn small ${inPlan.has(e.id) ? '' : 'go'}" data-libadd="${esc(e.id)}" ${inPlan.has(e.id) ? 'disabled' : ''}>${inPlan.has(e.id) ? 'In plan' : 'Add'}</button>`}</div></li>`).join('') || '<li class="empty">Nothing matches. Clear a filter or turn off “Only exercises that suit”.</li>'}</ul>
+        ${`<button type="button" class="btn small ${inPlan.has(e.id) ? '' : 'go'}" data-libadd="${esc(e.id)}" ${inPlan.has(e.id) || plan.avoidIds.includes(e.id) ? 'disabled' : ''}>${plan.avoidIds.includes(e.id) ? 'Blocked' : inPlan.has(e.id) ? 'In plan' : 'Add'}</button>`}</div></li>`).join('') || '<li class="empty">Nothing matches. Clear a filter or turn off “Only exercises that suit”.</li>'}</ul>
    <div class="libfoot glass">
      <button class="btn go" type="button" data-newmine>Add a proven exercise</button>
      <button class="btn" type="button" data-exportmine ${myLib.length ? '' : 'disabled'}>Copy my library</button>
@@ -743,6 +812,7 @@ document.addEventListener('click', e => {
   const b = e.target.closest('button, .spot, .scrim'); if (!b) return;
   if (b.dataset.qnav) { qMove(Number(b.dataset.qnav)); return; }
   if (b.dataset.mode) { focusMode = b.dataset.mode === 'focus'; LS.set('rx-flow', focusMode ? 'focus' : 'all'); qi = 0; interlude = false; buzz(); render(); return; }
+  if(b.dataset.zoom){atlasZoom=b.dataset.zoom;render(false);buzz();return;}
   if (b.dataset.view) { mapView = b.dataset.view; buzz(); render(false); return; }
   if (b.id === 'equipAddBtn') { addEquip(); return; }
   if (b.dataset.unequip) { f.equipCustom = f.equipCustom.filter(x => x !== b.dataset.unequip); buzz(); render(false); return; }
@@ -754,7 +824,7 @@ document.addEventListener('click', e => {
   if (b.dataset.mainspot) { const id = b.dataset.mainspot; setSpots([id, ...(f.spots || []).filter(x => x !== id)]); buzz(12); render(false); toast(`${spotLabel(id)} is now the main complaint.`); return; }
   if (b.dataset.step !== undefined) { go(Number(b.dataset.step)); return; }
   if (b.dataset.blank !== undefined) { f = { ...DEFAULTS, name: '', consent: false }; touched = new Set(); caseKey = ''; opts = { pinned:[], removed:[], levelShift:0, countShift:0 }; review = { sig: '', by: '', on: '' }; buzz(); render(false); toast('Blank form ready. Tap the painful points to begin.'); return; }
-  if (b.dataset.case) { applyCase(b.dataset.case); buzz(); render(false); toast('Case loaded. Change only what differs.'); return; }
+  if (b.dataset.case) { atlasZoom='full'; applyCase(b.dataset.case); buzz(); render(false); toast('Case loaded. Change only what differs.'); return; }
   if (b.dataset.open) { const s = store.get()[b.dataset.open]; if (s) { f = { ...DEFAULTS, ...s.f }; touched = new Set(s.touched || []); opts = { pinned:[], removed:[], levelShift:0, countShift:0, ...(s.opts || {}) }; caseKey = ''; go(5); } return; }
   if (b.dataset.q && b.dataset.v !== undefined) {
     setVal(b.dataset.q, b.dataset.v, b.hasAttribute('data-multi')); buzz();
@@ -790,7 +860,13 @@ document.addEventListener('click', e => {
   }
   if (b.dataset.move) { const ids = plan.exercises.map(e => e.id), i = ids.indexOf(b.dataset.move), j = i + Number(b.dataset.dir); if (j < 0 || j >= ids.length) return; [ids[i], ids[j]] = [ids[j], ids[i]]; opts.order = ids; buzz(); renderPlan(false); return; }
   if (b.dataset.edit) { opts.editing = b.dataset.edit; renderPlan(false); setTimeout(() => $('#ed-dose')?.focus(), 0); return; }
-  if (b.dataset.saveedit) { opts.edits = opts.edits || {}; opts.edits[b.dataset.saveedit] = { dose: $('#ed-dose').value.trim(), freq: $('#ed-freq').value.trim(), note: $('#ed-note').value.trim() }; if (!opts.pinned.includes(b.dataset.saveedit)) opts.pinned.push(b.dataset.saveedit); opts.editing = null; buzz(20); renderPlan(false); toast('Dose updated and exercise kept.'); return; }
+  if (b.hasAttribute('data-dosebuild')) {
+    for (const field of document.querySelectorAll('.rxfields input')) if (!field.reportValidity()) return;
+    const rest = $('#drest').value;
+    $('#ed-dose').value = $('#dsets').value + ' × ' + $('#dcount').value + ' ' + $('#dunit').value + (rest ? ', rest ' + rest + ' s' : '');
+    $('#ed-dose').focus(); return;
+  }
+  if (b.dataset.saveedit) { if (!$('#ed-dose').value.trim() || !$('#ed-freq').value.trim()) return toast('Enter a dose and frequency.'); opts.edits = opts.edits || {}; opts.edits[b.dataset.saveedit] = { dose: $('#ed-dose').value.trim(), freq: $('#ed-freq').value.trim(), note: $('#ed-note').value.trim() }; if (!opts.pinned.includes(b.dataset.saveedit)) opts.pinned.push(b.dataset.saveedit); opts.editing = null; buzz(20); renderPlan(false); toast('Dose updated and exercise kept.'); return; }
   if (b.dataset.resetedit) { delete opts.edits[b.dataset.resetedit]; opts.editing = null; renderPlan(false); return; }
   if (b.dataset.canceledit !== undefined) { opts.editing = null; renderPlan(false); return; }
   if (step !== 5) return;
@@ -1675,6 +1751,62 @@ function postureSVG() {
   const dots = Object.entries(p).map(([, q]) => `<circle class="lm" cx="${q.x}" cy="${q.y}" r="${6 * s}" stroke-width="${2 * s}"/>`).join('');
   return `<svg id="postureSvg" viewBox="0 0 ${W} ${H}" class="posturesvg"><image href="${as.img}" width="${W}" height="${H}"/><g class="grid">${Array.from({ length: 7 }, (_, i) => `<line x1="${(i + 1) * W / 8}" y1="0" x2="${(i + 1) * W / 8}" y2="${H}" stroke-width="${s}"/>`).join('')}</g>${L.join('')}${dots}</svg>`;
 }
+// This dial mirrors a clinician-entered reading. It never supplies a default result.
+const labIcon = name => {
+  const paths = {
+    posture:'M3 8V4h4M17 4h4v4M3 16v4h4M17 20h4v-4M8 10a4 4 0 1 0 8 0a4 4 0 1 0-8 0M7 18q5-6 10 0',
+    rom:'M3 19h18M3 19L14 3M7 13a8 8 0 0 1 7 6M10 9a12 12 0 0 1 8 10',
+    tests:'M10 2h4M12 2v3M18 7l2-2M4 13a8 8 0 1 0 16 0a8 8 0 1 0-16 0M12 13l3-4',
+    outcomes:'M4 20v-5M11 20V9M18 20V4M3 10l6-6 4 1 4-3',
+    pain:'M2 13h5l3-8 4 14 3-6h5',
+    tape:'M2 15 15 2l7 7L9 22zM6 11l3 3M9 8l2 2M12 5l3 3',
+    phone:'M7 2h10q2 0 2 2v16q0 2-2 2H7q-2 0-2-2V4q0-2 2-2M10 18h4',
+    save:'M4 12l5 5L20 6'
+  };
+  return `<svg class="labIcon" viewBox="0 0 24 24" aria-hidden="true"><path d="${paths[name] || paths.rom}"/></svg>`;
+};
+function anglePanel(mv, saved) {
+  const ticks=Array.from({length:101},(_,i)=>`<path transform="rotate(${i*2-100} 160 145)" d="M160 14v${i%10===0?13:i%5===0?9:5}" stroke="${i%10?'#6493bd':'#d0edff'}" stroke-width="${i%10?1:2}"/>`).join('');
+  const vals=['R','L'].map(k=>saved.find(r=>r.side===k)?.deg);
+  return `<div class="instrument"><div class="readout">
+    <div class="labLabel">Joint angle · Manual entry</div>
+    <svg class="arcScale" viewBox="0 0 320 186" aria-hidden="true">
+    <defs><linearGradient id="angleInk"><stop stop-color="#40f3dd"/><stop offset=".55" stop-color="#5dbdff"/><stop offset="1" stop-color="#ad95ff"/></linearGradient></defs>
+    ${ticks}<path d="M49.7 164.45 A112 112 0 1 1 270.3 164.45" stroke="#244668"/>
+    <path id="angleBar" d="M49.7 164.45 A112 112 0 1 1 270.3 164.45" pathLength="200" stroke="url(#angleInk)" stroke-dasharray="0 201"/>
+    <g id="needle" visibility="hidden"><circle cx="160" cy="33" r="7" fill="#fff" stroke="#4ee8f9" stroke-width="3"/></g>
+    <text x="160" y="125" id="angleText">—</text><text x="160" y="150">${as.side==='R'?'RIGHT':'LEFT'}</text>
+    <text x="48" y="183">0°</text><text x="272" y="183">200°</text></svg>
+    <div class="lrRead">${vals.map((v,i)=>`<span>${i?'Left':'Right'} <b>${v==null?'—':Number(v)+'°'}</b></span>`).join('')}</div>
+    </div><div class="angleEd"><span class="labLabel">Goniometer reading</span>
+    <h3>${esc(mv[1])}</h3>
+    <div class="stepper"><button type="button" aria-label="Decrease one degree" data-adjust="-1">−</button>
+    <input class="field" id="asManual" type="number" min="0" max="200" step="1" required inputmode="numeric" placeholder="Degrees" value="${esc(as.manual)}" aria-label="Degrees measured with a goniometer">
+    <button type="button" aria-label="Increase one degree" data-adjust="1">+</button></div>
+    <input aria-label="Adjust angle in degrees" type="range" id="angleSlider" min="0" max="200" step="1" value="0">
+    <p class="mini">Enter the measured angle or drag the slider. Use + or − for 1° adjustments.</p>
+    <button class="btn go" type="button" data-assavemanual>${labIcon('save')} Save ${as.side==='R'?'right':'left'} angle</button></div></div>`;
+}
+function paintAngle() {
+  const input=$('#asManual');if (!input) return;
+  const v=input.validity.valid ? input.valueAsNumber : null;
+  $('#angleText').textContent=v==null?'—':v+'°';
+  $('#angleSlider').value=String(v??0);
+  $('#angleSlider').style.setProperty('--pct',(v??0)/2+'%');
+  $('#angleBar').setAttribute('stroke-dasharray',(v??0)+' 201'); $('#angleBar').style.visibility=v?'visible':'hidden';
+  $('#needle').setAttribute('visibility',v==null?'hidden':'visible');
+  $('#needle').setAttribute('transform','rotate('+((v??0)-100)+' 160 145)');
+  $('[data-assavemanual]').disabled=v==null;
+}
+function setAngle(v) {
+  const field=$('#asManual');field.value=String(Math.max(0,Math.min(200,v)));
+  field.dispatchEvent(new Event('input',{bubbles:true}));
+}
+document.addEventListener('input',e=>{
+ if(e.target.id==='angleSlider')setAngle(e.target.valueAsNumber);
+ if(e.target.id==='asManual')paintAngle();
+});
+
 function renderAssess() {
   const host = $('#assessPage'); if (!host) return;
   const tabs = [['posture', 'Posture'], ['rom', 'Range'], ['tests', 'Tests'], ['outcomes', 'Function'], ['pain', 'Pain']];
@@ -1694,7 +1826,7 @@ function renderAssess() {
       <p class="mini privacyline">The photo stays in this screen only. It is never saved or uploaded; only the measurements are kept with the client’s consent.</p>`;
   } else if (as.tab === 'rom') {
     const meth = as.meth || 'gonio';
-    const methods = `<div class="opts methpick" role="group" aria-label="How to measure">${[['gonio', 'Goniometer'], ['tape', 'Tape measure'], ['phone', 'Phone estimate']].map(([k, n]) => `<button type="button" data-asmeth="${k}" aria-pressed="${meth === k}">${n}</button>`).join('')}</div>`;
+    const methods = `<div class="opts methpick" role="group" aria-label="How to measure">${[['gonio', 'Goniometer'], ['tape', 'Tape measure'], ['phone', 'Phone estimate']].map(([k, n]) => `<button type="button" data-asmeth="${k}" aria-pressed="${meth === k}">${labIcon(k)}${n}</button>`).join('')}</div>`;
     if (meth === 'tape') {
       const tt = TAPE.find(t => t[0] === as.tape) || TAPE[0], saved = (d.tape || []).filter(r => r.t === tt[0]), prevT = prev && (prev.tape || []).filter(r => r.t === tt[0]);
       body = `${methods}<div class="field-row"><select class="field" id="asTape" aria-label="Tape test">${TAPE.map(([k, n]) => `<option value="${k}" ${tt[0] === k ? 'selected' : ''}>${esc(n)}</option>`).join('')}</select>
@@ -1708,7 +1840,7 @@ function renderAssess() {
     body = `${methods}<div class="field-row"><select class="field" id="asMv" aria-label="Movement">${ROM_MV.map(([k, n]) => `<option value="${k}" ${as.mv === k ? 'selected' : ''}>${esc(n)}</option>`).join('')}</select>
       <div class="opts sidepick">${['R', 'L'].map(s => `<button type="button" data-asside="${s}" aria-pressed="${as.side === s}">${s === 'R' ? 'Right' : 'Left'}</button>`).join('')}</div></div>
       ${meth === 'gonio' ? `<p class="mini">Standard universal goniometer: align the axis with the joint centre, the fixed arm with the stable segment and the moving arm with the moving segment. Read at end range.</p>
-        <div class="row manualrow"><input class="field" id="asManual" type="number" min="0" max="200" inputmode="numeric" placeholder="Degrees" value="${esc(as.manual)}" aria-label="Degrees measured with a goniometer"><button class="btn go" type="button" data-assavemanual>Save</button><span class="mini">Typical about ${mv[2]}°</span></div>`
+        ${anglePanel(mv,saved)}`
       : `<p class="estimate">Estimate only. Phone readings are not a validated measurement; confirm with a goniometer before using them for decisions.</p><p class="mini">${esc(mv[3])}</p>
       <div class="gdial" aria-live="polite"><svg viewBox="0 0 200 120" aria-hidden="true"><path class="track" d="M20 110 A80 80 0 0 1 180 110"/><path class="val" d="${arcD(val || 0)}"/></svg>
         <b id="romVal">${val === null ? '—' : Math.round(val) + '°'}</b><span>Typical about ${mv[2]}°</span></div>
@@ -1729,7 +1861,12 @@ function renderAssess() {
       <p class="result">${d.groc != null ? esc(GROC.find(g => g[0] === d.groc)[1]) : 'Not asked yet.'}</p><p class="mini">A rating of +3 or more is commonly taken as an important improvement.</p></section>`;
   } else if (as.tab === 'tests') {
     const s = as.sts, b = as.bal, pv = prev || {};
-    body = `<section class="tcard"><h3>30-second sit-to-stand</h3><p class="mini">Chair without arms, arms crossed on the chest. Count full stands in 30 seconds.</p>
+    body = `<section class="tcard"><h3>Five times sit-to-stand</h3>
+      <p class="mini">Record the time for five complete cycles, ending seated. Use the same chair and protocol at follow-up. Leave blank if unsafe or incomplete.</p>
+      <div class="row"><label>Seconds<input type="number" min="0.1" step="0.1" required class="field" id="fiveTime" value="${esc(String(d.fiveTime ?? ''))}"></label>
+      <button type="button" class="btn go" data-five="save">Record</button><button type="button" class="btn" data-five="clear">Clear</button></div>
+      <p role="status" class="result">${d.fiveTime != null ? 'Recorded ' + Number(d.fiveTime).toFixed(1) + ' s' : ''}${pv.fiveTime != null ? ' · Previous ' + Number(pv.fiveTime).toFixed(1) + ' s' : ''}</p></section>
+      <section class="tcard"><h3>30-second sit-to-stand</h3><p class="mini">Chair without arms, arms crossed on the chest. Count full stands in 30 seconds.</p>
       ${s.run ? `<div class="timer"><b id="stsLeft">${s.left}</b><span>seconds</span></div><button class="btn go huge" type="button" data-ststap>+1 stand <span id="stsN">${s.n}</span></button>`
         : `<div class="row"><button class="btn go" type="button" data-ststart>Start 30 s</button>${d.sts !== null ? `<span class="result">Today: <b>${d.sts}</b> stands${pv.sts != null ? ` · last visit ${pv.sts}` : ''}</span>` : ''}</div>`}</section>
       <section class="tcard"><h3>Single-leg balance</h3><p class="mini">Hands on hips, eyes open. Stop when the lifted foot touches down or the stance foot moves. Up to 30 seconds.</p>
@@ -1744,15 +1881,16 @@ function renderAssess() {
       <p class="painnow">${['No pain', 'Very mild', 'Mild', 'Mild', 'Moderate', 'Moderate', 'Moderate', 'Severe', 'Severe', 'Very severe', 'Worst imaginable'][Number(f.pain)] || ''}</p></section>`;
   }
   const sugg = suggestFindings();
-  host.innerHTML = `<div class="ashead"><div><h1>Assess</h1><p class="lead">${f.name ? esc(f.name) + '. ' : ''}Measure with your client, then use the results in the plan.</p></div><button class="btn" type="button" data-showclient ${hasAssess() ? '' : 'disabled'}>Show client</button></div>
-    <div class="opts astabs" role="tablist">${tabs.map(([k, n]) => `<button type="button" role="tab" data-astab="${k}" aria-selected="${as.tab === k}" aria-pressed="${as.tab === k}">${n}</button>`).join('')}</div>
+  host.innerHTML = `<div class="ashead"><div><span class="labLabel">MotionPlus / Assessment</span><h1>Measurement lab</h1><p class="lead">${f.name ? esc(f.name) + '. ' : ''}Measure with your client, then use the results in the plan.</p></div><button class="btn" type="button" data-showclient ${hasAssess() ? '' : 'disabled'}>Show client</button></div>
+    <div class="opts astabs" role="tablist">${tabs.map(([k, n]) => `<button type="button" role="tab" data-astab="${k}" aria-selected="${as.tab === k}" aria-pressed="${as.tab === k}">${labIcon(k)}${n}</button>`).join('')}</div>
     <div class="glass ascard">${body}</div>
     ${sugg.length ? `<div class="glass suggest"><b>Your measurements suggest:</b> ${sugg.map(k => esc(Q.impair.o.find(o => o[0] === k)[1])).join(', ')}.<button class="btn small" type="button" data-addfindings>Add to findings</button></div>` : ''}
     ${reportBox()}
     <div class="row asfoot"><button class="btn rx" type="button" data-asdone>Back to the assessment</button></div>`;
+  paintAngle();
 }
 const ICON_CAM = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 8h3l2-3h6l2 3h3v11H4z"/><circle cx="12" cy="13" r="3.6"/></svg>';
-const hasAssess = () => { const d = f.assess; return !!d && (d.rom.length || d.sts !== null || Object.keys(d.bal).length || Object.keys(d.posture).length || (d.tape || []).length || psfsAvg(d.psfs) != null || d.sane != null || d.groc != null); };
+const hasAssess = () => { const d = f.assess; return !!d && (d.fiveTime != null || d.rom.length || d.sts !== null || Object.keys(d.bal).length || Object.keys(d.posture).length || (d.tape || []).length || psfsAvg(d.psfs) != null || d.sane != null || d.groc != null); };
 function suggestFindings() {
   const d = f.assess; if (!d) return [];
   const s = new Set();
@@ -1772,6 +1910,7 @@ function assessSummary() {
   if (psfsAvg(d.psfs) != null) out.push(`PSFS average: ${psfsAvg(d.psfs).toFixed(1)}/10 (${d.psfs.filter(([t]) => t.trim()).map(([t, s]) => t + ' ' + s).join(', ')})`);
   if (d.sane != null) out.push(`SANE: ${d.sane}% of normal`);
   if (d.groc != null) out.push(`Global rating of change: ${d.groc > 0 ? '+' : ''}${d.groc}`);
+  if (d.fiveTime != null) out.push('Five times sit-to-stand: ' + Number(d.fiveTime).toFixed(1) + ' s');
   if (d.sts !== null) out.push(`30-second sit-to-stand: ${d.sts} stands`);
   ['R', 'L'].forEach(x => { if (d.bal[x] != null) out.push(`Single-leg balance, ${x === 'R' ? 'right' : 'left'}: ${d.bal[x]} s`); });
   return out;
@@ -1856,7 +1995,7 @@ function saveRom(v) {
   touched.add(3); as.manual = ''; buzz([12, 40, 24]); renderAssess(); toast(`${ROM_MV.find(m => m[0] === as.mv)[1]}, ${as.side === 'R' ? 'right' : 'left'}: ${v}° saved.`);
 }
 document.addEventListener('change', e => {
-  if (e.target.id === 'asMv') { as.mv = e.target.value; as.zero = null; renderAssess(); }
+  if (e.target.id === 'asMv') { as.manual = ''; as.mv = e.target.value; as.zero = null; renderAssess(); }
   if (e.target.id === 'asTape') { as.tape = e.target.value; renderAssess(); }
   if (e.target.id === 'repUp' && e.target.files[0]) uploadReport(e.target.files[0]);
   if (e.target.id === 'repExplain') { LS.set('rx-rep-explain', e.target.checked ? 'on' : 'off'); buzz(); }
@@ -1874,20 +2013,28 @@ document.addEventListener('click', e => {
     as.pts[next[0]] = { x: Math.round(q.x), y: Math.round(q.y) }; buzz(10); renderAssess(); return;
   }
   const b = e.target.closest('button, a'); if (!b) return;
+  if (b.dataset.five) {
+    const input = $('#fiveTime');
+    if (b.dataset.five === 'save' && !input.reportValidity()) return;
+    asData().fiveTime = b.dataset.five === 'save' ? input.valueAsNumber : null;
+    renderAssess(); toast(b.dataset.five === 'save' ? 'Recorded in assessment' : 'Measurement cleared'); return;
+  }
+  if(b.dataset.adjust){setAngle(($('#asManual').valueAsNumber || 0)+Number(b.dataset.adjust));return;}
+  if(b.hasAttribute('data-lab')){as.tab='rom';as.meth='gonio';as.manual='';}
   if (b.dataset.astab) { as.tab = b.dataset.astab; buzz(); renderAssess(); return; }
   if (b.dataset.asview) { as.view = b.dataset.asview; as.img = null; as.pts = {}; buzz(); renderAssess(); return; }
   if (b.hasAttribute('data-asundo')) { const ks = Object.keys(as.pts); delete as.pts[ks[ks.length - 1]]; buzz(); renderAssess(); return; }
   if (b.hasAttribute('data-asclear')) { as.img = null; as.pts = {}; renderAssess(); return; }
   if (b.hasAttribute('data-assaveposture')) { const r = postureCalc(), d = asData(); const M = Math.max(as.w, as.h); d.posture = { view: as.view, items: r.map(([l, v]) => [l, v]), flags: r.filter(x => x[2]).length, pts: PROMPTS[as.view].filter(([k]) => as.pts[k]).map(([k]) => [Math.round(as.pts[k].x / M * 1000) / 1000, Math.round(as.pts[k].y / M * 1000) / 1000]) }; touched.add(3); buzz([12, 40, 24]); renderAssess(); toast('Posture findings saved. The photo itself is not stored.'); return; }
-  if (b.dataset.asside) { as.side = b.dataset.asside; buzz(); renderAssess(); return; }
-  if (b.dataset.asmeth) { as.meth = b.dataset.asmeth; as.zero = null; buzz(); renderAssess(); return; }
+  if (b.dataset.asside) { if(as.side!==b.dataset.asside)as.manual=''; as.side = b.dataset.asside; buzz(); renderAssess(); return; }
+  if (b.dataset.asmeth) { as.manual=''; as.meth = b.dataset.asmeth; as.zero = null; buzz(); renderAssess(); return; }
   if (b.hasAttribute('data-assavetape')) { const v = Number(($('#asTapeCm') || {}).value), tt = TAPE.find(t => t[0] === (as.tape || TAPE[0][0])); if (!isFinite(v) || ($('#asTapeCm').value === '')) { toast('Enter the measurement in centimetres.'); return; } const d = asData(); d.tape = (d.tape || []).filter(r => !(r.t === tt[0] && (!tt[4] || r.side === as.side))).concat([{ t: tt[0], side: tt[4] ? as.side : '', cm: Math.round(v * 10) / 10 }]); touched.add(3); buzz([12, 40, 24]); renderAssess(); toast(`${tt[1].replace(/ \(.*\)/, '')}: ${v} cm saved.`); return; }
   if (b.dataset.psfsd) { const [k, dd] = b.dataset.psfsd.split(':').map(Number), d = asData(); d.psfs = d.psfs || [['', 5], ['', 5], ['', 5]]; d.psfs[k][1] = Math.max(0, Math.min(10, d.psfs[k][1] + dd)); buzz(6); renderAssess(); return; }
   if (b.dataset.groc !== undefined) { asData().groc = Number(b.dataset.groc); buzz(10); renderAssess(); return; }
   if (b.hasAttribute('data-assensor')) { enableMotion(); return; }
   if (b.hasAttribute('data-aszero')) { if (!as.g) { toast('Hold the phone still for a moment, then tap Zero.'); return; } as.zero = [...as.g]; as.live = 0; buzz(20); renderAssess(); return; }
   if (b.hasAttribute('data-assaverom')) { saveRom(as.live); return; }
-  if (b.hasAttribute('data-assavemanual')) { saveRom(Number(as.manual)); return; }
+  if (b.hasAttribute('data-assavemanual')) { if($('#asManual').reportValidity())saveRom($('#asManual').valueAsNumber); return; }
   if (b.hasAttribute('data-ststart')) { as.sts = { run: true, n: 0, left: 30 }; buzz([20, 60, 20]); renderAssess(); clearInterval(as.tmr); as.tmr = setInterval(() => { as.sts.left--; const el = $('#stsLeft'); if (el) el.textContent = as.sts.left; if (as.sts.left <= 3 && as.sts.left > 0) buzz(10); if (as.sts.left <= 0) { clearInterval(as.tmr); as.sts.run = false; asData().sts = as.sts.n; touched.add(3); buzz([60, 80, 60]); renderAssess(); toast(`Time. ${as.sts.n} stands.`); } }, 1000); return; }
   if (b.hasAttribute('data-ststap')) { as.sts.n++; buzz(12); const el = $('#stsN'); if (el) el.textContent = as.sts.n; return; }
   if (b.dataset.balside) { as.bal.side = b.dataset.balside; buzz(); renderAssess(); return; }

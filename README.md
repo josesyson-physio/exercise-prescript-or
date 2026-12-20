@@ -112,7 +112,7 @@ Prescribe, Library, Clients, Resources, References, Security, Ethics, Privacy an
 - `_headers`: production security headers (Netlify or Cloudflare Pages format)
 - `SECURITY.md`: security review, controls and launch requirements
 - `engine.js`: the rules engine (`buildPlan(factors, library, options)`), works in the browser and Node
-- `library.js`: 181 standard rehabilitation exercises in our own words, tagged by region, type, level, equipment, position, goals and the conditions they suit
+- `library.js`: 187 exercises (181 standard and 6 manual-only seated options) in our own words, tagged by region, type, level, equipment, position, goals and the conditions they suit
 - `test.js`: sanity checks across regions (`node test.js`)
 
 ## Sports injuries
@@ -156,3 +156,9 @@ Contact: josh@findphysio.org
 ## Safety
 
 This is decision support, not a substitute for clinical judgement. Dosing rules are general musculoskeletal principles and should be reviewed by your clinical lead before use with patients.
+
+## Anatomy and measurement interface
+
+The illustrated atlas uses paired anterior and posterior views in anatomy.png with selectable joint regions. It is a visual locator, not a diagnostic image or a rotatable model. Older freehand drawings retain their original outline. The Measurement lab shortcut opens manual joint angle entry. The dial reflects input from a clinician, with no camera inference. Verify measured values, side and movement before saving. The previous phone estimate option remains separate.
+
+The six extra seated exercises are manual choices. Review their suitability and doses before sharing. New automated checks run with node test.js. Clinical validation remains separate.

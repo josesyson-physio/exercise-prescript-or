@@ -167,6 +167,7 @@
     const avoid = avoidList(f);
     const goals = f.goals || [];
     return lib
+      .filter(e => !e.manualOnly)
       .filter(e => (e.r.includes(f.region) || ((e.cond || []).includes(f.condition) && (NEAR[f.condition] || []).includes(f.region) && e.r.some(r => NEAR[f.condition].includes(r)))) && eq.has(e.eq) && e.lvl <= lvl && e.type !== 'aer')
       .filter(e => !(av && av.avoid.has(e.id)))
       .filter(e => !avoid.pos.has(e.pos))
@@ -298,7 +299,7 @@
     const scored = scoreAll(f, lib, lvl, av);
     const balanceFocus = (f.impair || []).includes('balance') && (f.age >= 65 || (f.goals || []).includes('balance'));
     const inScored = new Set(scored.map(s => s.ex.id));
-    const forced = (opts.pinned || []).filter(id => !inScored.has(id)).map(id => lib.find(x => x.id === id)).filter(Boolean);
+    const forced = (opts.pinned || []).filter(id => !inScored.has(id) && !av.avoid.has(id)).map(id => lib.find(x => x.id === id)).filter(Boolean);
     const picked = pick(scored, Math.max(0, n - forced.length), Object.assign({ balanceFocus }, opts)).concat(forced);
     const goalsList = (f.goals || []).map(g => GOAL_TEXT[g]).filter(Boolean);
     const goalText = f.goalCustom ? f.goalCustom : goalsList.slice(0, 2).join(' and ');
@@ -337,6 +338,7 @@
 
     return {
       level: lvl, levelName: ['Protect', 'Build', 'Load'][lvl - 1], flags,
+      eligibleIds: scored.map(x => x.ex.id),
       avoid: av.advice, avoidIds: [...av.avoid], cautionIds: [...av.caution],
       guideline: f.condition === 'other'
         ? `Other ${f.conditionCat || 'musculoskeletal'} condition${f.conditionOther ? ': ' + f.conditionOther : ''}. No condition-specific rule is built in, so general musculoskeletal dosing applies; check it against current guidance for this condition.`
@@ -362,3 +364,4 @@
   if (typeof module !== 'undefined' && module.exports) module.exports = api;
   else root.RxEngine = api;
 })(this);
+

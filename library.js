@@ -8,6 +8,12 @@
                sportonly = only offered when the goal is sport or the client trains for sport. */
 (function (root) {
   const ROWS = `
+desk-toes|Seated toe lift|ankle|mc|1|none|sit|walk|*|Sit with both heels grounded. Lift the forefeet together, then lower slowly.
+desk-heel|Seated heel lift without weight|ankle|mc|1|none|sit|walk|*|Keep both forefeet down. Lift the heels together, then settle them softly.
+desk-heelout|Seated heel reach|knee|mob|1|none|sit|walk|*|Slide one heel forward to a comfortable reach. Draw it back below the knee.
+desk-thumb|Thumb to fingertip taps|elbowhand|mc|1|none|sit|desk|*|Touch the thumb to each fingertip in turn. Keep the wrist relaxed.
+desk-elbow|Supported elbow bend|elbowhand|mob|1|none|sit|lift|*|Rest the upper arm against the trunk. Bring the hand towards the shoulder and lower within the agreed range.
+desk-wrist|Supported wrist side glide|elbowhand|mob|1|none|sit|desk|*|Rest the forearm palm down on a table. Slide the hand sideways each way without turning the forearm.
 neck-rot|Neck rotation in pain-free range|neck|mob|1|none|sit|desk|*|Turn slowly to each side within comfort; breathe out at the end.
 neck-side|Neck side bending|neck|mob|1|none|sit|desk|*|Ear towards shoulder without lifting the shoulder; alternate sides.
 neck-nod|Neck flexion and extension nods|neck|mob|1|none|sit|desk|*|Small, slow nods up and down, staying where it is comfortable.
@@ -203,9 +209,10 @@ cycle|Stationary cycling|hip,knee,back|aer|1|gym|sit|walk|oa,postop,nonspecific|
   const L = ROWS.trim().split('\n').map(line => {
     const [id, name, r, type, lvl, eq, pos, goals, cond, cue] = line.split('|');
     const c = cond.split(',');
-    return { id, name, r: r.split(','), type, lvl: Number(lvl), eq, pos, goals: goals.split(','),
+    return { manualOnly: id.startsWith("desk-"), id, name, r: r.split(','), type, lvl: Number(lvl), eq, pos, goals: goals.split(','),
       cond: c.filter(x => x !== 'sportonly').concat(TAGS[id] || []).filter((x, i, a) => !(x === '*' && (TAGS[id] || []).length && a.length > 1) || i === a.indexOf(x)), sportOnly: c.includes('sportonly'), cue, src: 'prescriptor' };
   });
   if (typeof module !== 'undefined' && module.exports) module.exports = L;
   else root.EX_LIBRARY = L;
 })(this);
+
