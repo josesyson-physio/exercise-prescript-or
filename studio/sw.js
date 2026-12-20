@@ -1,4 +1,4 @@
-const cacheName='ep-studio-preview-v2';
+const cacheName='ep-studio-daily-v3';
 self.addEventListener('install',e=>e.waitUntil(caches.open(cacheName).then(c=>c.addAll(['./','index.html','motionplus.png','atlas.webp','ep.png'])).then(()=>self.skipWaiting())));
 self.addEventListener('activate',e=>e.waitUntil(self.clients.claim()));
 self.addEventListener('fetch',e=>{
