@@ -3,11 +3,11 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'sha256-dtNUbHC43BybrQoRaEI3prhjUBwv9MGygUrjB3vTy4Y=' 'sha256-+lvoipRxkBR/wDjqZPePpF9tk7ntxxnToEX1f/HAapE=' 'sha256-XQrpMAKlpU53lTOMyHUtRC/35SRMHBGd+IYtctpy/QY=' 'sha256-cnF3zXkrYaRI0eg0MKsFikk2kE+N+46y3Y29oTmNY3Y=' 'sha256-i1Llb27X/A34VR+cpJX6mL1OUfU1gXCTVT28Z2X/mbQ=' 'sha256-Jky5pIL3bzk4NCTEAb2OaOK2GkWR4DAePUlYOxJMsK0=' 'sha256-vrA9wM9024E2I4YP5XvBq3zcpW/7bySKsjCPSJYhHAI=' 'sha256-jNaPpUC76Qv9Jc+3gWDzIG/YB9ppfdCbg418rb5Pnuo=' 'sha256-/dRC/aJE86N+/JuYte5wnJK7r1jQuhXJpovwPglKvtw=' 'sha256-FPNN/8YppsYrb1WONHXTyN/uDpy+2hjK7RIc2ENt7mg=' 'sha256-VYI+FbYVuFIQUAS3xsf0fM6DYqujJH0YgmTwiV9IjZw='; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; media-src 'self' blob:; connect-src 'self'; font-src 'self'; manifest-src 'self'; worker-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'; upgrade-insecure-requests">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'sha256-dtNUbHC43BybrQoRaEI3prhjUBwv9MGygUrjB3vTy4Y=' 'sha256-+lvoipRxkBR/wDjqZPePpF9tk7ntxxnToEX1f/HAapE=' 'sha256-XQrpMAKlpU53lTOMyHUtRC/35SRMHBGd+IYtctpy/QY=' 'sha256-cnF3zXkrYaRI0eg0MKsFikk2kE+N+46y3Y29oTmNY3Y=' 'sha256-i1Llb27X/A34VR+cpJX6mL1OUfU1gXCTVT28Z2X/mbQ=' 'sha256-Jky5pIL3bzk4NCTEAb2OaOK2GkWR4DAePUlYOxJMsK0=' 'sha256-vrA9wM9024E2I4YP5XvBq3zcpW/7bySKsjCPSJYhHAI=' 'sha256-jNaPpUC76Qv9Jc+3gWDzIG/YB9ppfdCbg418rb5Pnuo=' 'sha256-5nZeCWilx9pybR0++7j0KMKijzV3J2fMvsI/j4uhAxc=' 'sha256-FPNN/8YppsYrb1WONHXTyN/uDpy+2hjK7RIc2ENt7mg=' 'sha256-VYI+FbYVuFIQUAS3xsf0fM6DYqujJH0YgmTwiV9IjZw='; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; media-src 'self' blob:; connect-src 'self'; font-src 'self'; manifest-src 'self'; worker-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'; upgrade-insecure-requests">
 <meta name="referrer" content="no-referrer">
 <meta name="description" content="Exercise Prescriptor by MotionPlus Physio: a precision tool for physiotherapists treating orthopaedic and sports conditions in the client’s home. Built on 23 clinical-reasoning factors.">
 <meta name="theme-color" content="#0e1b2b">
-<title>Exercise Prescriptor · Studio 7</title>
+<title>Exercise Prescriptor · Studio 8</title>
 
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="MotionPlus Physio">
@@ -1618,6 +1618,111 @@ html{scroll-padding-block:84px 184px}
 #sheetBody .dayCard input.field{font-size:16px;width:100%;min-width:0}
 .recContinue{display:flex;align-items:center;justify-content:space-between;gap:8px;min-height:50px;background:var(--aqua-soft);border:1px solid var(--edge);color:var(--aqua);font-size:14px;font-weight:650;margin:0 0 12px;border-radius:13px;text-decoration:none;padding:10px 14px}
 .recContinue span{font-size:13px;text-align:right}
+</style><style>@media screen {
+#epModes{display:none}
+body:is([data-route=prescribe],[data-route=care]):not([data-role=student]) #epModes{display:flex;align-items:stretch;gap:4px;width:min(92%,530px);margin:14px auto 0;background:var(--glass2);border:1px solid var(--edge);padding:4px;border-radius:18px}
+#epModes a{flex:1;min-width:0;display:flex;justify-content:center;align-items:center;gap:8px;padding:8px 4px;min-height:46px;font-size:15px;font-weight:650;color:var(--muted);border-radius:14px;text-decoration:none;line-height:1.15}
+#epModes svg{width:20px;height:20px;flex-shrink:0}
+#epModes a[aria-current]{color:white;background:#145aca;box-shadow:0 3px 8px #10296021}
+#epModes a:last-child[aria-current]{background:#066457}
+body[data-route=care] :is(#siteNav,.menubtn,.searchbtn,.hbbtn,.tabbar,.foot2,.studentnote){display:none!important}
+body[data-route=care]{padding-bottom:calc(98px + env(safe-area-inset-bottom));background:light-dark(#f0f5f7,#071724)}
+body[data-route=care] .brand{pointer-events:none}
+#careRoot{width:min(92%,920px);margin:16px auto 26px;overflow-wrap:anywhere;line-height:1.5}
+#careRoot *{box-sizing:border-box;min-width:0}
+#careRoot button{cursor:pointer;min-height:44px;font:inherit;font-weight:600;border-radius:13px;border:1px solid var(--edge);background:var(--glass2);color:var(--ink);padding:9px 13px;font-size:14px;line-height:1.28}
+#careRoot :is(button,input,select,textarea):focus-visible{outline:3px solid #209cc7;outline-offset:2px}
+#careRoot button:disabled{opacity:.48;cursor:default}
+#careRoot button[aria-pressed=true]{border-color:light-dark(#008576,#56ead0);color:light-dark(#005649,#7bffe5);background:light-dark(#dcf8f0,#0c3c3e)}
+#careRoot button.hcPrimary{border:0;background:#00695e;color:white;padding:12px 18px}
+#careRoot button.hcSmall{background:transparent;border:none;padding:6px;color:light-dark(#00695e,#67ebd0)}
+#careRoot .hcFlex{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap}
+#careRoot .hcBanner{position:relative;isolation:isolate;overflow:hidden;background:linear-gradient(118deg,#091635 10%,#103557 59%,#036658);border-radius:22px;color:white;padding:22px 26px;box-shadow:0 9px 24px #0826501c}
+.hcBanner>svg{position:absolute;z-index:-1;top:50%;left:54%;width:310px;transform:translate(-50%,-50%);opacity:.28}
+#careRoot .hcBanner h1{color:white;font-size:clamp(23px,3.4vw,32px);line-height:1.2;letter-spacing:-.035em;margin:4px 0}
+.hcBanner small,.hcEyebrow{font-size:11px;font-weight:750;letter-spacing:.12em;text-transform:uppercase}
+.hcBanner small{color:#76fbe1}
+#careRoot .hcBanner p{color:#e2edf9;font-size:14px;margin:4px 0}
+#careRoot .hcClock{display:flex;align-items:center;gap:14px}
+#careRoot .hcClock b{font-size:25px;letter-spacing:-.035em;font-variant-numeric:tabular-nums;display:block}
+#careRoot .hcClock button{color:#042d31;background:#75f4d3;min-width:98px;border:none}
+.hcSteps,.hcOptions{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+#careRoot .hcSteps{margin:14px 0;gap:0;border:1px solid var(--edge);padding:4px;border-radius:16px;background:var(--glass)}
+#careRoot .hcSteps button{background:none;border:0;color:var(--muted)}
+#careRoot .hcSteps button[aria-current]{background:light-dark(#d7f4ec,#0c4947);color:light-dark(#01574d,#97ffeb)}
+.hcSteps i{font-style:normal;margin-right:6px;font-size:12px}
+.hcCard{border:1px solid var(--edge);border-radius:20px;background:var(--glass);padding:clamp(16px,3vw,26px);margin:12px 0}
+#careRoot h2{margin:0 0 6px;font-size:22px;line-height:1.2;letter-spacing:-.035em}
+#careRoot h3{font-size:17px;margin:0 0 7px;letter-spacing:-.015em}
+#careRoot p{font-size:14px;line-height:1.52;color:var(--muted);margin:6px 0 12px}
+#careRoot .hcEyebrow{color:light-dark(#00695e,#7de8d7)}
+#careRoot label{display:grid;align-content:start;gap:6px;font-size:14px;font-weight:600;margin-top:14px}
+#careRoot .field{width:100%;max-width:100%;font-size:16px;font-weight:400;padding:11px 12px;border-radius:12px;min-height:46px}
+#careRoot textarea{resize:vertical;line-height:1.5}
+#careRoot label.hcTick{display:flex;gap:10px;align-items:flex-start;line-height:1.5;font-weight:500;margin-bottom:12px}
+.hcTick input{width:21px;height:21px;flex:none;margin:1px 0;accent-color:#087a6d}
+.hcPair{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 14px}
+.hcStack{margin-top:18px}
+.hcTray{display:flex;flex-wrap:wrap;gap:7px;margin:12px 0}
+#careRoot .hcTray button{padding:8px 12px;border-radius:22px;font-size:14px}
+#careRoot .hcTray button span{color:light-dark(#027968,#62ead4);margin-right:5px}
+.hcItem,.hcInset{border:1px solid var(--edge);padding:14px 16px;border-radius:16px;margin:14px 0;background:light-dark(#f5faf9,#102634)}
+.hcItem summary,.hcHistory summary{font-weight:650;cursor:pointer;line-height:1.5;padding:5px 0}
+#careRoot .hcItem button.hcRemove{color:light-dark(#a02f47,#ffa9ae);margin-top:10px}
+#careRoot .hcDraft{white-space:pre-wrap;line-height:1.58;background:light-dark(#eefaf5,#0c302e);font-size:15px;padding:18px;border-radius:18px;border:1px solid light-dark(#bbded2,#1c5855);user-select:text}
+#careRoot .hcFoot{position:fixed;z-index:19;bottom:0;left:0;right:0;background:light-dark(#fff,#0a1d29);border-top:1px solid var(--edge);padding:12px 4% calc(12px + env(safe-area-inset-bottom))}
+.hcFoot>div{display:flex;max-width:920px;margin:auto;gap:9px;align-items:center}
+#careRoot .hcFoot button{min-height:48px}
+.hcFoot button:last-child{margin-left:auto;flex:1;max-width:340px}
+.hcFoot span{font-size:13px;color:var(--muted)}
+#careRoot #hcMsg{font-size:14px;color:light-dark(#006558,#7ff8dc);font-weight:600;white-space:pre-line}
+#careRoot .hcInline{display:flex;align-items:end;gap:8px}
+.hcInline label{flex:1}
+#careRoot .hcInline button{min-height:46px}
+.hcHistory{margin:10px 0}
+#careRoot .hcHistory p{white-space:pre-wrap}
+@media(max-width:620px){
+#careRoot .hcBanner{padding:16px 18px;gap:6px}
+.hcBanner>svg{left:92%;width:270px}
+#careRoot .hcClock{width:100%;justify-content:space-between;border-top:1px solid #ffffff36;padding-top:9px;margin-top:4px}
+#careRoot .hcClock b{font-size:21px;line-height:1.25}
+#careRoot .hcFoot span{display:none}
+#careRoot .hcPair{grid-template-columns:1fr}
+#careRoot .hcOptions,#careRoot .hcSteps{gap:4px}
+#careRoot .hcOptions button,#careRoot .hcSteps button{font-size:13px;padding:8px 4px}
+#careRoot .hcSteps i{margin-right:4px}
+#careRoot .hcSteps button{min-height:42px}
+#careRoot .hcItem{padding:12px}
+#epModes a{font-size:14px;gap:6px}
+#careRoot .hcInline button{padding-inline:10px}
+}
+@media(max-width:365px){#epModes a{font-size:13px}#epModes svg{width:16px}.hcSteps i{display:none}#careRoot .hcFoot button{font-size:13px;padding:9px}}
+}
+@media print{#epModes,#careRoot .hcFoot{display:none!important}}
+@media screen {
+#careRoot .hcSteps{grid-template-columns:repeat(2,minmax(0,1fr))}
+#careRoot .hcResume{padding:12px 18px}
+#careRoot .hcResume label{margin:0}
+#careRoot .hcExtra>summary{display:flex;justify-content:space-between;align-items:center;font-size:17px;font-weight:650;cursor:pointer}
+#careRoot .hcExtra[open]>summary span{transform:rotate(45deg)}
+#careRoot .hcOptional{margin-top:18px}
+#careRoot #hcNum{color:#75f4d3}
+#careRoot #hcMsg:not(:empty){margin-top:5px}
+#careRoot .hcPair:has([data-hfield=number]){grid-template-columns:minmax(0,.85fr) minmax(0,1.15fr)}
+#epModes a:first-child{flex:1.55}
+@media(max-width:440px){#epModes a{font-size:13px;gap:4px}#epModes a svg{width:16px}}
+@media(max-width:355px){#epModes a svg{display:none}}
+}
+@media screen{
+#careRoot .hcBanner>svg{left:auto;right:0;width:min(62%,360px);transform:translateY(-50%);height:100%}
+#careRoot .hcDraft{font-size:16px}
+#careRoot .hcExtra summary{cursor:pointer}
+#careRoot .hcResume label{flex:1}
+#careRoot .hcFoot #hcMsg{line-height:1.35}
+body[data-route=care] .topbar .brand{display:flex}
+#careRoot .hcBanner{margin-top:0}
+#careRoot .hcBanner .hcClock{position:relative}
+}
 </style></head>
 <body><noscript>Download the HTML file and open it in a browser with JavaScript enabled.</noscript><div id="paper"></div>
 <a class="skip" href="#main">Skip to content</a>
@@ -1638,6 +1743,8 @@ html{scroll-padding-block:84px 184px}
 
 <div class="iabar" id="iabar" hidden role="note">You are in Instagram’s built-in browser, which may not keep saved clients. For the full app, tap ⋯ and choose <b>Open in browser</b>, then add it to your home screen. <button type="button" class="linkbtn" id="iaClose">Dismiss</button></div>
 <div id="main">
+<nav id="epModes" aria-label="Workspace"><a href="#prescribe"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 13h5l4-10 4 18 3-8h4"/></svg>Exercise Prescription</a><a href="#day-counter"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 11l10-8 10 8M5 9v11h14V9M9 14h6m-3-3v6"/></svg>Day Counter</a></nav>
+<section class="page" data-page="care" hidden><div id="careRoot"></div></section>
 <!-- Prescribe -->
 <section class="page" data-page="prescribe">
   <div class="wrap">
@@ -1770,7 +1877,7 @@ html{scroll-padding-block:84px 184px}
   <div class="cols">
     <article class="glass pagecard"><h2>The physio decides</h2><p>Exercise Prescriptor is a supportive tool. It never diagnoses, never contacts clients and never acts on its own. It offers suggestions with its reasoning shown; the physiotherapist assesses the client, decides, and prescribes in their own name.</p></article>
     <article class="glass pagecard"><h2>Safety before everything</h2><p>Any red flag stops the plan. Condition-specific exercises to avoid are held back automatically and shown in the Avoid corner. Precautions for diabetes, heart conditions, blood pressure, osteoporosis and pregnancy appear on every relevant plan.</p></article>
-    <article class="glass pagecard"><h2>Within scope</h2><p>Orthopaedic (joints, spine and soft tissue) and sports injury conditions in adults only. Children under 16, neurological, cardiopulmonary and other specialist rehabilitation are outside scope, and the app says so.</p></article>
+    <article class="glass pagecard"><h2>Day Counter</h2><p>Documentation of therapist-led visits only. Activity names are labels for recording work. No paediatric or geriatric prescription is generated.</p><h2>Prescription scope</h2><p>Orthopaedic (joints, spine and soft tissue) and sports injury conditions in adults only. People under 18, neurological, cardiopulmonary and other specialist rehabilitation are outside scope, and the app says so.</p></article>
     <article class="glass pagecard"><h2>Evidence only</h2><p>Built-in exercises are standard rehabilitation exercises. A physio can add an exercise only with a full clinical template and a reference to a systematic review, randomised trial or clinical guideline. Non-clinical claims such as detox, toning or cure are refused.</p></article>
     <article class="glass pagecard"><h2>Consent and privacy</h2><p>Saving a client requires their consent. The app asks for initials or a clinic ID rather than a name, collects only what the prescription needs, keeps data on the device, and lets the physio delete it at any time, in line with the DPDP Act.</p></article>
     <article class="glass pagecard"><h2>Open reasoning</h2><p>Every plan shows why it was built that way, factor by factor, and states its limits. Nothing is hidden from the physio or the client.</p></article>
@@ -1785,7 +1892,7 @@ html{scroll-padding-block:84px 184px}
     <li>Shared plans and notes name the physiotherapist as the prescriber, not the app.</li>
     <li>Saved records show whether a plan is a draft or was confirmed, by whom and when.</li>
   </ol></div>
-  <div class="glass pagecard"><h2>Intended use</h2><p>Exercise Prescriptor is clinical decision support for qualified physiotherapists treating adults with orthopaedic and sports injury conditions. Telerehab mode supports documenting a separately arranged call. It organises the physio’s own assessment into transparent, editable exercise suggestions drawn from published guidance. It does not diagnose, does not monitor or treat patients directly, is not used by patients, and has no effect on a client without a physiotherapist’s review and confirmation. Keep this intended use unchanged; any future feature that acts without a physio’s decision should be reviewed against it first.</p></div>
+  <div class="glass pagecard"><h2>Intended use</h2><p>Day Counter records completed or discussed activities, including paediatric and geriatric care. Its activity names are for documentation only. Use the separate Exercise Prescription workspace for prescribing.</p><p>Exercise Prescriptor is clinical decision support for qualified physiotherapists treating adults with orthopaedic and sports injury conditions. Telerehab mode supports documenting a separately arranged call. It organises the physio’s own assessment into transparent, editable exercise suggestions drawn from published guidance. It does not diagnose, does not monitor or treat patients directly, is not used by patients, and has no effect on a client without a physiotherapist’s review and confirmation. Keep this intended use unchanged; any future feature that acts without a physio’s decision should be reviewed against it first.</p></div>
   <div class="glass pagecard"><h2>Before clinical use</h2><ol>
     <li>A senior MotionPlus physiotherapist reviews the exercise library, dosing rules and avoid rules, and signs them off.</li>
     <li>A pilot with clinical audit compares plans with physio judgement and records any unsafe suggestion.</li>
@@ -4469,9 +4576,9 @@ const start = d => {
 };
 
 /* ---------- Web app: pages, clients, security controls, lock screen ---------- */
-const ROUTES = ['prescribe', 'assess', 'review', 'learn', 'library', 'handbook', 'clients', 'resources', 'references', 'security', 'ethics', 'privacy', 'about'];
+const ROUTES = ['care','prescribe', 'assess', 'review', 'learn', 'library', 'handbook', 'clients', 'resources', 'references', 'security', 'ethics', 'privacy', 'about'];
 let route = 'prescribe';
-function showRoute() {
+function showRoute() {if(route==='care')hcHide();
   clearTimeout(window._lq);clearTimeout(window._hq);clearTimeout(window._sq);
   $('#libDrawer').hidden=true;$('#libDrawer .panel').replaceChildren();$('#libPage').replaceChildren();
   $('#hbPanel').hidden=true;$('#hbBtn').setAttribute('aria-expanded','false');
@@ -4480,7 +4587,7 @@ function showRoute() {
   lib.open=false;
   
   closeCapture();
-  const h = (location.hash || '').slice(1);
+  const h = location.hash==='#day-counter'?'care':(location.hash || '').slice(1);
   if (h === 'intake') { route = 'intake'; document.querySelectorAll('.page').forEach(p => { p.hidden = p.dataset.page !== 'intake'; }); document.body.dataset.route = 'intake'; document.querySelectorAll('.sitenav a').forEach(a => a.toggleAttribute('aria-current', a.dataset.route === 'prescribe')); renderIntake(); ensureGuide('intake'); enterAnim('intake'); window.scrollTo(0, 0); return; }
   if (h.startsWith('intake-reply=')) { const code = h.slice(13); history.replaceState(null, '', '#prescribe'); setTimeout(() => importIntake(code), 300); }
   if (h.startsWith('home=')) { route = 'home'; document.querySelectorAll('.page').forEach(p => { p.hidden = p.dataset.page !== 'home'; }); document.body.dataset.route = 'home'; showHome(h.slice(5)); window.scrollTo(0, 0); return; }
@@ -4491,6 +4598,8 @@ function showRoute() {
   document.body.dataset.route = route;
   $('#siteNav').classList.remove('open'); $('#menuBtn').setAttribute('aria-expanded', 'false');
   lib.open = route === 'library'; lib.form = route === 'library' ? lib.form : null;
+  document.querySelectorAll('#epModes a').forEach((a,i)=>a.toggleAttribute('aria-current',i===Number(route==='care')));
+  if(route==='care'){if(!hcDirty&&hc.date!==todayKey())hcReset();hcDraw();window.scrollTo(0,0);return}
   if (!plan) compute();
   if (route === 'prescribe') render(false);
   if (route === 'library') { if(!lib.fromSearch)Object.assign(lib,{region:'',type:'',eq:'',q:'',fit:false,tab:'all'});lib.fromSearch=false;renderLib(); }
@@ -4590,7 +4699,7 @@ function renderVault() {
    <button class="btn linkbtn" type="button" id="vaultOff">Delete account encryption (stores data unencrypted)</button>`;
 }
 
-function showLock(msg = '') {sess.daily=null;sess.p=null;sess.n='';lib.form=null;$('#paper').replaceChildren();$('#stage').replaceChildren();$('#libPage').replaceChildren();$('#libDrawer .panel').replaceChildren();dayCtx=null;dayMemo=new WeakMap();if(!$('#sheet').hidden)closeSheet();
+function showLock(msg = '') {hcHide();sess.daily=null;sess.p=null;sess.n='';lib.form=null;$('#paper').replaceChildren();$('#stage').replaceChildren();$('#libPage').replaceChildren();$('#libDrawer .panel').replaceChildren();dayCtx=null;dayMemo=new WeakMap();if(!$('#sheet').hidden)closeSheet();
   closeCapture();
   if (role === 'student') return;
   const l = $('#lock'); l.hidden = false; document.body.classList.add('locked');
@@ -4615,7 +4724,7 @@ $('#lockForm').addEventListener('submit', async e => {
 let wipeArmed = false;
 $('#wipeBtn').addEventListener('click', () => {
   if (!wipeArmed) { wipeArmed = true; $('#wipeBtn').textContent = 'Tap again to permanently erase all client data here'; return; }
-  Vault.wipe(); myLib = []; favs = []; wipeArmed = false; $('#wipeBtn').textContent = 'Forgot passcode? Erase all data on this device';
+  hcReset();Vault.wipe(); myLib = []; favs = []; wipeArmed = false; $('#wipeBtn').textContent = 'Forgot passcode? Erase all data on this device';
   $('#lock').hidden = true; document.body.classList.remove('locked'); showRoute(); toast('All data on this device was erased.');
 });
 let idleT;
@@ -4652,7 +4761,7 @@ document.addEventListener('click', async e => {
   }
   if (b.id === 'eraseAll') {
     if (b.dataset.armed !== '1') { b.dataset.armed = '1'; b.textContent = 'Tap again to erase everything'; return; }
-    Vault.wipe(); myLib = []; favs = []; toast('All data on this device was erased.'); renderClients(); return;
+    hcReset();Vault.wipe(); myLib = []; favs = []; toast('All data on this device was erased.'); renderClients(); return;
   }
 });
 document.addEventListener('change', e => { if (e.target.id === 'autoMin') { Vault.autoMin = Number(e.target.value); Vault.save(); armAutoLock(); toast(`Auto-lock set to ${Vault.autoMin} minute${Vault.autoMin > 1 ? 's' : ''}.`); } });
@@ -4842,7 +4951,7 @@ const grab = '<div class="grab" aria-hidden="true"></div>';
 
 /* ---------- Search everything ---------- */
 const PAGES = [['prescribe', 'Prescribe', 'Build a new plan'], ['assess', 'Assess', 'Posture photo, goniometer and timed tests'], ...(STUDENTS_ON ? [['learn', 'Learn', 'Games for students']] : []), ['clients', 'Clients', 'Saved clients and progress'], ['library', 'Library', 'All exercises'], ['handbook', 'Handbook', 'Physiotherapy handbook and special tests'], ['resources', 'Resources', 'Outcome measures and guides'], ['references', 'References', 'Evidence behind the app'], ['security', 'Security', 'Passcode, backup and audit'], ['ethics', 'Ethics', 'How decisions stay with the physio'], ['review', 'Clinical review', 'Expert validation of the content'], ['privacy', 'Privacy', 'What is stored and why'], ['about', 'About', 'Exercise Prescriptor by MotionPlus Physio']];
-function openSearch() {
+function openSearch() {if(route==='care')return;
   loadHB().catch(() => {}); loadST().catch(() => {});
   openSheet(`${grab}<h2 id="sheetTitle" class="vh">Search</h2><div class="sbox"><input class="field" id="sq" type="search" placeholder="Exercise, client, condition or page" autocomplete="off" enterkeyhint="go" aria-label="Search everything"></div><div id="sres" class="sres"></div>`, '#sq');
   drawResults('');
@@ -5004,7 +5113,7 @@ function runHold(btn, secs) {
 /* ---------- Encrypted backup file ---------- */
 function renderBackup() {
   const host = $('#backupCard'); if (!host) return;
-  host.innerHTML = `<h2>Backup and new phone</h2><p>Download an encrypted backup of your account: clients, templates and your own exercises. It opens only with your passcode or your backup key. Keep it in your Google Drive, email or a USB drive.</p>
+  host.innerHTML = `<h2>Backup and new phone</h2><p>Download an encrypted backup of your account: clients, Day Counter logs, templates and your own exercises. It opens only with your passcode or your backup key. Keep it in your Google Drive, email or a USB drive.</p>
    <div class="row"><button class="btn go" type="button" id="bkSave" ${Vault.enabled() ? '' : 'disabled'}>Download encrypted backup</button></div>
    <div class="grid2"><div class="q"><label class="ql" for="bkFile">Add records from a backup file</label><input class="field" id="bkFile" type="file" accept=".epx,application/json"></div>
    <div class="q"><label class="ql" for="bkPin">Backup key or the passcode used with that backup</label><input class="field" id="bkPin" type="password" autocomplete="off" maxlength="64"></div></div>
@@ -5026,7 +5135,12 @@ async function doRestore() {
   try {
     const v = JSON.parse(await file.text()); if (v.app !== 'exercise-prescriptor') throw new Error();
     let d; if (v.v === 2) d = await openBlob(v.vault, pin); else { const pt = await crypto.subtle.decrypt({ name: 'AES-GCM', iv: unb64(v.iv) }, await bkKey(pin, unb64(v.salt)), unb64(v.ct)); d = JSON.parse(dec.decode(pt)); }
-    const cur = Vault.db.clients; let added = 0;
+    if(Array.isArray(d.careNotes)){
+ const local=Vault.db.careNotes||[];const merged=[...local];
+ for(const r of d.careNotes)if(typeof r?.code==='string'&&typeof r.date==='string'&&Array.isArray(r.items)&&!merged.some(x=>x.code===r.code&&x.date===r.date))merged.push(r);
+ Vault.db.careNotes=merged.sort((a,b)=>b.date.localeCompare(a.date)).filter((x,i,a)=>a.slice(0,i).filter(r=>r.code===x.code).length<3)
+ }
+ const cur = Vault.db.clients; let added = 0;
     Object.entries(d.clients || {}).forEach(([n, c]) => { if (!cur[n] || (c.savedOn || '') > (cur[n].savedOn || '')) { cur[n] = c; added++; } });
     const ids = new Set(Vault.db.mylib.map(e => e.id)); (d.mylib || []).forEach(e => { if (!ids.has(e.id)&&(!e.privateItem||e.owner&&e.owner===Vault.db.exerciseOwner)) Vault.db.mylib.push(e); });
     Vault.db.favs = [...new Set([...(Vault.db.favs || []), ...(d.favs || [])])];
@@ -5116,7 +5230,7 @@ function setRole(r) {
   if (r === 'physio') { if (!ackInfo()) showAck(); else document.body.classList.remove('locked'); if (Vault.locked) showLock(); location.hash = 'prescribe'; }
   else { document.body.classList.remove('locked'); $('#ack').hidden = true; $('#lock').hidden = true; location.hash = 'learn'; toast('Student mode. Learn by playing.'); }
 }
-const STUDENT_BLOCKED = ['prescribe', 'clients', 'assess'];
+const STUDENT_BLOCKED = ['care','prescribe', 'clients', 'assess'];
 
 /* ---------- Learn: games for students ---------- */
 const BINGO = [
@@ -5691,7 +5805,7 @@ function showAcct(step = 'create', extra = {}) {
     <label class="ql" for="acPin2">Repeat passcode</label><input class="field" id="acPin2" type="password" autocomplete="new-password" maxlength="64">
     <p class="lockmsg" id="acMsg" role="alert"></p><button class="btn go" type="submit">Create account</button></form>
     <label class="btn linkbtn"><input type="file" id="acRestore" accept=".epx,application/json" hidden>New phone? Restore from a backup file</label>
-    ${false ? '' : '<button class="btn linkbtn" type="button" id="acLater">Set up later</button>'}`;
+    ${route!=='care' ? '' : '<button class="btn linkbtn" type="button" id="acLater">Set up later</button>'}`;
   if (step === 'key') body.innerHTML = `<h2 id="acctTitle">Save your backup key</h2>
     <p class="mini">If you forget your passcode or change phones, this key is the only way back into your records. Nobody else has a copy, not even MotionPlus.</p>
     <div class="bkey" aria-label="Backup key">${esc(extra.key)}</div>
@@ -5729,7 +5843,7 @@ document.addEventListener('click', async e => {
   if (b.id === 'acLater') { LS.set('rx-acct-later', todayKey()); hideAcct(); toast('You can create your account any time from Security. Saving clients needs an account.'); return; }
   if (b.id === 'bkCopy') { copy($('#acct').dataset.key, 'Backup key copied. Store it somewhere safe.'); return; }
   if (b.id === 'bkDown') { const k = $('#acct').dataset.key, ac = account() || {}, blob = new Blob([`Exercise Prescriptor backup key\n\nName: ${ac.name || ''}\nCreated: ${todayKey()}\n\n${k}\n\nKeep this file away from your phone. With it, anyone holding your backup file can open your client records.\n`], { type: 'text/plain' }), x = document.createElement('a'); x.href = URL.createObjectURL(blob); x.download = 'exercise-prescriptor-backup-key.txt'; document.body.append(x); x.click(); x.remove(); return; }
-  if (b.id === 'bkDone') { $('#acct').dataset.key = ''; hideAcct(); const ac = account(); toast(`Welcome, ${ac ? ac.name : ''}. Your account is ready.`); if (route === 'security') { renderVault(); renderBackup(); } return; }
+  if (b.id === 'bkDone') {if(route==='care')hcDraw(); $('#acct').dataset.key = ''; hideAcct(); const ac = account(); toast(`Welcome, ${ac ? ac.name : ''}. Your account is ready.`); if (route === 'security') { renderVault(); renderBackup(); } return; }
   if (b.id === 'useBk') { lockMode = lockMode === 'p' ? 'b' : 'p'; $('#lockLabel').textContent = lockMode === 'b' ? 'Backup key' : 'Passcode'; $('#lockPin').type = lockMode === 'b' ? 'text' : 'password'; $('#lockPin').placeholder = lockMode === 'b' ? 'XXXX-XXXX-XXXX-XXXX-XXXX-XXXX' : ''; b.textContent = lockMode === 'b' ? 'Use my passcode instead' : 'Forgot passcode? Use your backup key'; $('#lockPin').value = ''; $('#lockPin').focus(); return; }
   if (b.id === 'acNewKey') { try { const k = await Vault.rekeyBackup(); showAcct('key', { key: k }); } catch (err) { toast(err.message); } return; }
   if (b.id === 'acChangePin') { const p = $('#acNewPin').value; if (p.length < 8) { toast('Use at least 8 characters.'); return; } try { await Vault.changePin(p); $('#acNewPin').value = ''; buzz([12, 40, 24]); toast('Passcode changed.'); } catch (err) { toast(err.message); } return; }
@@ -6443,6 +6557,226 @@ document.addEventListener('click',async e=>{
  msg.textContent=status+(copied===null?'':copied?'Copied. Paste into the authorised chat and check before sending.':'Message selected. Choose Copy and paste into the authorised chat.')
 
 });
+
+/* Independent visit documentation. No prescription or recommendation engine. */
+const careGroups={
+ 'Paediatric':['Reaching for toys','Rolling a ball','Catching a ball','Kicking a ball','Floor play','Crawling games','Supported sitting','Playground steps','Throwing at a target','Caregiver demonstration'],
+ 'Geriatric':['Chair rise','Walking indoors','Supported standing','Bed mobility','Bed to chair transfer','Turning while walking','Stair practice','Walking aid practice','Standing balance','Dressing practice'],
+ 'Neurological':['Positioning','Rolling in bed','Sitting balance','Weight transfer','Hand opening','Reaching practice','Gait practice','Wheelchair mobility'],
+ 'Cardiorespiratory':['Breathing practice','Paced walking','Rest break practice','Activity pacing','Position changes','Breathing awareness'],
+ 'Post-operative':['Bed mobility','Movement practice','Transfer practice','Walking aid practice','Self-care practice','Stair practice'],
+ 'General mobility':['Joint movement','Strength activity','Stretching','Walking','Transfers','Balance activity','Endurance activity','Daily living task'],
+ 'Caregiver support':['Equipment review','Home access review','Caregiver demonstration','Teach-back','Transfer assistance','Care routine discussion'],
+ 'Other':[]
+};
+const hcRoot=$('#careRoot'),hcPlaces=['Home visit','Clinic','Telerehab'],hcAud=['Patient','Chief physio','Admin'];
+function hcBlank(){return {date:todayKey(),code:'',patient:'',therapy:'',number:'1',setting:hcPlaces[0],group:'General mobility',focus:'',task:'',before:'',after:'',help:'',observed:'',clinical:'',question:'',follow:'',attend:'Treatment visit',admin:'No scheduling request',items:[],elapsed:0}}
+let hcExtras=false,hc=hcBlank(),hcStage=0,hcWho=0,hcRun=null,hcTab=hc.group,hcId=false,hcFound='',hcBusy=false,hcDirty=false,hcSearch='',hcNew='';
+function hcReset(){hcExtras=false;hcRun=null;hc=hcBlank();hcStage=hcWho=0;hcTab=hc.group;hcId=hcDirty=false;hcFound=hcSearch=hcNew='';hcRoot.replaceChildren()}
+function hcMs(){return hc.elapsed+(hcRun===null?0:Math.max(0,performance.now()-hcRun))}
+function hcPause(){hc.elapsed=hcMs();hcRun=null}
+function hcHide(){hcPause();hcId=false;hcRoot.replaceChildren()}
+function hcClock(){const el=$('#hcTime');if(el)el.textContent=daySeconds(hcMs())}
+setInterval(()=>{if(hcRun!==null)hcClock()},500);
+document.addEventListener('visibilitychange',()=>{if(document.hidden&&hcRun!==null){hcPause();if(route==='care')hcDraw()}});
+function hcGroup(name){return Object.hasOwn(careGroups,name)?name:'Other'}
+function hcRecords(){return unlockedLibrary()?Vault.db.careNotes||[]:[]}
+function hcHistory(){return hcRecords().filter(x=>x.code===hcFound&&x.date<hc.date).sort((a,b)=>b.date.localeCompare(a.date)).slice(0,2)}
+function hcSaveable(){return hc.therapy.trim()||hc.items.length||hc.observed.trim()||hc.clinical.trim()||hc.question.trim()||hc.before!==''||hc.after!==''}
+const hcChoices=(key,arr,v=hc[key])=>'<div class="hcOptions">'+arr.map((a,i)=>'<button data-hpick="'+key+'" data-hi="'+i+'" aria-pressed="'+(v===a)+'">'+esc(a)+'</button>').join('')+'</div>';
+function hcInput(k,title,hint='',multi=false,i=-1){
+ const v=i<0?hc[k]:hc.items[i][k],a=' class="field" autocomplete="off" data-hfield="'+k+'" data-hi="'+i+'" placeholder="'+esc(hint)+'" ';
+ return '<label>'+title+(multi?'<textarea rows="3" maxlength="420"'+a+'>'+esc(v)+'</textarea>':'<input '+a+' maxlength="'+(k==='code'?24:100)+'" value="'+esc(v)+'">')+'</label>'
+}
+function hcSelect(k,title,options,v=hc[k],i=-1){
+ return '<label>'+title+'<select class="field" data-hi="'+i+'" data-hfield="'+k+'">'+options.map(t=>'<option value="'+esc(t)+'" '+(t===v?'selected':'')+'>'+esc(t||'Not recorded')+'</option>').join('')+'</select></label>'
+}
+function hcSetup(){
+ const rows=hcRecords(),codes=[...new Set(rows.map(x=>x.code))].sort(),old=hcHistory();
+ return (codes.length?'<section class="hcCard hcResume"><div class="hcInline">'+hcSelect('recall','Continue a patient',['',...codes],hcFound)+'<button data-hc="load">Open</button></div></section>':'')+
+ '<section class="hcCard"><div class="hcFlex"><h2>Patient details</h2><button class="hcSmall" data-hc="reset">＋ New patient</button></div>'+
+ '<div class="hcPair">'+hcInput('code','Patient ID','e.g. MP-014')+hcInput('patient','Preferred name · optional','First name or initials')+'</div>'+
+ '<div class="hcPair"><label>Treatment day<input class="field" data-hfield="number" data-hi="-1" type="number" min="1" max="9999" inputmode="numeric" value="'+esc(hc.number)+'" '+(hcFound?'readonly':'')+'></label>'+hcSelect('setting','Location',hcPlaces)+'</div><p>Already treating this patient? Set the first day number once. Saving again today keeps the same number.</p>'+
+ (old.length?'<div class="hcInset"><b>Recent treatment days</b>'+old.map(r=>'<details class="hcHistory"><summary>Day '+esc(r.number)+' · '+esc(r.date)+'</summary><p>'+esc([r.therapy,...r.items.map(y=>[y.name,y.state,y.detail].filter(Boolean).join(' · ')),r.observed,r.follow].filter(Boolean).join('\n'))+'</p></details>').join('')+'</div>':'')+
+ hcInput('focus','Reason for treatment','What brought the patient in?')+
+ hcInput('therapy','Therapy provided today','Name the therapy or describe the work in your own words.',true)+
+ hcInput('observed','Daily progress','What changed? What still needs help?',true)+
+ hcInput('follow','Follow-up · optional','Agreed review or next visit')+
+ '<p>These details appear in the patient draft. Keep internal notes in the chief-only section.</p></section>'+
+ '<details class="hcCard hcExtra" '+(hcExtras?'open':'')+'><summary>Activities &amp; optional tools <span>＋</span></summary><p>Log exercise names, compare one task or add a private handover.</p>'+
+ hcSelect('group','Care area',Object.keys(careGroups))+'<div id="hcChild"></div>'+hcWork()+'</details>'+
+ '<div class="hcFlex"><button class="hcSmall" data-hc="reset">Clear this visit</button>'+(hcFound?'<button class="hcSmall" data-hc="delete">Delete this patient’s day logs</button>':'')+(unlockedLibrary()?'<button class="hcSmall" id="lockNow">Lock account</button>':'')+'</div>'
+}
+function hcItem(r,i){
+ return '<details class="hcItem" open><summary>'+esc(r.name)+'</summary>'+hcInput('name','Activity name','Therapist wording',false,i)+hcInput('alias','Patient wording · optional','Simple name for the patient',false,i)+'<div class="hcPair">'+hcSelect('state','Participation',['','Performed','Partly completed','Demonstrated','Discussed','Stopped','Not attempted'],r.state,i)+hcInput('detail','What actually happened','e.g. 2 turns with support',false,i)+'</div><button class="hcSmall hcRemove" data-hc="remove" data-hi="'+i+'">Remove activity</button></details>'
+}
+function hcLibrary(){
+ const host=$('#hcNames');if(!host)return;
+ const list=careGroups[hcTab];
+ host.innerHTML=list.map((a,i)=>({a,i})).filter(x=>x.a.toLowerCase().includes(hcSearch.toLowerCase())).map(({a,i})=>'<button data-hc="add" data-hi="'+i+'" '+(hc.items.some(x=>x.name===a)?'disabled':'')+'><span>'+(hc.items.some(x=>x.name===a)?'✓':'+')+'</span>'+esc(a)+'</button>').join('')||'<p>Use your own activity name below.</p>'
+}
+function hcWork(){
+ const rates=['',...Array.from({length:11},(_,i)=>String(i))];
+ return '<section class="hcOptional"><h3>Activity log</h3><p>Choose a label or type your own. Adding a name does not mark it completed.</p><div class="hcPair">'+hcSelect('library','Browse activity names',Object.keys(careGroups),hcTab)+'<label>Find a label<input class="field" id="hcSearch" type="search" placeholder="Search this area" value="'+esc(hcSearch)+'"></label></div><div class="hcTray" id="hcNames"></div><div class="hcInline"><label>My own activity<input id="hcNew" class="field" maxlength="100" placeholder="Type a name" value="'+esc(hcNew)+'"></label><button class="hcPrimary" data-hc="custom">＋ Add</button></div><div id="hcItems">'+hc.items.map(hcItem).join('')+'</div></section>'+
+ '<section class="hcOptional">'+
+ '<details class="hcItem" '+(hc.task?'open':'')+'><summary>Daily task comparison</summary><p>Rate the same task before and after, only if recorded. 0 = unable, 10 = no difficulty.</p>'+hcInput('task','Task','e.g. Getting up from a chair')+'<div class="hcPair">'+hcSelect('before','Before /10',rates)+hcSelect('after','After /10',rates)+'</div>'+hcSelect('help','Support used',['','Independent','Supervision','Physical help','Equipment','Caregiver assisted'])+'</details>'+
+ hcInput('follow','Agreed follow-up · shared with family and chief','e.g. Review on Friday')+
+ '<details class="hcItem" '+(hc.clinical||hc.question?'open':'')+'><summary>Chief physio only</summary>'+hcInput('clinical','Clinical observations','Findings, response or concern',true)+hcInput('question','Request for the chief','What needs review?',true)+'</details></section>'
+}
+function hcMessage(){
+ const chief=hcWho===1,admin=hcWho===2,by=ackInfo()?.name||'Physiotherapist';
+ const lines=['*'+['Daily treatment report','Clinical handover','Visit administration'][hcWho]+' · Day '+hc.number+'*',hc.date+' · '+hc.setting];
+ if(!admin&&hc.patient.trim())lines.push('Patient · '+hc.patient.trim());
+ if(hcId&&hc.code)lines.push('Patient ID · '+hc.code.trim());
+ if(hc.elapsed>=1000)lines.push('Active timer · '+daySeconds(hc.elapsed)+' (h:m:s)');
+ if(admin){lines.push('Scheduling · '+hc.admin)}
+ else{
+ if(chief)lines.push('Care area · '+hc.group);
+ if(hc.focus.trim())lines.push('Reason for treatment · '+hc.focus.trim());
+ if(hc.therapy.trim())lines.push('Therapy today · '+hc.therapy.trim());
+ if(hc.items.length)lines.push('','*Activities recorded*');
+ hc.items.forEach((x,i)=>lines.push((i+1)+'. '+[chief?x.name:x.alias.trim()||x.name,x.state,x.detail].filter(Boolean).join(' · ')));
+ if(hc.task.trim()&&(hc.before||hc.after))lines.push('',hc.task.trim()+' · '+[hc.before?'Before '+hc.before+'/10':'',hc.after?'After '+hc.after+'/10':''].filter(Boolean).join(' → ')+' (higher is easier)');
+ if(hc.help)lines.push('Support · '+hc.help);
+ if(hc.observed.trim())lines.push('Daily progress · '+hc.observed.trim());
+ if(hc.follow.trim())lines.push('Follow-up · '+hc.follow.trim());
+ if(chief&&hc.clinical.trim())lines.push('Clinical observations · '+hc.clinical.trim());
+ if(chief&&hc.question.trim())lines.push('Review requested · '+hc.question.trim());
+ }
+ return [...lines,'','Physiotherapist · '+by].join('\n')
+}
+function hcDraft(){
+ return '<section class="hcCard"><h2>Daily report</h2><p>Choose one recipient. Changing the recipient resets sharing approval.</p>'+hcChoices('who',hcAud,hcAud[hcWho])+
+ (hcWho===2?hcSelect('admin','Scheduling request',['No scheduling request','Confirm next appointment','Reschedule visit','Call to coordinate','Update attendance'])+'<p>Admin receives visit logistics only. Clinical details and activity names are excluded.</p>':hcWho===1?'<p>Clinical handover for an authorised lead. Includes any chief-only observations.</p>':'<p>Patient or authorised family member. Check all wording before copying.</p>')+
+ (hc.code.trim()?'<label class="hcTick"><input type="checkbox" id="hcID" '+(hcId?'checked':'')+'>Include patient ID in this draft</label>':'')+
+ '<div class="hcDraft" tabindex="0" id="hcText">'+esc(hcMessage())+'</div>'+
+ '<label class="hcTick"><input type="checkbox" id="hcPermit">I reviewed this draft and confirmed the recipient and permission to share'+(hc.group==='Paediatric'?' under the guardian’s consent':'')+'.</label><p>Copy, then paste into the correct WhatsApp chat. Nothing is sent automatically.</p></section>'+
+ '<section class="hcCard"><h3>Continue tomorrow</h3><p>Save this day to advance the counter next visit. Your encrypted account on this browser keeps today and two earlier treatment logs, including clinical notes. Copying alone does not save.</p>'+
+ (hc.code.trim()?'<label class="hcTick"><input id="hcStore" type="checkbox">I have consent to store this record for '+esc(hc.code.trim())+'.</label><button data-hc="save">Save visit on this device</button>':'<button data-hc="setup">Add patient ID to save</button>')+
+ '<button class="hcSmall" data-hc="reset">New visit</button></section>'
+}
+function hcDraw(){
+ if(route!=='care'||Vault.locked||role!=='physio')return;
+ const top=window.scrollY;if(hcRoot.querySelector('.hcExtra'))hcExtras=hcRoot.querySelector('.hcExtra').open;
+ hcRoot.innerHTML='<div class="hcBanner hcFlex"><svg viewBox="0 0 320 220" fill="none" stroke="#8bffe6" aria-hidden="true">'+Array.from({length:17},(_,i)=>'<path d="M-5 '+(110+i*5)+' Q60 '+(32-i*4)+' 116 110 T240 '+(105-i*4)+' T340 110" stroke-width="1"/>').join('')+'</svg><div><small>DAY COUNTER · '+hc.date+'</small><h1>'+'Treatment day <span id="hcNum">'+esc(hc.number)+'</span>'+'</h1><p>'+esc(hc.setting)+' · '+(hcStage===2?'Report ready':'Daily log')+'</p></div><div class="hcClock"><div><small>ACTIVE TIME</small><b id="hcTime">'+daySeconds(hcMs())+'</b></div>'+(hcStage===2?'':'<button data-hc="time">'+(hcRun!==null?'Pause':hc.elapsed?'Resume':'Start timer')+'</button>')+'</div></div>'+
+ '<div class="hcSteps">'+['Daily entry','Report draft'].map((v,i)=>'<button data-hc="page" data-hi="'+(i*2)+'" '+(i*2===hcStage?'aria-current="step"':'')+'><i>0'+(i+1)+'</i>'+v+'</button>').join('')+'</div>'+
+ [hcSetup,hcWork,hcDraft][hcStage]()+
+ '<div class="hcFoot"><div><button data-hc="'+(hcStage?'back':'reset')+'">'+(hcStage?'Back':'Clear')+'</button><span>'+(hcStage===2?'Review before sharing':'Switching apps pauses the timer')+'</span><button class="hcPrimary" data-hc="'+(hcStage===2?'copy':'next')+'">'+['Preview daily report →','Review draft →','Copy for WhatsApp'][hcStage]+'</button></div><div role="status" id="hcMsg"></div></div>';
+ hcLibrary();hcChild();
+ const idInput=hcRoot.querySelector('[data-hfield=code]');if(idInput&&hcFound)idInput.readOnly=true;
+ window.scrollTo(0,top)
+}
+function hcMsg(text){const m=$('#hcMsg');if(m)m.textContent=text}
+function hcInvalidate(){if($('#hcPermit'))$('#hcPermit').checked=false;if($('#hcText'))$('#hcText').textContent=hcMessage();hcMsg('')}
+function hcValid(){
+ if(!/^[1-9][0-9]{0,3}$/.test(hc.number))return 'Enter a day number from 1 to 9999.';
+ if(hcRecords().some(x=>x.code===hc.code.trim())&&hcFound!==hc.code.trim())return 'Open the saved patient above to continue their day count.';
+ if(hc.code.trim()&&!/^[a-z0-9_-]{1,24}$/i.test(hc.code.trim()))return 'Use letters, digits, hyphens or underscores for the patient ID.';
+ if(hc.items.some(x=>!x.name.trim()||!x.state))return 'Choose participation for every activity, or remove unused names.';
+ if((hc.before||hc.after)&&!hc.task.trim())return 'Name the task being compared.';
+ if(hcNew.trim())return 'Tap Add or clear the unsaved activity name.';
+ return ''
+}
+function hcPage(n){
+ if(n===2){
+ if(hcValid()){
+ hcMsg(hcValid());const item=hc.items.findIndex(x=>!x.name.trim()||!x.state);
+ if(item>=0||hcNew.trim()||((hc.before||hc.after)&&!hc.task.trim())){
+ hcRoot.querySelector('.hcExtra').open=true;
+ const c=item>=0?hcRoot.querySelectorAll('.hcItem')[item]:hcNew.trim()?$('#hcNew'):hcRoot.querySelector('[data-hfield=task]').closest('details');
+ if(c){if(c.tagName==='DETAILS')c.open=true;c.scrollIntoView({block:'center'})}
+ }return}
+ if(!hc.focus.trim()||!hc.therapy.trim()||!hc.observed.trim()){hcMsg('Add the reason, therapy and daily progress.');const el=['focus','therapy','observed'].find(x=>!hc[x].trim());hcRoot.querySelector('[data-hfield='+el+']')?.focus();return}
+ hcWho=0;
+ hcPause();
+ }
+ hcStage=n;hcId=false;hcDraw();window.scrollTo(0,0)
+}
+hcRoot.addEventListener('toggle',e=>{if(e.target.classList.contains('hcExtra'))hcExtras=e.target.open},true);
+hcRoot.addEventListener('input',e=>{
+ const t=e.target,k=t.dataset.hfield;
+ if(t.id==='hcNew'){hcNew=t.value;hcDirty=true;return}
+ if(t.id==='hcSearch'){hcSearch=t.value;hcLibrary();return}
+ if(t.id==='hcID'){hcId=t.checked;hcInvalidate();return}
+ if(!k)return;
+ const i=+t.dataset.hi;
+ if(k==='library'){hcTab=t.value;hcSearch='';$('#hcSearch').value='';hcLibrary();return}
+ if(k==='recall')return;
+ const item=i<0?hc:hc.items[i];item[k]=t.value;hcDirty=true;
+ if(k==='number'&&$('#hcNum'))$('#hcNum').textContent=t.value||'–';
+ if(k==='code'&&t.value.trim()!==hcFound){hcFound='';hcRoot.querySelector('.hcHistory')?.parentElement.remove()}
+ if(k==='group'){hcTab=t.value;hcSearch='';hcChild()}
+ if(k==='name'){t.closest('details').querySelector('summary').textContent=t.value||'Activity';hcLibrary()}
+ hcInvalidate()
+});
+hcRoot.addEventListener('change',e=>{
+ const t=e.target;if(t.tagName==='SELECT'&&t.dataset.hfield&&t.dataset.hfield!=='recall')t.dispatchEvent(new Event('input',{bubbles:true}));
+ if(['setting','group'].includes(t.dataset.hfield))hcDraw()
+});
+hcRoot.addEventListener('keydown',e=>{if(e.target.id==='hcNew'&&e.key==='Enter'){e.preventDefault();hcRoot.querySelector('[data-hc=custom]').click()}});
+async function hcWrite(remove){
+ if(hcBusy||!mineGate())return;
+ const db=Vault.db,old=db.careNotes||[],code=remove?hcFound:hc.code.trim();
+ if(!code)return hcMsg('Enter a patient ID first.');
+ if(!remove&&hc.date!==todayKey())return hcMsg('This is a previous day’s draft. Copy it if needed, then open the patient for today.');
+ if(remove){if(!confirm('Delete Day Counter history for '+code+' on this device?'))return}
+ else{
+ if(!$('#hcStore')?.checked)return hcMsg('Confirm permission to store this visit first.');
+ if(hcValid()||!hcSaveable())return hcMsg(hcValid()||'Record an activity, observation or attendance first.');
+ if(old.some(x=>x.code===code&&x.date===hc.date)&&!confirm('Replace the Day Counter log for '+code+' on '+hc.date+'?'))return
+ }
+ const row=structuredClone({...hc,code}),others=old.filter(x=>x.code!==code);
+ db.careNotes=remove?others:others.concat([...old.filter(x=>x.code===code&&x.date!==row.date),row].sort((a,b)=>b.date.localeCompare(a.date)).slice(0,3));
+ hcBusy=true;
+ try{
+ const v=JSON.parse(LS.get('rx-vault'));
+ if(!await Vault.writeVault(v.salt?unb64(v.salt):null))throw Error();
+ if(db!==Vault.db||Vault.locked)return;
+ if(remove){hcReset();hcDraw();hcMsg('Care history deleted.')}
+ else{hcFound=code;hcDirty=false;hcMsg('Day '+hc.number+' saved. Copy the report to share manually.')}
+ }catch{db.careNotes=old;hcMsg('Save failed. Check device storage.')}
+ finally{hcBusy=false}
+}
+hcRoot.addEventListener('click',async e=>{
+ const b=e.target.closest('button');if(!b||b.disabled||hcBusy||Vault.locked||role!=='physio')return;
+ const k=b.dataset.hc,i=+b.dataset.hi;
+ if(b.dataset.hpick==='setting'){hc.setting=hcPlaces[i];hcDirty=true;hcDraw();return}
+ if(b.dataset.hpick==='who'){hcWho=i;hcId=false;hcDraw();return}
+ if(k==='time'){if(hcRun!==null)hcPause();else hcRun=performance.now();hcDirty=true;hcDraw();return}
+ if(k==='reset'){if(hcDirty&&!confirm('Clear the current unsaved visit?'))return;hcReset();hcPage(0);return}
+ if(k==='load'){
+ const code=hcRoot.querySelector('[data-hfield=recall]').value;
+ const rows=hcRecords().filter(x=>x.code===code).sort((a,b)=>b.date.localeCompare(a.date));
+ if(!rows.length)return hcMsg('Choose a saved patient ID.');
+ if(hcDirty&&!confirm('Replace the current unsaved visit?'))return;
+ hcReset();hcFound=code;
+ if(rows[0].date===todayKey())hc=structuredClone(rows[0]);
+ else Object.assign(hc,{code,number:String(Number(rows[0].number)+1),patient:rows[0].patient,focus:rows[0].focus,group:hcGroup(rows[0].group),setting:rows[0].setting,task:rows[0].task});
+ hcTab=hcGroup(hc.group);hcPage(0);hcMsg(rows[0].date===todayKey()?'Today’s record reopened.':'New day. Previous work is shown for reference.');return
+ }
+ if(k==='save'||k==='delete'){await hcWrite(k==='delete');return}
+ if(k==='page'&&i===hcStage)return;
+ if(k==='page'||k==='setup'||k==='next'||k==='back'){hcPage(k==='page'?i:k==='setup'?0:hcStage+(k==='next'?2:-2));return}
+ if(k==='add'||k==='custom'){
+ const name=k==='custom'?hcNew.trim():careGroups[hcTab][i];
+ if(!name)return hcMsg('Enter an activity name.');
+ if(hc.items.some(x=>x.name.trim().toLowerCase()===name.toLowerCase()))return hcMsg('Already listed. Update that entry instead.');
+ if(hc.items.length>=24)return hcMsg('This visit already has 24 activities.');
+ hc.items.push({name,alias:'',state:'',detail:''});hcDirty=true;if(k==='custom')hcNew='';
+ hcDraw();
+ const last=$('#hcItems').lastElementChild;last.scrollIntoView({block:'center'});return
+ }
+ if(k==='remove'){hc.items.splice(i,1);hcDirty=true;hcDraw();return}
+ if(k==='copy'){
+ if(!$('#hcPermit').checked)return hcMsg('Confirm the recipient and permission first.');
+ if(!hcSaveable()&&hcWho!==2)return hcMsg('Record what happened before sharing.');
+ 
+ 
+ try{await navigator.clipboard.writeText(hcMessage());hcMsg('Copied. Check the WhatsApp chat before pasting.')}
+ catch{const el=$('#hcText');if(!el)return;const r=document.createRange();r.selectNodeContents(el);const s=window.getSelection();s.removeAllRanges();s.addRange(r);hcMsg('Draft selected. Choose Copy, then paste into WhatsApp.')}
+ }
+});
+function hcChild(){const el=$('#hcChild');if(el)el.innerHTML=hc.group==='Paediatric'?'<p class="hcInset">For a child, verify the authorised guardian and consent before storing or sharing any details. Use age-appropriate language.</p>':''}
 
 const boot = d => { start(d); showRoute(); const clientView = route === 'home'; if (!clientView && !role) showRole(); else if (!clientView && role === 'physio') { if (!ackInfo()) showAck();  if (Vault.locked) showLock(); else armAutoLock(); }
   if ('serviceWorker' in navigator && location.protocol === 'https:' && window.top === window) { try { navigator.serviceWorker.register('./sw.js').catch(() => {}); } catch {} } };
