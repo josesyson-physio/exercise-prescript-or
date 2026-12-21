@@ -3,11 +3,11 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'sha256-dtNUbHC43BybrQoRaEI3prhjUBwv9MGygUrjB3vTy4Y=' 'sha256-+lvoipRxkBR/wDjqZPePpF9tk7ntxxnToEX1f/HAapE=' 'sha256-XQrpMAKlpU53lTOMyHUtRC/35SRMHBGd+IYtctpy/QY=' 'sha256-cnF3zXkrYaRI0eg0MKsFikk2kE+N+46y3Y29oTmNY3Y=' 'sha256-i1Llb27X/A34VR+cpJX6mL1OUfU1gXCTVT28Z2X/mbQ=' 'sha256-Jky5pIL3bzk4NCTEAb2OaOK2GkWR4DAePUlYOxJMsK0=' 'sha256-vrA9wM9024E2I4YP5XvBq3zcpW/7bySKsjCPSJYhHAI=' 'sha256-jNaPpUC76Qv9Jc+3gWDzIG/YB9ppfdCbg418rb5Pnuo=' 'sha256-2TbDTGa5uj2pswgqWnqqJL+/1VhiO+p+KOOcFYda8Rc=' 'sha256-aCEt3xJQ+yRwWRl2zpfgsDvB2U2kfCS2zSnt17yA2IQ=' 'sha256-VYI+FbYVuFIQUAS3xsf0fM6DYqujJH0YgmTwiV9IjZw='; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; media-src 'self' blob:; connect-src 'self'; font-src 'self'; manifest-src 'self'; worker-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'; upgrade-insecure-requests">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'sha256-dtNUbHC43BybrQoRaEI3prhjUBwv9MGygUrjB3vTy4Y=' 'sha256-+lvoipRxkBR/wDjqZPePpF9tk7ntxxnToEX1f/HAapE=' 'sha256-XQrpMAKlpU53lTOMyHUtRC/35SRMHBGd+IYtctpy/QY=' 'sha256-cnF3zXkrYaRI0eg0MKsFikk2kE+N+46y3Y29oTmNY3Y=' 'sha256-i1Llb27X/A34VR+cpJX6mL1OUfU1gXCTVT28Z2X/mbQ=' 'sha256-Jky5pIL3bzk4NCTEAb2OaOK2GkWR4DAePUlYOxJMsK0=' 'sha256-vrA9wM9024E2I4YP5XvBq3zcpW/7bySKsjCPSJYhHAI=' 'sha256-jNaPpUC76Qv9Jc+3gWDzIG/YB9ppfdCbg418rb5Pnuo=' 'sha256-ZMibma5m7Rl6Sh3M5goFf+PUcpINQ4zO+R8gXmE0NDc=' 'sha256-aCEt3xJQ+yRwWRl2zpfgsDvB2U2kfCS2zSnt17yA2IQ=' 'sha256-VYI+FbYVuFIQUAS3xsf0fM6DYqujJH0YgmTwiV9IjZw='; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; media-src 'self' blob:; connect-src 'self'; font-src 'self'; manifest-src 'self'; worker-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'; upgrade-insecure-requests">
 <meta name="referrer" content="no-referrer">
 <meta name="description" content="Exercise Prescriptor by MotionPlus Physio: a precision tool for physiotherapists treating orthopaedic and sports conditions in the client’s home. Built on 23 clinical-reasoning factors.">
 <meta name="theme-color" content="#0e1b2b">
-<title>Exercise Prescriptor · Studio 8</title>
+<title>Exercise Prescriptor · Studio 9</title>
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="canonical" href="https://josesyson-physio.github.io/exercise-prescript-or/">
 
@@ -1725,6 +1725,20 @@ body[data-route=care] .topbar .brand{display:flex}
 #careRoot .hcBanner{margin-top:0}
 #careRoot .hcBanner .hcClock{position:relative}
 }
+</style><style>#careRoot .anRow{display:flex;gap:8px;align-items:center;border-bottom:1px solid var(--edge)}
+#careRoot .anRow label{display:flex;align-items:center;gap:10px;flex:1;margin:0;padding:12px 0;cursor:pointer}
+#careRoot .anRow input{width:21px;height:21px;flex:none;accent-color:#00695e}
+#careRoot .anRow button{color:light-dark(#00695e,#8aead2);background:none;border:none;padding:6px}
+#careRoot .anRow:has(:checked){color:light-dark(#00695e,#8aead2)}
+#careRoot #hcText{width:100%;display:block;min-height:180px;font-family:inherit;line-height:1.5}
+#careRoot .anTitle{margin-top:18px}
+#careRoot .hcBanner{padding:17px 20px}
+#careRoot .anSummary{background:light-dark(#f0faf6,#0f292c);border:1px solid var(--edge);padding:16px;border-radius:16px;margin-top:16px}
+#careRoot .anSummary label{font-size:18px;margin:0;letter-spacing:-.02em}
+#careRoot .anSummary textarea{min-height:135px}
+#careRoot .anSummary p{margin-bottom:0}
+#careRoot .hcExtra{margin-top:14px;padding:14px}
+#careRoot .anSave{margin:12px 0 0}
 </style></head>
 <body><noscript>Download the HTML file and open it in a browser with JavaScript enabled.</noscript><div id="paper"></div>
 <a class="skip" href="#main">Skip to content</a>
@@ -5137,7 +5151,8 @@ async function doRestore() {
   try {
     const v = JSON.parse(await file.text()); if (v.app !== 'exercise-prescriptor') throw new Error();
     let d; if (v.v === 2) d = await openBlob(v.vault, pin); else { const pt = await crypto.subtle.decrypt({ name: 'AES-GCM', iv: unb64(v.iv) }, await bkKey(pin, unb64(v.salt)), unb64(v.ct)); d = JSON.parse(dec.decode(pt)); }
-    if(Array.isArray(d.careNotes)){
+    if(Array.isArray(d.careProfiles)){const list=Vault.db.careProfiles||=[];for(const v of d.careProfiles)if(v?.code&&Array.isArray(v.items)&&!list.some(x=>x.code===v.code))list.push(v)}
+ if(Array.isArray(d.careNotes)){
  const local=Vault.db.careNotes||[];const merged=[...local];
  for(const r of d.careNotes)if(typeof r?.code==='string'&&typeof r.date==='string'&&Array.isArray(r.items)&&!merged.some(x=>x.code===r.code&&x.date===r.date))merged.push(r);
  Vault.db.careNotes=merged.sort((a,b)=>b.date.localeCompare(a.date)).filter((x,i,a)=>a.slice(0,i).filter(r=>r.code===x.code).length<3)
@@ -6572,15 +6587,15 @@ const careGroups={
  'Other':[]
 };
 const hcRoot=$('#careRoot'),hcPlaces=['Home visit','Clinic','Telerehab'],hcAud=['Patient','Chief physio','Admin'];
-function hcBlank(){return {date:todayKey(),code:'',patient:'',therapy:'',number:'1',setting:hcPlaces[0],group:'General mobility',focus:'',task:'',before:'',after:'',help:'',observed:'',clinical:'',question:'',follow:'',attend:'Treatment visit',admin:'No scheduling request',items:[],elapsed:0}}
-let hcExtras=false,hc=hcBlank(),hcStage=0,hcWho=0,hcRun=null,hcTab=hc.group,hcId=false,hcFound='',hcBusy=false,hcDirty=false,hcSearch='',hcNew='';
-function hcReset(){hcExtras=false;hcRun=null;hc=hcBlank();hcStage=hcWho=0;hcTab=hc.group;hcId=hcDirty=false;hcFound=hcSearch=hcNew='';hcRoot.replaceChildren()}
-function hcMs(){return hc.elapsed+(hcRun===null?0:Math.max(0,performance.now()-hcRun))}
-function hcPause(){hc.elapsed=hcMs();hcRun=null}
-function hcHide(){hcPause();hcId=false;hcRoot.replaceChildren()}
-function hcClock(){const el=$('#hcTime');if(el)el.textContent=daySeconds(hcMs())}
-setInterval(()=>{if(hcRun!==null)hcClock()},500);
-document.addEventListener('visibilitychange',()=>{if(document.hidden&&hcRun!==null){hcPause();if(route==='care')hcDraw()}});
+function hcBlank(){return {date:todayKey(),code:'',patient:'',therapy:'',number:'1',setting:hcPlaces[0],group:'General mobility',focus:'',task:'',before:'',after:'',help:'',observed:'',clinical:'',question:'',follow:'',attend:'Treatment visit',admin:'No scheduling request',items:[]}}
+let hcExtras=false,hc=hcBlank(),hcStage=0,hcWho=0,hcTab=hc.group,hcId=false,hcFound='',hcBusy=false,hcDirty=false,hcSearch='',hcNew='';
+function hcReset(){hcExtras=false;hc=hcBlank();hcStage=hcWho=0;hcTab=hc.group;hcId=hcDirty=false;hcFound=hcSearch=hcNew='';hcRoot.replaceChildren()}
+
+
+function hcHide(){hcId=false;hcRoot.replaceChildren()}
+
+
+
 function hcGroup(name){return Object.hasOwn(careGroups,name)?name:'Other'}
 function hcRecords(){return unlockedLibrary()?Vault.db.careNotes||[]:[]}
 function hcHistory(){return hcRecords().filter(x=>x.code===hcFound&&x.date<hc.date).sort((a,b)=>b.date.localeCompare(a.date)).slice(0,2)}
@@ -6594,20 +6609,20 @@ function hcSelect(k,title,options,v=hc[k],i=-1){
  return '<label>'+title+'<select class="field" data-hi="'+i+'" data-hfield="'+k+'">'+options.map(t=>'<option value="'+esc(t)+'" '+(t===v?'selected':'')+'>'+esc(t||'Not recorded')+'</option>').join('')+'</select></label>'
 }
 function hcSetup(){
- const rows=hcRecords(),codes=[...new Set(rows.map(x=>x.code))].sort(),old=hcHistory();
+ const rows=hcRecords(),codes=[...new Set([...rows,...hcProfiles()].map(x=>x.code))].sort(),old=hcHistory();
  return (codes.length?'<section class="hcCard hcResume"><div class="hcInline">'+hcSelect('recall','Continue a patient',['',...codes],hcFound)+'<button data-hc="load">Open</button></div></section>':'')+
  '<section class="hcCard"><div class="hcFlex"><h2>Patient details</h2><button class="hcSmall" data-hc="reset">＋ New patient</button></div>'+
  '<div class="hcPair">'+hcInput('code','Patient ID','e.g. MP-014')+hcInput('patient','Preferred name · optional','First name or initials')+'</div>'+
  '<div class="hcPair"><label>Treatment day<input class="field" data-hfield="number" data-hi="-1" type="number" min="1" max="9999" inputmode="numeric" value="'+esc(hc.number)+'" '+(hcFound?'readonly':'')+'></label>'+hcSelect('setting','Location',hcPlaces)+'</div><p>Already treating this patient? Set the first day number once. Saving again today keeps the same number.</p>'+
  (old.length?'<div class="hcInset"><b>Recent treatment days</b>'+old.map(r=>'<details class="hcHistory"><summary>Day '+esc(r.number)+' · '+esc(r.date)+'</summary><p>'+esc([r.therapy,...r.items.map(y=>[y.name,y.state,y.detail].filter(Boolean).join(' · ')),r.observed,r.follow].filter(Boolean).join('\n'))+'</p></details>').join('')+'</div>':'')+
- hcInput('focus','Reason for treatment','What brought the patient in?')+
- hcInput('therapy','Therapy provided today','Name the therapy or describe the work in your own words.',true)+
- hcInput('observed','Daily progress','What changed? What still needs help?',true)+
+ hcInput('focus','Reason for treatment · optional','What brought the patient in?')+
+ '<div class="anSummary"><label>Today’s summary<textarea class="field" data-hfield="observed" data-hi="-1" maxlength="3000" placeholder="Write naturally or use voice typing. What did you work on? How did the patient respond?">'+esc(hc.observed)+'</textarea></label><p>Each sentence or new line becomes a report point. Use wording your patient can understand.</p></div>'+
+ '<h3 class="anTitle">Patient exercises · optional</h3><p>Tick what was performed today. Unticked names stay on the list for later.</p><div id="anRows">'+hcPicks()+'</div><div class="hcInline"><label>Preload exercises<textarea rows="2" class="field" id="hcNew" maxlength="2400" placeholder="One exercise per line">'+esc(hcNew)+'</textarea></label><button class="hcPrimary" data-hc="custom">＋ Add</button></div>'+
  hcInput('follow','Follow-up · optional','Agreed review or next visit')+
  '<p>These details appear in the patient draft. Keep internal notes in the chief-only section.</p></section>'+
- '<details class="hcCard hcExtra" '+(hcExtras?'open':'')+'><summary>Activities &amp; optional tools <span>＋</span></summary><p>Log exercise names, compare one task or add a private handover.</p>'+
+ '<details class="hcCard hcExtra" '+(hcExtras?'open':'')+'><summary>Activity names &amp; extra notes <span>＋</span></summary><p>Choose labels from any field, record partial work or add a private handover.</p>'+
  hcSelect('group','Care area',Object.keys(careGroups))+'<div id="hcChild"></div>'+hcWork()+'</details>'+
- '<div class="hcFlex"><button class="hcSmall" data-hc="reset">Clear this visit</button>'+(hcFound?'<button class="hcSmall" data-hc="delete">Delete this patient’s day logs</button>':'')+(unlockedLibrary()?'<button class="hcSmall" id="lockNow">Lock account</button>':'')+'</div>'
+ '<section class="hcCard"><details><summary>Save patient &amp; exercise list</summary><p>Save reusable details before treatment without counting a visit. The daily summary, ticks and internal notes are excluded. Saving the daily report also saves your list.</p><label class="hcTick"><input type="checkbox" id="anConsent">I have permission to store this patient’s details on this device.</label><button data-hc="preset">Save preload</button></details></section><div class="hcFlex">'+(hcFound?'<button class="hcSmall" data-hc="delete">Delete patient and day logs</button>':'')+(unlockedLibrary()?'<button class="hcSmall" id="lockNow">Lock account</button>':'')+'</div>'
 }
 function hcItem(r,i){
  return '<details class="hcItem" open><summary>'+esc(r.name)+'</summary>'+hcInput('name','Activity name','Therapist wording',false,i)+hcInput('alias','Patient wording · optional','Simple name for the patient',false,i)+'<div class="hcPair">'+hcSelect('state','Participation',['','Performed','Partly completed','Demonstrated','Discussed','Stopped','Not attempted'],r.state,i)+hcInput('detail','What actually happened','e.g. 2 turns with support',false,i)+'</div><button class="hcSmall hcRemove" data-hc="remove" data-hi="'+i+'">Remove activity</button></details>'
@@ -6619,10 +6634,10 @@ function hcLibrary(){
 }
 function hcWork(){
  const rates=['',...Array.from({length:11},(_,i)=>String(i))];
- return '<section class="hcOptional"><h3>Activity log</h3><p>Choose a label or type your own. Adding a name does not mark it completed.</p><div class="hcPair">'+hcSelect('library','Browse activity names',Object.keys(careGroups),hcTab)+'<label>Find a label<input class="field" id="hcSearch" type="search" placeholder="Search this area" value="'+esc(hcSearch)+'"></label></div><div class="hcTray" id="hcNames"></div><div class="hcInline"><label>My own activity<input id="hcNew" class="field" maxlength="100" placeholder="Type a name" value="'+esc(hcNew)+'"></label><button class="hcPrimary" data-hc="custom">＋ Add</button></div><div id="hcItems">'+hc.items.map(hcItem).join('')+'</div></section>'+
+ return '<section class="hcOptional"><h3>Activity log</h3><p>Choose a label or type your own. Adding a name does not mark it completed.</p><div class="hcPair">'+hcSelect('library','Browse activity names',Object.keys(careGroups),hcTab)+'<label>Find a label<input class="field" id="hcSearch" type="search" placeholder="Search this area" value="'+esc(hcSearch)+'"></label></div><div class="hcTray" id="hcNames"></div><div id="hcItems">'+hc.items.map(hcItem).join('')+'</div></section>'+
  '<section class="hcOptional">'+
  '<details class="hcItem" '+(hc.task?'open':'')+'><summary>Daily task comparison</summary><p>Rate the same task before and after, only if recorded. 0 = unable, 10 = no difficulty.</p>'+hcInput('task','Task','e.g. Getting up from a chair')+'<div class="hcPair">'+hcSelect('before','Before /10',rates)+hcSelect('after','After /10',rates)+'</div>'+hcSelect('help','Support used',['','Independent','Supervision','Physical help','Equipment','Caregiver assisted'])+'</details>'+
- hcInput('follow','Agreed follow-up · shared with family and chief','e.g. Review on Friday')+
+
  '<details class="hcItem" '+(hc.clinical||hc.question?'open':'')+'><summary>Chief physio only</summary>'+hcInput('clinical','Clinical observations','Findings, response or concern',true)+hcInput('question','Request for the chief','What needs review?',true)+'</details></section>'
 }
 function hcMessage(){
@@ -6630,17 +6645,18 @@ function hcMessage(){
  const lines=['*'+['Daily treatment report','Clinical handover','Visit administration'][hcWho]+' · Day '+hc.number+'*',hc.date+' · '+hc.setting];
  if(!admin&&hc.patient.trim())lines.push('Patient · '+hc.patient.trim());
  if(hcId&&hc.code)lines.push('Patient ID · '+hc.code.trim());
- if(hc.elapsed>=1000)lines.push('Active timer · '+daySeconds(hc.elapsed)+' (h:m:s)');
+
  if(admin){lines.push('Scheduling · '+hc.admin)}
  else{
  if(chief)lines.push('Care area · '+hc.group);
  if(hc.focus.trim())lines.push('Reason for treatment · '+hc.focus.trim());
- if(hc.therapy.trim())lines.push('Therapy today · '+hc.therapy.trim());
- if(hc.items.length)lines.push('','*Activities recorded*');
- hc.items.forEach((x,i)=>lines.push((i+1)+'. '+[chief?x.name:x.alias.trim()||x.name,x.state,x.detail].filter(Boolean).join(' · ')));
+
+ const worked=hc.items.filter(x=>x.state);
+ if(worked.length)lines.push('','*Activity log*');
+ worked.forEach(x=>lines.push('• '+[chief?x.name:x.alias.trim()||x.name,x.state,x.detail].filter(Boolean).join(' · ')));
  if(hc.task.trim()&&(hc.before||hc.after))lines.push('',hc.task.trim()+' · '+[hc.before?'Before '+hc.before+'/10':'',hc.after?'After '+hc.after+'/10':''].filter(Boolean).join(' → ')+' (higher is easier)');
  if(hc.help)lines.push('Support · '+hc.help);
- if(hc.observed.trim())lines.push('Daily progress · '+hc.observed.trim());
+ if(hc.observed.trim())lines.push('','*Session summary*',...hcBullets(hc.observed));
  if(hc.follow.trim())lines.push('Follow-up · '+hc.follow.trim());
  if(chief&&hc.clinical.trim())lines.push('Clinical observations · '+hc.clinical.trim());
  if(chief&&hc.question.trim())lines.push('Review requested · '+hc.question.trim());
@@ -6651,7 +6667,7 @@ function hcDraft(){
  return '<section class="hcCard"><h2>Daily report</h2><p>Choose one recipient. Changing the recipient resets sharing approval.</p>'+hcChoices('who',hcAud,hcAud[hcWho])+
  (hcWho===2?hcSelect('admin','Scheduling request',['No scheduling request','Confirm next appointment','Reschedule visit','Call to coordinate','Update attendance'])+'<p>Admin receives visit logistics only. Clinical details and activity names are excluded.</p>':hcWho===1?'<p>Clinical handover for an authorised lead. Includes any chief-only observations.</p>':'<p>Patient or authorised family member. Check all wording before copying.</p>')+
  (hc.code.trim()?'<label class="hcTick"><input type="checkbox" id="hcID" '+(hcId?'checked':'')+'>Include patient ID in this draft</label>':'')+
- '<div class="hcDraft" tabindex="0" id="hcText">'+esc(hcMessage())+'</div>'+
+ '<label>Review report<textarea rows="10" class="hcDraft" id="hcText" '+(hcWho===2?'readonly':'')+'>'+esc(hcMessage())+'</textarea></label><p>Copy uses the text shown here. Changing the recipient or ID rebuilds the draft. Your saved record uses the original notes.</p>'+
  '<label class="hcTick"><input type="checkbox" id="hcPermit">I reviewed this draft and confirmed the recipient and permission to share'+(hc.group==='Paediatric'?' under the guardian’s consent':'')+'.</label><p>Copy, then paste into the correct WhatsApp chat. Nothing is sent automatically.</p></section>'+
  '<section class="hcCard"><h3>Continue tomorrow</h3><p>Save this day to advance the counter next visit. Your encrypted account on this browser keeps today and two earlier treatment logs, including clinical notes. Copying alone does not save.</p>'+
  (hc.code.trim()?'<label class="hcTick"><input id="hcStore" type="checkbox">I have consent to store this record for '+esc(hc.code.trim())+'.</label><button data-hc="save">Save visit on this device</button>':'<button data-hc="setup">Add patient ID to save</button>')+
@@ -6660,21 +6676,21 @@ function hcDraft(){
 function hcDraw(){
  if(route!=='care'||Vault.locked||role!=='physio')return;
  const top=window.scrollY;if(hcRoot.querySelector('.hcExtra'))hcExtras=hcRoot.querySelector('.hcExtra').open;
- hcRoot.innerHTML='<div class="hcBanner hcFlex"><svg viewBox="0 0 320 220" fill="none" stroke="#8bffe6" aria-hidden="true">'+Array.from({length:17},(_,i)=>'<path d="M-5 '+(110+i*5)+' Q60 '+(32-i*4)+' 116 110 T240 '+(105-i*4)+' T340 110" stroke-width="1"/>').join('')+'</svg><div><small>DAY COUNTER · '+hc.date+'</small><h1>'+'Treatment day <span id="hcNum">'+esc(hc.number)+'</span>'+'</h1><p>'+esc(hc.setting)+' · '+(hcStage===2?'Report ready':'Daily log')+'</p></div><div class="hcClock"><div><small>ACTIVE TIME</small><b id="hcTime">'+daySeconds(hcMs())+'</b></div>'+(hcStage===2?'':'<button data-hc="time">'+(hcRun!==null?'Pause':hc.elapsed?'Resume':'Start timer')+'</button>')+'</div></div>'+
+ hcRoot.innerHTML='<div class="hcBanner hcFlex"><svg viewBox="0 0 320 220" fill="none" stroke="#8bffe6" aria-hidden="true">'+Array.from({length:17},(_,i)=>'<path d="M-5 '+(110+i*5)+' Q60 '+(32-i*4)+' 116 110 T240 '+(105-i*4)+' T340 110" stroke-width="1"/>').join('')+'</svg><div><small>DAY COUNTER · '+hc.date+'</small><h1>'+'Treatment day <span id="hcNum">'+esc(hc.number)+'</span>'+'</h1><p>'+esc(hc.setting)+' · '+(hcStage===2?'Report ready':'Daily log')+'</p></div></div>'+
  '<div class="hcSteps">'+['Daily entry','Report draft'].map((v,i)=>'<button data-hc="page" data-hi="'+(i*2)+'" '+(i*2===hcStage?'aria-current="step"':'')+'><i>0'+(i+1)+'</i>'+v+'</button>').join('')+'</div>'+
  [hcSetup,hcWork,hcDraft][hcStage]()+
- '<div class="hcFoot"><div><button data-hc="'+(hcStage?'back':'reset')+'">'+(hcStage?'Back':'Clear')+'</button><span>'+(hcStage===2?'Review before sharing':'Switching apps pauses the timer')+'</span><button class="hcPrimary" data-hc="'+(hcStage===2?'copy':'next')+'">'+['Preview daily report →','Review draft →','Copy for WhatsApp'][hcStage]+'</button></div><div role="status" id="hcMsg"></div></div>';
- hcLibrary();hcChild();
+ '<div class="hcFoot"><div><button data-hc="'+(hcStage?'back':'reset')+'">'+(hcStage?'Back':'Clear')+'</button><span>'+(hcStage===2?'Review before sharing':'Notes stay on this device')+'</span><button class="hcPrimary" data-hc="'+(hcStage===2?'copy':'next')+'">'+['Preview daily report →','Review draft →','Copy for WhatsApp'][hcStage]+'</button></div><div role="status" id="hcMsg"></div></div>';
+ hcLibrary();hcChild();hcUpdateText();
  const idInput=hcRoot.querySelector('[data-hfield=code]');if(idInput&&hcFound)idInput.readOnly=true;
  window.scrollTo(0,top)
 }
 function hcMsg(text){const m=$('#hcMsg');if(m)m.textContent=text}
-function hcInvalidate(){if($('#hcPermit'))$('#hcPermit').checked=false;if($('#hcText'))$('#hcText').textContent=hcMessage();hcMsg('')}
+function hcInvalidate(){if($('#hcPermit'))$('#hcPermit').checked=false;if($('#hcText'))$('#hcText').value=hcMessage();hcUpdateText();hcMsg('')}
 function hcValid(){
  if(!/^[1-9][0-9]{0,3}$/.test(hc.number))return 'Enter a day number from 1 to 9999.';
- if(hcRecords().some(x=>x.code===hc.code.trim())&&hcFound!==hc.code.trim())return 'Open the saved patient above to continue their day count.';
+ if([...hcRecords(),...hcProfiles()].some(x=>x.code===hc.code.trim())&&hcFound!==hc.code.trim())return 'Open the saved patient above to continue their day count.';
  if(hc.code.trim()&&!/^[a-z0-9_-]{1,24}$/i.test(hc.code.trim()))return 'Use letters, digits, hyphens or underscores for the patient ID.';
- if(hc.items.some(x=>!x.name.trim()||!x.state))return 'Choose participation for every activity, or remove unused names.';
+ if(hc.items.some(x=>!x.name.trim()||(!x.state&&x.detail.trim())))return 'Choose a status for an activity with notes.';
  if((hc.before||hc.after)&&!hc.task.trim())return 'Name the task being compared.';
  if(hcNew.trim())return 'Tap Add or clear the unsaved activity name.';
  return ''
@@ -6682,21 +6698,26 @@ function hcValid(){
 function hcPage(n){
  if(n===2){
  if(hcValid()){
- hcMsg(hcValid());const item=hc.items.findIndex(x=>!x.name.trim()||!x.state);
+ hcMsg(hcValid());const item=hc.items.findIndex(x=>!x.name.trim()||(!x.state&&x.detail.trim()));
  if(item>=0||hcNew.trim()||((hc.before||hc.after)&&!hc.task.trim())){
  hcRoot.querySelector('.hcExtra').open=true;
  const c=item>=0?hcRoot.querySelectorAll('.hcItem')[item]:hcNew.trim()?$('#hcNew'):hcRoot.querySelector('[data-hfield=task]').closest('details');
  if(c){if(c.tagName==='DETAILS')c.open=true;c.scrollIntoView({block:'center'})}
  }return}
- if(!hc.focus.trim()||!hc.therapy.trim()||!hc.observed.trim()){hcMsg('Add the reason, therapy and daily progress.');const el=['focus','therapy','observed'].find(x=>!hc[x].trim());hcRoot.querySelector('[data-hfield='+el+']')?.focus();return}
+ if(!hcBullets(hc.observed).length){hcMsg('Write today’s summary first.');hcRoot.querySelector('[data-hfield=observed]').focus();return}
  hcWho=0;
- hcPause();
+
  }
  hcStage=n;hcId=false;hcDraw();window.scrollTo(0,0)
 }
 hcRoot.addEventListener('toggle',e=>{if(e.target.classList.contains('hcExtra'))hcExtras=e.target.open},true);
 hcRoot.addEventListener('input',e=>{
  const t=e.target,k=t.dataset.hfield;
+ if(t.id==='hcText'){$('#hcPermit').checked=false;hcMsg('');hcUpdateText();return}
+ if(t.dataset.performed!==undefined){
+ const i=Number(t.dataset.performed);hc.items[i].state=t.checked?'Performed':'';hcDirty=true;
+ hcRoot.querySelector('[data-hfield=state][data-hi="'+i+'"]').value=hc.items[i].state;
+ $('#anRows').innerHTML=hcPicks();return}
  if(t.id==='hcNew'){hcNew=t.value;hcDirty=true;return}
  if(t.id==='hcSearch'){hcSearch=t.value;hcLibrary();return}
  if(t.id==='hcID'){hcId=t.checked;hcInvalidate();return}
@@ -6708,35 +6729,40 @@ hcRoot.addEventListener('input',e=>{
  if(k==='number'&&$('#hcNum'))$('#hcNum').textContent=t.value||'–';
  if(k==='code'&&t.value.trim()!==hcFound){hcFound='';hcRoot.querySelector('.hcHistory')?.parentElement.remove()}
  if(k==='group'){hcTab=t.value;hcSearch='';hcChild()}
- if(k==='name'){t.closest('details').querySelector('summary').textContent=t.value||'Activity';hcLibrary()}
+ if(['name','state'].includes(k)){if(k==='name')t.closest('details').querySelector('summary').textContent=t.value||'Activity';$('#anRows').innerHTML=hcPicks();hcLibrary()}
  hcInvalidate()
 });
 hcRoot.addEventListener('change',e=>{
  const t=e.target;if(t.tagName==='SELECT'&&t.dataset.hfield&&t.dataset.hfield!=='recall')t.dispatchEvent(new Event('input',{bubbles:true}));
  if(['setting','group'].includes(t.dataset.hfield))hcDraw()
 });
-hcRoot.addEventListener('keydown',e=>{if(e.target.id==='hcNew'&&e.key==='Enter'){e.preventDefault();hcRoot.querySelector('[data-hc=custom]').click()}});
-async function hcWrite(remove){
+
+async function hcWrite(remove,preset=false){
  if(hcBusy||!mineGate())return;
  const db=Vault.db,old=db.careNotes||[],code=remove?hcFound:hc.code.trim();
  if(!code)return hcMsg('Enter a patient ID first.');
  if(!remove&&hc.date!==todayKey())return hcMsg('This is a previous day’s draft. Copy it if needed, then open the patient for today.');
  if(remove){if(!confirm('Delete Day Counter history for '+code+' on this device?'))return}
  else{
- if(!$('#hcStore')?.checked)return hcMsg('Confirm permission to store this visit first.');
+ if(!$(preset?'#anConsent':'#hcStore')?.checked)return hcMsg('Confirm permission to store this record first.');
+ if(preset&&hcValid())return hcMsg(hcValid());
+ if(!preset){
  if(hcValid()||!hcSaveable())return hcMsg(hcValid()||'Record an activity, observation or attendance first.');
  if(old.some(x=>x.code===code&&x.date===hc.date)&&!confirm('Replace the Day Counter log for '+code+' on '+hc.date+'?'))return
- }
- const row=structuredClone({...hc,code}),others=old.filter(x=>x.code!==code);
- db.careNotes=remove?others:others.concat([...old.filter(x=>x.code===code&&x.date!==row.date),row].sort((a,b)=>b.date.localeCompare(a.date)).slice(0,3));
+ }}
+ const profiles=db.careProfiles||[],row=structuredClone({...hc,code}),others=old.filter(x=>x.code!==code);
+ db.careProfiles=profiles.filter(x=>x.code!==code);
+ if(!remove)db.careProfiles.push(hcTemplate(row));
+ if(!preset)db.careNotes=remove?others:others.concat([...old.filter(x=>x.code===code&&x.date!==row.date),row].sort((a,b)=>b.date.localeCompare(a.date)).slice(0,3));
  hcBusy=true;
  try{
  const v=JSON.parse(LS.get('rx-vault'));
  if(!await Vault.writeVault(v.salt?unb64(v.salt):null))throw Error();
  if(db!==Vault.db||Vault.locked)return;
  if(remove){hcReset();hcDraw();hcMsg('Care history deleted.')}
+ else if(preset){hcFound=code;hcDraw();hcMsg('Preload saved. No treatment day counted.')}
  else{hcFound=code;hcDirty=false;hcMsg('Day '+hc.number+' saved. Copy the report to share manually.')}
- }catch{db.careNotes=old;hcMsg('Save failed. Check device storage.')}
+ }catch{db.careProfiles=profiles;db.careNotes=old;hcMsg('Save failed. Check device storage.')}
  finally{hcBusy=false}
 }
 hcRoot.addEventListener('click',async e=>{
@@ -6744,29 +6770,36 @@ hcRoot.addEventListener('click',async e=>{
  const k=b.dataset.hc,i=+b.dataset.hi;
  if(b.dataset.hpick==='setting'){hc.setting=hcPlaces[i];hcDirty=true;hcDraw();return}
  if(b.dataset.hpick==='who'){hcWho=i;hcId=false;hcDraw();return}
- if(k==='time'){if(hcRun!==null)hcPause();else hcRun=performance.now();hcDirty=true;hcDraw();return}
+
  if(k==='reset'){if(hcDirty&&!confirm('Clear the current unsaved visit?'))return;hcReset();hcPage(0);return}
  if(k==='load'){
  const code=hcRoot.querySelector('[data-hfield=recall]').value;
- const rows=hcRecords().filter(x=>x.code===code).sort((a,b)=>b.date.localeCompare(a.date));
- if(!rows.length)return hcMsg('Choose a saved patient ID.');
- if(hcDirty&&!confirm('Replace the current unsaved visit?'))return;
- hcReset();hcFound=code;
- if(rows[0].date===todayKey())hc=structuredClone(rows[0]);
- else Object.assign(hc,{code,number:String(Number(rows[0].number)+1),patient:rows[0].patient,focus:rows[0].focus,group:hcGroup(rows[0].group),setting:rows[0].setting,task:rows[0].task});
- hcTab=hcGroup(hc.group);hcPage(0);hcMsg(rows[0].date===todayKey()?'Today’s record reopened.':'New day. Previous work is shown for reference.');return
+ hcOpen(code,hcRecords().filter(x=>x.code===code).sort((a,b)=>b.date.localeCompare(a.date)));return
+
+
+
+
+
+
  }
- if(k==='save'||k==='delete'){await hcWrite(k==='delete');return}
+ if(k==='detail'){hcExtras=true;const pane=hcRoot.querySelector('.hcExtra');pane.open=true;const item=$('#hcItems').children[i];item.open=true;item.scrollIntoView({block:'center'});return}
+ if(k==='preset'||k==='save'||k==='delete'){await hcWrite(k==='delete',k==='preset');return}
  if(k==='page'&&i===hcStage)return;
  if(k==='page'||k==='setup'||k==='next'||k==='back'){hcPage(k==='page'?i:k==='setup'?0:hcStage+(k==='next'?2:-2));return}
  if(k==='add'||k==='custom'){
- const name=k==='custom'?hcNew.trim():careGroups[hcTab][i];
- if(!name)return hcMsg('Enter an activity name.');
- if(hc.items.some(x=>x.name.trim().toLowerCase()===name.toLowerCase()))return hcMsg('Already listed. Update that entry instead.');
- if(hc.items.length>=24)return hcMsg('This visit already has 24 activities.');
- hc.items.push({name,alias:'',state:'',detail:''});hcDirty=true;if(k==='custom')hcNew='';
- hcDraw();
- const last=$('#hcItems').lastElementChild;last.scrollIntoView({block:'center'});return
+ const names=k==='custom'?hcNew.split(/\n/).map(x=>x.trim()).filter(Boolean):[careGroups[hcTab][i]];
+ const known=new Set(hc.items.map(x=>x.name.trim().toLowerCase()));
+ const fresh=names.filter(x=>{const key=x.toLowerCase();if(known.has(key))return false;known.add(key);return true});
+ if(!fresh.length)return hcMsg('Enter a new exercise name.');
+ if(fresh.some(x=>x.length>100)||hc.items.length+fresh.length>24)return hcMsg('Use up to 24 names, each 100 characters or less.');
+ for(const name of fresh)hc.items.push({name,alias:'',state:'',detail:''});
+ if(k==='custom')hcNew='';hcDirty=true;hcDraw();$('#anRows').scrollIntoView({block:'center'});return
+
+
+
+
+
+
  }
  if(k==='remove'){hc.items.splice(i,1);hcDirty=true;hcDraw();return}
  if(k==='copy'){
@@ -6774,11 +6807,50 @@ hcRoot.addEventListener('click',async e=>{
  if(!hcSaveable()&&hcWho!==2)return hcMsg('Record what happened before sharing.');
  
  
- try{await navigator.clipboard.writeText(hcMessage());hcMsg('Copied. Check the WhatsApp chat before pasting.')}
- catch{const el=$('#hcText');if(!el)return;const r=document.createRange();r.selectNodeContents(el);const s=window.getSelection();s.removeAllRanges();s.addRange(r);hcMsg('Draft selected. Choose Copy, then paste into WhatsApp.')}
+ if(!$('#hcText').value.trim())return hcMsg('Draft is empty.');
+ try{await navigator.clipboard.writeText($('#hcText').value);hcMsg('Copied. Check the chat before pasting.')}
+ catch{const el=$('#hcText');if(!el)return;el.focus();el.select();hcMsg('Draft selected. Choose Copy, then paste it manually.')}
  }
 });
 function hcChild(){const el=$('#hcChild');if(el)el.innerHTML=hc.group==='Paediatric'?'<p class="hcInset">For a child, verify the authorised guardian and consent before storing or sharing any details. Use age-appropriate language.</p>':''}
+const hcProfiles=()=>unlockedLibrary()?Vault.db.careProfiles||[]:[];
+function hcTemplate(x){
+ return {code:x.code.trim(),patient:x.patient,number:x.number,focus:x.focus,setting:x.setting,group:hcGroup(x.group),task:x.task,items:x.items.map(({name,alias})=>({name:name.trim(),alias:alias||'',state:'',detail:''}))}
+}
+function hcBullets(text){
+ const seen=new Set(),out=[];
+ for(const line of text.split(/\r?\n|[•;]+/)){
+ const raw=line.trim().replace(/^[-*]\s+|^\d+[.)]\s+/,'');
+ if(!raw)continue;
+ const chunks=typeof Intl.Segmenter==='function'?[...new Intl.Segmenter(undefined,{granularity:'sentence'}).segment(raw)].map(x=>x.segment):[raw];
+ for(const chunk of chunks){
+ const t=chunk.trim(),key=t.replace(/\s+/g,' ');
+ if(t&&!seen.has(key)){out.push('• '+t);seen.add(key)}
+ }
+ }
+ return out
+}
+function hcPicks(){
+ return hc.items.map((r,i)=>'<div class="anRow"><label><input type="checkbox" data-performed="'+i+'" '+(r.state==='Performed'?'checked':'')+'><span>'+esc(r.name)+(r.state&&r.state!=='Performed'?'<small> · '+esc(r.state)+'</small>':'')+'</span></label><button data-hc="detail" data-hi="'+i+'">Details</button></div>').join('')
+}
+function hcOpen(code,rows){
+ const profile=hcProfiles().find(x=>x.code===code),last=rows[0];
+ if(!profile&&!last)return hcMsg('Choose a patient ID.');
+ if(hcDirty&&!confirm('Replace the current unsaved entry?'))return;
+ hcReset();hcFound=code;
+ if(last?.date===todayKey()){
+ hc={...hcBlank(),...structuredClone(last)};
+ if(profile){
+ const missing=profile.items.filter(x=>!hc.items.some(y=>x.name===y.name));
+ hc.items.push(...structuredClone(missing))
+ }
+ }else Object.assign(hc,hcTemplate(profile||last),{number:last?String(Number(last.number)+1):profile.number});
+ if(hc.therapy){hc.observed=[hc.therapy,hc.observed].filter(Boolean).join('\n');hc.therapy=''}hcTab=hcGroup(hc.group);hcPage(0);hcMsg(last?.date===todayKey()?'Today’s entry reopened.':'Patient loaded. Mark only today’s work.')
+}
+function hcUpdateText(){
+ const box=$('#hcText');if(!box)return;
+ box.style.height='auto';box.style.height=(box.scrollHeight+6)+'px'
+}
 
 const boot = d => { start(d); showRoute(); const clientView = route === 'home'; if (!clientView && !role) showRole(); else if (!clientView && role === 'physio') { if (!ackInfo()) showAck();  if (Vault.locked) showLock(); else armAutoLock(); }
   if ('serviceWorker' in navigator && location.protocol === 'https:' && window.top === window) { try { navigator.serviceWorker.register('./sw.js').catch(() => {}); } catch {} } };
