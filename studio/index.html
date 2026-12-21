@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'sha256-dtNUbHC43BybrQoRaEI3prhjUBwv9MGygUrjB3vTy4Y=' 'sha256-+lvoipRxkBR/wDjqZPePpF9tk7ntxxnToEX1f/HAapE=' 'sha256-XQrpMAKlpU53lTOMyHUtRC/35SRMHBGd+IYtctpy/QY=' 'sha256-cnF3zXkrYaRI0eg0MKsFikk2kE+N+46y3Y29oTmNY3Y=' 'sha256-i1Llb27X/A34VR+cpJX6mL1OUfU1gXCTVT28Z2X/mbQ=' 'sha256-Jky5pIL3bzk4NCTEAb2OaOK2GkWR4DAePUlYOxJMsK0=' 'sha256-vrA9wM9024E2I4YP5XvBq3zcpW/7bySKsjCPSJYhHAI=' 'sha256-jNaPpUC76Qv9Jc+3gWDzIG/YB9ppfdCbg418rb5Pnuo=' 'sha256-0efou1lII2ELVdJbjZK+bojhgDEaR1WhiF9ut/Jn/zc=' 'sha256-FPNN/8YppsYrb1WONHXTyN/uDpy+2hjK7RIc2ENt7mg=' 'sha256-VYI+FbYVuFIQUAS3xsf0fM6DYqujJH0YgmTwiV9IjZw='; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; media-src 'self' blob:; connect-src 'self'; font-src 'self'; manifest-src 'self'; worker-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'; upgrade-insecure-requests">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'sha256-dtNUbHC43BybrQoRaEI3prhjUBwv9MGygUrjB3vTy4Y=' 'sha256-+lvoipRxkBR/wDjqZPePpF9tk7ntxxnToEX1f/HAapE=' 'sha256-XQrpMAKlpU53lTOMyHUtRC/35SRMHBGd+IYtctpy/QY=' 'sha256-cnF3zXkrYaRI0eg0MKsFikk2kE+N+46y3Y29oTmNY3Y=' 'sha256-i1Llb27X/A34VR+cpJX6mL1OUfU1gXCTVT28Z2X/mbQ=' 'sha256-Jky5pIL3bzk4NCTEAb2OaOK2GkWR4DAePUlYOxJMsK0=' 'sha256-vrA9wM9024E2I4YP5XvBq3zcpW/7bySKsjCPSJYhHAI=' 'sha256-jNaPpUC76Qv9Jc+3gWDzIG/YB9ppfdCbg418rb5Pnuo=' 'sha256-OgJMKi822sUFD4bM8p8Da2uu0fVMZVP2xtuqODrc+aM=' 'sha256-FPNN/8YppsYrb1WONHXTyN/uDpy+2hjK7RIc2ENt7mg=' 'sha256-VYI+FbYVuFIQUAS3xsf0fM6DYqujJH0YgmTwiV9IjZw='; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; media-src 'self' blob:; connect-src 'self'; font-src 'self'; manifest-src 'self'; worker-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'; upgrade-insecure-requests">
 <meta name="referrer" content="no-referrer">
 <meta name="description" content="Exercise Prescriptor by MotionPlus Physio: a precision tool for physiotherapists treating orthopaedic and sports conditions in the client’s home. Built on 23 clinical-reasoning factors.">
 <meta name="theme-color" content="#0e1b2b">
@@ -1826,7 +1826,7 @@ body[data-route=care] .brand{pointer-events:auto}
 .detail12 summary{color:var(--aqua);font-size:14px;cursor:pointer;line-height:1.4;padding:9px 0;font-weight:600}
 #confirmCard .timing12{padding:12px;background:light-dark(#fff4d8,#362b14);color:light-dark(#6d4300,#ffdb89);border-radius:12px}
 #confirmCard .check12{scroll-margin-top:86px}
-</style></head>
+</style><style>.svTile .epArrow{width:13px;height:13px;flex:0 0 13px;border-top:2px solid currentColor;border-right:2px solid currentColor;position:relative;margin-right:3px}.epArrow::before{content:"";position:absolute;top:-1px;right:-1px;width:16px;height:2px;background:currentColor;transform-origin:right;transform:rotate(-45deg)}</style></head>
 <body><noscript>Download the HTML file and open it in a browser with JavaScript enabled.</noscript><div id="paper"></div>
 <a class="skip" href="#main">Skip to content</a>
 <header class="topbar">
@@ -7068,7 +7068,7 @@ function svList(rows){
 }
 function svHome(){
  const z=svDB(),active=svRows().filter(r=>!r.c.archived),due=active.filter(r=>r.due).sort((a,b)=>a.due.localeCompare(b.due)),h=new Date().getHours(),nm=(z.profile.name||ackInfo()?.name||'').split(' ').slice(0,2).join(' ');
- const tile=(url,title,sub,icon)=>'<a class="svTile" href="#'+url+'"><svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="'+icon+'"/></svg><span>'+title+'<small>'+sub+'</small></span><b>↗︎</b></a>';
+ const tile=(url,title,sub,icon)=>'<a class="svTile" href="#'+url+'"><svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="'+icon+'"/></svg><span>'+title+'<small>'+sub+'</small></span><b aria-hidden="true" class="epArrow"></b></a>';
  return '<div class="svHero"><small>'+esc(new Date().toLocaleDateString('en-IN',{weekday:'long',day:'numeric',month:'long'}))+'</small><h1>Good '+(h<12?'morning':h<17?'afternoon':'evening')+esc(nm?', '+nm:'')+'</h1>'+svActions(svBtn('new','＋ New patient','',true),svLink('patients','Continue care'))+'</div>'+
  (z.rx?svCard('Unfinished assessment',esc(z.rx.f.name)+'<div class="svActions"><button class="btn" data-rxdraft="open">Resume assessment</button><button class="btn" data-rxdraft="drop">Discard</button></div>'):'')+
  (z.draft?svCard('Unfinished entry',esc(z.draft.data.code||'Day Counter')+' · '+esc(z.draft.data.date)+svActions(svBtn('recover','Resume draft'),svBtn('discard','Discard'))):'')+
