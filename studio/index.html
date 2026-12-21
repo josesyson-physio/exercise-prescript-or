@@ -3,11 +3,11 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'sha256-dtNUbHC43BybrQoRaEI3prhjUBwv9MGygUrjB3vTy4Y=' 'sha256-+lvoipRxkBR/wDjqZPePpF9tk7ntxxnToEX1f/HAapE=' 'sha256-XQrpMAKlpU53lTOMyHUtRC/35SRMHBGd+IYtctpy/QY=' 'sha256-cnF3zXkrYaRI0eg0MKsFikk2kE+N+46y3Y29oTmNY3Y=' 'sha256-i1Llb27X/A34VR+cpJX6mL1OUfU1gXCTVT28Z2X/mbQ=' 'sha256-Jky5pIL3bzk4NCTEAb2OaOK2GkWR4DAePUlYOxJMsK0=' 'sha256-vrA9wM9024E2I4YP5XvBq3zcpW/7bySKsjCPSJYhHAI=' 'sha256-jNaPpUC76Qv9Jc+3gWDzIG/YB9ppfdCbg418rb5Pnuo=' 'sha256-f7s+E4/X+L61G/FbwT8CRQSqBiY8t53E930RG4/rjyU=' 'sha256-FPNN/8YppsYrb1WONHXTyN/uDpy+2hjK7RIc2ENt7mg=' 'sha256-VYI+FbYVuFIQUAS3xsf0fM6DYqujJH0YgmTwiV9IjZw='; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; media-src 'self' blob:; connect-src 'self'; font-src 'self'; manifest-src 'self'; worker-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'; upgrade-insecure-requests">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'sha256-dtNUbHC43BybrQoRaEI3prhjUBwv9MGygUrjB3vTy4Y=' 'sha256-+lvoipRxkBR/wDjqZPePpF9tk7ntxxnToEX1f/HAapE=' 'sha256-XQrpMAKlpU53lTOMyHUtRC/35SRMHBGd+IYtctpy/QY=' 'sha256-cnF3zXkrYaRI0eg0MKsFikk2kE+N+46y3Y29oTmNY3Y=' 'sha256-i1Llb27X/A34VR+cpJX6mL1OUfU1gXCTVT28Z2X/mbQ=' 'sha256-Jky5pIL3bzk4NCTEAb2OaOK2GkWR4DAePUlYOxJMsK0=' 'sha256-vrA9wM9024E2I4YP5XvBq3zcpW/7bySKsjCPSJYhHAI=' 'sha256-jNaPpUC76Qv9Jc+3gWDzIG/YB9ppfdCbg418rb5Pnuo=' 'sha256-0efou1lII2ELVdJbjZK+bojhgDEaR1WhiF9ut/Jn/zc=' 'sha256-FPNN/8YppsYrb1WONHXTyN/uDpy+2hjK7RIc2ENt7mg=' 'sha256-VYI+FbYVuFIQUAS3xsf0fM6DYqujJH0YgmTwiV9IjZw='; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; media-src 'self' blob:; connect-src 'self'; font-src 'self'; manifest-src 'self'; worker-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'; upgrade-insecure-requests">
 <meta name="referrer" content="no-referrer">
 <meta name="description" content="Exercise Prescriptor by MotionPlus Physio: a precision tool for physiotherapists treating orthopaedic and sports conditions in the client’s home. Built on 23 clinical-reasoning factors.">
 <meta name="theme-color" content="#0e1b2b">
-<title>Exercise Prescriptor · Studio 11</title>
+<title>Exercise Prescriptor · Studio 12</title>
 
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="MotionPlus Physio">
@@ -1803,6 +1803,29 @@ body[data-route=care] .brand{pointer-events:auto}
 .svHero .btn{backdrop-filter:blur(10px)}
 @media (min-width:1025px) and (max-width:1180px){#siteNav a{padding:7px;font-size:13px}}
 @media (max-width:380px){.svHero .btn{padding:9px;font-size:12px}.svActions{gap:6px}.svTile{gap:9px}.svTile svg{width:42px;height:42px}}
+</style><style>#confirmCard,.tail12{scroll-margin-top:16px;outline-offset:3px;overflow-wrap:anywhere}
+#confirmCard .head12,.check12>div{display:flex;justify-content:space-between;gap:10px;align-items:center;flex-wrap:wrap}
+#count12{color:var(--aqua);font-size:14px;font-weight:700}
+#confirmCard .check12,.tail12{border:1px solid var(--edge);border-radius:18px;margin:12px 0;padding:15px;background:light-dark(white,#102033);color:var(--ink)}
+#confirmCard .check12:has(input:checked){border-color:var(--aqua);background:var(--aqua-soft)}
+#confirmCard .check12 p,#confirmCard .tail12 p{margin:8px 0;line-height:1.5;font-size:15px;white-space:pre-wrap}
+.check12>div{margin-bottom:8px}
+#confirmCard .check12 label,#confirmCard .tick{display:flex;align-items:center;gap:12px;min-height:48px;cursor:pointer;font-size:15px;font-weight:650}
+#confirmCard input[type=checkbox]{width:22px;height:22px;flex:none}
+#confirmCard .tick:has(input:disabled){color:var(--muted)}
+#confirmCard .field,.ex .field{width:100%;min-width:0;font-size:16px}
+.message12{white-space:pre-wrap;overflow-wrap:anywhere;background:var(--aqua-soft);border-radius:15px;padding:16px;line-height:1.6}
+#stage .ex input,#stage .ex textarea,.sv .field,#careRoot .field{scroll-margin-block:110px 205px}
+#careRoot .hcCard{scroll-margin-bottom:200px}
+#sheetBody .sv summary{cursor:pointer;padding:14px 0}
+@media(max-width:560px){#confirmCard{padding:12px}#confirmCard .check12,.tail12{padding:12px}.check12>div strong{flex:1;min-width:120px}.svCard .svActions .btn{min-height:46px}}
+.quick12{display:flex;align-items:center;gap:8px;border-top:1px solid var(--edge)}
+.quick12 .svRow{min-width:0;border:none}
+.quick12 .btn{flex:none;padding:9px 11px;background:var(--aqua-soft);color:var(--aqua)}
+@media(max-width:360px){.quick12 .svRow small{font-size:12px}.quick12 .svRow{gap:3px}.quick12 .btn{padding:7px}}
+.detail12 summary{color:var(--aqua);font-size:14px;cursor:pointer;line-height:1.4;padding:9px 0;font-weight:600}
+#confirmCard .timing12{padding:12px;background:light-dark(#fff4d8,#362b14);color:light-dark(#6d4300,#ffdb89);border-radius:12px}
+#confirmCard .check12{scroll-margin-top:86px}
 </style></head>
 <body><noscript>Download the HTML file and open it in a browser with JavaScript enabled.</noscript><div id="paper"></div>
 <a class="skip" href="#main">Skip to content</a>
@@ -2050,7 +2073,7 @@ body[data-route=care] .brand{pointer-events:auto}
     <p class="mini">For qualified physiotherapists. You make every clinical decision.</p>
     <label class="ql" for="ackName">Your name</label>
     <input class="field" id="ackName" maxlength="80" placeholder="Your full name">
-    <ul class="acklist"><li>I am a qualified physiotherapist.</li><li>I will use its suggestions only to support my own assessment and clinical reasoning.</li><li>I will review and adapt every plan, and I take responsibility for anything I prescribe.</li><li>I will get the client’s consent before saving their details and share plans only after confirming them.</li></ul>
+    <ul class="acklist"><li>I am a qualified physiotherapist.</li><li>I will assess the patient independently. Suggestions can be incomplete or unsuitable.</li><li>I will verify every exercise, dose and precaution. I am responsible for treatment decisions and follow-up.</li><li>I will obtain permission before storage and sharing, verify the patient or authorised caregiver and protect device backups.</li></ul>
     <label class="tick"><input type="checkbox" id="ack0"> I confirm all four statements above.</label>
     <p class="lockmsg" id="ackMsg" role="alert"></p>
     <button class="btn go" type="submit">Agree and continue</button>
@@ -4024,7 +4047,7 @@ function qMove(d) {
 
 function renderDock() {
   const d = $('#dock');
-  if (step === 5) { const ok = reviewed(); d.innerHTML = `<button class="btn" type="button" data-step="4">Edit</button><span class="hint">${ok ? `Confirmed by ${esc(review.by)}.` : 'Review and confirm the plan to share it.'}</span><button class="btn" type="button" id="save">${ok ? 'Save' : 'Save draft'}</button>${!ok?'<button class="btn go" type="button" id="uxReview">Review plan</button>':''}<button class="btn" type="button" id="copyNotes"  ${ok ? '' : 'disabled'}>Notes</button><button class="btn rx" type="button" id="copyWa" ${ok ? '' : 'disabled'}><span class="wide">Send on </span>WhatsApp</button>`; return; }
+  if (step === 5) { const ok = reviewed(); d.innerHTML = `<button class="btn" type="button" data-step="4">Edit</button><span class="hint">${ok ? `Confirmed by ${esc(review.by)}.` : 'Review and confirm the plan to share it.'}</span><button class="btn" type="button" id="save">${ok ? 'Save' : 'Save draft'}</button>${!ok?'<button class="btn go" type="button" id="uxReview">Review plan</button>':''}<button class="btn" type="button" id="copyNotes"  ${ok ? '' : 'disabled'}>Notes</button><button class="btn rx" type="button" id="copyWa" ${ok ? '' : 'disabled'}><span class="wide">Review </span>WhatsApp</button>`; return; }
   const last = step === 4, need = !f.region;
   if (focusMode && step > 0 && !interlude) {
  const next=$('#stage [data-qnav="1"]')?.textContent||'Continue';
@@ -4115,6 +4138,9 @@ let lib = { open:false, tab:'all', q:'', region:'', type:'', eq:'', fit:false, f
 
 function compute() {
   plan = Rx.buildPlan({ ...f, timeMin: Number(f.timeMin), visits: f.visitDays.length }, allLib(), opts);
+  apply12(plan,opts);
+  if(opts.trialOpen&&!plan.exercises.some(e=>e.id===opts.trialOpen))opts.trialOpen=null;
+  if(opts.editing&&!plan.exercises.some(e=>e.id===opts.editing))opts.editing=null;
   const ed = opts.edits || {};
   plan.exercises = plan.exercises.map(e => ed[e.id] ? { ...e, ...ed[e.id] } : e);
   const ord = opts.order || [];
@@ -4124,11 +4150,11 @@ function compute() {
 const FEEL = [['easy', 'Too easy'], ['right', 'About right'], ['hard', 'Too hard']];
 function trialHTML(e) {
   const t = (opts.trials || {})[e.id], open = opts.trialOpen === e.id;
-  if (open) return `<div class="trial"><p class="mini">Try it with the client now. Pain during the exercise:</p><div class="tpain">${[0, 1, 2, 3, 4, 5, 6, 7, 8].map(v => `<button type="button" data-tpain="${e.id}:${v}" aria-pressed="${t && t.pain === v}">${v}</button>`).join('')}</div>
+  if (open) return `<div class="trial"><p class="mini">Record the response to the approved exercise. Pain during the exercise</p><div class="tpain">${[0, 1, 2, 3, 4, 5, 6, 7, 8].map(v => `<button type="button" data-tpain="${e.id}:${v}" aria-pressed="${t && t.pain === v}">${v}</button>`).join('')}</div>
     <p class="mini">How did it feel?</p><div class="opts tfeel">${FEEL.map(([k, l]) => `<button type="button" data-tfeel="${e.id}:${k}" aria-pressed="${t && t.feel === k}">${l}</button>`).join('')}</div>
     <div class="row"><button class="btn small go" type="button" data-tdone>Done</button></div></div>`;
   if (t) { const warn = t.pain > 5 || t.feel === 'hard', easy = t.feel === 'easy'; return `<button type="button" class="trialbadge ${warn ? 'warn' : easy ? 'easy' : 'ok'}" data-trial="${e.id}">Tried in clinic: pain ${t.pain ?? '–'}/10, ${t.feel ? FEEL.find(x => x[0] === t.feel)[1].toLowerCase() : 'not rated'}${warn ? '. Consider an easier option (swap) or a lower dose.' : easy ? '. Consider progressing the dose.' : '.'}</button>`; }
-  return `<button type="button" class="trialbtn" data-trial="${e.id}">Try it with the client</button>`;
+  return `<button type="button" class="trialbtn" data-trial="${e.id}">Record supervised trial</button>`;
 }
 // Side-view movement diagrams. Each pose uses the same chair and joint landmarks.
 function movementGuide(e) {
@@ -4171,13 +4197,15 @@ function exCard(e, i, reveal) {
        <button type="button" class="btn" data-dosebuild>Replace dose text</button><p class="mini">Review effort, tempo and precautions before saving.</p></details>
        <label class="mini" for="ed-dose">Dose</label><input class="field" id="ed-dose" value="${esc(e.dose)}">
        <label class="mini" for="ed-freq">How often</label><input class="field" id="ed-freq" value="${esc(e.freq)}">
+       <label class="mini" for="ed-why">Why this exercise?</label><textarea class="field" rows="3" maxlength="600" id="ed-why">${esc(dayWhy(e))}</textarea>
+       <label class="mini" for="ed-cue">Patient instructions</label><textarea class="field" rows="3" maxlength="800" id="ed-cue">${esc(e.cue)}</textarea>
        <label class="mini" for="ed-note">Note for the patient</label><input class="field" id="ed-note" value="${esc(e.note || '')}" placeholder="Use the kitchen counter for support">
        <div class="row"><button class="btn go" type="button" data-saveedit="${e.id}">Save</button><button class="btn" type="button" data-canceledit>Cancel</button>${(opts.edits || {})[e.id] ? `<button class="btn" type="button" data-resetedit="${e.id}">Reset</button>` : ''}</div>`
     : `<h3>${esc(e.name)}</h3>
        <button type="button" class="dose" data-edit="${e.id}" title="Tap to edit dose">${esc(e.dose)} ${ICON.edit}</button>
        <div class="freq">${esc(e.freq)}</div><div class="cue mineText">${esc(e.cue)}</div>${movementGuide(e)}
        ${(()=>{const a=vSetup(f,plan),r=a.tasks[i];return r&&r.choice!=='off'?'<details class="match"><summary>Daily task &amp; conversation</summary><p>'+esc(a.name(r))+'</p><p>“'+esc(r.opts[2])+'”</p><button class="btn small" data-visit-action="edit">Change pairing</button></details>':''})()}
-       <details class="match"><summary>Why this exercise?</summary>${esc([opts.pinned.includes(e.id) ? "Kept by clinician" : "Engine selection", e.cond?.includes(f.condition) ? COND_NAME[f.condition] : "", ...(e.forGoal || []), EQ_NAME[e.eq], "Level " + e.lvl].filter(Boolean).join(" · "))}</details>
+       <details class="match"><summary>Why this exercise?</summary><p>${esc(dayWhy(e))}</p>${esc([opts.pinned.includes(e.id) ? "Kept by clinician" : "Suggested match", e.cond?.includes(f.condition) ? COND_NAME[f.condition] : "", ...(e.forGoal || []), EQ_NAME[e.eq], "Level " + e.lvl].filter(Boolean).join(" · "))}</details>
        ${e.note ? `<div class="note">${esc(e.note)}</div>` : ''}
        ${caution ? '<div class="caution">Use with caution for this client; see Avoid.</div>' : ''}
        ${(e.forGoal || []).length ? `<div class="for">Helps them ${esc(e.forGoal.join(', '))}</div>` : ''}
@@ -4209,14 +4237,16 @@ function renderPlan(reveal) {
   </section>
   <aside class="avoid glass" aria-label="Exercises to avoid">
     <h4>${ICON.alert} Avoid</h4>
-    ${p.avoid.length ? `<ul>${p.avoid.map(t => `<li>${esc(t)}</li>`).join('')}</ul>` : '<p>No condition-specific restrictions. Stay within the pain rule.</p>'}
+    ${p.avoid.length ? `<ul>${p.avoid.map(t => `<li>${esc(t)}</li>`).join('')}</ul>` : '<p>No additional alerts listed. Check restrictions independently.</p>'}
     ${p.avoidIds.length ? `<p class="mini">${p.avoidIds.length} exercise${p.avoidIds.length > 1 ? 's' : ''} held back from this plan.</p>` : ''}
   </aside>
   </div>
-  <div class="cards">${p.exercises.map((e, i) => exCard(e, i, reveal)).join('') || '<p>No exercise fits this equipment and level. Open the library or make it harder.</p>'}</div>
+  <div class="cards">${p.exercises.map((e, i) => exCard(e, i, reveal)).join('') || '<p>No exercise fits this equipment and level. Review the assessment or select a suitable exercise from the library.</p>'}</div>
   <div class="row"><button class="btn" data-own-drawer>＋ My exercises</button></div>
   ${p.alternatives.length ? `<div class="add"><span class="mini">Quick add</span>${p.alternatives.map(e => `<button type="button" data-add="${e.id}">+ ${esc(e.name)}</button>`).join('')}<button type="button" data-openlib>Browse all ${allLib().length}</button></div>` : ''}
+  <div class="svActions"><button type="button" class="btn" data-guide12>Edit clinical guidance</button></div>
   <div class="info">
+    ${p.extraSafety?'<section class="glass warn"><h4>Additional precautions</h4><p>'+esc(p.extraSafety)+'</p></section>':''}
     ${p.precautions.length ? `<section class="glass warn"><h4>Precautions</h4>${list(p.precautions)}</section>` : ''}
     <section class="glass"><h4>Daily activity</h4><p>${esc(p.activity)}</p></section>
     <section class="glass"><h4>Pain rule</h4><p>${esc(p.painRule)}</p></section>
@@ -4449,7 +4479,7 @@ function setVal(id, v, multi) {
   if (id === 'condition' && SPORT_CONDS.includes(v) && !f.rtsPhase) f.rtsPhase = 'strength';
   opts.removed = [];
 }
-function applyCase(k) {
+function applyCase(k) {reset12();
   const c = CASES.find(x => x[0] === k); if (!c) return;
   caseKey = k; f = { ...DEFAULTS, name: f.name, visit:f.visit?{...f.visit,tasks:{}}:undefined, ...c[3] };
   touched = new Set(Object.keys(c[3]).filter(id => Q[id]).map(id => Q[id].n)); touched.add(1);
@@ -4463,16 +4493,106 @@ async function copy(text, msg) {
 /* ---------- The physio decides: review, adapt and confirm before anything is shared ---------- */
 const ackInfo = () => { try { return JSON.parse(LS.get('rx-ack') || 'null'); } catch { return null; } };
 let review = { sig: '', by: '', on: '' };
-const planSig = () => JSON.stringify([f, plan.level, plan.exercises.map(e => [e.id, e.dose, e.freq, e.note || '',e.revision||''])]);
-const reviewed = () => !!plan && review.sig === planSig() && !!review.by;
-function confirmCard() {
-  const ok = reviewed(), name = review.by || (ackInfo() || {}).name || '';
-  return `<section class="glass confirm${ok ? ' done' : ''}" id="confirmCard"><h4>${ok ? '✓ Confirmed by ' + esc(review.by) : 'Your clinical decision'}</h4>
-    <p>${ok ? 'This plan is confirmed and can be shared. Any further change to the plan needs a new confirmation.' : 'Everything above is a suggestion. Check each exercise, dose and precaution against your own assessment, change anything you disagree with, then confirm. Nothing can be shared until you do.'}</p>
-    <div class="confirmrow"><div class="q"><label class="ql" for="rv-physio">Prescribing physiotherapist</label><input class="field" id="rv-physio" maxlength="80" value="${esc(name)}" placeholder="Your full name"></div>
-    <label class="tick"><input type="checkbox" id="rv-ok" ${ok ? 'checked' : ''}> I have reviewed this plan with my own clinical judgement, adapted it where needed, and I take responsibility for prescribing it.</label></div></section>`;
+const guide12={goalText:'Goal',activity:'Daily activity',painRule:'Symptom guidance',progress:'Progression',regress:'When to ease off',education:'Patient education',adherence:'Practice support',visitsNote:'Visit plan',checklist:'Before leaving',extraSafety:'Additional precautions'};
+let checked12=new Set(),scope12='',draft12=null;
+function reset12(){checked12.clear();scope12='';review={sig:'',by:'',on:''};draft12=null}
+function signature12(person,p){
+ const v=vSetup(person,p);
+ return JSON.stringify([person,p.level,p.exercises.map(x=>[x.id,x.name,x.dose,x.freq,x.cue,dayWhy(x),x.note,x.revision]),v.tasks.map(t=>[t.choice,v.name(t)]),Object.keys(guide12).map(k=>p[k]),p.review,p.avoid,p.precautions,p.flags,p.cautionIds,p.protocol12])
 }
-/* A client reference that is a phone number opens that client's WhatsApp chat directly */
+function approved12(c,p){
+ if(!c?.confirmedBy||!c.approved12||!c.f?.consent||c.f.redflags?.length||+c.f.age<18)return false;
+ try{const program=p||savedPlan(c);return program.exercises.length>0&&signature12(c.f,program)===c.approved12}catch{return false}
+}
+function apply12(p,o){
+ const g=o.guidance12||{};
+ for(const k of Object.keys(guide12))if(g[k]!==undefined)p[k]=g[k];
+ if(g.weeks)p.review=g.weeks+' week'+(g.weeks===1?'':'s');
+ p.protocol12=g.phases||null;
+ return p
+}
+function explanation12(x){
+ const custom=opts.edits?.[x.id],unit=/\d\s*(?:s|sec(?:onds?)?|min(?:utes?)?)\b/i;
+ const time=unit.test(x.cue)&&(/\breps?\b/i.test(x.dose)||unit.test(x.dose));
+ const basis=custom?'Dose and instructions edited by you.':x.customDose||x.customFreq?'Uses a therapist library entry.':'Draft based on exercise type and plan level '+plan.level+'. Check the assessment and adjust for this patient.';
+ return '<details class="detail12"><summary>How this dose was chosen</summary><p>'+esc(basis)+'</p></details>'+(time?'<p class="timing12">Timing check · The instructions include a duration. Check it against the dose and edit any mismatch before approving.</p>':'')
+}
+function rows12(){
+ const sig=planSig();
+ if(scope12!==sig){reset12();scope12=sig}
+ const v=vSetup(f,plan);
+ return plan.exercises.map((x,i)=>{
+ const t=v.tasks[i],c=plan.cautionIds.includes(x.id);
+ return '<article class="check12"><div><strong>'+esc(i+1+'. '+x.name)+'</strong><button type="button" class="btn small" data-edit="'+esc(x.id)+'">Edit</button></div><b>'+esc(x.dose)+' · '+esc(x.freq)+'</b><p>'+esc(x.cue)+'</p><p><strong>Purpose</strong> · '+esc(dayWhy(x))+'</p>'+(x.note?'<p>'+esc(x.note)+'</p>':'')+(t&&t.choice!=='off'?'<p>Paired task · '+esc(v.name(t))+'</p>':'')+explanation12(x)+(c?'<p class="flag">Check the listed precautions before approving.</p>':'')+'<label><input type="checkbox" data-check12="'+i+'" '+(checked12.has(i)?'checked':'')+' '+(opts.editing?'disabled':'')+'> Approve exercise, dose and frequency</label></article>'
+ }).join('')||'<p>Add an exercise first.</p>'
+}
+function ready12(){return plan?.exercises.length>0&&!opts.editing&&!opts.trialOpen&&scope12===planSig()&&checked12.size===plan.exercises.length&&plan.exercises.every((x,i)=>checked12.has(i)&&x.dose?.trim()&&x.freq?.trim()&&x.cue?.trim()&&dayWhy(x)?.trim())&&!f.redflags.length&&+f.age>=18}
+function sync12(){
+ const el=$('#rv-ok');if(!el)return;
+ el.disabled=!ready12();
+ $('#count12').textContent=checked12.size+' of '+plan.exercises.length+' approved';
+ if(!ready12())el.checked=false;
+ const btn=$('#uxReview');if(btn)btn.textContent=ready12()?'Confirm plan':'Review plan'
+}
+function panel12(){
+ const rows=rows12(),ok=reviewed(),name=review.by||ackInfo()?.name||'';
+ return '<section class="glass confirm" id="confirmCard" tabindex="-1"><div class="head12"><h3>Clinical review</h3><span id="count12" aria-live="polite">'+checked12.size+' of '+plan.exercises.length+' approved</span></div><p>'+(opts.trialOpen?'Finish recording your trial before approval.':opts.editing?'Save or cancel the exercise edit first.':ok?'Approved by '+esc(name)+'. Changes require another review.':'Check every exercise, timing and paired task. Review any warnings. The final choice is yours.')+'</p>'+rows+
+ '<div class="tail12"><p><b>Daily activity</b> · '+esc(plan.activity)+'</p><p><b>Symptoms</b> · '+esc(plan.painRule)+'</p><p>Review in '+esc(plan.review)+'</p>'+[...plan.flags,...plan.avoid,...plan.precautions,plan.extraSafety].filter(Boolean).map(x=>'<p class="flag">'+esc(x)+'</p>').join('')+'<div class="svActions"><button class="btn" data-guide12>Edit guidance</button><button class="btn" data-visit-action="edit">Edit visit</button></div><label>Responsible physiotherapist<input id="rv-physio" class="field" maxlength="80" value="'+esc(name)+'"></label><label class="tick"><input type="checkbox" id="rv-ok" '+(ok?'checked':'')+' '+(ready12()?'':'disabled')+'> I checked the assessment, precautions and instructions. I take responsibility for this plan.</label></div></section>'
+}
+function showGuide12(){
+ if(opts.editing)return toast('Save or cancel the exercise edit first.');
+ const ph=protocolPhases(plan).ph;
+ svPopup('Edit clinical guidance','<p>Review the draft against your assessment. Safety alerts stay visible. Use one line per list item.</p>'+Object.entries(guide12).map(([k,l])=>svField('G'+k,l,Array.isArray(plan[k])?plan[k].join('\n'):plan[k]||'','area')).join('')+svField('Gweeks','Review interval in weeks',parseInt(plan.review)||1,'number')+
+ '<details><summary>Optional phase outline</summary><p>Planning aid only. No automatic phase changes.</p>'+ph.map((x,i)=>'<h3>Phase '+(i+1)+'</h3>'+['name','goal','focus','next'].map(k=>svField('P'+i+k,k==='next'?'Criteria to reconsider this phase':k[0].toUpperCase()+k.slice(1),x[k],'area')).join('')).join('')+'</details>'+svActions('<button class="btn go" data-apply12>Apply changes</button>','<button class="btn" data-reset12>Restore suggestions</button>'))
+}
+function jump12(){const el=$('#confirmCard');el?.focus({preventScroll:true});const next=checked12.size?el?.querySelector('.check12:has(input:not(:checked)),.tail12'):null;(next||el)?.scrollIntoView({block:'start'})}
+function refresh12(){
+ if(!$('#confirmCard'))return;
+ $('#confirmCard').outerHTML=panel12();$('#planTools').outerHTML=planTools();renderDock()
+}
+document.addEventListener('input',e=>{
+ if(e.target.id==='rv-physio'&&review.sig){review.sig='';$('#confirmCard>.head12+p').textContent='Confirm the responsible therapist before sharing.';$('#rv-ok').checked=false;$('#planTools').outerHTML=planTools();renderDock()}
+});
+document.addEventListener('change',e=>{
+ const t=e.target;if(!t.matches('[data-check12]'))return;
+ const i=Number(t.dataset.check12);
+ if(t.checked)checked12.add(i);else{checked12.delete(i);if(review.sig){review.sig='';refresh12();return}}
+ sync12();buzz(8)
+});
+document.addEventListener('click',e=>{
+ const b=e.target.closest('button');if(!b)return;
+ if(b.hasAttribute('data-guide12'))showGuide12();
+ if(b.hasAttribute('data-reset12')||b.hasAttribute('data-apply12')){
+ if(b.hasAttribute('data-reset12'))delete opts.guidance12;
+ else{
+ const g={weeks:Number(svVal('Gweeks'))};
+ if(!Number.isInteger(g.weeks)||g.weeks<1||isNaN(Date.now()+g.weeks*604800000)||!Number.isFinite(new Date(Date.now()+g.weeks*604800000).getTime()))return toast('Enter a valid review interval in whole weeks.');
+ for(const k of Object.keys(guide12)){
+ const text=svVal('G'+k);if(['activity','painRule'].includes(k)&&!text){$('#svG'+k).focus();return toast('Enter activity and symptom guidance.')}
+ g[k]=Array.isArray(plan[k])?text.split('\n').filter(Boolean):text
+ }
+ g.phases=protocolPhases(plan).ph.map((x,i)=>({...x,...Object.fromEntries(['name','goal','focus','next'].map(k=>[k,svVal('P'+i+k)]))}));
+ opts.guidance12=g
+ }
+ closeSheet();reset12();renderPlan(false);jump12();toast('Guidance updated. Check the updated plan.')
+ }
+ if(b.id==='copy12'){
+ if(!$('#permit12')?.checked||!draft12||Vault.locked)return toast('Confirm permission and recipient first.');
+ const {text,ref,sig}=draft12;
+ if(!sig||!(ref===null?reviewed()&&sig===planSig():approved12(store.get()[ref])&&store.get()[ref].approved12===sig))return toast('Reopen the plan and review the latest version.');
+ copy(text,'Copied. Check the chat before pasting.');draft12=null;closeSheet()
+ }
+});
+function preview12(text,ref=null){
+ const sig=ref===null?reviewed()&&planSig():approved12(store.get()[ref])&&store.get()[ref].approved12;
+ if(!sig)return toast('Review the plan before sharing.');
+ draft12={text,ref,sig};
+ svPopup('Review patient message','<p>Check the approved wording. To change instructions, return to the plan and review it again.</p><div class="message12">'+esc(text)+'</div><label class="svTick"><input id="permit12" type="checkbox"> I verified the recipient and permission to share with the patient or authorised caregiver.</label><button type="button" id="copy12" class="btn go">Copy for WhatsApp</button><p>Paste and send manually. The copied text may remain on your clipboard.</p>')
+}
+
+const planSig=()=>signature12(f,plan);
+const reviewed=()=>!!plan&&!!review.by&&ready12()&&review.sig===planSig();
+function confirmCard(){return panel12()}
 function waNum(ref) {
   const r = String(ref || '').trim(); if (!/^[+\d][\d\s()-]{8,}$/.test(r)) return '';
   const d = r.replace(/\D/g, '');
@@ -4482,17 +4602,10 @@ function waNum(ref) {
   return '';
 }
 const isPhoneRef = ref => !!waNum(ref);
-async function sendWa(text, ref = f.name, what = 'plan') {
-  track(what + '-sent'); setTimeout(maybeSupport, 0);
-  const n = waNum(ref);
-  if (n) { const w = window.open(`https://wa.me/${n}?text=${encodeURIComponent(text)}`, '_blank', 'noopener'); if (w) { toast('Opening your client’s WhatsApp chat…'); return; } }
-  try { if (navigator.share && matchMedia('(pointer: coarse)').matches) { await navigator.share({ text }); return; } } catch (err) { if (err && err.name === 'AbortError') return; }
-  copy(text, 'Plan copied. Paste it into your client’s WhatsApp chat.');
-}
 function waText() { return planWa(plan, f.name, review.by, review.on); }
 function planWa(p, ref, by, on) {
   const L = [`*Your exercise plan${ref && !isPhoneRef(ref) ? ', ' + ref : ''}*`, ''];
-  if (p.goalText) L.push(`Goal: ${p.goalText}`, '');
+  if (p.extraSafety)L.push('Precautions · '+p.extraSafety,'');if (p.goalText) L.push(`Goal: ${p.goalText}`, '');
   p.exercises.forEach((e, i) => L.push(`*${i + 1}. ${e.name}*`, e.dose, e.freq, `Why · ${dayWhy(e)}`, `Tip: ${e.cue}`, ...(e.note ? [`Note from your physio: ${e.note}`] : []), ''));
   L.push('*Daily activity*', p.activity, '', '*Pain rule*', p.painRule, '', `See you for review in ${p.review}.`, '', `Prescribed by ${by}, physiotherapist, ${on}. Contact your physiotherapist before changing this plan, and stop and call if pain is much worse.`);
   return L.concat(svSign()).filter(x=>x!==null).join('\n');
@@ -4513,7 +4626,10 @@ function go(n) {
 document.addEventListener('click', e => {
   const b = e.target.closest('button, .spot, .scrim'); if (!b) return;
   if(b.hasAttribute('data-client-details')){const field=$('#q-name');field.focus({preventScroll:true});field.scrollIntoView({block:'center'});return}
-  if(b.id==='uxReview'){const card=$('#confirmCard');if(card){card.tabIndex=-1;card.focus({preventScroll:true});card.scrollIntoView({block:'center'})}return}
+  if(b.id==='uxReview'){
+ if(opts.trialOpen){$('#stage [data-tdone]')?.scrollIntoView({block:'center'});return}
+ if(opts.editing){$('#ed-dose')?.focus();return}
+ jump12();return}
   if (b.dataset.qnav) { qMove(Number(b.dataset.qnav)); return; }
   if (b.dataset.mode) { focusMode = b.dataset.mode === 'focus'; LS.set('rx-flow', focusMode ? 'focus' : 'all'); qi = 0; interlude = false; buzz(); render(); return; }
   if(b.dataset.zoom){atlasZoom=b.dataset.zoom;render(false);buzz();return;}
@@ -4529,7 +4645,7 @@ document.addEventListener('click', e => {
   if (b.dataset.step !== undefined) { go(Number(b.dataset.step)); return; }
   if (b.dataset.blank !== undefined) {resetVisit();mapView='front';atlasZoom='full';circleMode=false; f = { ...DEFAULTS, name: '', consent: false }; touched = new Set(); caseKey = ''; opts = { pinned:[], removed:[], levelShift:0, countShift:0 }; review = { sig: '', by: '', on: '' }; buzz(); render(false); toast('Blank form ready. Tap the painful points to begin.'); return; }
   if (b.dataset.case) { resetVisit();atlasZoom='full'; applyCase(b.dataset.case); buzz();go(1); toast('Example loaded. Review each answer.'); return; }
-  if (b.dataset.open) {resetVisit();step=0; const s = store.get()[b.dataset.open]; if (s) { f = { ...DEFAULTS, ...s.f }; touched = new Set(s.touched || []); opts = { pinned:[], removed:[], levelShift:0, countShift:0, ...(s.opts || {}) }; caseKey = ''; go(5); } return; }
+  if (b.dataset.open) {resetVisit();step=0; const s = store.get()[b.dataset.open]; if (s) { f = { ...DEFAULTS, ...structuredClone(s.f) }; touched = new Set(s.touched || []); opts = { pinned:[], removed:[], levelShift:0, countShift:0, ...structuredClone(s.opts || {}),editing:null }; caseKey = ''; go(5); } return; }
   if (b.dataset.q && b.dataset.v !== undefined) {
     setVal(b.dataset.q, b.dataset.v, b.hasAttribute('data-multi')); buzz();
     const v = f[b.dataset.q];
@@ -4575,16 +4691,16 @@ document.addEventListener('click', e => {
     const sc = document.querySelector('.panel').scrollTop; buzz(); renderLib();document.querySelectorAll('.mineForm details').forEach((el,i)=>el.open=previous[i]); if(route==='library')window.scrollTo(0,scrollY);document.querySelector('.panel').scrollTop = sc; return;
   }
   if (b.dataset.move) { const ids = plan.exercises.map(e => e.id), i = ids.indexOf(b.dataset.move), j = i + Number(b.dataset.dir); if (j < 0 || j >= ids.length) return; [ids[i], ids[j]] = [ids[j], ids[i]]; opts.order = ids; buzz(); renderPlan(false); return; }
-  if (b.dataset.edit) { opts.editing = b.dataset.edit; renderPlan(false); setTimeout(() => $('#ed-dose')?.focus(), 0); return; }
+  if (b.dataset.edit) { if(opts.trialOpen){toast('Finish the open trial first.');$('#stage [data-tdone]')?.scrollIntoView({block:'center'});return}reset12(); opts.editing = b.dataset.edit; renderPlan(false); setTimeout(() => $('#ed-dose')?.focus(), 0); return; }
   if (b.hasAttribute('data-dosebuild')) {
     for (const field of document.querySelectorAll('.rxfields input')) if (!field.reportValidity()) return;
     const rest = $('#drest').value;
     $('#ed-dose').value = $('#dsets').value + ' × ' + $('#dcount').value + ' ' + $('#dunit').value + (rest ? ', rest ' + rest + ' s' : '');
     $('#ed-dose').focus(); return;
   }
-  if (b.dataset.saveedit) { if (!$('#ed-dose').value.trim() || !$('#ed-freq').value.trim()) return toast('Enter a dose and frequency.'); opts.edits = opts.edits || {}; opts.edits[b.dataset.saveedit] = { dose: $('#ed-dose').value.trim(), freq: $('#ed-freq').value.trim(), note: $('#ed-note').value.trim() }; if (!opts.pinned.includes(b.dataset.saveedit)) opts.pinned.push(b.dataset.saveedit); opts.editing = null; buzz(20); renderPlan(false); toast('Dose updated and exercise kept.'); return; }
+  if (b.dataset.saveedit) {if(!$('#ed-why').value.trim()||!$('#ed-cue').value.trim())return toast('Enter a purpose and patient instructions.'); if (!$('#ed-dose').value.trim() || !$('#ed-freq').value.trim()) return toast('Enter a dose and frequency.'); opts.edits = opts.edits || {}; opts.edits[b.dataset.saveedit] = { clinicalWhy:$('#ed-why').value.trim(),cue:$('#ed-cue').value.trim(),dose: $('#ed-dose').value.trim(), freq: $('#ed-freq').value.trim(), note: $('#ed-note').value.trim() }; if (!opts.pinned.includes(b.dataset.saveedit)) opts.pinned.push(b.dataset.saveedit); opts.editing = null; buzz(20); renderPlan(false); jump12();toast('Exercise updated. Review the revised plan.'); return; }
   if (b.dataset.resetedit) { delete opts.edits[b.dataset.resetedit]; opts.editing = null; renderPlan(false); return; }
-  if (b.dataset.canceledit !== undefined) { opts.editing = null; renderPlan(false); return; }
+  if (b.dataset.canceledit !== undefined) { opts.editing = null; renderPlan(false);jump12(); return; }
   if (step !== 5) return;
   const id = b.dataset.pin || b.dataset.swap || b.dataset.remove || b.dataset.add;
   if (b.id === 'lvlUp' || b.id === 'lvlDown') { opts.levelShift += b.id === 'lvlUp' ? 1 : -1; opts.removed = []; buzz(); renderPlan(false); }
@@ -4592,9 +4708,9 @@ document.addEventListener('click', e => {
   else if (b.dataset.swap) { opts.pinned = opts.pinned.filter(x => x !== id); opts.removed.push(id); buzz(); renderPlan(false); toast('Swapped for the next best fit.'); }
   else if (b.dataset.remove) { opts.pinned = opts.pinned.filter(x => x !== id); opts.removed.push(id); opts.countShift--; buzz(); renderPlan(false); }
   else if (b.dataset.add) { opts.countShift++; opts.pinned.push(id); opts.removed = opts.removed.filter(x => x !== id); buzz(); renderPlan(false); }
-  else if (b.id === 'copyWa') { if (!reviewed()) { toast('Confirm your review first.'); return; } sendWa(waText()); }
+  else if (b.id === 'copyWa') { if (!reviewed()) { toast('Confirm your review first.'); return; } preview12(waText()); }
   else if (b.id === 'copyNotes') { if (!reviewed()) { toast('Confirm your review first.'); return; } copy(notesText(), 'Clinical notes copied.'); }
-  else if (b.id === 'save') {
+  else if (b.id === 'save') {if(opts.trialOpen)return toast('Finish recording your trial first.');if(opts.editing)return toast('Finish the exercise edit first.');
     if (!f.name.trim()) { toast('Add a client reference on the first step to save.'); return; }
     if (!f.consent) { toast('Tick client consent on the first step before saving.'); return; }
     if (!Vault.enabled()) { showAcct('create', { later: true }); toast('Create your account first: client records are always encrypted.'); return; }
@@ -4603,7 +4719,7 @@ document.addEventListener('click', e => {
     if(!key||Object.prototype.hasOwnProperty.call(Object.prototype,key))return toast('Choose another client ID.');
     if(!all[key]&&Object.keys(all).some(i=>i.toLowerCase()===key.toLowerCase()))return toast('A similar ID already exists. Check Patients.');if(all[key]&&!confirm('Update the existing plan for '+key+'? Use a different ID for a different client or treatment course.'))return;
     const visits = ((all[key] || {}).visits || []).filter(v => v.d !== today).concat([{ d: today, pain: Number(f.pain), level: plan.level, n: plan.exercises.length }]);
-    const previous=all[key];all[key] = { recent:all[key]?.recent||[],firstMeasures:all[key]?.firstMeasures||{},dayCount:all[key]?.dayCount,sessions:all[key]?.sessions||[],privateVersions:plan.exercises.filter(e=>e.privateItem).map(e=>[e.id,e.revision]), f:JSON.parse(JSON.stringify(f)), touched: [...touched], opts:JSON.parse(JSON.stringify(opts)), savedOn: today, confirmedBy: reviewed() ? review.by : '', confirmedOn: reviewed() ? review.on : '', visits, due: addDays(today, plan.review === '1 week' ? 7 : 14) };
+    const previous=all[key];all[key] = { recent:all[key]?.recent||[],firstMeasures:all[key]?.firstMeasures||{},dayCount:all[key]?.dayCount,sessions:all[key]?.sessions||[],privateVersions:plan.exercises.filter(e=>e.privateItem).map(e=>[e.id,e.revision]), f:JSON.parse(JSON.stringify(f)), touched: [...touched], opts:JSON.parse(JSON.stringify(opts)), savedOn: today, approved12:reviewed()?planSig():'', confirmedBy: reviewed() ? review.by : '', confirmedOn: reviewed() ? review.on : '', visits, due: addDays(today,7*(opts.guidance12?.weeks||(plan.review==='1 week'?1:2))) };
     const copy=all[key];const db=Vault.db;if(svDB().rx?.f.name.trim()===key)delete svDB().rx;
     const reportSave=async()=>{try{const vault=JSON.parse(LS.get('rx-vault'));if(!await Vault.writeVault(vault.salt?unb64(vault.salt):null))throw Error();if(Vault.db===db)toast('Saved. Open Patients to continue next visit.')}catch{if(db.clients[key]===copy){if(previous)db.clients[key]=previous;else delete db.clients[key]}toast('Save failed. Check browser storage.')}};
     reportSave();buzz(20);
@@ -4613,7 +4729,7 @@ document.addEventListener('change', e => {
   if (e.target.id === 'rv-ok') {
     const name = $('#rv-physio').value.trim();
     if (e.target.checked) {
-      if (name.length < 3) { e.target.checked = false; toast('Add your name as the prescribing physiotherapist.'); $('#rv-physio').focus(); return; }
+      if(!ready12()){e.target.checked=false;return toast('Review each exercise and dose first.')}if (name.length < 3) { e.target.checked = false; toast('Add your name as the prescribing physiotherapist.'); $('#rv-physio').focus(); return; }
       review = { sig: planSig(), by: name, on: new Date().toLocaleDateString('en-IN', { day: 'numeric', month: 'short', year: 'numeric' }) }; buzz([12, 40, 24]); toast('Confirmed. You can now share the plan.');
     } else review = { sig: '', by: '', on: '' };
     $('#confirmCard').outerHTML = confirmCard(); const pt = $('#planTools'); if (pt) pt.outerHTML = planTools(); renderDock(); return;
@@ -4696,7 +4812,7 @@ function clientInfo(n, c) {
   const grouped=new Map((c.visits||[]).map(x=>[x.d,x]));for(const x of c.recent||[])if(recorded(x.pain))grouped.set(x.d,{d:x.d,pain:Number(x.pain)});
   const v = [...grouped.values()].sort((a,b)=>a.d.localeCompare(b.d)), last = v[v.length - 1], due = c.due || (c.savedOn ? addDays(c.savedOn, 14) : ''), left = due ? daysBetween(todayKey(), due) : null;
   const rising = v.length > 1 && v[v.length - 1].pain > v[0].pain;
-  return { n, c, v, last, due, left, rising, confirmed: !!c.confirmedBy, when: c.savedOn || '' };
+  return { n, c, v, last, due, left, rising, confirmed: approved12(c), when: c.savedOn || '' };
 }
 function clientsList(all) {
   const t = cl.q.trim().toLowerCase();
@@ -5054,7 +5170,7 @@ document.addEventListener('keydown', e => {
 });
 
 /* ---------- More sheet ---------- */
-function resetVisit(){dayCtx=null;dayMemo=new WeakMap(); $('#assessPage').replaceChildren();
+function resetVisit(){reset12();dayCtx=null;dayMemo=new WeakMap(); $('#assessPage').replaceChildren();
  clearInterval(as.tmr);closeCapture();Object.assign(as,{img:null,pts:{},manual:'',zero:null,live:0,sts:{run:false,n:0,left:30},bal:{run:false,side:'R',t0:0,t:0}});
  lastVisit=null;review={sig:'',by:'',on:''};qi=0;interlude=false;
 }
@@ -5069,9 +5185,9 @@ document.addEventListener('click',event=>{
  const t=event.target, row=t.closest('.epRow');
  if(row&&!t.closest('details,a,input,button:not(.epTitle)')&&!window.getSelection()?.toString())showExercise(row.querySelector('[data-exdetail]')?.dataset.exdetail);
  if(t.closest('[data-viewdraft]')){closeSheet();lib.open=false;renderLib();if(route==='library'){step=5;location.hash='prescribe'}else go(5)}
- if(t.closest('[data-handout]')&&reviewed()){
+ if(t.closest('[data-handout]')&&reviewed()){if(!confirm('Have you verified the patient, permission and intended recipient for this handout?'))return;
  const page=$('#paper');
- page.innerHTML='<header><img width="52" src="'+$('.brand img').src+'"><div><b>Exercise Prescriptor</b><br>MotionPlus Physio × Inclusive.Si</div></header><h1>Home exercise plan</h1><p>'+esc(review.by)+' · '+esc(review.on)+'</p>'+(plan.goalText?'<p>Goal • '+esc(plan.goalText)+'</p>':'')+plan.exercises.map((x,i)=>'<article><h3>'+(i+1)+'. '+esc(x.name)+'</h3><b>'+esc(x.dose)+' · '+esc(x.freq)+'</b><p>'+(x.privateItem?esc(x.benefit)+'<br>':'')+esc(x.cue).replace(/\n/g,'<br>')+'</p>'+(x.note?'<p>'+esc(x.note)+'</p>':'')+'</article>').join('')+'<article><h3>Daily activity</h3><p>'+esc(plan.activity)+'</p><h3>Managing symptoms</h3><p>'+esc(plan.painRule)+'</p><b>Review in '+esc(plan.review)+'</b></article>';
+ page.innerHTML='<header><img width="52" src="'+$('.brand img').src+'"><div><b>Exercise Prescriptor</b><br>MotionPlus Physio × Inclusive.Si</div></header><h1>Home exercise plan</h1><p>'+esc(review.by)+' · '+esc(review.on)+'</p>'+(plan.goalText?'<p>Goal • '+esc(plan.goalText)+'</p>':'')+plan.exercises.map((x,i)=>'<article><h3>'+(i+1)+'. '+esc(x.name)+'</h3><b>'+esc(x.dose)+' · '+esc(x.freq)+'</b><p>'+('Purpose · '+esc(dayWhy(x))+'<br>')+esc(x.cue).replace(/\n/g,'<br>')+'</p>'+(x.note?'<p>'+esc(x.note)+'</p>':'')+'</article>').join('')+'<article>'+(plan.extraSafety?'<p>Precautions · '+esc(plan.extraSafety)+'</p>':'')+'<h3>Daily activity</h3><p>'+esc(plan.activity)+'</p><h3>Managing symptoms</h3><p>'+esc(plan.painRule)+'</p><b>Review in '+esc(plan.review)+'</b></article>';
  page.insertAdjacentHTML('beforeend',svLogo()+'<p>'+esc(svSign()||'')+'</p>');document.body.classList.add('printing');window.print()
  }
  if(t.closest('[data-astab],[data-asmeth]'))requestAnimationFrame(()=>$('#assessPage .astabs')?.scrollIntoView({block:'start'}));
@@ -5105,15 +5221,15 @@ function tplRow() {
   return `<div class="q"><span class="ql">Your templates<small>Your own starting points. Still check every answer for this client.</small></span><div class="cases">${tpls().map((t, i) => `<div class="case tpl"><button type="button" class="tplgo" data-tpl="${i}"><b>${esc(t.name)}</b><span>${esc(REGION_NAME[t.f.region] || '')}, ${esc(COND_NAME[t.f.condition] || '')}</span></button><button type="button" class="tpldel" data-deltpl="${i}" aria-label="Delete template ${esc(t.name)}">×</button></div>`).join('')}</div></div>`;
 }
 function saveTemplateSheet() {
-  openSheet(`${grab}<h2 id="sheetTitle">Save as template</h2><p class="mini">Saves the answers and your plan edits, without the client reference, consent or red flags.</p>
+  openSheet(`${grab}<h2 id="sheetTitle">Save as template</h2><p class="mini">Review your exercise notes and remove personal information. Templates exclude the patient ID, consent, clinical measurements, free-text guidance and approvals.</p>
     <form id="tplForm"><input class="field" id="tplName" maxlength="40" placeholder="ACL week 6" required aria-label="Template name"><div class="row"><button class="btn go" type="submit">Save template</button><button class="btn" type="button" data-closesheet>Cancel</button></div></form>`, '#tplName');
 }
 document.addEventListener('submit', e => {
   if (e.target.id === 'tplForm') {
     e.preventDefault(); const name = $('#tplName').value.trim(); if (!name) return;
     if (Vault.locked) { closeSheet(); showLock(); return; }
-    const { name: _n, consent, redflags, assess: _a, ...rest } = f;
-    tpls().unshift({ name, f: { ...rest, redflags: [] }, opts: JSON.parse(JSON.stringify({ ...opts, editing: null })), touched: [...touched] });
+    const { name: _n, consent, redflags, assess: _a, tests:_tests, ...rest } = f;const {guidance12:_g,...cleanOpts}=structuredClone(opts);for(const e of Object.values(cleanOpts.edits||{})){delete e.note;delete e.clinicalWhy;delete e.cue}
+    tpls().unshift({ name, f: { ...rest, redflags: [] }, opts: JSON.parse(JSON.stringify({ ...cleanOpts, editing: null })), touched: [...touched] });
     Vault.save(); closeSheet(); buzz([12, 40, 24]); toast(`Template “${name}” saved. Find it on the first step.`);
   }
 });
@@ -5145,7 +5261,7 @@ function planTools() {
   const ok = reviewed();
   return `<section class="glass tools" id="planTools"><h4>Plan tools</h4><div class="row">
     <button class="btn go" type="button" data-handout ${ok?'':'disabled'}>Print / Save PDF</button><button class="btn" type="button" data-savetpl>Save as template</button></div>
-    <p class="mini">${ok ? 'Send the plan with <b>WhatsApp</b> below: exercises, doses, your notes and the pain rule as a message. Your client never needs this app.' : 'Confirm the plan above, then send it to your client on WhatsApp.'}</p></section>`;
+    <p class="mini">${ok ? 'Preview the WhatsApp draft, confirm permission and copy it. Choose the chat and send manually.' : 'Approve the plan to prepare a patient handout or message.'}</p></section>`;
 }
 const b64u = str => btoa(String.fromCharCode(...enc.encode(str))).replace(/\+/g, '-').replace(/\//g, '_').replace(/=+$/, '');
 const unb64u = s => dec.decode(Uint8Array.from(atob(s.replace(/-/g, '+').replace(/_/g, '/')), c => c.charCodeAt(0)));
@@ -5198,13 +5314,13 @@ async function doBackup() {
 }
 async function doRestore() {
   if (Vault.locked) { showLock(); return; }
-  const file = $('#bkFile').files[0], pin = $('#bkPin').value;
+  const beforeRestore=structuredClone(Vault.db),dbRestore=Vault.db;const file = $('#bkFile').files[0], pin = $('#bkPin').value;
   if (!file) { toast('Choose a backup file first.'); return; }
   if (!pin) { toast('Enter the passcode used for that backup.'); return; }
   try {
     const v = JSON.parse(await file.text()); if (v.app !== 'exercise-prescriptor') throw new Error();
     let d; if (v.v === 2) d = await openBlob(v.vault, pin); else { const pt = await crypto.subtle.decrypt({ name: 'AES-GCM', iv: unb64(v.iv) }, await bkKey(pin, unb64(v.salt)), unb64(v.ct)); d = JSON.parse(dec.decode(pt)); }
-    if(d.studio){const z=svDB();z.charts={...d.studio.charts,...z.charts};if(!z.profile.name)z.profile=d.studio.profile||{};for(const q of d.studio.protocols||[])if(!z.protocols.some(l=>l.name===q.name))z.protocols.push(q)}
+    if(Vault.locked||Vault.db!==dbRestore)return;if(d.studio){const z=svDB();if(!z.rx&&d.studio.rx)z.rx=d.studio.rx;if(!z.draft&&d.studio.draft)z.draft=d.studio.draft;z.charts={...d.studio.charts,...z.charts};if(!z.profile.name)z.profile=d.studio.profile||{};for(const q of d.studio.protocols||[])if(!z.protocols.some(l=>l.name===q.name))z.protocols.push(q)}
  if(Array.isArray(d.careProfiles)){const list=Vault.db.careProfiles||=[];for(const v of d.careProfiles)if(v?.code&&Array.isArray(v.items)&&!list.some(x=>x.code===v.code))list.push(v)}
  if(Array.isArray(d.careNotes)){
  const local=Vault.db.careNotes||[];const merged=[...local];
@@ -5216,8 +5332,8 @@ async function doRestore() {
     const ids = new Set(Vault.db.mylib.map(e => e.id)); (d.mylib || []).forEach(e => { if (!ids.has(e.id)&&(!e.privateItem||e.owner&&e.owner===Vault.db.exerciseOwner)) Vault.db.mylib.push(e); });
     Vault.db.favs = [...new Set([...(Vault.db.favs || []), ...(d.favs || [])])];
     const tn = new Set(tpls().map(t => t.name)); (d.templates || []).forEach(t => { if (!tn.has(t.name)) tpls().push(t); });
-    Vault.save(); myLib = libStore.mine(); favs = libStore.favs(); $('#bkPin').value = ''; buzz([12, 40, 24]); toast(`Restored. ${added} client record${added === 1 ? '' : 's'} added or updated.`);
-  } catch { buzz([30, 40, 30]); toast('Could not open that backup. Check the file and passcode.'); }
+    if(!await svSave()){if(Vault.db===dbRestore)Vault.db=beforeRestore;return} myLib = libStore.mine(); favs = libStore.favs(); $('#bkPin').value = ''; buzz([12, 40, 24]); toast(`Restored. ${added} client record${added === 1 ? '' : 's'} added or updated.`);
+  } catch {if(Vault.db===dbRestore)Vault.db=beforeRestore; buzz([30, 40, 30]); toast('Could not open that backup. Check the file and passcode.'); }
 }
 
 /* ---------- Swipe through questions on phone and tablet ---------- */
@@ -5237,7 +5353,7 @@ document.addEventListener('click', e => {
   if (b.dataset.themePick) { LS.set('rx-theme', b.dataset.themePick); applyTheme(b.dataset.themePick); buzz(); b.parentElement.querySelectorAll('button').forEach(x => x.setAttribute('aria-pressed', x === b)); return; }
   if (b.dataset.flowpick) { focusMode = b.dataset.flowpick === 'focus'; LS.set('rx-flow', b.dataset.flowpick); qi = 0; interlude = false; buzz(); b.parentElement.querySelectorAll('button').forEach(x => x.setAttribute('aria-pressed', x === b)); if (route === 'prescribe') render(false); return; }
   if (b.dataset.findex) {window.scrollTo(0,0); lib.fromSearch=route!=='library';lib.type=lib.eq='';lib.form=null;lib.q = b.dataset.findex; lib.tab = 'all'; lib.fit = false; lib.region = ''; closeSheet(); if (route === 'library') renderLib(); else location.hash = 'library'; return; }
-  if (b.hasAttribute('data-savetpl')) { saveTemplateSheet(); return; }
+  if (b.hasAttribute('data-savetpl')) { if(!mineGate())return;saveTemplateSheet(); return; }
   if (b.dataset.tpl) {resetVisit(); const t = tpls()[Number(b.dataset.tpl)]; if (!t) return; const keep = { name: f.name, consent: f.consent }; f = { ...DEFAULTS, ...JSON.parse(JSON.stringify(t.f)), ...keep }; opts = { pinned: [], removed: [], levelShift: 0, countShift: 0, ...JSON.parse(JSON.stringify(t.opts || {})) }; touched = new Set(t.touched || []); caseKey = ''; review = { sig: '', by: '', on: '' }; lastVisit = null; buzz(20); render(false); toast(`Template “${t.name}” loaded. Check each answer for this client.`); return; }
   if (b.dataset.deltpl) { const i = Number(b.dataset.deltpl), t = tpls()[i]; if (!t) return; if (b.dataset.armed !== '1') { b.dataset.armed = '1'; b.textContent = 'Delete?'; b.classList.add('armed'); setTimeout(() => { if (b.isConnected) { b.dataset.armed = ''; b.textContent = '×'; b.classList.remove('armed'); } }, 2500); return; } tpls().splice(i, 1); Vault.save(); buzz(); render(false); toast('Template deleted.'); return; }
   if (b.dataset.followup) {resetVisit();
@@ -5259,7 +5375,7 @@ document.addEventListener('click', e => { if (e.target.closest('[data-closesheet
 
 /* ---------- Small step-by-step guide at the bottom of every page ---------- */
 const GUIDES = {
-  prescribe: ['Enter the client’s WhatsApp number or a reference, and tick consent.', 'Tap the painful points on the body, or start from a typical case.', 'Answer the factor questions; anything you skip stays on a typical default.', 'Prescribe: check doses, the avoid list and the 2–3 month protocol. Edit anything.', 'Confirm with your name, then send on WhatsApp and save the client.'],
+  prescribe: ['Enter the client’s WhatsApp number or a reference, and tick consent.', 'Tap the painful points on the body, or start from a typical case.', 'Answer the factor questions; anything you skip stays on a typical default.', 'Prescribe: check doses, the avoid list and the Optional phase outline. Edit anything.', 'Confirm with your name, then send on WhatsApp and save the client.'],
   assess: ['Pick a tool: posture photo, goniometer or tape, timed tests, outcome measures or pain scale.', 'Measure with your client in front of you; results fill the plan.', 'Download the client report (PDF). Upload an old one later to compare progress.'],
   clients: ['Search, or filter by review due, drafts or pain rising.', 'Session: send the prescription at the start; record sets, effort and pain as you treat.', 'Accept or change the next-visit suggestion, then complete to save and send notes.', 'Follow-up updates only what changed; Re-check repeats your measures.'],
   library: ['Filter to exercises that suit this client; each shows what to avoid.', 'Add your own exercise only with a template and a cited article.', 'Pin or remove exercises from the plan; you always decide.'],
@@ -5766,7 +5882,7 @@ async function downloadReport() {
   if (!hasAssess() && !(f.spots || []).length) { toast('Measure something or mark pain points first.'); return; }
   try { const { file } = await makeReport(); const a = document.createElement('a'); a.href = URL.createObjectURL(file); a.download = file.name; document.body.append(a); a.click(); a.remove(); setTimeout(() => URL.revokeObjectURL(a.href), 5000); buzz([12, 40, 24]); toast(as.baseline ? 'Session progress report downloaded.' : 'Assessment report downloaded.'); } catch { toast('Could not create the report. Try again.'); }
 }
-async function shareReport() {
+async function shareReport() {if(!confirm('Have you reviewed the assessment, verified permission and checked the intended recipient?'))return;
   try { const { file } = await makeReport(); if (navigator.canShare && navigator.canShare({ files: [file] })) { await navigator.share({ files: [file], title: 'Your assessment report', text: 'Your assessment report from MotionPlus Physio.' }); return; } } catch (err) { if (err && err.name === 'AbortError') return; }
   downloadReport();
 }
@@ -5840,10 +5956,10 @@ document.addEventListener('click', e => {
   if (b.dataset.clientpain !== undefined) { f.pain = Number(b.dataset.clientpain); touched.add(Q.pain.n); buzz(Number(b.dataset.clientpain) > 6 ? [20, 40, 20] : 12); renderAssess(); return; }
   if (b.hasAttribute('data-addfindings')) { const s = suggestFindings(); f.impair = [...new Set([...f.impair, ...s])]; touched.add(3); buzz([12, 40, 24]); renderAssess(); toast('Added to “Found on examination”. Check them in the Body step.'); return; }
   if (b.hasAttribute('data-showclient')) { showClient(); return; }
-  if (b.dataset.trial) { opts.trialOpen = b.dataset.trial; buzz(); renderPlan(false); return; }
+  if (b.dataset.trial) {if(!reviewed()){toast('Approve the exercise plan before a supervised trial.');jump12();return}reset12();opts.trialOpen = b.dataset.trial; buzz(); renderPlan(false); return; }
   if (b.dataset.tpain) { const [id, v] = b.dataset.tpain.split(':'); opts.trials = opts.trials || {}; opts.trials[id] = { ...(opts.trials[id] || {}), pain: Number(v) }; buzz(Number(v) > 5 ? [20, 40, 20] : 8); renderPlan(false); return; }
   if (b.dataset.tfeel) { const [id, v] = b.dataset.tfeel.split(':'); opts.trials = opts.trials || {}; opts.trials[id] = { ...(opts.trials[id] || {}), feel: v }; buzz(8); renderPlan(false); return; }
-  if (b.hasAttribute('data-tdone')) { opts.trialOpen = null; buzz([12, 40, 24]); renderPlan(false); return; }
+  if (b.hasAttribute('data-tdone')) { reset12();opts.trialOpen = null;toast('Trial recorded. Review the dose again.'); buzz([12, 40, 24]); renderPlan(false); return; }
   if (b.dataset.strec) { const [id, r] = b.dataset.strec.split(':'); f.tests = f.tests || {}; if (r === 'clear' || f.tests[id] === r) delete f.tests[id]; else f.tests[id] = r; touched.add(3); buzz(r === 'pos' ? [20, 40, 20] : 10); if (panelST.test) renderPanelST(); else if (route === 'handbook') renderHB(); toast(f.tests[id] ? `${stName(id)}: ${f.tests[id] === 'pos' ? 'positive' : 'negative'}, added to ${f.name || 'this client'}’s findings.` : 'Result cleared.'); return; }
   if (b.dataset.recheck) {resetVisit(); const n = b.dataset.recheck, c = store.get()[n]; if (!c) return; f = { ...DEFAULTS, ...JSON.parse(JSON.stringify(c.f)), assess: null }; touched = new Set(c.touched || []); opts = { pinned: [], removed: [], levelShift: 0, countShift: 0, ...JSON.parse(JSON.stringify(c.opts || {})) }; caseKey = ''; review = { sig: '', by: '', on: '' }; lastVisit = { name: n, d: c.savedOn || 'last visit', f: JSON.parse(JSON.stringify(c.f)) }; as.baseline = null; buzz(); location.hash = 'assess'; toast(`Re-check for ${n}: last visit’s results appear beside today’s.`); return; }
   if (b.hasAttribute('data-ikimport') && intake.pending) { applyIntake(intake.pending); intake.pending = null; closeSheet(); buzz([12, 40, 24]); render(false); toast('Client answers added. Add their reference, mark the painful points and check every answer.'); return; }
@@ -5875,7 +5991,7 @@ function showAcct(step = 'create', extra = {}) {
     <label class="ql" for="acPin1">Passcode<small>At least 8 characters</small></label><input class="field" id="acPin1" type="password" autocomplete="new-password" maxlength="64">
     <label class="ql" for="acPin2">Repeat passcode</label><input class="field" id="acPin2" type="password" autocomplete="new-password" maxlength="64">
     <p class="lockmsg" id="acMsg" role="alert"></p><button class="btn go" type="submit">Create account</button></form>
-    <label class="btn linkbtn"><input type="file" id="acRestore" accept=".epx,application/json" hidden>New phone? Restore from a backup file</label>
+    <label class="btn linkbtn"><input type="file" id="acRestore" accept=".epx,application/json" hidden>New phone? Restore from a backup file</label><div id="recover12" hidden><label class="ql">Original passcode or recovery key<input id="secret12" class="field" type="password" autocomplete="off"></label><button type="button" id="restore12" class="btn go">Verify &amp; restore</button><p role="status" id="status12"></p></div>
     ${false ? '' : '<button class="btn linkbtn" type="button" id="acLater">Set up later</button>'}`;
   if (step === 'key') body.innerHTML = `<h2 id="acctTitle">Save your backup key</h2>
     <p class="mini">If you forget your passcode or change phones, this key is the only way back into your records. Nobody else has a copy, not even MotionPlus.</p>
@@ -5885,7 +6001,7 @@ function showAcct(step = 'create', extra = {}) {
     <button class="btn go" type="button" id="bkDone" disabled>Continue</button>`;
   if(step==='create'){const later=$('#acLater');if(later){later.textContent='Close';later.className='epX';later.style.cssText='position:absolute;right:18px;top:18px;width:auto;padding:0 12px;font-size:14px;border-radius:16px';body.prepend(later)}} body.style.position='relative';body.scrollTop=0;d.hidden = false; document.body.classList.add('locked'); d.dataset.key = extra.key || '';
 }
-function hideAcct() { $('#acct').hidden = true; if ($('#ack').hidden && $('#lock').hidden) document.body.classList.remove('locked'); }
+function hideAcct() {if($('#secret12'))$('#secret12').value=''; $('#acct').hidden = true; if ($('#ack').hidden && $('#lock').hidden) document.body.classList.remove('locked'); }
 document.addEventListener('submit', async e => {
   if (e.target.id !== 'acctForm') return; e.preventDefault();
   const name = $('#acName').value.trim(), clinic = $('#acClinic').value.trim(), p1 = $('#acPin1').value, p2 = $('#acPin2').value, m = $('#acMsg');
@@ -5902,10 +6018,9 @@ document.addEventListener('submit', async e => {
 });
 document.addEventListener('change', async e => {
   if (e.target.id === 'bkSaved') { $('#bkDone').disabled = !e.target.checked; }
-  if (e.target.id === 'acRestore' && e.target.files[0]) {
-    try { const v = JSON.parse(await e.target.files[0].text()); if (v.app !== 'exercise-prescriptor' || v.v !== 2) throw new Error();
-      LS.set('rx-vault', JSON.stringify(v.vault)); if (v.account) LS.set('rx-account', JSON.stringify(v.account)); Vault.locked = true; Vault.db = { clients: {}, mylib: [], favs: [], templates: [] };
-      hideAcct(); showLock('Backup loaded. Sign in with the passcode from your old phone, or use the backup key.'); buzz([12, 40, 24]);
+  if (e.target.id === 'acRestore' && e.target.files[0]) {$('#recover12').hidden=true;$('#secret12').value='';
+    try { const v = JSON.parse(await e.target.files[0].text()); if (v.app !== 'exercise-prescriptor' || v.v !== 2 || Vault.enabled() || !v.vault?.ct || !v.vault?.iv || !v.vault.p?.ct || !v.vault.b?.ct)throw new Error();
+      $('#recover12').hidden=false;$('#status12').textContent='Your backup will be checked before saving to this browser.';$('#secret12').focus();
     } catch { toast('That file is not an Exercise Prescriptor account backup.'); }
   }
 });
@@ -6001,12 +6116,12 @@ function protocolPhases(p) {
     { name: 'Load and return', weeks: W[2], goal: 'Return to full activity, work or sport with confidence.', focus: f.goals.includes('sport') ? 'Power, speed, sport-specific drills' : 'Function, endurance and the client’s own goal tasks', next: 'Goal achieved; move to a self-managed maintenance plan.' },
   ];
   const cur = Math.max(0, Math.min(2, p.level - 1));
-  return { ph, cur, reviewEvery: p.review };
+  return { ph:p.protocol12||ph, cur, reviewEvery: p.review };
 }
 function protocolHTML(p) {
   const { ph, cur, reviewEvery } = protocolPhases(p);
   return `<section class="glass protocol"><div class="prhead"><h4>2–3 month protocol</h4><span class="mini">Review every ${esc(reviewEvery)} · you confirm each phase change</span></div>
-    <div class="prline">${ph.map((x, i) => `<div class="prph ${i < cur ? 'past' : i === cur ? 'now' : ''}"><span class="prw">Weeks ${x.weeks[0]}–${x.weeks[1]}</span><b>${i + 1}. ${esc(x.name)}</b>${i === cur ? '<em>Starting here</em>' : ''}<p>${esc(x.goal)}</p><p class="prf"><span>Focus</span>${esc(x.focus)}</p><p class="prn"><span>Move on when</span>${esc(x.next)}</p></div>`).join('')}</div></section>`;
+    <div class="prline">${ph.map((x, i) => `<div class="prph ${i < cur ? 'past' : i === cur ? 'now' : ''}"><span class="prw">Weeks ${x.weeks[0]}–${x.weeks[1]}</span><b>${i + 1}. ${esc(x.name)}</b>${i === cur ? '<em>Suggested starting point</em>' : ''}<p>${esc(x.goal)}</p><p class="prf"><span>Focus</span>${esc(x.focus)}</p><p class="prn"><span>Move on when</span>${esc(x.next)}</p></div>`).join('')}</div></section>`;
 }
 
 /* ---------- Clinical review: expert content validation (Content Validity Index) ---------- */
@@ -6119,7 +6234,7 @@ function renderMetricsPref() {
 const sess = { n: '', p: null, sets: {}, eff: {}, pd: {}, notes: {}, next: {}, pain: '', note: '', sentStart: false, last: null };
 const EFF = [['easy', 'Easy', 'Could do many more'], ['right', 'Just right', '2–3 reps left'], ['hard', 'Hard', 'Struggled at the end']];
 const NEXT = { progress: ['Progress', 'Add 2–3 reps or 1 set, or about 5–10% more load. Move to the harder version if form stays clean.', 'step it up a little'], keep: ['Keep', 'Same dose. Aim for cleaner form and slower lowering.', 'keep the same'], ease: ['Ease', 'Drop 1 set or reduce range or load. Check pain the next morning.', 'make it a little easier'] };
-function savedPlan(c) { const p=Rx.buildPlan({ ...c.f, timeMin: Number(c.f.timeMin), visits: (c.f.visitDays || []).length }, allLib(), { pinned: [], removed: [], levelShift: 0, countShift: 0, ...(c.opts || {}) });const edits=c.opts?.edits||{},order=c.opts?.order||[];const rank=e=>order.includes(e.id)?order.indexOf(e.id):999;p.exercises=p.exercises.map(e=>({...e,...edits[e.id]})).sort((a,b)=>rank(a)-rank(b));return p; }
+function savedPlan(c) { const p=Rx.buildPlan({ ...c.f, timeMin: Number(c.f.timeMin), visits: (c.f.visitDays || []).length }, allLib(), { pinned: [], removed: [], levelShift: 0, countShift: 0, ...(c.opts || {}) });const edits=c.opts?.edits||{},order=c.opts?.order||[];const rank=e=>order.includes(e.id)?order.indexOf(e.id):999;p.exercises=p.exercises.map(e=>({...e,...edits[e.id]})).sort((a,b)=>rank(a)-rank(b));return apply12(p,c.opts||{}); }
 const sessDone = i => (sess.sets[i] || 0) > 0;
 function suggest(i) {
   const e = sess.p.exercises[i], target = setsOf(e.dose), done = sess.sets[i] || 0, eff = sess.eff[i], pd = sess.pd[i];
@@ -6136,7 +6251,7 @@ function openSession(n,action='session') {
   const currentPlan=savedPlan(c);
   const currentPrivate=currentPlan.exercises.filter(e=>e.privateItem).map(e=>[e.id,e.revision]);
   if(JSON.stringify(c.privateVersions||[])!==JSON.stringify(currentPrivate)){toast('Private exercise changed or unavailable. Review and save the plan again.');return}
-  if (!c.confirmedBy) { toast('Confirm this client’s plan first: open the plan, review it and confirm.'); return; }
+  if (!approved12(c,currentPlan)) { toast('Confirm this client’s plan first: open the plan, review it and confirm.'); return; }
   const today = todayKey(), list = recentDays(c), prev = list.find(x => x.d === today), before = list.filter(x => x.d !== today).slice(-1)[0] || null;
   Object.assign(sess, { n, p: savedPlan(c), sets: {}, eff: {}, pd: {}, notes: {}, next: {}, pain: '', note: '', sentStart: false, last: before });
   const fresh=dayData(c.f,sess.p);
@@ -6159,7 +6274,7 @@ function sxCard(i) {
     <div class="sxrow"><label class="sxpain">Pain during<select data-sxpd="${i}" aria-label="Pain during ${esc(e.name)}"><option value="">–</option>${Array.from({ length: 11 }, (_, k) => `<option value="${k}" ${String(sess.pd[i] ?? '') === String(k) ? 'selected' : ''}>${k}/10</option>`).join('')}</select></label>
       <button type="button" class="sxrest" data-sxrest="${i}">Rest 60 s</button></div>
     <input class="field sessnote" type="text" maxlength="120" data-sessnote="${i}" value="${esc(sess.notes[i] || '')}" placeholder="${i ? 'Note (optional)' : 'Note, e.g. knee wobbles on the last reps'}" aria-label="Note for ${esc(e.name)}">
-    ${pick ? `<div class="sxnext ${pick}"><span>Next visit</span><div class="sxpick" role="group" aria-label="Next visit for ${esc(e.name)}">${Object.keys(NEXT).map(k => `<button type="button" data-sxnext="${i}:${k}" aria-pressed="${pick === k}">${NEXT[k][0]}</button>`).join('')}</div><p>${esc(NEXT[pick][1])}${sug && !sess.next[i] ? ` <i>Suggested: ${esc(why(sug))}</i>` : sess.next[i] && sess.next[i] !== sug && sug ? ' <i>Your choice.</i>' : ''}</p></div>` : '<p class="mini sxhint">Record sets, effort and pain to get a next-visit suggestion.</p>'}
+    ${pick ? `<div class="sxnext ${pick}"><span>Next visit</span><div class="sxpick" role="group" aria-label="Next visit for ${esc(e.name)}">${Object.keys(NEXT).map(k => `<button type="button" data-sxnext="${i}:${k}" aria-pressed="${sess.next[i] === k}">${NEXT[k][0]}</button>`).join('')}</div><p>${esc(NEXT[pick][1])}${sug && !sess.next[i] ? ` <i>Suggestion only · ${esc(why(sug))} Select an option to include it.</i>` : sess.next[i] && sess.next[i] !== sug && sug ? ' <i>Your choice.</i>' : ''}</p></div>` : '<p class="mini sxhint">Record sets, effort and pain to get a next-visit suggestion.</p>'}
   </li>`;
 }
 function sessCount() { return sess.p.exercises.filter((e,i)=>sess.daily.rows[i].manual?['Performed','Partly completed'].includes(sess.daily.rows[i].state):sessDone(i)).length; }
@@ -6167,10 +6282,10 @@ function drawSession() {
   const c = store.get()[sess.n], p = sess.p, ph = isPhoneRef(sess.n), count = sessCount();
   const past = recentDays(c).filter(x=>x.d<todayKey()).slice(-2).reverse();
   openSheet(`${grab}<h2 id="sheetTitle">Session · ${esc(sess.n)}</h2>${recallView(c,past,sess.daily)}<div class="visitBox"><small>${dayPlace(vRead(c.f)).toUpperCase()} · ${vRead(c.f).duration} MIN</small><h3>${vSetup(c.f,p).range}</h3><button class="vGo" data-visit-action="saved">Session view →</button></div>
-    <p class="mini">${ph ? 'WhatsApp opens straight to this client’s chat.' : 'Check the client ID. Copy updates into the authorised chat only with consent.'}</p>
+    <p class="mini">${ph ? 'Check the phone number in WhatsApp before manually pasting the reviewed draft.' : 'Check the client ID. Copy updates into the authorised chat only with consent.'}</p>
     <section class="sstep"><div class="sshead"><span class="ssnum">1</span><div><h3>Start of session</h3><p class="mini">Send today’s prescription: ${p.exercises.length} exercises, doses, your notes and the pain rule.</p></div></div>
-      <button class="btn rx" type="button" data-sessstart>${sess.sentStart ? 'Sent ✓ Send again' : 'Send prescription on WhatsApp'}</button></section>
-    <section class="sstep"><div class="sshead"><span class="ssnum">2</span><div><h3>During the session</h3><p class="mini">As you treat: sets done, how hard it felt and pain during. The engine suggests the next visit’s dose; you decide.</p></div></div>
+      <button class="btn rx" type="button" data-sessstart>${sess.sentStart ? 'Sent ✓ Send again' : 'Review WhatsApp draft'}</button></section>
+    <section class="sstep"><div class="sshead"><span class="ssnum">2</span><div><h3>During the session</h3><p class="mini">As you treat: sets done, how hard it felt and pain during. An optional prompt appears based on your observations. you decide.</p></div></div>
       <ul class="sesslist">${p.exercises.map((e, i) => sxCard(i)).join('')}</ul></section>
     <section class="sstep"><div class="sshead"><span class="ssnum">3</span><div><h3>End of session</h3><p class="mini">Pain after, a note for the day, then send the summary.</p></div></div>
       <div class="sessrow"><label class="ql" for="sessPain">Pain after the session</label><select class="field" id="sessPain"><option value="">Not recorded</option>${Array.from({ length: 11 }, (_, k) => `<option value="${k}" ${String(sess.pain) === String(k) ? 'selected' : ''}>${k} / 10</option>`).join('')}</select></div>
@@ -6251,7 +6366,7 @@ function maySave(d){
 let recording=false;
 async function saveSession(){
  const db=Vault.db,c=db.clients[sess.n],d=sess.daily,n=sess.n;
- if(recording||!Vault.enabled()||Vault.locked||!Vault.key||!c?.confirmedBy||!c.f.consent||!dayCtx?.client||dayCtx.d!==d||d.date!==todayKey())return false;
+ if(recording||!Vault.enabled()||Vault.locked||!Vault.key||!approved12(c,sess.p)||!c.f.consent||!dayCtx?.client||dayCtx.d!==d||d.date!==todayKey())return false;
  const list=recentDays(c);
  if(list.some(x=>x.d>d.date))return false;
  const items=d.rows.map((r,i)=>({id:sess.p.exercises[i].id,name:sess.p.exercises[i].name,state:r.state,work:r.work,next:sess.next[i],done:['Performed','Partly completed'].includes(r.state)})).filter(v=>v.state||v.work||v.next);
@@ -6280,14 +6395,15 @@ function rest(btn) {
 }
 document.addEventListener('click', e => {
   const b = e.target.closest('button'); if (!b) return;
-  if(b.dataset.session&&!Vault.locked&&!store.get()[b.dataset.session]?.confirmedBy){const ref=b.dataset.session;const a=[...document.querySelectorAll('[data-open]')].find(t=>t.dataset.open===ref);a?.click();return}
+  if(b.dataset.session&&!Vault.locked&&!approved12(store.get()[b.dataset.session])){
+ const a=document.createElement('button');a.dataset.open=b.dataset.session;a.hidden=true;document.body.append(a);a.click();a.remove();return}
   if (b.dataset.session) { if (Vault.locked) { showLock(); return; } openSession(b.dataset.session); return; }
   if (b.dataset.sxset) { const [i, d] = b.dataset.sxset.split(':').map(Number), t = setsOf(sess.p.exercises[i].dose);
   if(sess.daily.rows[i].manual){toast('Edit the recorded work in Quick daily update.');return} sess.sets[i] = Math.max(0, Math.min(t + 2, (sess.sets[i] || 0) + d)); buzz(sess.sets[i] >= t && d > 0 ? [12, 40, 24] : 8); redrawEx(i); return; }
   if (b.dataset.sxeff) { const [i, k] = b.dataset.sxeff.split(':'); sess.eff[i] = sess.eff[i] === k ? undefined : k; if (!sess.eff[i]) delete sess.eff[i]; buzz(8); delete sess.next[i]; redrawEx(i); return; }
-  if (b.dataset.sxnext) { const [i, k] = b.dataset.sxnext.split(':'); sess.next[i] = k; buzz(10); redrawEx(i); return; }
+  if (b.dataset.sxnext) { const [i, k] = b.dataset.sxnext.split(':'); if(sess.next[i]===k)delete sess.next[i];else sess.next[i]=k; buzz(10); redrawEx(i); return; }
   if (b.dataset.sxrest !== undefined) { rest(b); return; }
-  if (b.hasAttribute('data-sessstart')) { const c = store.get()[sess.n]; sess.sentStart = false; sendWa(planWa(sess.p, sess.n, c.confirmedBy, c.confirmedOn), sess.n, 'plan'); b.textContent = 'Open WhatsApp again'; return; }
+  if (b.hasAttribute('data-sessstart')) { const c = store.get()[sess.n]; if(!approved12(c,sess.p))return toast('Review this plan first.');preview12(planWa(sess.p,sess.n,c.confirmedBy,c.confirmedOn),sess.n);return; }
   if (b.hasAttribute('data-sessend')) {dayOpen(true);return}
 });
 document.addEventListener('change', e => { const t = e.target; if (t.dataset.sxpd !== undefined) { const i = t.dataset.sxpd; if (t.value === '') delete sess.pd[i]; else sess.pd[i] = Number(t.value); delete sess.next[i]; buzz(8); redrawEx(i); } else if (t.id === 'sessPain') sess.pain = t.value; });
@@ -6377,9 +6493,10 @@ function vEdit(){
 function canResumePlan(){
  if(!reviewed()||Vault.locked||!Vault.enabled())return false;
  const c=store.get()[f.name.trim()];
- return !!c?.confirmedBy&&c.f.consent&&JSON.stringify(c.f)===JSON.stringify(f)&&JSON.stringify(c.opts)===JSON.stringify(opts)
+ return approved12(c)&&c.f.consent&&JSON.stringify(c.f)===JSON.stringify(f)&&JSON.stringify(c.opts)===JSON.stringify(opts)
 }
 function vBegin(client){
+ if(client?!approved12(store.get()[sess.n],sess.p):!reviewed()){toast('Approve every exercise and dose before starting.');if(!client)jump12();return}
  if(!client&&canResumePlan()){openSession(f.name.trim(),'timer');return}
  const person=client?store.get()[sess.n].f:f,program=client?sess.p:plan;
  if(!program.exercises.length||person.redflags?.length||Number(person.age)<18){toast('Review the client and exercise selection first.');return}
@@ -6465,7 +6582,7 @@ document.addEventListener('click',e=>{
 /* Session timing and therapist-reviewed patient summary */
 let dayMemo=new WeakMap(), dayCtx=null;
 function dayWhy(x){
- if(x.privateItem)return x.benefit; if(x.purpose)return x.purpose;
+ if(x.clinicalWhy)return x.clinicalWhy;if(x.privateItem)return x.benefit; if(x.purpose)return x.purpose;
  const rules=[
  [/sit-stand|squat|leg-press/,'Build the leg strength used to sit down and get up.'],
  [/heel-slide|knee-flex/,'Practise bending your knee for sitting and dressing.'],
@@ -6484,7 +6601,7 @@ function dayWhy(x){
 }
 const dayPlace=d=>d.mode==='remote'?'Telerehab':'Home visit';
 function dayData(person,p){
- const mode=vRead(person).mode, sig=JSON.stringify([person.name,mode,p.exercises.map(x=>[x.id,x.dose,x.freq,x.revision||''])]);
+ const mode=vRead(person).mode, sig=signature12(person,p);
  let d=dayMemo.get(person);
  if(!d||d.sig!==sig||d.date!==todayKey()){
  d={sig,mode,date:todayKey(),parts:{},start:0,end:0,rows:p.exercises.map(x=>({why:dayWhy(x),work:'',task:'',state:''})),painIn:'',painOut:'',change:'',goal:'',home:'',next:'',extra:'',note:'',call:'Video',learn:'',comfort:'',safe:false};
@@ -6558,7 +6675,7 @@ function dayText(ctx){
 }
 function dayOpen(client){if(vRun)vStop();
  const c=client?store.get()[sess.n]:null;
- if(client&&!c)return;
+ if(client&&!approved12(c,sess.p))return toast('Review the saved plan first.');
  const person=client?c.f:f,p=client?sess.p:plan,by=client?c.confirmedBy:review.by;
  if(!client&&canResumePlan()){openSession(f.name.trim(),'day');return}
  if(!client&&!reviewed()){toast('Confirm the plan before preparing a patient message.');$('#confirmCard')?.scrollIntoView({block:'center'});return}
@@ -6916,7 +7033,7 @@ const svEmpty=()=>({charts:{},profile:{},protocols:[]});
 function svDB(){return unlockedLibrary()?(Vault.db.studio||=svEmpty()):svEmpty()}
 let svUndo,svTimer,svRecover=false,svSelected='',svTempLogo='',svDraftText='',svPanel='';
 function svReset(){clearTimeout(svTimer);svRecover=false;svUndo=null;svDraftText=''}
-function svClear(){svReset();svTempLogo=svPanel=svSelected='';document.querySelectorAll('.page.sv').forEach(x=>x.replaceChildren());$('#sheetBody').replaceChildren()}
+function svClear(){reset12();svReset();svTempLogo=svPanel=svSelected='';document.querySelectorAll('.page.sv').forEach(x=>x.replaceChildren());$('#sheetBody').replaceChildren()}
 async function svSave(old){
  if(!mineGate())return false;
  const db=Vault.db;
@@ -6932,7 +7049,7 @@ const svVal=k=>$('#sv'+k)?.value.trim()||'';
 const svActions=(...a)=>'<div class="svActions">'+a.join('')+'</div>';
 const svCard=(h,x)=>'<div class="svCard"><h2>'+h+'</h2>'+x+'</div>';
 const svPopup=(h,x)=>openSheet(grab+'<div class="sv"><h2 id="sheetTitle">'+esc(h)+'</h2>'+x+'</div>');
-const svInfo=()=>unlockedLibrary()?'':'<p>Use a local account for private patient recall, protocols and backups. Unsaved sessions are temporary.</p>'+svBtn('gate','Set up local storage');
+const svInfo=()=>unlockedLibrary()?'':'<p>Use an encrypted local account to return to patients. Records stay in this browser. Keep a backup before changing devices.</p>'+svBtn('gate','Set up local storage');
 const svRows=()=>{
  const z=svDB(),all=[],records=hcRecords();
  const add=(key,id,name,info,n,date,due,raw)=>{
@@ -6942,12 +7059,12 @@ const svRows=()=>{
  if(ids.has(x.code))continue;ids.add(x.code);
  const r=records.filter(t=>t.code===x.code).sort((a,b)=>b.date.localeCompare(a.date))[0];
  add('d:'+x.code,x.code,x.patient,x.group,r?+r.number:0,r?.date||'','',x)}
- if(unlockedLibrary())for(const [id,x] of Object.entries(Vault.db.clients||{}))add('p:'+id,id,'',x.confirmedBy?'Reviewed plan':'Draft plan',x.dayCount||0,x.savedOn||'',x.due,x);
+ if(unlockedLibrary())for(const [id,x] of Object.entries(Vault.db.clients||{}))add('p:'+id,id,'',approved12(x)?'Reviewed plan':'Review required',x.dayCount||0,x.savedOn||'',x.due,x);
  return all.sort((a,b)=>b.date.localeCompare(a.date))
 };
 const svFind=k=>svRows().find(x=>x.key===k);
 function svList(rows){
- return rows.map(r=>'<button class="svRow" data-sv="chart" data-ref="'+esc(r.key)+'"><span><strong>'+esc([r.id,r.name].filter(Boolean).join(' · '))+'</strong><small>'+esc([r.care?'Day Counter':'Prescription',r.info,r.n?'Day '+r.n:'',r.due?'Review '+r.due:''].filter(Boolean).join(' · '))+'</small></span><b>›</b></button>').join('')||'<p>No matching patients.</p>'
+ return rows.map(r=>'<div class="quick12"><button class="svRow" data-sv="chart" data-ref="'+esc(r.key)+'"><span><strong>'+esc([r.id,r.name].filter(Boolean).join(' · '))+'</strong><small>'+esc([r.care?'Day Counter':'Prescription',r.info,r.n?'Day '+r.n:'',r.due?'Review '+r.due:''].filter(Boolean).join(' · '))+'</small></span><b>›</b></button>'+(r.care&&!r.c.archived?svBtn('continue','Continue',r.key):'')+'</div>').join('')||'<p>No matching patients.</p>'
 }
 function svHome(){
  const z=svDB(),active=svRows().filter(r=>!r.c.archived),due=active.filter(r=>r.due).sort((a,b)=>a.due.localeCompare(b.due)),h=new Date().getHours(),nm=(z.profile.name||ackInfo()?.name||'').split(' ').slice(0,2).join(' ');
@@ -7023,7 +7140,7 @@ function svTrend(m){
 function svChart(key){
  const r=svFind(key);if(!r)return;
  svSelected=key;
- const c=r.c,ms=svSeries(r),continueBtn=r.care?svBtn('continue','Continue treatment',key,true):'<button class="btn go" data-'+(r.raw.confirmedBy?'session':'open')+'="'+esc(r.id)+'">'+(r.raw.confirmedBy?'Continue session':'Review plan')+'</button>';
+ const c=r.c,ms=svSeries(r),continueBtn=r.care?svBtn('continue','Continue treatment',key,true):'<button class="btn go" data-'+(approved12(r.raw)?'session':'open')+'="'+esc(r.id)+'">'+(approved12(r.raw)?'Continue session':'Review plan')+'</button>';
  svPopup([r.id,r.name].filter(Boolean).join(' · '),'<p>'+esc(r.info)+' · '+esc(r.n)+(r.n===1?' treatment day':' treatment days')+(r.raw.planned?' / '+esc(r.raw.planned)+' planned':'')+'</p>'+
  (c.archived?svBtn('archive','Restore patient'):svActions(continueBtn,svBtn('miss','Missed visit')))+(c.missed?'<p>Last missed · '+esc(c.missed)+' '+svBtn('unmiss','Undo')+'</p>':'')+
  svCard('Progress',ms.map((m,i)=>'<div class="svMeasure">'+svReading(m)+(i<(c.metrics||[]).length?svActions(svBtn('metric','Record / correct',i),svBtn('drop','Remove',i)):'')+'</div>').join('')+svBtn('metric','＋ Add measure'))+
@@ -7164,6 +7281,26 @@ document.addEventListener('click',e=>{
  if(b.dataset.rxdraft==='drop'){if(!confirm('Discard this unfinished assessment?'))return;delete z.rx;svSave();svRender();return}
  if((f.region||f.name)&&!confirm('Reopen the saved draft in place of the current assessment?'))return;
  resetVisit();review={sig:'',by:'',on:''};opts={};start(structuredClone(z.rx));location.hash='prescribe'
+});
+
+async function verifyRestore12(file,secret){
+ const v=JSON.parse(await file.text());
+ if(v.app!=='exercise-prescriptor'||v.v!==2||v.vault?.v!==2)throw Error();
+ const db=await openBlob(v.vault,secret);
+ if(!db?.clients||!Array.isArray(db.mylib)||!Array.isArray(db.favs)||Vault.enabled()||$('#acct').hidden)throw Error();
+ if(!LS.set('rx-vault',JSON.stringify(v.vault)))throw Error();
+ if(v.account)LS.set('rx-account',JSON.stringify(v.account));
+ Vault.locked=true;Vault.db={clients:{},mylib:[],favs:[],templates:[]};
+ hideAcct();showLock('Backup verified. Sign in to view your restored records.')
+}
+document.addEventListener('click',async e=>{
+ const btn=e.target.closest('#restore12');if(!btn)return;
+ const msg=$('#status12'),secret=$('#secret12').value,file=$('#acRestore').files[0];
+ if(!secret||!file){msg.textContent='Choose a backup and enter its passcode or recovery key.';return}
+ btn.disabled=true;msg.textContent='Checking the encrypted file…';
+ try{await verifyRestore12(file,secret)}
+ catch{msg.textContent='Restore failed. Check the file, original passcode or recovery key and device space.'}
+ finally{btn.disabled=false;const box=$('#secret12');if(box)box.value=''}
 });
 
 const boot = d => { start(d); showRoute(); const clientView = route === 'home'; if (!clientView && !role) showRole(); else if (!clientView && role === 'physio') { if (!ackInfo()) showAck();  if (Vault.locked) showLock(); else armAutoLock(); }
