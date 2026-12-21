@@ -2,7 +2,7 @@
   "name":"Exercise Prescriptor Studio by MotionPlus Physio",
   "short_name":"Prescriptor",
   "description":"Home visit planning and exercise prescription for physiotherapists.",
-  "start_url":"./#prescribe",
+  "start_url":"./#dashboard",
   "scope":"./",
   "display":"standalone",
   "theme_color":"#0e1b2b",
