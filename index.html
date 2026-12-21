@@ -3,11 +3,11 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'sha256-dtNUbHC43BybrQoRaEI3prhjUBwv9MGygUrjB3vTy4Y=' 'sha256-+lvoipRxkBR/wDjqZPePpF9tk7ntxxnToEX1f/HAapE=' 'sha256-XQrpMAKlpU53lTOMyHUtRC/35SRMHBGd+IYtctpy/QY=' 'sha256-cnF3zXkrYaRI0eg0MKsFikk2kE+N+46y3Y29oTmNY3Y=' 'sha256-i1Llb27X/A34VR+cpJX6mL1OUfU1gXCTVT28Z2X/mbQ=' 'sha256-Jky5pIL3bzk4NCTEAb2OaOK2GkWR4DAePUlYOxJMsK0=' 'sha256-vrA9wM9024E2I4YP5XvBq3zcpW/7bySKsjCPSJYhHAI=' 'sha256-jNaPpUC76Qv9Jc+3gWDzIG/YB9ppfdCbg418rb5Pnuo=' 'sha256-ZMibma5m7Rl6Sh3M5goFf+PUcpINQ4zO+R8gXmE0NDc=' 'sha256-aCEt3xJQ+yRwWRl2zpfgsDvB2U2kfCS2zSnt17yA2IQ=' 'sha256-VYI+FbYVuFIQUAS3xsf0fM6DYqujJH0YgmTwiV9IjZw='; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; media-src 'self' blob:; connect-src 'self'; font-src 'self'; manifest-src 'self'; worker-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'; upgrade-insecure-requests">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'sha256-dtNUbHC43BybrQoRaEI3prhjUBwv9MGygUrjB3vTy4Y=' 'sha256-+lvoipRxkBR/wDjqZPePpF9tk7ntxxnToEX1f/HAapE=' 'sha256-XQrpMAKlpU53lTOMyHUtRC/35SRMHBGd+IYtctpy/QY=' 'sha256-cnF3zXkrYaRI0eg0MKsFikk2kE+N+46y3Y29oTmNY3Y=' 'sha256-i1Llb27X/A34VR+cpJX6mL1OUfU1gXCTVT28Z2X/mbQ=' 'sha256-Jky5pIL3bzk4NCTEAb2OaOK2GkWR4DAePUlYOxJMsK0=' 'sha256-vrA9wM9024E2I4YP5XvBq3zcpW/7bySKsjCPSJYhHAI=' 'sha256-jNaPpUC76Qv9Jc+3gWDzIG/YB9ppfdCbg418rb5Pnuo=' 'sha256-t7wniqRYFNloEdlxIWLiVtKXSIXdZr7R2JhtVdQAAfs=' 'sha256-aCEt3xJQ+yRwWRl2zpfgsDvB2U2kfCS2zSnt17yA2IQ=' 'sha256-VYI+FbYVuFIQUAS3xsf0fM6DYqujJH0YgmTwiV9IjZw='; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; media-src 'self' blob:; connect-src 'self'; font-src 'self'; manifest-src 'self'; worker-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'; upgrade-insecure-requests">
 <meta name="referrer" content="no-referrer">
 <meta name="description" content="Exercise Prescriptor by MotionPlus Physio: a precision tool for physiotherapists treating orthopaedic and sports conditions in the client’s home. Built on 23 clinical-reasoning factors.">
 <meta name="theme-color" content="#0e1b2b">
-<title>Exercise Prescriptor · Studio 9</title>
+<title>Exercise Prescriptor · Studio 10</title>
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="canonical" href="https://josesyson-physio.github.io/exercise-prescript-or/">
 
@@ -6586,10 +6586,10 @@ const careGroups={
  'Caregiver support':['Equipment review','Home access review','Caregiver demonstration','Teach-back','Transfer assistance','Care routine discussion'],
  'Other':[]
 };
-const hcRoot=$('#careRoot'),hcPlaces=['Home visit','Clinic','Telerehab'],hcAud=['Patient','Chief physio','Admin'];
-function hcBlank(){return {date:todayKey(),code:'',patient:'',therapy:'',number:'1',setting:hcPlaces[0],group:'General mobility',focus:'',task:'',before:'',after:'',help:'',observed:'',clinical:'',question:'',follow:'',attend:'Treatment visit',admin:'No scheduling request',items:[]}}
-let hcExtras=false,hc=hcBlank(),hcStage=0,hcWho=0,hcTab=hc.group,hcId=false,hcFound='',hcBusy=false,hcDirty=false,hcSearch='',hcNew='';
-function hcReset(){hcExtras=false;hc=hcBlank();hcStage=hcWho=0;hcTab=hc.group;hcId=hcDirty=false;hcFound=hcSearch=hcNew='';hcRoot.replaceChildren()}
+const hcRoot=$('#careRoot'),hcPlaces=['Home visit','Clinic','Telerehab'];
+function hcBlank(){return {date:todayKey(),code:'',patient:'',therapy:'',number:'1',setting:hcPlaces[0],group:'General mobility',focus:'',task:'',before:'',after:'',help:'',observed:'',follow:'',items:[]}}
+let hcExtras=false,hc=hcBlank(),hcStage=0,hcTab=hc.group,hcId=false,hcFound='',hcBusy=false,hcDirty=false,hcSearch='',hcNew='';
+function hcReset(){hcExtras=false;hc=hcBlank();hcStage=0;hcTab=hc.group;hcId=hcDirty=false;hcFound=hcSearch=hcNew='';hcRoot.replaceChildren()}
 
 
 function hcHide(){hcId=false;hcRoot.replaceChildren()}
@@ -6599,8 +6599,7 @@ function hcHide(){hcId=false;hcRoot.replaceChildren()}
 function hcGroup(name){return Object.hasOwn(careGroups,name)?name:'Other'}
 function hcRecords(){return unlockedLibrary()?Vault.db.careNotes||[]:[]}
 function hcHistory(){return hcRecords().filter(x=>x.code===hcFound&&x.date<hc.date).sort((a,b)=>b.date.localeCompare(a.date)).slice(0,2)}
-function hcSaveable(){return hc.therapy.trim()||hc.items.length||hc.observed.trim()||hc.clinical.trim()||hc.question.trim()||hc.before!==''||hc.after!==''}
-const hcChoices=(key,arr,v=hc[key])=>'<div class="hcOptions">'+arr.map((a,i)=>'<button data-hpick="'+key+'" data-hi="'+i+'" aria-pressed="'+(v===a)+'">'+esc(a)+'</button>').join('')+'</div>';
+function hcSaveable(){return hc.therapy.trim()||hc.items.length||hc.observed.trim()||hc.before!==''||hc.after!==''}
 function hcInput(k,title,hint='',multi=false,i=-1){
  const v=i<0?hc[k]:hc.items[i][k],a=' class="field" autocomplete="off" data-hfield="'+k+'" data-hi="'+i+'" placeholder="'+esc(hint)+'" ';
  return '<label>'+title+(multi?'<textarea rows="3" maxlength="420"'+a+'>'+esc(v)+'</textarea>':'<input '+a+' maxlength="'+(k==='code'?24:100)+'" value="'+esc(v)+'">')+'</label>'
@@ -6619,8 +6618,8 @@ function hcSetup(){
  '<div class="anSummary"><label>Today’s summary<textarea class="field" data-hfield="observed" data-hi="-1" maxlength="3000" placeholder="Write naturally or use voice typing. What did you work on? How did the patient respond?">'+esc(hc.observed)+'</textarea></label><p>Each sentence or new line becomes a report point. Use wording your patient can understand.</p></div>'+
  '<h3 class="anTitle">Patient exercises · optional</h3><p>Tick what was performed today. Unticked names stay on the list for later.</p><div id="anRows">'+hcPicks()+'</div><div class="hcInline"><label>Preload exercises<textarea rows="2" class="field" id="hcNew" maxlength="2400" placeholder="One exercise per line">'+esc(hcNew)+'</textarea></label><button class="hcPrimary" data-hc="custom">＋ Add</button></div>'+
  hcInput('follow','Follow-up · optional','Agreed review or next visit')+
- '<p>These details appear in the patient draft. Keep internal notes in the chief-only section.</p></section>'+
- '<details class="hcCard hcExtra" '+(hcExtras?'open':'')+'><summary>Activity names &amp; extra notes <span>＋</span></summary><p>Choose labels from any field, record partial work or add a private handover.</p>'+
+ '<p>Write for the patient or their authorised caregiver. Leave private notes out of this report.</p></section>'+
+ '<details class="hcCard hcExtra" '+(hcExtras?'open':'')+'><summary>Activities &amp; progress <span>＋</span></summary><p>Choose an activity, record partial work or compare a daily task.</p>'+
  hcSelect('group','Care area',Object.keys(careGroups))+'<div id="hcChild"></div>'+hcWork()+'</details>'+
  '<section class="hcCard"><details><summary>Save patient &amp; exercise list</summary><p>Save reusable details before treatment without counting a visit. The daily summary, ticks and internal notes are excluded. Saving the daily report also saves your list.</p><label class="hcTick"><input type="checkbox" id="anConsent">I have permission to store this patient’s details on this device.</label><button data-hc="preset">Save preload</button></details></section><div class="hcFlex">'+(hcFound?'<button class="hcSmall" data-hc="delete">Delete patient and day logs</button>':'')+(unlockedLibrary()?'<button class="hcSmall" id="lockNow">Lock account</button>':'')+'</div>'
 }
@@ -6638,38 +6637,31 @@ function hcWork(){
  '<section class="hcOptional">'+
  '<details class="hcItem" '+(hc.task?'open':'')+'><summary>Daily task comparison</summary><p>Rate the same task before and after, only if recorded. 0 = unable, 10 = no difficulty.</p>'+hcInput('task','Task','e.g. Getting up from a chair')+'<div class="hcPair">'+hcSelect('before','Before /10',rates)+hcSelect('after','After /10',rates)+'</div>'+hcSelect('help','Support used',['','Independent','Supervision','Physical help','Equipment','Caregiver assisted'])+'</details>'+
 
- '<details class="hcItem" '+(hc.clinical||hc.question?'open':'')+'><summary>Chief physio only</summary>'+hcInput('clinical','Clinical observations','Findings, response or concern',true)+hcInput('question','Request for the chief','What needs review?',true)+'</details></section>'
+ '</section>'
 }
 function hcMessage(){
- const chief=hcWho===1,admin=hcWho===2,by=ackInfo()?.name||'Physiotherapist';
- const lines=['*'+['Daily treatment report','Clinical handover','Visit administration'][hcWho]+' · Day '+hc.number+'*',hc.date+' · '+hc.setting];
- if(!admin&&hc.patient.trim())lines.push('Patient · '+hc.patient.trim());
+ const by=ackInfo()?.name||'Physiotherapist';
+ const lines=['*Daily treatment report · Day '+hc.number+'*',hc.date+' · '+hc.setting];
+ if(hc.patient.trim())lines.push('Patient · '+hc.patient.trim());
  if(hcId&&hc.code)lines.push('Patient ID · '+hc.code.trim());
 
- if(admin){lines.push('Scheduling · '+hc.admin)}
- else{
- if(chief)lines.push('Care area · '+hc.group);
  if(hc.focus.trim())lines.push('Reason for treatment · '+hc.focus.trim());
 
  const worked=hc.items.filter(x=>x.state);
  if(worked.length)lines.push('','*Activity log*');
- worked.forEach(x=>lines.push('• '+[chief?x.name:x.alias.trim()||x.name,x.state,x.detail].filter(Boolean).join(' · ')));
+ worked.forEach(x=>lines.push('• '+[x.alias.trim()||x.name,x.state,x.detail].filter(Boolean).join(' · ')));
  if(hc.task.trim()&&(hc.before||hc.after))lines.push('',hc.task.trim()+' · '+[hc.before?'Before '+hc.before+'/10':'',hc.after?'After '+hc.after+'/10':''].filter(Boolean).join(' → ')+' (higher is easier)');
  if(hc.help)lines.push('Support · '+hc.help);
  if(hc.observed.trim())lines.push('','*Session summary*',...hcBullets(hc.observed));
  if(hc.follow.trim())lines.push('Follow-up · '+hc.follow.trim());
- if(chief&&hc.clinical.trim())lines.push('Clinical observations · '+hc.clinical.trim());
- if(chief&&hc.question.trim())lines.push('Review requested · '+hc.question.trim());
- }
  return [...lines,'','Physiotherapist · '+by].join('\n')
 }
 function hcDraft(){
- return '<section class="hcCard"><h2>Daily report</h2><p>Choose one recipient. Changing the recipient resets sharing approval.</p>'+hcChoices('who',hcAud,hcAud[hcWho])+
- (hcWho===2?hcSelect('admin','Scheduling request',['No scheduling request','Confirm next appointment','Reschedule visit','Call to coordinate','Update attendance'])+'<p>Admin receives visit logistics only. Clinical details and activity names are excluded.</p>':hcWho===1?'<p>Clinical handover for an authorised lead. Includes any chief-only observations.</p>':'<p>Patient or authorised family member. Check all wording before copying.</p>')+
+ return '<section class="hcCard"><h2>Patient report</h2><p>Review the update for your patient or their authorised caregiver.</p>'+
  (hc.code.trim()?'<label class="hcTick"><input type="checkbox" id="hcID" '+(hcId?'checked':'')+'>Include patient ID in this draft</label>':'')+
- '<label>Review report<textarea rows="10" class="hcDraft" id="hcText" '+(hcWho===2?'readonly':'')+'>'+esc(hcMessage())+'</textarea></label><p>Copy uses the text shown here. Changing the recipient or ID rebuilds the draft. Your saved record uses the original notes.</p>'+
+ '<label>Review report<textarea rows="10" class="hcDraft" id="hcText">'+esc(hcMessage())+'</textarea></label><p>Copy uses the text shown here. Changing the ID option rebuilds the draft. Your saved record uses the original notes.</p>'+
  '<label class="hcTick"><input type="checkbox" id="hcPermit">I reviewed this draft and confirmed the recipient and permission to share'+(hc.group==='Paediatric'?' under the guardian’s consent':'')+'.</label><p>Copy, then paste into the correct WhatsApp chat. Nothing is sent automatically.</p></section>'+
- '<section class="hcCard"><h3>Continue tomorrow</h3><p>Save this day to advance the counter next visit. Your encrypted account on this browser keeps today and two earlier treatment logs, including clinical notes. Copying alone does not save.</p>'+
+ '<section class="hcCard"><h3>Continue tomorrow</h3><p>Save this day to advance the counter next visit. Your encrypted account on this browser keeps today and two earlier treatment logs. Copying alone does not save.</p>'+
  (hc.code.trim()?'<label class="hcTick"><input id="hcStore" type="checkbox">I have consent to store this record for '+esc(hc.code.trim())+'.</label><button data-hc="save">Save visit on this device</button>':'<button data-hc="setup">Add patient ID to save</button>')+
  '<button class="hcSmall" data-hc="reset">New visit</button></section>'
 }
@@ -6705,7 +6697,7 @@ function hcPage(n){
  if(c){if(c.tagName==='DETAILS')c.open=true;c.scrollIntoView({block:'center'})}
  }return}
  if(!hcBullets(hc.observed).length){hcMsg('Write today’s summary first.');hcRoot.querySelector('[data-hfield=observed]').focus();return}
- hcWho=0;
+
 
  }
  hcStage=n;hcId=false;hcDraw();window.scrollTo(0,0)
@@ -6768,9 +6760,6 @@ async function hcWrite(remove,preset=false){
 hcRoot.addEventListener('click',async e=>{
  const b=e.target.closest('button');if(!b||b.disabled||hcBusy||Vault.locked||role!=='physio')return;
  const k=b.dataset.hc,i=+b.dataset.hi;
- if(b.dataset.hpick==='setting'){hc.setting=hcPlaces[i];hcDirty=true;hcDraw();return}
- if(b.dataset.hpick==='who'){hcWho=i;hcId=false;hcDraw();return}
-
  if(k==='reset'){if(hcDirty&&!confirm('Clear the current unsaved visit?'))return;hcReset();hcPage(0);return}
  if(k==='load'){
  const code=hcRoot.querySelector('[data-hfield=recall]').value;
@@ -6804,7 +6793,7 @@ hcRoot.addEventListener('click',async e=>{
  if(k==='remove'){hc.items.splice(i,1);hcDirty=true;hcDraw();return}
  if(k==='copy'){
  if(!$('#hcPermit').checked)return hcMsg('Confirm the recipient and permission first.');
- if(!hcSaveable()&&hcWho!==2)return hcMsg('Record what happened before sharing.');
+ if(!hcSaveable())return hcMsg('Record what happened before sharing.');
  
  
  if(!$('#hcText').value.trim())return hcMsg('Draft is empty.');
