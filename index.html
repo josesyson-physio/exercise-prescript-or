@@ -3,11 +3,11 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'sha256-dtNUbHC43BybrQoRaEI3prhjUBwv9MGygUrjB3vTy4Y=' 'sha256-+lvoipRxkBR/wDjqZPePpF9tk7ntxxnToEX1f/HAapE=' 'sha256-XQrpMAKlpU53lTOMyHUtRC/35SRMHBGd+IYtctpy/QY=' 'sha256-cnF3zXkrYaRI0eg0MKsFikk2kE+N+46y3Y29oTmNY3Y=' 'sha256-i1Llb27X/A34VR+cpJX6mL1OUfU1gXCTVT28Z2X/mbQ=' 'sha256-Jky5pIL3bzk4NCTEAb2OaOK2GkWR4DAePUlYOxJMsK0=' 'sha256-vrA9wM9024E2I4YP5XvBq3zcpW/7bySKsjCPSJYhHAI=' 'sha256-jNaPpUC76Qv9Jc+3gWDzIG/YB9ppfdCbg418rb5Pnuo=' 'sha256-ttMCsYPB0aPm8f8Tc7u0gLomVJxaixPO5kigvl9z9QE=' 'sha256-aCEt3xJQ+yRwWRl2zpfgsDvB2U2kfCS2zSnt17yA2IQ=' 'sha256-VYI+FbYVuFIQUAS3xsf0fM6DYqujJH0YgmTwiV9IjZw='; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; media-src 'self' blob:; connect-src 'self'; font-src 'self'; manifest-src 'self'; worker-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'; upgrade-insecure-requests">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'sha256-dtNUbHC43BybrQoRaEI3prhjUBwv9MGygUrjB3vTy4Y=' 'sha256-+lvoipRxkBR/wDjqZPePpF9tk7ntxxnToEX1f/HAapE=' 'sha256-XQrpMAKlpU53lTOMyHUtRC/35SRMHBGd+IYtctpy/QY=' 'sha256-cnF3zXkrYaRI0eg0MKsFikk2kE+N+46y3Y29oTmNY3Y=' 'sha256-i1Llb27X/A34VR+cpJX6mL1OUfU1gXCTVT28Z2X/mbQ=' 'sha256-Jky5pIL3bzk4NCTEAb2OaOK2GkWR4DAePUlYOxJMsK0=' 'sha256-vrA9wM9024E2I4YP5XvBq3zcpW/7bySKsjCPSJYhHAI=' 'sha256-jNaPpUC76Qv9Jc+3gWDzIG/YB9ppfdCbg418rb5Pnuo=' 'sha256-M1cX1ix7L+eraTwVu12L8IUoX2G5WO7t2dXd0bRbX2s=' 'sha256-aCEt3xJQ+yRwWRl2zpfgsDvB2U2kfCS2zSnt17yA2IQ=' 'sha256-VYI+FbYVuFIQUAS3xsf0fM6DYqujJH0YgmTwiV9IjZw='; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; media-src 'self' blob:; connect-src 'self'; font-src 'self'; manifest-src 'self'; worker-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'; upgrade-insecure-requests">
 <meta name="referrer" content="no-referrer">
 <meta name="description" content="Exercise Prescriptor by MotionPlus Physio: a precision tool for physiotherapists treating orthopaedic and sports conditions in the client’s home. Built on 23 clinical-reasoning factors.">
 <meta name="theme-color" content="#0e1b2b">
-<title>Exercise Prescriptor · Studio 6</title>
+<title>Exercise Prescriptor · Studio 7</title>
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="canonical" href="https://josesyson-physio.github.io/exercise-prescript-or/">
 
@@ -1601,6 +1601,25 @@ html{scroll-padding-block:84px 184px}
 .mineForm details{padding-inline:12px}
 .mineForm .fsec{font-size:16px}
 }
+</style><style>.recap{background:linear-gradient(115deg,#0a1439,#103260 65%,#075360);color:white;padding:18px;border-radius:18px;margin:14px 0;overflow-wrap:anywhere}
+.recap small{color:#69ffdb;font-weight:750;font-size:11px;letter-spacing:.12em}
+#sheetBody .recap h3{color:white;font-size:20px;margin:6px 0;line-height:1.25}
+#sheetBody .recap p{color:#e3f1ff;line-height:1.45;font-size:14px;margin:8px 0}
+.recDate{border-top:1px solid #ffffff40;margin-top:12px}
+.recDate summary{font-size:14px;font-weight:650;cursor:pointer;padding:14px 0;line-height:1.4}
+.recLegacy{white-space:pre-wrap}
+.recMini{display:grid;gap:10px;margin-bottom:18px}
+.recMini label{min-width:0;font-weight:600;font-size:14px;display:grid;gap:6px}
+.recMini .field{font-size:16px;width:100%;min-height:44px}
+.recMini .mini{margin:0}
+.recMini .btn{background:var(--aqua-soft);color:var(--aqua);min-height:46px}
+#sheetBody .dayBtns{display:grid;grid-template-columns:1fr 1fr}
+#sheetBody .dayBtns .go{grid-column:1/-1}
+#sheetBody .dayBtns .btn{white-space:normal;padding:10px 6px;font-size:14px}
+#sheetBody .recMini .dayGrid{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+#sheetBody .dayCard input.field{font-size:16px;width:100%;min-width:0}
+.recContinue{display:flex;align-items:center;justify-content:space-between;gap:8px;min-height:50px;background:var(--aqua-soft);border:1px solid var(--edge);color:var(--aqua);font-size:14px;font-weight:650;margin:0 0 12px;border-radius:13px;text-decoration:none;padding:10px 14px}
+.recContinue span{font-size:13px;text-align:right}
 </style></head>
 <body><noscript>Download the HTML file and open it in a browser with JavaScript enabled.</noscript><div id="paper"></div>
 <a class="skip" href="#main">Skip to content</a>
@@ -3755,7 +3774,7 @@ function setSpots(sp) {
 
 function stepStart() {
   const saved = Object.keys(store.get()).sort();
-  return `<button data-regions hidden type="button">Choose region</button><div class="epShort"><button type="button" data-client-details>Client details</button><button data-examples>Example cases</button><button data-startintake type="button" id="fastIntake">Intake</button></div><div class="start"><div>${vBox(f,null)}
+  return `<button data-regions hidden type="button">Choose region</button>${Vault.enabled()&&!Vault.locked&&Object.keys(store.get()).length?'<a class="recContinue" href="#clients">Continue a saved visit <span>Find client →</span></a>':''}<div class="epShort"><button type="button" data-client-details>Client details</button><button data-examples>Example cases</button><button data-startintake type="button" id="fastIntake">Intake</button></div><div class="start"><div>${vBox(f,null)}
     <div class="q"><label class="ql" for="q-name">Client’s phone number or reference<small>Use a short code for privacy. A phone number is optional for WhatsApp.</small></label><input class="field" id="q-name" data-q="name" type="text" inputmode="text" autocomplete="off" maxlength="40" placeholder="98765 43210 or LR-0412" value="${esc(f.name)}"></div>
     <a class="labLaunch" href="#assess" data-lab><span class="labGlyph">${labIcon('rom')}</span><span><small>MEASUREMENT LAB</small><b>Measure joint range</b></span><span class="labGo">→</span></a>
     <a class="assessentry glass photoEntry" href="#assess" data-cameraangle><span class="aeicon">${ICON_CAM}</span><span><b>Photo &amp; video angles</b><small>Mark three points or compare two video positions.</small></span></a>
@@ -4409,9 +4428,13 @@ document.addEventListener('click', e => {
     if (!Vault.enabled()) { showAcct('create', { later: true }); toast('Create your account first: client records are always encrypted.'); return; }
     if (Vault.locked) { showLock(); return; }
     const all = store.get(), key = f.name.trim(), today = todayKey();
+    if(!key||Object.prototype.hasOwnProperty.call(Object.prototype,key))return toast('Choose another client ID.');
+    if(all[key]&&!confirm('Update the existing plan for '+key+'? Use a different ID for a different client or treatment course.'))return;
     const visits = ((all[key] || {}).visits || []).filter(v => v.d !== today).concat([{ d: today, pain: Number(f.pain), level: plan.level, n: plan.exercises.length }]);
-    all[key] = { sessions:all[key]?.sessions||[],privateVersions:plan.exercises.filter(e=>e.privateItem).map(e=>[e.id,e.revision]), f:JSON.parse(JSON.stringify(f)), touched: [...touched], opts:JSON.parse(JSON.stringify(opts)), savedOn: today, confirmedBy: reviewed() ? review.by : '', confirmedOn: reviewed() ? review.on : '', visits, due: addDays(today, plan.review === '1 week' ? 7 : 14) };
-    toast(store.set(all) ? (Vault.enabled() ? 'Saved, encrypted on this device.' : 'Saved on this device.') : 'Saving is not available in this browser.'); buzz(20);
+    const previous=all[key];all[key] = { recent:all[key]?.recent||[],firstMeasures:all[key]?.firstMeasures||{},dayCount:all[key]?.dayCount,sessions:all[key]?.sessions||[],privateVersions:plan.exercises.filter(e=>e.privateItem).map(e=>[e.id,e.revision]), f:JSON.parse(JSON.stringify(f)), touched: [...touched], opts:JSON.parse(JSON.stringify(opts)), savedOn: today, confirmedBy: reviewed() ? review.by : '', confirmedOn: reviewed() ? review.on : '', visits, due: addDays(today, plan.review === '1 week' ? 7 : 14) };
+    const copy=all[key];const db=Vault.db;
+    const reportSave=async()=>{try{const vault=JSON.parse(LS.get('rx-vault'));if(!await Vault.writeVault(vault.salt?unb64(vault.salt):null))throw Error();if(Vault.db===db)toast('Saved. Open Clients → Continue next visit.')}catch{if(db.clients[key]===copy){if(previous)db.clients[key]=previous;else delete db.clients[key]}toast('Save failed. Check browser storage.')}};
+    reportSave();buzz(20);
   }
 });
 document.addEventListener('change', e => {
@@ -4494,7 +4517,8 @@ const initials = n => (String(n).match(/[A-Za-z0-9]/g) || ['?']).slice(0, 2).joi
 const hueOf = n => parseInt(fnv(String(n)), 36) % 360;
 function ago(iso) { if (!iso) return 'No date'; const d = daysBetween(iso, todayKey()); return d <= 0 ? 'Today' : d === 1 ? 'Yesterday' : d < 30 ? `${d} days ago` : d < 365 ? `${Math.round(d / 30)} mo ago` : `${Math.round(d / 365)} yr ago`; }
 function clientInfo(n, c) {
-  const v = c.visits || [], last = v[v.length - 1], due = c.due || (c.savedOn ? addDays(c.savedOn, 14) : ''), left = due ? daysBetween(todayKey(), due) : null;
+  const grouped=new Map((c.visits||[]).map(x=>[x.d,x]));for(const x of c.recent||[])if(recorded(x.pain))grouped.set(x.d,{d:x.d,pain:Number(x.pain)});
+  const v = [...grouped.values()].sort((a,b)=>a.d.localeCompare(b.d)), last = v[v.length - 1], due = c.due || (c.savedOn ? addDays(c.savedOn, 14) : ''), left = due ? daysBetween(todayKey(), due) : null;
   const rising = v.length > 1 && v[v.length - 1].pain > v[0].pain;
   return { n, c, v, last, due, left, rising, confirmed: !!c.confirmedBy, when: c.savedOn || '' };
 }
@@ -4511,13 +4535,13 @@ function clientsList(all) {
       <div class="ctop"><span class="avatar" style="--h:${hueOf(r.n)}" aria-hidden="true">${esc(initials(r.n))}</span>
         <div class="cid"><b>${esc(r.n)}</b><span>${esc(REGION_NAME[r.c.f.region] || 'No region')} · ${esc(COND_NAME[r.c.f.condition] || 'Condition not set')}</span></div>
         <span class="status ${r.confirmed ? 'ok' : 'draft'}">${r.confirmed ? 'Confirmed' : 'Draft'}</span></div>
-      <dl class="cfacts"><div><dt>Last visit</dt><dd>${esc(ago(r.when))}</dd></div><div><dt>Visits</dt><dd>${r.v.length || 1}</dd></div><div><dt>Pain now</dt><dd>${esc(String(r.last ? r.last.pain : r.c.f.pain))}/10</dd></div></dl>
+      <dl class="cfacts"><div><dt>Last visit</dt><dd>${esc(ago(r.when))}</dd></div><div><dt>Days logged</dt><dd>${r.c.dayCount??r.c.sessions?.length??0}</dd></div><div><dt>Last pain</dt><dd>${esc(String(r.last ? r.last.pain : r.c.f.pain))}/10</dd></div></dl>
       ${r.v.length > 1 ? sparkline(r.v) : ''}
       <div class="cfoot">${due(r)}${r.c.f.consent ? '' : '<span class="due over">Consent missing</span>'}</div>
-      <div class="cact"><button class="btn go" type="button" data-session="${esc(r.n)}">Session</button><button class="btn" type="button" data-followup="${esc(r.n)}">Follow-up</button><button class="btn" type="button" data-recheck="${esc(r.n)}">Re-check</button><button class="btn" type="button" data-open="${esc(r.n)}">Open plan</button>
+      <div class="cact"><button class="btn go" type="button" data-session="${esc(r.n)}">${r.confirmed?"Continue":"Review plan"}</button><button class="btn" type="button" data-followup="${esc(r.n)}">Follow-up</button><button class="btn" type="button" data-recheck="${esc(r.n)}">Re-check</button><button class="btn" type="button" data-open="${esc(r.n)}">Open plan</button>
         <button class="btn icon" type="button" data-delclient="${esc(r.n)}" aria-label="Delete ${esc(r.n)}" title="Delete">${ICON.remove}</button></div>
     </article>`).join('');
-  return `<div class="cltools"><div class="clsearch"><input class="field" id="clQ" type="search" value="${esc(cl.q)}" placeholder="Search by reference, region or condition" aria-label="Search clients" autocomplete="off"></div>
+  return `<div class="cltools"><div class="clsearch"><input class="field" id="clQ" type="search" value="${esc(cl.q)}" placeholder="Search by client ID, region or condition" aria-label="Search clients" autocomplete="off"></div>
       <select class="field clsort" id="clSort" aria-label="Sort clients"><option value="recent" ${cl.sort === 'recent' ? 'selected' : ''}>Most recent</option><option value="due" ${cl.sort === 'due' ? 'selected' : ''}>Review date</option><option value="az" ${cl.sort === 'az' ? 'selected' : ''}>A to Z</option></select></div>
     <div class="opts clchips" role="group" aria-label="Filter clients">${chips}</div>
     <div class="cgrid" id="clGrid">${cards || `<p class="empty">${counts.all ? 'No client matches this search or filter.' : ''}</p>`}</div>`;
@@ -4535,7 +4559,7 @@ function renderClients() {
   host.innerHTML = `<div class="clhead"><div><h1>Clients</h1><p class="lead">${n ? `${n} client${n === 1 ? '' : 's'} on this device.` : 'Your client records will appear here.'}</p></div><button class="btn go" type="button" data-newclient>New client</button></div>
    <section class="privstrip glass" aria-label="Where client data is kept">
      <div class="privmain"><span class="shield" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3 4.5 6v5.5c0 4.6 3.2 8.2 7.5 9.5 4.3-1.3 7.5-4.9 7.5-9.5V6z"/><path d="m8.8 12.2 2.2 2.2 4.4-4.6"/></svg></span>
-       <div><b>Stored only on this device</b><span>Local account for saved records. No cloud sync. ${storeState.used ? 'Using ' + storeState.used + '. ' : ''}You control every record.</span></div></div>
+       <div><b>Stored only on this device</b><span>Sign in on the same browser and search the client ID. New daily logs keep today and two prior treatment days, plus starting scores and a day count. Existing records and backups stay unchanged. No cloud sync. ${storeState.used ? 'Using ' + storeState.used + '. ' : ''}You control every record.</span></div></div>
      <div class="pchips">${enc2 ? '<span class="pchip ok">Encrypted with your passcode</span>' : '<a class="pchip warn" href="#security">Turn on passcode encryption</a>'}${storeChip()}<a class="pchip" href="#security">Encrypted backup</a></div>
    </section>
    ${n ? weekStats(all) + clientsList(all) : `<div class="glass emptycard"><h2>No clients yet</h2><p>Prescribe a plan, tick client consent on the first step, then tap Save. The record stays on this device.</p><button class="btn go" type="button" data-newclient>Start the first client</button></div>`}
@@ -4568,13 +4592,20 @@ function renderVault() {
    <button class="btn linkbtn" type="button" id="vaultOff">Delete account encryption (stores data unencrypted)</button>`;
 }
 
-function showLock(msg = '') {lib.form=null;$('#paper').replaceChildren();$('#stage').replaceChildren();$('#libPage').replaceChildren();$('#libDrawer .panel').replaceChildren();dayCtx=null;dayMemo=new WeakMap();if(!$('#sheet').hidden)closeSheet();
+function showLock(msg = '') {sess.daily=null;sess.p=null;sess.n='';lib.form=null;$('#paper').replaceChildren();$('#stage').replaceChildren();$('#libPage').replaceChildren();$('#libDrawer .panel').replaceChildren();dayCtx=null;dayMemo=new WeakMap();if(!$('#sheet').hidden)closeSheet();
   closeCapture();
   if (role === 'student') return;
   const l = $('#lock'); l.hidden = false; document.body.classList.add('locked');
   const ac = account(); $('#lockTitle').textContent = ac ? `Welcome back, ${ac.name}` : 'Sign in'; $('#lockMsg').textContent = msg; $('#lockPin').value = ''; setTimeout(() => $('#lockPin').focus(), 50);
 }
 function afterUnlock() {
+  let changed=false;
+  for(const c of Object.values(Vault.db.clients)){
+   if(c.recent?.some(x=>x.d<todayKey()&&x.daily)){
+    c.recent=[...c.recent.filter(x=>x.d<todayKey()).slice(-2).map(tinyDay),...c.recent.filter(x=>x.d>=todayKey())];changed=true
+   }
+  }
+  if(changed)Vault.save();
   $('#lock').hidden = true; document.body.classList.remove('locked');
   myLib = libStore.mine(); favs = libStore.favs(); armAutoLock(); showRoute(); toast('Signed in.');
 }
@@ -4804,8 +4835,8 @@ applyTheme(LS.get('rx-theme') || 'auto');
 
 /* ---------- Bottom sheet (search, more, naming) ---------- */
 let sheetTimer; function openSheet(html, focusSel) {if(vRun&&!html.includes('id="vLive"'))vStop(); clearTimeout(sheetTimer);delete $('#sheetBody').dataset.dest;
-  const w = $('#sheet'); $('#sheetBody').innerHTML = '<button class="epX" aria-label="Close panel" data-closesheet>×</button>'+html; $('#sheet .sheet').scrollTop=0; w.hidden = false; document.body.classList.add('sheeton');
-  requestAnimationFrame(() => w.classList.add('on'));
+  const w = $('#sheet'); $('#sheetBody').innerHTML = '<button class="epX" aria-label="Close panel" data-closesheet>×</button>'+html; $('#sheet .sheet').scrollTop=0; w.hidden = false; $('#sheetBody').scrollTop=0; document.body.classList.add('sheeton');
+  requestAnimationFrame(() => {w.classList.add('on');if($('#sheetBody .recap'))$('#sheetBody').scrollTop=0});
   setTimeout(() => { const el = focusSel && $(focusSel); if (el) el.focus(); }, 60);
 }
 function closeSheet() {vStop();vDraft=null; const w = $('#sheet'); w.classList.remove('on'); document.body.classList.remove('sheeton'); clearTimeout(sheetTimer);sheetTimer=setTimeout(() => { w.hidden = true; }, 180); }
@@ -5917,25 +5948,27 @@ function suggest(i) {
   return 'keep';
 }
 const why = k => ({ progress: 'All sets done, felt easy, pain low.', keep: 'Right level of challenge for now.', ease: 'Pain above 5/10 or fewer than half the sets done.' })[k] || '';
-function openSession(n) {
+function openSession(n,action='session') {
   const c = store.get()[n]; if (!c) return;
   const currentPlan=savedPlan(c);
   const currentPrivate=currentPlan.exercises.filter(e=>e.privateItem).map(e=>[e.id,e.revision]);
   if(JSON.stringify(c.privateVersions||[])!==JSON.stringify(currentPrivate)){toast('Private exercise changed or unavailable. Review and save the plan again.');return}
   if (!c.confirmedBy) { toast('Confirm this client’s plan first: open the plan, review it and confirm.'); return; }
-  const today = todayKey(), list = c.sessions || [], prev = list.find(x => x.d === today), before = list.filter(x => x.d !== today).slice(-1)[0] || null;
+  const today = todayKey(), list = recentDays(c), prev = list.find(x => x.d === today), before = list.filter(x => x.d !== today).slice(-1)[0] || null;
   Object.assign(sess, { n, p: savedPlan(c), sets: {}, eff: {}, pd: {}, notes: {}, next: {}, pain: '', note: '', sentStart: false, last: before });
   const fresh=dayData(c.f,sess.p);
   sess.daily=prev?.daily?.sig===fresh.sig?JSON.parse(JSON.stringify(prev.daily)):fresh;
+  sess.daily.activityName??=c.firstMeasures?.task||'';
+  sess.daily.abilityIn??='';sess.daily.abilityOut??='';
   if (prev&&(!prev.daily||prev.daily.sig===fresh.sig)) {
     Object.assign(sess.sets, prev.sets || {}); (prev.done || []).forEach(k => { if (!prev.daily&&!sess.sets[k]) sess.sets[k] = 1; });
     Object.assign(sess.eff, prev.eff || {}); Object.assign(sess.pd, prev.pd || {}); Object.assign(sess.notes, prev.notes || {}); Object.assign(sess.next, prev.next || {});
     sess.pain = prev.pain ?? ''; sess.note = prev.note || '';
   }
-  drawSession();
+  if(action==='day')dayOpen(true);else if(action==='timer')vBegin(true);else drawSession();
 }
 function sxCard(i) {
-  const e = sess.p.exercises[i], target = setsOf(e.dose), done = sess.sets[i] || 0, sug = suggest(i), pick = sess.next[i] || sug, lastNext = sess.last && sess.last.next && sess.last.next[i];
+  const e = sess.p.exercises[i], target = setsOf(e.dose), done = sess.sets[i] || 0, sug = suggest(i), pick = sess.next[i] || sug, lastNext = sess.last?.items?.find(v=>v.id===e.id)?.next;
   return `<li class="sx ${done ? 'on' : ''}" data-sx="${i}">
     <div class="sxtop"><div class="sxname"><b>${esc(e.name)}</b><small>${esc(e.dose)}</small>${lastNext ? `<span class="sxlast">Last visit: ${NEXT[lastNext][0].toLowerCase()}</span>` : ''}</div>
       <div class="sxsets" role="group" aria-label="Sets done for ${esc(e.name)}"><button type="button" class="sxb" data-sxset="${i}:-1" aria-label="One set fewer">−</button><span><span class="sxn"><b>${done}</b>/${target}</span><small>sets</small></span><button type="button" class="sxb" data-sxset="${i}:1" aria-label="One more set">+</button></div></div>
@@ -5946,12 +5979,12 @@ function sxCard(i) {
     ${pick ? `<div class="sxnext ${pick}"><span>Next visit</span><div class="sxpick" role="group" aria-label="Next visit for ${esc(e.name)}">${Object.keys(NEXT).map(k => `<button type="button" data-sxnext="${i}:${k}" aria-pressed="${pick === k}">${NEXT[k][0]}</button>`).join('')}</div><p>${esc(NEXT[pick][1])}${sug && !sess.next[i] ? ` <i>Suggested: ${esc(why(sug))}</i>` : sess.next[i] && sess.next[i] !== sug && sug ? ' <i>Your choice.</i>' : ''}</p></div>` : '<p class="mini sxhint">Record sets, effort and pain to get a next-visit suggestion.</p>'}
   </li>`;
 }
-function sessCount() { return sess.p.exercises.filter((e, i) => sessDone(i)).length; }
+function sessCount() { return sess.p.exercises.filter((e,i)=>sess.daily.rows[i].manual?['Performed','Partly completed'].includes(sess.daily.rows[i].state):sessDone(i)).length; }
 function drawSession() {
   const c = store.get()[sess.n], p = sess.p, ph = isPhoneRef(sess.n), count = sessCount();
-  const past = (c.sessions || []).slice(-3).reverse();
-  openSheet(`${grab}<h2 id="sheetTitle">Session · ${esc(sess.n)}</h2><div class="visitBox"><small>${dayPlace(vRead(c.f)).toUpperCase()} · ${vRead(c.f).duration} MIN</small><h3>${vSetup(c.f,p).range}</h3><button class="vGo" data-visit-action="saved">Session view →</button><button class="dayLaunch" data-daily="saved">Daily progress · WhatsApp</button></div>
-    <p class="mini">${ph ? 'WhatsApp opens straight to this client’s chat.' : 'Tip: use the client’s phone number as their reference to open their WhatsApp chat directly.'}</p>
+  const past = recentDays(c).filter(x=>x.d<todayKey()).slice(-2).reverse();
+  openSheet(`${grab}<h2 id="sheetTitle">Session · ${esc(sess.n)}</h2>${recallView(c,past,sess.daily)}<div class="visitBox"><small>${dayPlace(vRead(c.f)).toUpperCase()} · ${vRead(c.f).duration} MIN</small><h3>${vSetup(c.f,p).range}</h3><button class="vGo" data-visit-action="saved">Session view →</button></div>
+    <p class="mini">${ph ? 'WhatsApp opens straight to this client’s chat.' : 'Check the client ID. Copy updates into the authorised chat only with consent.'}</p>
     <section class="sstep"><div class="sshead"><span class="ssnum">1</span><div><h3>Start of session</h3><p class="mini">Send today’s prescription: ${p.exercises.length} exercises, doses, your notes and the pain rule.</p></div></div>
       <button class="btn rx" type="button" data-sessstart>${sess.sentStart ? 'Sent ✓ Send again' : 'Send prescription on WhatsApp'}</button></section>
     <section class="sstep"><div class="sshead"><span class="ssnum">2</span><div><h3>During the session</h3><p class="mini">As you treat: sets done, how hard it felt and pain during. The engine suggests the next visit’s dose; you decide.</p></div></div>
@@ -5960,22 +5993,98 @@ function drawSession() {
       <div class="sessrow"><label class="ql" for="sessPain">Pain after the session</label><select class="field" id="sessPain"><option value="">Not recorded</option>${Array.from({ length: 11 }, (_, k) => `<option value="${k}" ${String(sess.pain) === String(k) ? 'selected' : ''}>${k} / 10</option>`).join('')}</select></div>
       <label class="ql" for="sessNote">Note for today</label><textarea class="field" id="sessNote" rows="2" maxlength="300" placeholder="What you worked on, what to watch at home">${esc(sess.note)}</textarea>
       <div class="row"><button class="btn go" type="button" data-sessend>${endLabel(count)}</button><button class="btn" type="button" data-daily="saved">WhatsApp preview</button></div></section>
-    ${past.length ? `<details class="sesspast"><summary>Earlier sessions</summary><ul>${past.map(x => `<li><b>${esc(x.d)}</b> · ${(x.done || []).length} done${x.pain !== '' && x.pain != null ? ` · pain ${esc(String(x.pain))}/10` : ''}${x.note ? ` · ${esc(x.note)}` : ''}${x.message?'<details><summary>Daily record</summary><div style="white-space:pre-wrap">'+esc(x.message)+'</div></details>':''}</li>`).join('')}</ul></details>` : ''}
     <p class="guide">Pain during exercise up to 5/10 is acceptable if it settles to the usual level by the next morning (pain-monitoring model). Suggestions follow that rule plus effort and sets completed; they never change the plan by themselves.</p>
     <div class="row"><button class="btn" type="button" data-closesheet>Close</button></div>`);
 }
 const endLabel = n => 'Review daily progress ('+n+'/'+sess.p.exercises.length+')';
 function redrawEx(i) { const li = document.querySelector(`[data-sx="${i}"]`); if (li) li.outerHTML = sxCard(i); const b = $('[data-sessend]'); if (b) b.textContent = endLabel(sessCount()); }
-async function saveSession() {
-  const all = store.get(), c = all[sess.n]; if (!c) return false;
-  const d = sess.daily.date, done = sess.p.exercises.map((e,i)=>i).filter(i=>{const r=sess.daily.rows[i];return r.manual?['Performed','Partly completed'].includes(r.state):sessDone(i)}), next = {};
-  sess.p.exercises.forEach((e, i) => { const k = sess.next[i]; if (k) next[i] = k; });
-  c.sessions = (c.sessions || []).filter(x => x.d !== d).concat([{ d, daily:JSON.parse(JSON.stringify(sess.daily)),message:dayText(dayCtx), done, sets: { ...sess.sets }, eff: { ...sess.eff }, pd: { ...sess.pd }, next, notes: { ...sess.notes }, pain: sess.pain === '' ? '' : Number(sess.pain), note: sess.note.trim() }]).slice(-60);
-  if (sess.pain !== '') { const v = (c.visits || []).filter(x => x.d !== d); c.visits = v.concat([{ d, pain: Number(sess.pain), level: (sess.p || {}).level, n: sess.p.exercises.length }]); }
-  c.savedOn = d;
-  if(!Vault.enabled())return store.set(all);
-  if(Vault.locked||!Vault.key)return false;
-  try{const v=JSON.parse(LS.get('rx-vault'));return await Vault.writeVault(v.salt?unb64(v.salt):null)}catch{return false}
+/* Compact follow-up history, keyed by client and local treatment date. */
+const recorded=v=>v!==''&&v!=null;
+function recentDays(c){
+ const rows=new Map();
+ for(const x of [...(c.sessions||[]),...(c.recent||[])])rows.set(x.d,x);
+ return [...rows.values()].sort((a,b)=>a.d.localeCompare(b.d))
+}
+function tinyDay(x){
+ if(!x.daily)return x;
+ const d=x.daily;
+ return {d:x.d,pain:x.pain,before:d.painIn,task:d.activityName,ability:d.abilityOut,abilityIn:d.abilityIn,ms:daySum(d),items:x.items||[],nextVisit:d.next||'',change:d.change||'',mode:dayPlace(d)}
+}
+function baseValues(c,d){
+ const b={...(c?.firstMeasures||{})};
+ const previous=recentDays(c||{}).filter(r=>r.d<d.date);
+ for(const x of [...previous.map(tinyDay),{d:d.date,before:d.painIn,task:d.activityName,abilityIn:d.abilityIn}]){
+ if(recorded(x.before)&&(!b.pDate||b.pDate===x.d)){b.pDate=x.d;b.pain=x.before}
+ if(x.task?.trim()&&recorded(x.abilityIn)&&(!b.aDate||b.aDate===x.d)){b.aDate=x.d;b.ability=x.abilityIn;b.task=x.task.trim()}
+ }
+ return b
+}
+function scoreChange(from,to){
+ const delta=Number(to)-Number(from);
+ return from+'/10 → '+to+'/10 ('+(delta===0?'unchanged':(delta>0?'+':'')+delta)+')'
+}
+function courseLines(c,d){
+ const b=baseValues(c,d),lines=[];
+ if(recorded(d.abilityIn)||recorded(d.abilityOut)){
+ const v=[['Before',d.abilityIn],['After',d.abilityOut]].filter(x=>recorded(x[1])).map(([label,x])=>label+' '+x+'/10');
+ lines.push((d.activityName?.trim()||'Task')+' · '+v.join(' → ')+' (higher is easier)')
+ }
+ if(b.pDate&&b.pDate<d.date&&recorded(d.painOut))lines.push('Pain since '+b.pDate+' · '+scoreChange(b.pain,d.painOut));
+ if(b.aDate&&b.aDate<d.date&&b.task===d.activityName?.trim()&&recorded(d.abilityOut))lines.push('Task ability since '+b.aDate+' · '+scoreChange(b.ability,d.abilityOut));
+ return lines
+}
+function scoreSelect(k,label,d){
+ return '<label>'+label+'<select class="field" data-pre="'+k+'"><option value="">Not recorded</option>'+Array.from({length:11},(_,i)=>'<option '+(String(d[k])===String(i)?'selected':'')+' value="'+i+'">'+i+'/10</option>').join('')+'</select></label>'
+}
+function taskNameField(d,c,pre){
+ const fixed=c.firstMeasures?.aDate&&c.firstMeasures.aDate<d.date;
+ return '<label>One daily task<input class="field" '+(pre?'data-pre':'data-day-field')+'="activityName" data-row="-1" maxlength="65" placeholder="e.g. Getting up from a chair" value="'+esc(d.activityName||'')+'" '+(fixed?'readonly':'')+'></label>'
+}
+function recallView(c,past,d){
+ const b=baseValues(c,d);
+ return '<div class="recap"><small>DAILY CHECK-IN · '+d.date+'</small><h3>'+(past.length?'Continue treatment':'First tracked visit')+'</h3>'+
+ (b.pDate||b.aDate?'<p>Starting scores · '+esc([b.pDate?'Pain '+b.pain+'/10 ('+b.pDate+')':'',b.aDate?b.task+' '+b.ability+'/10 ('+b.aDate+')':''].filter(Boolean).join(' · '))+'</p>':'')+
+ past.map(x=>{
+ const r=tinyDay(x);
+ return '<details class="recDate"><summary>'+esc(r.d)+' · '+(r.items?.length?r.items.filter(i=>i.done).length:(r.done||[]).length)+' performed'+(recorded(r.pain)?' · Pain '+esc(r.pain)+'/10':'')+'</summary>'+
+ (r.ms?'<p>Active time · '+daySeconds(r.ms)+'</p>':'')+(r.task&&recorded(r.ability)?'<p>'+esc(r.task)+' · '+esc(r.ability)+'/10</p>':'')+
+ (r.items||[]).map(e=>'<p><b>'+esc(e.name)+'</b> · '+esc([e.state,e.work,e.next?NEXT[e.next]?.[0]:''].filter(Boolean).join(' · '))+'</p>').join('')+
+ (r.change?'<p>'+esc(r.change)+'</p>':'')+(r.nextVisit?'<p>Follow-up · '+esc(r.nextVisit)+'</p>':'')+(x.message?'<p class="recLegacy">'+esc(x.message)+'</p>':'')+'</details>'
+ }).join('')+
+ (past.length?'<p>Last two treatment days. For older updates, check the summaries you shared in the authorised chat.</p>':'<p>Record only what the client reports. The first before-scores become the starting point.</p>')+'</div>'+
+ '<section class="recMini">'+taskNameField(d,c,true)+'<div class="dayGrid">'+scoreSelect('painIn','Pain before',d)+scoreSelect('abilityIn','Ability before',d)+'</div><p class="mini">Ability · 0 unable, 10 no difficulty. Use the same task each visit.</p><button class="btn" data-daily="saved">Quick daily update →</button></section>'
+}
+document.addEventListener('input',e=>{const key=e.target.dataset.pre;if(key&&sess.daily)sess.daily[key]=e.target.value});
+function recapSummary(c,d){
+ const out=[];
+ if(recorded(d.painIn)&&recorded(d.painOut))out.push('Pain today · '+scoreChange(d.painIn,d.painOut));
+ out.push(...courseLines(c,d));
+ const count=d.rows.filter(r=>['Performed','Partly completed'].includes(r.state)).length;
+ return '<small>START TO FINISH</small><h3>'+count+' of '+d.rows.length+' exercises performed in full or part</h3>'+out.map(v=>'<p>'+esc(v)+'</p>').join('')+(!out.length?'<p>Record before and after scores to see the change.</p>':'')
+}
+function maySave(d){
+ return d.rows.some(r=>r.state||r.work.trim()||r.task.trim())||[d.change,d.extra,d.note,d.learn,d.comfort,d.painIn,d.painOut,d.abilityIn,d.abilityOut,dayCtx?.client?sess.note:''].some(v=>recorded(v)&&String(v).trim())
+}
+let recording=false;
+async function saveSession(){
+ const db=Vault.db,c=db.clients[sess.n],d=sess.daily,n=sess.n;
+ if(recording||!Vault.enabled()||Vault.locked||!Vault.key||!c?.confirmedBy||!c.f.consent||!dayCtx?.client||dayCtx.d!==d||d.date!==todayKey())return false;
+ const list=recentDays(c);
+ if(list.some(x=>x.d>d.date))return false;
+ const items=d.rows.map((r,i)=>({id:sess.p.exercises[i].id,name:sess.p.exercises[i].name,state:r.state,work:r.work,next:sess.next[i],done:['Performed','Partly completed'].includes(r.state)})).filter(v=>v.state||v.work||v.next);
+ const entry={d:d.date,items,daily:structuredClone(d),sets:{...sess.sets},eff:{...sess.eff},pd:{...sess.pd},notes:{...sess.notes},next:{...sess.next},pain:d.painOut,note:sess.note.trim()};
+ const old=(c.recent||[]).filter(x=>x.d<d.date).slice(-2).map(tinyDay);
+ const dayCount=(c.dayCount??new Set((c.sessions||[]).map(r=>r.d)).size)+(list.some(x=>x.d===d.date)?0:1);
+ const updated={...c,dayCount,firstMeasures:baseValues(c,d),recent:[...old,entry],savedOn:d.date};
+ recording=true;db.clients[n]=updated;
+ try{
+ const v=JSON.parse(LS.get('rx-vault'));
+ if(!await Vault.writeVault(v.salt?unb64(v.salt):null))throw Error();
+ if(db!==Vault.db||Vault.locked)return false;
+ if(route==='clients')refreshClientList();
+ return true
+ }catch{if(db.clients[n]===updated)db.clients[n]=c;return false}
+ finally{recording=false}
 }
 let restT = null;
 function rest(btn) {
@@ -5985,8 +6094,10 @@ function rest(btn) {
 }
 document.addEventListener('click', e => {
   const b = e.target.closest('button'); if (!b) return;
+  if(b.dataset.session&&!Vault.locked&&!store.get()[b.dataset.session]?.confirmedBy){const ref=b.dataset.session;const a=[...document.querySelectorAll('[data-open]')].find(t=>t.dataset.open===ref);a?.click();return}
   if (b.dataset.session) { if (Vault.locked) { showLock(); return; } openSession(b.dataset.session); return; }
-  if (b.dataset.sxset) { const [i, d] = b.dataset.sxset.split(':').map(Number), t = setsOf(sess.p.exercises[i].dose); sess.sets[i] = Math.max(0, Math.min(t + 2, (sess.sets[i] || 0) + d)); buzz(sess.sets[i] >= t && d > 0 ? [12, 40, 24] : 8); redrawEx(i); return; }
+  if (b.dataset.sxset) { const [i, d] = b.dataset.sxset.split(':').map(Number), t = setsOf(sess.p.exercises[i].dose);
+  if(sess.daily.rows[i].manual){toast('Edit the recorded work in Quick daily update.');return} sess.sets[i] = Math.max(0, Math.min(t + 2, (sess.sets[i] || 0) + d)); buzz(sess.sets[i] >= t && d > 0 ? [12, 40, 24] : 8); redrawEx(i); return; }
   if (b.dataset.sxeff) { const [i, k] = b.dataset.sxeff.split(':'); sess.eff[i] = sess.eff[i] === k ? undefined : k; if (!sess.eff[i]) delete sess.eff[i]; buzz(8); delete sess.next[i]; redrawEx(i); return; }
   if (b.dataset.sxnext) { const [i, k] = b.dataset.sxnext.split(':'); sess.next[i] = k; buzz(10); redrawEx(i); return; }
   if (b.dataset.sxrest !== undefined) { rest(b); return; }
@@ -6077,7 +6188,13 @@ function vEdit(){
  (tasks.length?'<h3>Pair each exercise with a daily task</h3><p class="mini">Choose what fits the client’s goals, restrictions, balance and support. These are supervised options, never automatic additions to the home dose. Pick only what fits in '+fun+' minutes.</p>'+tasks.map(r=>'<label class="vPair">'+esc(r.x.name)+'<select class="field" data-pair="'+r.i+'">'+[...r.opts.slice(0,2).map((z,i)=>[i,z]),['talk','Discuss only'],['off','Skip this pairing']].map(([k,z])=>'<option value="'+k+'" '+(String(k)===r.choice?'selected':'')+'>'+esc(z)+'</option>').join('')+'</select><small>'+esc(r.choice==='off'?'Pairing skipped':r.choice==='talk'?r.opts[2]:r.opts[+r.choice])+'</small></label>').join(''):'<p class="mini">After building a plan, open Pair activities to select daily tasks for each exercise.</p>')+
  '<div class="vApply"><button class="btn go" data-visit-action="apply">Apply '+v.duration+' min visit</button></div></div>'
 }
+function canResumePlan(){
+ if(!reviewed()||Vault.locked||!Vault.enabled())return false;
+ const c=store.get()[f.name.trim()];
+ return !!c?.confirmedBy&&c.f.consent&&JSON.stringify(c.f)===JSON.stringify(f)&&JSON.stringify(c.opts)===JSON.stringify(opts)
+}
 function vBegin(client){
+ if(!client&&canResumePlan()){openSession(f.name.trim(),'timer');return}
  const person=client?store.get()[sess.n].f:f,program=client?sess.p:plan;
  if(!program.exercises.length||person.redflags?.length||Number(person.age)<18){toast('Review the client and exercise selection first.');return}
  const setup=vSetup(person,program);
@@ -6219,6 +6336,12 @@ function dayText(ctx){
  if(d.goal||p.goalText)a.push('Goal · '+(d.goal||p.goalText));
  const pain=[['Before',d.painIn],['After',d.painOut]].filter(([,v])=>v!=='').map(([n,v])=>n+' '+v+'/10');
  if(pain.length)a.push('Pain · '+pain.join(' → '));
+ if(client){
+ const c=store.get()[sess.n];
+ a.push(...courseLines(c,d));
+ const done=d.rows.filter(r=>r.state==='Performed').length,part=d.rows.filter(r=>r.state==='Partly completed').length;
+ a.push('Exercise log · '+done+' performed, '+part+' partial · '+d.rows.length+' planned');
+ }
  if(d.change)a.push('What changed · '+d.change);
  if(d.comfort)a.push('Client feedback · '+d.comfort);
  a.push('','*Today’s work*');
@@ -6251,6 +6374,7 @@ function dayOpen(client){if(vRun)vStop();
  const c=client?store.get()[sess.n]:null;
  if(client&&!c)return;
  const person=client?c.f:f,p=client?sess.p:plan,by=client?c.confirmedBy:review.by;
+ if(!client&&canResumePlan()){openSession(f.name.trim(),'day');return}
  if(!client&&!reviewed()){toast('Confirm the plan before preparing a patient message.');$('#confirmCard')?.scrollIntoView({block:'center'});return}
  const d=client?sess.daily:dayData(person,p);
  if(client){d.painOut=String(sess.pain??'');
@@ -6264,19 +6388,20 @@ function dayOpen(client){if(vRun)vStop();
  return '<label>'+title+(opts?'<select class="field"'+atts+'>'+opts.map(o=>'<option value="'+esc(String(o))+'" '+(String(o)===String(value)?'selected':'')+'>'+esc(String(o)||'Not recorded')+'</option>').join('')+'</select>':'<textarea rows="'+(k==='home'?4:2)+'" class="field" maxlength="'+(k==='home'?2000:280)+'" placeholder="'+esc(hint)+'"'+atts+'>'+esc(value)+'</textarea>')+'</label>'
  };
  const pain=['',0,1,2,3,4,5,6,7,8,9,10];
- openSheet('<div class="dayCard"><h2 id="sheetTitle">Daily progress</h2><div class="dayHero"><small>'+dayPlace(d)+' · '+d.date+'</small><strong>'+daySeconds(daySum(d))+'</strong>Active timer · '+vRead(person).duration+' min planned<p>'+esc(dayStamp(d))+'</p></div><p class="mini">Only running timer intervals count. Pauses, time off screen and time after a cue expires are excluded. Confirm what was actually done below.</p>'+
+ openSheet('<div class="dayCard"><h2 id="sheetTitle">Daily progress'+(client?' · '+esc(sess.n):'')+'</h2><div class="dayHero"><small>'+dayPlace(d)+' · '+d.date+'</small><strong>'+daySeconds(daySum(d))+'</strong>Active timer · '+vRead(person).duration+' min planned<p>'+esc(dayStamp(d))+'</p></div><p class="mini">Only running timer intervals count. Pauses, time off screen and time after a cue expires are excluded. Confirm what was actually done below.</p>'+
  (d.mode==='remote'?field('call','Consultation type','',-1,['Video','Audio','Video + audio']):'')+field('goal','Today’s goal',p.goalText||'What mattered to the client?')+
- '<div class="dayGrid">'+field('painIn','Pain before /10','',-1,pain)+field('painOut','Pain after /10','',-1,pain)+'</div>'+field('change','Functional change','Same task before and after, including assistance')+field('comfort','Client feedback','What felt easier or harder?')+
+ '<div class="dayGrid">'+field('painIn','Pain before /10','',-1,pain)+field('painOut','Pain after /10','',-1,pain)+'</div>'+(client?taskNameField(d,c,false)+'<p class="mini">Task ability · 0 unable, 10 no difficulty. Compare the same activity.</p><div class="dayGrid">'+field('abilityIn','Ability before','',-1,pain)+field('abilityOut','Ability after','',-1,pain)+'</div><div class="recap" id="recCompare"></div>':'')+field('change','Functional change','Same task before and after, including assistance')+field('comfort','Client feedback','What felt easier or harder?')+
  '<h3>Record actual work</h3><p class="mini">Plan details are shown as a reference. Blank exercises stay out of the message. Check each suggested reason.</p>'+
  p.exercises.map((x,i)=>'<details class="dayEx"><summary>'+esc(x.name)+' <span id="dayBadge'+i+'"></span></summary><p class="mini">Planned · '+esc(x.dose)+'</p>'+field('state','Participation','',i,['','Performed','Partly completed','Demonstrated only','Reviewed','Discussed only','Stopped','Skipped'])+field('work','Actual work','Sets, reps, hold, assistance or reason for stopping',i)+field('why','Why we chose it','Explain the purpose',i)+field('task','Daily task and response',a.tasks[i].choice==='off'?'What did you practise?':a.name(a.tasks[i]),i)+'</details>').join('')+
  (d.mode==='remote'?'':field('extra','Other treatment actually provided','If applicable, record modality, duration, purpose and response'))+
  field('note','Shareable therapist note','Keep private chart notes out of WhatsApp')+field('learn','Client understanding','What could they demonstrate or explain?')+field('home','Agreed home practice','Enter the agreed dose or insert the confirmed plan below')+'<button class="btn small" data-daily="home">Insert confirmed exercises</button>'+field('next','Follow-up','Agreed date, goal or next check-in')+
- '<h3>WhatsApp preview</h3><textarea readonly class="field" id="dayPreview" aria-label="WhatsApp message"></textarea><label class="tick"><input id="dayOK" type="checkbox"> I reviewed the record, checked the recipient and have permission to share these details.</label><div class="dayBtns"><button class="btn go" data-daily="copy">Copy for WhatsApp</button>'+(client?'<button class="btn" data-daily="save">Save record</button>':'')+'</div><p role="status" id="dayMsg"></p><p class="mini">'+(client?'Save updates today’s session for this client.':'Working draft on this page only. Copy before leaving or changing plans.')+' Copying never sends a message.</p><button class="btn" data-daily="back">'+(client?'Back to session':'Back to plan')+'</button></div>');
+ '<h3>WhatsApp preview</h3><textarea readonly class="field" id="dayPreview" aria-label="WhatsApp message"></textarea><label class="tick"><input id="dayOK" type="checkbox"> I reviewed the record, checked the recipient and have permission to share these details.</label><div class="dayBtns">'+(client?'<button class="btn go" data-daily="both">Save &amp; copy for WhatsApp</button><button class="btn" data-daily="save">Save only</button><button class="btn" data-daily="copy">Copy only</button>':'<button class="btn go" data-daily="copy">Copy for WhatsApp</button>')+'</div><p role="status" id="dayMsg"></p><p class="mini">'+(client?'Saving updates today’s record. At the next visit only two previous treatment days are recalled. Store any required clinical record separately. WhatsApp history is never read by this app.':'Unsaved draft. Copy before leaving. For next-day recall, confirm and save the plan with consent, then open Clients → Continue.')+' Copying never sends a message.</p><button class="btn" data-daily="back">'+(client?'Back to session':'Back to plan')+'</button></div>');
  dayRefresh()
 }
 function dayRefresh(){
  const {d}=dayCtx;
  $('#dayPreview').value=dayText(dayCtx);
+ if($('#recCompare'))$('#recCompare').innerHTML=recapSummary(store.get()[sess.n],d);
  d.rows.forEach((r,i)=>$('#dayBadge'+i).textContent=r.state|| (r.work||r.task?'Recorded':''));
  $('#dayOK').checked=false;$('#dayMsg').textContent='';
 }
@@ -6301,13 +6426,24 @@ document.addEventListener('click',async e=>{
  if(box.value.trim()){ $('#dayMsg').textContent='Clear the existing home instructions first to replace them.';box.focus();return}
  d.home=box.value=p.exercises.map(x=>x.name+' — '+x.dose+' · '+x.freq+(x.privateItem?'\nWhy · '+x.benefit+'\n'+x.cue:'')).join('\n');dayRefresh();box.focus();return}
  const msg=$('#dayMsg');
- if(k==='save'){msg.textContent=await saveSession()?'Session saved on this device.':'Could not save this record.';return}
- if(k==='copy'){
- if(!$('#dayOK').checked){msg.textContent='Review the message and confirm permission above.';$('#dayOK').focus();return}
- if(!d.rows.some(r=>r.state||r.work||r.task)&&![d.change,d.extra,d.note,d.learn,d.comfort].some(v=>v.trim())){msg.textContent='Record work or a session observation first.';return}
- try{await navigator.clipboard.writeText($('#dayPreview').value);msg.textContent='Copied. Open the correct WhatsApp chat, paste and review before sending.'}
- catch{$('#dayPreview').focus();$('#dayPreview').select();msg.textContent='Message selected. Choose Copy, then paste into WhatsApp.'}
+ if(!['save','both','copy'].includes(k)||recording)return;
+ if(k!=='save'&&!$('#dayOK').checked){msg.textContent='Review the message and confirm permission above.';$('#dayOK').focus();return}
+ if(client&&(recorded(d.abilityIn)||recorded(d.abilityOut))&&!d.activityName?.trim()){msg.textContent='Name the task before recording an ability score.';return}
+ if(!maySave(d)){msg.textContent='Record work or a session observation first.';return}
+ if(k!=='copy'&&(!store.get()[sess.n]?.f.consent||d.date!==todayKey())){msg.textContent='Check consent and reopen today’s visit before saving.';return}
+ const text=$('#dayPreview').value;
+ let clipboard;
+ if(k!=='save'){
+ try{clipboard=navigator.clipboard.writeText(text).then(()=>true,()=>false)}catch{clipboard=false}
  }
+ const saved=k==='copy'?null:await saveSession();
+ const copied=k==='save'?null:await clipboard;
+ if(!msg.isConnected)return;
+ if(text!==$('#dayPreview').value){msg.textContent='The entry changed. Review and repeat for the latest version.';return}
+ const status=saved===null?'':saved?'Saved on this device. ':'Save failed. Check your account and storage. ';
+ if(copied===false){$('#dayPreview').focus();$('#dayPreview').select()}
+ msg.textContent=status+(copied===null?'':copied?'Copied. Paste into the authorised chat and check before sending.':'Message selected. Choose Copy and paste into the authorised chat.')
+
 });
 
 const boot = d => { start(d); showRoute(); const clientView = route === 'home'; if (!clientView && !role) showRole(); else if (!clientView && role === 'physio') { if (!ackInfo()) showAck();  if (Vault.locked) showLock(); else armAutoLock(); }
