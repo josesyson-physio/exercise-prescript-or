@@ -20,6 +20,17 @@ Only the physiotherapist uses the app. It is not a two-way app: clients receive 
 
 The quick intake (15 questions in the client's language) is done together in the session, on the physio's phone.
 
+## Practice tools (Studio 13)
+
+The **Practice** page (Home › Practice, or `#practice`) and the **Practice tools** card on every patient's progress page add six tools. Everything is made on the phone; nothing is uploaded.
+
+1. **Your brand everywhere.** Profile now holds phone, services line, UPI ID, Google review link, default visit fee and a brand colour. The logo, name, qualification, registration number and phone head every image card; the WhatsApp sign-off includes the phone; the assessment PDF uses the physio's own practice name. The message preview has a **Branded plan card** (PNG of the approved plan), and Profile has a **Digital visiting card** with a WhatsApp QR code.
+2. **Billing and packages.** Per patient: visit fee, visits, packages (for example 10 visits for ₹6,000, then visits count down), payments by UPI, cash, card or bank transfer, receipts with numbers (R-0001…), a statement, and a payment request card with a UPI QR for the balance. The Practice page shows money collected this month and today, pending dues and visits. Billing is stored in the encrypted vault and included in backups.
+3. **Record and send.** The camera records up to 30 s with the exercise name and dose burned into the video and a face-out-of-frame guide. The camera opens only after the consent box is ticked; the consent date is saved to the patient record. Client videos are never stored by the app: share or save, and they are gone. **My demo videos** are the physio's own recordings (no patients), kept in this browser's IndexedDB and not in encrypted backups.
+4. **Progress card.** An image comparing first and latest values of the chosen measures (pain, range of motion, function scores), marked improved, changed or no change. The patient ID is never printed.
+5. **Return to sport.** Single, triple, crossover and 6 m timed hop tests plus quadriceps and hamstring strength, with the limb symmetry index (involved ÷ other side; timed hop inverted), colour-coded against 90%. A seven-item readiness checklist (two items ticked from the tests), copy for notes, save to progress, and a result card. References: Noyes 1991, Grindem 2016, Kyritsis 2016, Webster 2008. Decision support only.
+6. **WhatsApp messages.** Exercise and appointment reminders, missed visit check-in, payment reminder (amount and UPI ID filled in from billing), Google review request and discharge thank-you, in English, ಕನ್ನಡ, हिन्दी, తెలుగు, தமிழ் and മലയാളം. The physio edits the text, ticks the check box, then copies it or opens the client's WhatsApp chat (when the client ID is a phone number). Translations should be read once by a native speaker before first use.
+
 ## Assess with your client
 
 The Assess screen makes the phone a visible clinical instrument during the session: a posture photo with tap-to-place landmarks (head position, plumb line, shoulder and pelvic level), the phone as an inclinometer goniometer for seven movements (with manual entry as fallback), a 30-second sit-to-stand counter, single-leg balance timer, and a 0–10 pain scale the client taps themselves. Measurements can suggest examination findings (the physio confirms), appear in the plan and notes, compare with the last visit, and can be shown to the client on a clean results screen. Photos are never stored.

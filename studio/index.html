@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'sha256-dtNUbHC43BybrQoRaEI3prhjUBwv9MGygUrjB3vTy4Y=' 'sha256-+lvoipRxkBR/wDjqZPePpF9tk7ntxxnToEX1f/HAapE=' 'sha256-XQrpMAKlpU53lTOMyHUtRC/35SRMHBGd+IYtctpy/QY=' 'sha256-cnF3zXkrYaRI0eg0MKsFikk2kE+N+46y3Y29oTmNY3Y=' 'sha256-i1Llb27X/A34VR+cpJX6mL1OUfU1gXCTVT28Z2X/mbQ=' 'sha256-Jky5pIL3bzk4NCTEAb2OaOK2GkWR4DAePUlYOxJMsK0=' 'sha256-vrA9wM9024E2I4YP5XvBq3zcpW/7bySKsjCPSJYhHAI=' 'sha256-jNaPpUC76Qv9Jc+3gWDzIG/YB9ppfdCbg418rb5Pnuo=' 'sha256-OgJMKi822sUFD4bM8p8Da2uu0fVMZVP2xtuqODrc+aM=' 'sha256-FPNN/8YppsYrb1WONHXTyN/uDpy+2hjK7RIc2ENt7mg=' 'sha256-VYI+FbYVuFIQUAS3xsf0fM6DYqujJH0YgmTwiV9IjZw='; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; media-src 'self' blob:; connect-src 'self'; font-src 'self'; manifest-src 'self'; worker-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'; upgrade-insecure-requests">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'sha256-dtNUbHC43BybrQoRaEI3prhjUBwv9MGygUrjB3vTy4Y=' 'sha256-+lvoipRxkBR/wDjqZPePpF9tk7ntxxnToEX1f/HAapE=' 'sha256-XQrpMAKlpU53lTOMyHUtRC/35SRMHBGd+IYtctpy/QY=' 'sha256-cnF3zXkrYaRI0eg0MKsFikk2kE+N+46y3Y29oTmNY3Y=' 'sha256-i1Llb27X/A34VR+cpJX6mL1OUfU1gXCTVT28Z2X/mbQ=' 'sha256-Jky5pIL3bzk4NCTEAb2OaOK2GkWR4DAePUlYOxJMsK0=' 'sha256-vrA9wM9024E2I4YP5XvBq3zcpW/7bySKsjCPSJYhHAI=' 'sha256-jNaPpUC76Qv9Jc+3gWDzIG/YB9ppfdCbg418rb5Pnuo=' 'sha256-9PdzCS/HtvDso46VZFQNNIzyBhNp5KClAkGGXtb/iCg=' 'sha256-FPNN/8YppsYrb1WONHXTyN/uDpy+2hjK7RIc2ENt7mg=' 'sha256-VYI+FbYVuFIQUAS3xsf0fM6DYqujJH0YgmTwiV9IjZw='; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; media-src 'self' blob:; connect-src 'self'; font-src 'self'; manifest-src 'self'; worker-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'; upgrade-insecure-requests">
 <meta name="referrer" content="no-referrer">
 <meta name="description" content="Exercise Prescriptor by MotionPlus Physio: a precision tool for physiotherapists treating orthopaedic and sports conditions in the client’s home. Built on 23 clinical-reasoning factors.">
 <meta name="theme-color" content="#0e1b2b">
@@ -1826,7 +1826,54 @@ body[data-route=care] .brand{pointer-events:auto}
 .detail12 summary{color:var(--aqua);font-size:14px;cursor:pointer;line-height:1.4;padding:9px 0;font-weight:600}
 #confirmCard .timing12{padding:12px;background:light-dark(#fff4d8,#362b14);color:light-dark(#6d4300,#ffdb89);border-radius:12px}
 #confirmCard .check12{scroll-margin-top:86px}
-</style><style>.svTile .epArrow{width:13px;height:13px;flex:0 0 13px;border-top:2px solid currentColor;border-right:2px solid currentColor;position:relative;margin-right:3px}.epArrow::before{content:"";position:absolute;top:-1px;right:-1px;width:16px;height:2px;background:currentColor;transform-origin:right;transform:rotate(-45deg)}</style></head>
+</style><style>.svTile .epArrow{width:13px;height:13px;flex:0 0 13px;border-top:2px solid currentColor;border-right:2px solid currentColor;position:relative;margin-right:3px}.epArrow::before{content:"";position:absolute;top:-1px;right:-1px;width:16px;height:2px;background:currentColor;transform-origin:right;transform:rotate(-45deg)}</style><style>/* Practice Pro */
+.pxHero p{color:#dce8ff;max-width:560px;line-height:1.45;margin:8px 0 0;font-size:15px}
+.pxHero small{color:#9fc4ff;font-weight:750;letter-spacing:.04em}
+.pxHero h1{color:#fff;margin:6px 0 0}
+.pxStats{display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:10px;margin:14px 0}
+.pxStat{background:light-dark(#fff,#112438);border:1px solid var(--edge);border-radius:18px;padding:12px 14px;min-width:0}
+.pxStat small{display:block;color:var(--muted);font-size:12.5px;font-weight:600;line-height:1.3}
+.pxStat b{display:block;font-size:22px;letter-spacing:-.02em;margin-top:4px;font-variant-numeric:tabular-nums;overflow-wrap:anywhere}
+.pxStat.ok b{color:var(--ok)}.pxStat.warn b{color:var(--peach)}
+.pxTool{width:100%;text-align:left;cursor:pointer;font:inherit;font-size:17px}
+.pxTool svg{width:38px;height:38px;flex:none;color:var(--brand)}
+.pxTool span{display:grid;gap:3px}.pxTool small{font-size:13px;font-weight:500;color:var(--muted);letter-spacing:0}
+.pxPreview{display:block;width:100%;max-width:520px;margin:6px auto 4px;border-radius:18px;border:1px solid var(--edge);box-shadow:0 10px 30px light-dark(rgba(14,27,43,.12),rgba(0,0,0,.4))}
+.pxNote{font-size:12.5px;color:var(--muted);line-height:1.45}
+.pxWarn{font-size:13px;color:var(--stop);font-weight:600;min-height:0;margin:4px 0}
+.pxWarn:empty{display:none}
+.pxPair{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;align-items:end}
+.pxPair[hidden]{display:none}
+.pxPair>.btn{min-height:44px}
+.pxLog{display:flex;align-items:center;gap:10px;padding:10px 0;border-top:1px solid var(--edge)}
+.pxLog span{flex:1;min-width:0;font-weight:650;font-size:14.5px}
+.pxLog small{display:block;font-weight:500;color:var(--muted);font-size:12.5px;margin-top:2px;overflow-wrap:anywhere}
+.pxLog b{font-variant-numeric:tabular-nums;white-space:nowrap}
+.pxLog b.pxIn{color:var(--ok)}
+.pxLog .btn{min-height:36px!important;padding:6px 12px!important;font-size:13px!important}
+.pxCam{position:relative;border-radius:20px;overflow:hidden;background:#000;margin-top:14px;aspect-ratio:3/4;max-height:66vh}
+.pxCam video{width:100%;height:100%;object-fit:cover;display:block}
+.pxGuide{position:absolute;inset:16% 14% 12%;border:2px dashed rgba(255,255,255,.65);border-radius:26px;pointer-events:none}
+.pxGuide span{position:absolute;bottom:12px;left:50%;transform:translateX(-50%);white-space:nowrap;font-size:12px;font-weight:700;color:#fff;background:rgba(0,0,0,.45);padding:4px 10px;border-radius:999px}
+.pxCap{position:absolute;left:0;right:0;top:0;padding:14px 16px 26px;background:linear-gradient(rgba(0,0,0,.65),transparent);color:#fff;pointer-events:none}
+.pxCap b{display:block;font-size:18px}.pxCap small{color:#ffe3a3;font-weight:650}
+.pxRecT{position:absolute;right:12px;bottom:12px;background:#d7263d;color:#fff;font-weight:800;font-size:13px;padding:5px 10px;border-radius:999px;font-variant-numeric:tabular-nums}
+.pxRecBtn.on{background:#d7263d!important;color:#fff!important;border-color:#d7263d!important}
+.pxOut{width:100%;border-radius:18px;background:#000;margin-top:14px;max-height:66vh}
+.pxRts{display:grid;gap:6px;margin:12px 0}
+.pxRtsR{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,1fr) minmax(0,1fr) 58px;gap:8px;align-items:center}
+.pxRtsR span{font-size:13.5px;font-weight:650;line-height:1.25;min-width:0}
+.pxRtsR span small{display:block;color:var(--muted);font-weight:500;font-size:11.5px}
+.pxRtsR .field{min-height:44px;font-size:16px;width:100%;padding:8px 10px;text-align:center}
+.pxRtsR b{text-align:right;font-variant-numeric:tabular-nums;font-size:15px}
+.pxRtsH span{font-size:11.5px;color:var(--muted);font-weight:700}
+.pxRts b.ok,.pxSum.ok{color:var(--ok)}.pxRts b.warn,.pxSum.warn{color:var(--peach)}.pxRts b.stop,.pxSum.stop{color:var(--stop)}
+.pxSum{font-weight:750;margin:10px 0 0}
+.pxRef summary{cursor:pointer;font-weight:650;font-size:14px;padding:10px 0;min-height:44px}
+.pxRef li{font-size:12.5px;line-height:1.45;color:var(--muted);margin:0 0 6px}
+.svGrid>.pxWide{grid-column:1/-1}
+@media (max-width:560px){.pxPair{grid-template-columns:1fr}.pxRtsR{grid-template-columns:minmax(0,1.3fr) minmax(0,1fr) minmax(0,1fr) 52px;gap:6px}}
+</style></head>
 <body><noscript>Download the HTML file and open it in a browser with JavaScript enabled.</noscript><div id="paper"></div>
 <a class="skip" href="#main">Skip to content</a>
 <header class="topbar">
@@ -1843,7 +1890,7 @@ body[data-route=care] .brand{pointer-events:auto}
 <div id="main">
 <nav id="epModes" aria-label="Workspace"><a href="#prescribe"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 13h5l4-10 4 18 3-8h4"/></svg>Exercise Prescription</a><a href="#day-counter"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 11l10-8 10 8M5 9v11h14V9M9 14h6m-3-3v6"/></svg>Day Counter</a></nav>
 <section class="page" data-page="care" hidden><div id="careRoot"></div></section>
-<section class="page sv" data-page="dashboard" hidden></section><section class="page sv" data-page="patients" hidden></section><section class="page sv" data-page="protocols" hidden></section><section class="page sv" data-page="profile" hidden></section><!-- Prescribe -->
+<section class="page sv" data-page="dashboard" hidden></section><section class="page sv" data-page="patients" hidden></section><section class="page sv" data-page="protocols" hidden></section><section class="page sv" data-page="profile" hidden></section><section class="page sv" data-page="practice" hidden></section><!-- Prescribe -->
 <section class="page" data-page="prescribe">
   <div class="wrap">
     <div class="prehead">
@@ -4587,7 +4634,7 @@ function preview12(text,ref=null){
  const sig=ref===null?reviewed()&&planSig():approved12(store.get()[ref])&&store.get()[ref].approved12;
  if(!sig)return toast('Review the plan before sharing.');
  draft12={text,ref,sig};
- svPopup('Review patient message','<p>Check the approved wording. To change instructions, return to the plan and review it again.</p><div class="message12">'+esc(text)+'</div><label class="svTick"><input id="permit12" type="checkbox"> I verified the recipient and permission to share with the patient or authorised caregiver.</label><button type="button" id="copy12" class="btn go">Copy for WhatsApp</button><p>Paste and send manually. The copied text may remain on your clipboard.</p>')
+ svPopup('Review patient message','<p>Check the approved wording. To change instructions, return to the plan and review it again.</p><div class="message12">'+esc(text)+'</div><label class="svTick"><input id="permit12" type="checkbox"> I verified the recipient and permission to share with the patient or authorised caregiver.</label><button type="button" id="copy12" class="btn go">Copy for WhatsApp</button><button type="button" class="btn" data-px="plancard">Branded plan card (image)</button><p>Paste and send manually. The copied text may remain on your clipboard.</p>')
 }
 
 const planSig=()=>signature12(f,plan);
@@ -4759,7 +4806,7 @@ const start = d => {
 };
 
 /* ---------- Web app: pages, clients, security controls, lock screen ---------- */
-const ROUTES = ['dashboard', 'patients', 'protocols', 'profile','care','prescribe', 'assess', 'review', 'learn', 'library', 'handbook', 'clients', 'resources', 'references', 'security', 'ethics', 'privacy', 'about'];
+const ROUTES = ['dashboard', 'patients', 'protocols', 'profile','practice','care','prescribe', 'assess', 'review', 'learn', 'library', 'handbook', 'clients', 'resources', 'references', 'security', 'ethics', 'privacy', 'about'];
 let route = 'prescribe';
 function showRoute() {if(route==='care')hcHide();document.querySelectorAll('.page.sv').forEach(x=>x.replaceChildren());
   clearTimeout(window._lq);clearTimeout(window._hq);clearTimeout(window._sq);
@@ -5135,7 +5182,7 @@ function closeSheet() {vStop();vDraft=null; const w = $('#sheet'); w.classList.r
 const grab = '<div class="grab" aria-hidden="true"></div>';
 
 /* ---------- Search everything ---------- */
-const PAGES = [['prescribe', 'Prescribe', 'Build a new plan'], ['assess', 'Assess', 'Posture photo, goniometer and timed tests'], ...(STUDENTS_ON ? [['learn', 'Learn', 'Games for students']] : []), ['clients', 'Clients', 'Saved clients and progress'], ['library', 'Library', 'All exercises'], ['handbook', 'Handbook', 'Physiotherapy handbook and special tests'], ['resources', 'Resources', 'Outcome measures and guides'], ['references', 'References', 'Evidence behind the app'], ['security', 'Security', 'Passcode, backup and audit'], ['ethics', 'Ethics', 'How decisions stay with the physio'], ['review', 'Clinical review', 'Expert validation of the content'], ['privacy', 'Privacy', 'What is stored and why'], ['about', 'About', 'Exercise Prescriptor by MotionPlus Physio']];
+const PAGES = [['prescribe', 'Prescribe', 'Build a new plan'], ['assess', 'Assess', 'Posture photo, goniometer and timed tests'], ...(STUDENTS_ON ? [['learn', 'Learn', 'Games for students']] : []), ['clients', 'Clients', 'Saved clients and progress'], ['library', 'Library', 'All exercises'], ['handbook', 'Handbook', 'Physiotherapy handbook and special tests'], ['resources', 'Resources', 'Outcome measures and guides'], ['references', 'References', 'Evidence behind the app'], ['security', 'Security', 'Passcode, backup and audit'], ['ethics', 'Ethics', 'How decisions stay with the physio'], ['review', 'Clinical review', 'Expert validation of the content'], ['practice', 'Practice', 'Billing, videos, return-to-sport tests and client messages'], ['privacy', 'Privacy', 'What is stored and why'], ['about', 'About', 'Exercise Prescriptor by MotionPlus Physio']];
 function openSearch() {if(route==='care')return;
   loadHB().catch(() => {}); loadST().catch(() => {});
   openSheet(`${grab}<h2 id="sheetTitle" class="vh">Search</h2><div class="sbox"><input class="field" id="sq" type="search" placeholder="Exercise, client, condition or page" autocomplete="off" enterkeyhint="go" aria-label="Search everything"></div><div id="sres" class="sres"></div>`, '#sq');
@@ -5417,7 +5464,7 @@ function setRole(r) {
   if (r === 'physio') { if (!ackInfo()) showAck(); else document.body.classList.remove('locked'); if (Vault.locked) showLock(); location.hash = 'prescribe'; }
   else { document.body.classList.remove('locked'); $('#ack').hidden = true; $('#lock').hidden = true; location.hash = 'learn'; toast('Student mode. Learn by playing.'); }
 }
-const STUDENT_BLOCKED = ['dashboard', 'patients', 'protocols', 'profile','care','prescribe', 'clients', 'assess'];
+const STUDENT_BLOCKED = ['dashboard', 'patients', 'protocols', 'profile','practice','care','prescribe', 'clients', 'assess'];
 
 /* ---------- Learn: games for students ---------- */
 const BINGO = [
@@ -5870,7 +5917,7 @@ const loadReport = () => window.EPReport ? Promise.resolve() : (repLoading = rep
 function reportData() {
   const d = f.assess || { rom: [], sts: null, bal: {}, posture: {} }, ack = ackInfo() || {};
   const b = as.baseline;
-  return { v: 1, ref: f.name || 'Client', date: new Date().toLocaleDateString('en-GB', { day: 'numeric', month: 'short', year: 'numeric' }), physio: review.by || ack.name || '', clinic: 'MotionPlus Physio', area: REGION_NAME[f.region] || '', region: f.region || '', explain: LS.get('rx-rep-explain') !== 'off', code: 'EPX-' + Math.random().toString(36).slice(2, 6).toUpperCase(),
+  return { v: 1, ref: f.name || 'Client', date: new Date().toLocaleDateString('en-GB', { day: 'numeric', month: 'short', year: 'numeric' }), physio: review.by || svDB().profile?.name || ack.name || '', clinic: svDB().profile?.clinic || '', area: REGION_NAME[f.region] || '', region: f.region || '', explain: LS.get('rx-rep-explain') !== 'off', code: 'EPX-' + Math.random().toString(36).slice(2, 6).toUpperCase(),
     spots: (f.spots || []).filter(id => SPOT[id]).map((id, i) => ({ x: SPOT[id].x, y: SPOT[id].y, v: SPOT[id].v, label: SPOT[id].lab, main: i === 0 })),
     pain: Number(f.pain), posture: d.posture && d.posture.items ? d.posture : null,
     mediaAngles:(d.mediaAngles||[]).map(r=>({...r,name:ROM_MV.find(m=>m[0]===r.mv)?.[1]||"Joint"})),
@@ -7040,7 +7087,7 @@ async function svSave(old){
  try{const v=JSON.parse(LS.get('rx-vault'));if(!await Vault.writeVault(v.salt?unb64(v.salt):null))throw Error();return db===Vault.db&&unlockedLibrary()}
  catch{if(old&&db===Vault.db)db.studio=old;toast('Could not save. Check available storage.');return false}
 }
-function svSign(){const p=svDB().profile;return [p.qualification,p.reg,p.clinic,p.signature].filter(Boolean).join(' · ')||null}
+function svSign(){const p=svDB().profile;return [p.qualification,p.reg?'Reg. '+p.reg:'',p.clinic,p.phone,p.signature].filter(Boolean).join(' · ')||null}
 function svLogo(){const u=svDB().profile.logo;return /^data:image\/png;base64,/.test(u||'')?'<img alt="Practice logo" style="max-width:120px;max-height:64px" src="'+esc(u)+'">':''}
 const svBtn=(k,l,v='',on=false)=>'<button type="button" class="btn '+(on?'go':'')+'" data-sv="'+k+'" data-ref="'+esc(v)+'">'+esc(l)+'</button>';
 const svLink=(k,l)=>'<a class="btn" href="#'+k+'">'+l+'</a>';
@@ -7072,7 +7119,7 @@ function svHome(){
  return '<div class="svHero"><small>'+esc(new Date().toLocaleDateString('en-IN',{weekday:'long',day:'numeric',month:'long'}))+'</small><h1>Good '+(h<12?'morning':h<17?'afternoon':'evening')+esc(nm?', '+nm:'')+'</h1>'+svActions(svBtn('new','＋ New patient','',true),svLink('patients','Continue care'))+'</div>'+
  (z.rx?svCard('Unfinished assessment',esc(z.rx.f.name)+'<div class="svActions"><button class="btn" data-rxdraft="open">Resume assessment</button><button class="btn" data-rxdraft="drop">Discard</button></div>'):'')+
  (z.draft?svCard('Unfinished entry',esc(z.draft.data.code||'Day Counter')+' · '+esc(z.draft.data.date)+svActions(svBtn('recover','Resume draft'),svBtn('discard','Discard'))):'')+
- '<div class="svGrid">'+tile('prescribe','Exercise Prescription','Orthopaedics & sports · 23 factors','M5 25H14L20 9L28 39L34 25H43')+tile('day-counter','Day Counter','All specialities · Daily notes','M8 11H40V40H8ZM16 6V16M32 6V16M8 21H40M18 30L22 34L30 26')+'</div>'+
+ '<div class="svGrid">'+tile('prescribe','Exercise Prescription','Orthopaedics & sports · 23 factors','M5 25H14L20 9L28 39L34 25H43')+tile('day-counter','Day Counter','All specialities · Daily notes','M8 11H40V40H8ZM16 6V16M32 6V16M8 21H40M18 30L22 34L30 26')+'<a class="svTile pxWide" href="#practice"><svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="'+PX_IC.bill+'"/></svg><span>Practice<small>Billing · UPI receipts · videos · return to sport · messages</small></span><b aria-hidden="true" class="epArrow"></b></a>'+'</div>'+
  svActions(svLink('protocols','My protocols'),svLink('library','Exercise library'),svBtn('demo','Guided demo'))+
  '<div class="svGrid">'+svCard('Recent patients',active.length?svList(active.slice(0,4)):svInfo()||'<p>Your first saved patient will appear here.</p>')+svCard('Upcoming reviews',due.length?svList(due.slice(0,4)):'<p>Add a review date from a patient’s progress page.</p>')+'</div>'+
  (unlockedLibrary()&&(!LS.get('svBackup')||LS.get('svBackup')<=addDays(todayKey(),-7))?svCard('Backup reminder','<p>Keep an encrypted copy before changing devices or clearing browser data.</p>'+svBtn('backup','Download backup')):'')
@@ -7082,11 +7129,12 @@ function svRender(){
  if(Vault.locked){el.replaceChildren();return true}
  const z=svDB(),p=z.profile;
  if(route==='dashboard')el.innerHTML=svHome();
+ if(route==='practice')el.innerHTML=pxHome();
  if(route==='patients')el.innerHTML='<h1>Patients</h1>'+svActions(svBtn('new','＋ New patient','',true),svLink('clients','Prescription records'))+svInfo()+svCard('Find a patient',svField('Search','Search by ID, name or specialty','', 'search')+'<label class="svTick"><input id="svArchive" type="checkbox"> Show archived only</label><div id="svResults">'+svList(svRows().filter(r=>!r.c.archived))+'</div>')+'<p>Recent notes are limited to the latest visit and two earlier entries. Keep your required clinical records separately.</p>';
  if(route==='profile'){
  svTempLogo=p.logo||'';
  el.innerHTML='<h1>Profile</h1>'+svCard('Appearance','<div class="svActions">'+THEMES.map(([k,n])=>'<button class="btn" data-theme-pick="'+k+'" aria-pressed="'+((LS.get('rx-theme')||'auto')===k)+'">'+n+'</button>').join('')+'</div>')+
- svCard('Professional details',svInfo()||(svLogo()+svField('name','Display name',p.name||ackInfo()?.name)+svField('qualification','Qualification',p.qualification)+svField('reg','Registration number',p.reg)+svField('clinic','Practice',p.clinic)+svField('signature','Typed sign-off for reports',p.signature)+'<label>Practice logo<input class="field" type="file" id="svLogo" accept="image/png,image/jpeg,image/webp"></label><div id="svPreview"></div>'+svActions(svBtn('profile','Save profile','',true),svBtn('noLogo','Remove logo'))))+
+ svCard('Professional details',svInfo()||(svLogo()+svField('name','Display name',p.name||ackInfo()?.name)+svField('qualification','Qualification',p.qualification)+svField('reg','Registration number',p.reg)+svField('clinic','Practice',p.clinic)+svField('signature','Typed sign-off for reports',p.signature)+svField('phone','Phone / WhatsApp',p.phone,'tel')+svField('services','One line about your services, for example Home physiotherapy · Sports injuries',p.services)+svField('upi','UPI ID for payments',p.upi)+svField('review','Google review link',p.review,'url')+svField('fee','Default visit fee (₹)',p.fee)+'<label>Brand colour<select class="field" id="svcolor">'+Object.entries(PX_COL).map(([k,c])=>'<option value="'+k+'"'+((p.color||'navy')===k?' selected':'')+'>'+c[2]+'</option>').join('')+'</select></label>'+'<label>Practice logo<input class="field" type="file" id="svLogo" accept="image/png,image/jpeg,image/webp"></label><div id="svPreview"></div>'+svActions(svBtn('profile','Save profile','',true),svBtn('noLogo','Remove logo'),pxBtn('card','Preview visiting card'))))+
  svCard('This device','<p>Local account only. Use the same browser to return. Keep your backup and recovery key separately.</p>'+svActions(svLink('security','Security & restore'),svBtn('backup','Encrypted backup'),svLink('privacy','Privacy'),'<button class="btn" data-more>More tools</button>'))+svActions('<button class="btn" data-search>Search tools</button>',svLink('assess','Assessment'),svLink('handbook','Handbook'),svLink('ethics','Ethics'),svLink('about','About'))
  }
  if(route==='protocols')el.innerHTML='<h1>My protocols</h1><p>Personal activity lists for Day Counter. Add only what you have selected. Prescription templates stay in Exercise Prescription.</p>'+svInfo()+svProtocols(false)+svCard('Create a list',svProtocolForm({}))+svLink('prescribe','Prescription workspace');
@@ -7144,7 +7192,7 @@ function svChart(key){
  svPopup([r.id,r.name].filter(Boolean).join(' · '),'<p>'+esc(r.info)+' · '+esc(r.n)+(r.n===1?' treatment day':' treatment days')+(r.raw.planned?' / '+esc(r.raw.planned)+' planned':'')+'</p>'+
  (c.archived?svBtn('archive','Restore patient'):svActions(continueBtn,svBtn('miss','Missed visit')))+(c.missed?'<p>Last missed · '+esc(c.missed)+' '+svBtn('unmiss','Undo')+'</p>':'')+
  svCard('Progress',ms.map((m,i)=>'<div class="svMeasure">'+svReading(m)+(i<(c.metrics||[]).length?svActions(svBtn('metric','Record / correct',i),svBtn('drop','Remove',i)):'')+'</div>').join('')+svBtn('metric','＋ Add measure'))+
- svCard('Reports',svActions(svBtn('initial','Initial assessment'),svBtn('final','Discharge summary'))+'<p>Open the treatment session for the daily report.</p>')+
+ pxChartCard(key)+svCard('Reports',svActions(svBtn('initial','Initial assessment'),svBtn('final','Discharge summary'))+'<p>Open the treatment session for the daily report.</p>')+
  svField('Review','Next review',r.due,'date')+svActions(svBtn('date','Save date'),c.archived?'':svBtn('archive','Archive patient'),svBtn('erase','Delete record')))
 }
 function svForm(r,end){
@@ -7199,7 +7247,7 @@ document.addEventListener('click',async e=>{
  if(k==='noLogo'){svTempLogo='';$('#svPreview').textContent='Save to remove the logo.';return}
  if(k==='chart')return svChart(v);
  const old=structuredClone(z);
- if(k==='profile'){z.profile={logo:svTempLogo};for(const t of ['name','qualification','reg','clinic','signature'])z.profile[t]=svVal(t);if(await svSave(old)){svRender();toast('Profile saved.')}return}
+ if(k==='profile'){z.profile={logo:svTempLogo};for(const t of ['name','qualification','reg','clinic','signature','phone','services','upi','review','fee','color'])z.profile[t]=svVal(t);if(z.profile.upi&&!/^[\w.\-]{2,256}@[A-Za-z][A-Za-z0-9.]{1,63}$/.test(z.profile.upi)){z.profile=old.profile;toast('Check the UPI ID, for example yourname@okhdfcbank.');return}if(z.profile.review&&!/^https:\/\/\S+$/.test(z.profile.review)){z.profile=old.profile;toast('The review link must start with https://');return}if(await svSave(old)){svRender();toast('Profile saved.')}return}
  if(k==='recover'){
  if(hcDirty&&!confirm('Replace the current unsaved entry?'))return;
  const d=z.draft;hcReset();hc=structuredClone(d.data);hcNew=d.pending;hcFound=d.found;hcTab=hcGroup(hc.group);hcDirty=svRecover=true;svDraftText=d.text||'';if(svDraftText)hcStage=2;location.hash='day-counter';return}
@@ -7302,6 +7350,575 @@ document.addEventListener('click',async e=>{
  catch{msg.textContent='Restore failed. Check the file, original passcode or recovery key and device space.'}
  finally{btn.disabled=false;const box=$('#secret12');if(box)box.value=''}
 });
+
+/* ===================== Practice Pro =====================
+   Physio branding, billing and packages, record-and-send exercise videos,
+   progress cards, return-to-sport testing and WhatsApp messages.
+   Patient records stay encrypted in this browser. Client videos are never stored.
+   Physio demo videos (no patients) stay in this browser's IndexedDB. */
+const PX={out:null,url:'',cam:null,rec:null,chunks:[],raf:0,timer:0,mode:'client',key:'',ex:'',dose:'',facing:'environment',sound:true,names:[],draft:null,
+ rts:{key:'',side:'Right',v:{},tick:{}},rem:{t:'exercise',l:'en',key:''}};
+const PX_COL={navy:['#0b1f3a','#1d4f9a','Navy'],red:['#6d0f1c','#d7263d','Motion red'],teal:['#05343c','#0f7c8a','Teal'],violet:['#23124d','#5b35b1','Violet'],green:['#0a3426','#16865a','Green']};
+const PX_FONT='-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,"Noto Sans","Noto Sans Devanagari","Noto Sans Kannada","Noto Sans Telugu","Noto Sans Tamil","Noto Sans Malayalam",Arial,sans-serif';
+const pxP=()=>svDB().profile||{};
+const pxRs=n=>'₹'+Math.round(Number(n)||0).toLocaleString('en-IN');
+const pxNum=v=>{const n=parseFloat(String(v??'').replace(/[^\d.]/g,''));return isFinite(n)?n:0};
+const pxFmt=n=>Number.isInteger(n)?String(n):n.toFixed(1);
+const pxId=()=>Date.now().toString(36)+Math.random().toString(36).slice(2,6);
+const pxDate=(d,l='en')=>{try{return new Date(d+'T12:00:00').toLocaleDateString(l+'-IN',{day:'numeric',month:'short',year:'numeric'})}catch{return d}};
+const pxIni=s=>String(s||'').split(/\s+/).filter(w=>/[A-Za-z]/.test(w)&&!/^dr\.?$/i.test(w)).slice(0,2).map(w=>w[0]).join('').toUpperCase()||'Rx';
+const pxLabel=r=>[r.id,r.name].filter(Boolean).join(' · ');
+const pxBtn=(k,l,v='',go=false,x='')=>'<button type="button" class="btn'+(go?' go':'')+'" data-px="'+k+'" data-ref="'+esc(v)+'"'+(x?' data-x="'+esc(x)+'"':'')+'>'+esc(l)+'</button>';
+const pxStat=(l,v,tone='')=>'<div class="pxStat '+tone+'"><small>'+esc(l)+'</small><b>'+esc(String(v))+'</b></div>';
+function pxBrand(){
+ const p=pxP(),a=ackInfo()||{};
+ return {name:p.name||a.name||'',qual:p.qualification||'',reg:p.reg||'',clinic:p.clinic||'',phone:p.phone||'',upi:String(p.upi||'').trim(),
+  review:p.review||'',services:p.services||'',logo:/^data:image\/(png|jpeg|webp);base64,/.test(p.logo||'')?p.logo:'',col:PX_COL[p.color]||PX_COL.navy}
+}
+
+/* ---------- Image cards (1080 px wide, drawn on this device) ---------- */
+function pxImg(src){return new Promise(r=>{if(!src)return r(null);const i=new Image();i.onload=()=>r(i);i.onerror=()=>r(null);i.src=src})}
+function pxCtx(h=2400){const cv=document.createElement('canvas');cv.width=1080;cv.height=h;const g=cv.getContext('2d');g.fillStyle='#ffffff';g.fillRect(0,0,1080,h);return {cv,g}}
+function pxFont(g,s,w){g.font=(w||500)+' '+s+'px '+PX_FONT}
+function pxText(g,x,y,t,s,o={}){
+ t=String(t??'');let z=s;pxFont(g,z,o.w);
+ if(o.max)while(z>16&&g.measureText(t).width>o.max){z-=2;pxFont(g,z,o.w)}
+ g.fillStyle=o.c||'#0e1b2b';g.textAlign=o.a||'left';g.fillText(t,x,y);g.textAlign='left';return z
+}
+function pxWrap(g,x,y,t,s,max,lh,o={}){
+ pxFont(g,s,o.w);g.fillStyle=o.c||'#0e1b2b';let line='',n=0;
+ for(const w of String(t??'').split(/\s+/).filter(Boolean)){
+  const test=line?line+' '+w:w;
+  if(g.measureText(test).width>max&&line){g.fillText(line,x,y);y+=lh;line=w;if(o.lines&&++n>=o.lines){line='';break}}else line=test
+ }
+ if(line){g.fillText(line,x,y);y+=lh}return y
+}
+function pxRR(g,x,y,w,h,r){g.beginPath();if(g.roundRect)g.roundRect(x,y,w,h,r);else g.rect(x,y,w,h)}
+function pxBox(g,y,h,fill='#f3f6fa'){g.fillStyle=fill;pxRR(g,64,y,952,h,28);g.fill()}
+async function pxHead(g,title,sub){
+ const b=pxBrand(),gr=g.createLinearGradient(0,0,1080,330);gr.addColorStop(0,b.col[0]);gr.addColorStop(1,b.col[1]);
+ g.fillStyle=gr;g.fillRect(0,0,1080,330);
+ let x=64;const logo=await pxImg(b.logo);
+ if(logo){const s=Math.min(140/logo.width,112/logo.height),w=logo.width*s,h=logo.height*s;g.fillStyle='#fff';pxRR(g,56,48,w+28,h+28,22);g.fill();g.drawImage(logo,70,62,w,h);x=56+w+28+28}
+ else{g.fillStyle='rgba(255,255,255,.16)';g.beginPath();g.arc(118,116,62,0,Math.PI*2);g.fill();pxText(g,118,138,pxIni(b.clinic||b.name),56,{w:800,c:'#fff',a:'center'});x=206}
+ pxText(g,x,104,b.clinic||b.name||'Your practice',48,{w:800,c:'#fff',max:1016-x});
+ const line=[b.clinic?b.name:'',b.qual,b.reg?'Reg. '+b.reg:''].filter(Boolean).join(' · ');
+ if(line)pxText(g,x,150,line,28,{c:'rgba(255,255,255,.86)',max:1016-x});
+ if(b.phone)pxText(g,x,192,b.phone,28,{w:650,c:'#fff'});
+ pxText(g,64,284,title,46,{w:800,c:'#fff',max:sub?640:952});
+ if(sub)pxText(g,1016,284,sub,28,{c:'rgba(255,255,255,.82)',a:'right',max:300});
+ return 400
+}
+function pxFinish(cv,g,y){
+ y+=24;g.strokeStyle='#e3e8ef';g.lineWidth=2;g.beginPath();g.moveTo(64,y);g.lineTo(1016,y);g.stroke();
+ y+=50;pxText(g,540,y,'Made with Exercise Prescriptor · rx.motionplusphysio.in',22,{c:'#8592a3',a:'center'});y+=46;
+ const h=Math.max(Math.ceil(y),900),out=document.createElement('canvas');out.width=1080;out.height=h;
+ const o=out.getContext('2d');o.fillStyle='#fff';o.fillRect(0,0,1080,h);o.drawImage(cv,0,0,1080,Math.min(h,cv.height),0,0,1080,Math.min(h,cv.height));return out
+}
+function pxRevoke(){if(PX.url){URL.revokeObjectURL(PX.url);PX.url=''}}
+async function pxShow(cv,name,title,back='',text=''){
+ const blob=await new Promise(r=>cv.toBlob(r,'image/png'));if(!blob)return toast('Could not make the image.');
+ pxRevoke();PX.out={blob,name,text};PX.url=URL.createObjectURL(blob);
+ svPopup(title,'<img class="pxPreview" alt="'+esc(title)+'" src="'+PX.url+'">'+svActions(pxBtn('share','Share',' ',true),pxBtn('save','Download'),back)+'<p class="pxNote">Made on this phone. Nothing is uploaded.</p>')
+}
+async function pxShare(){
+ const o=PX.out;if(!o)return;const file=new File([o.blob],o.name,{type:o.blob.type});
+ try{if(navigator.canShare&&navigator.canShare({files:[file]})){await navigator.share({files:[file]});return}}catch(e){if(e&&e.name==='AbortError')return}
+ pxDownload()
+}
+function pxDownload(){
+ const o=PX.out;if(!o)return;const a=document.createElement('a'),u=URL.createObjectURL(o.blob);a.href=u;a.download=o.name;document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(u),5000);toast('Saved to your downloads.')
+}
+function pxQR(g,text,x,y,size){
+ let m;try{m=window.EP_QR&&window.EP_QR.build(text)}catch{m=null}if(!m)return false;
+ const n=m.length,q=3,cell=size/(n+q*2);g.fillStyle='#fff';g.fillRect(x,y,size,size);g.fillStyle='#0e1b2b';
+ for(let r=0;r<n;r++)for(let c=0;c<n;c++)if(m[r][c])g.fillRect(Math.floor(x+(c+q)*cell),Math.floor(y+(r+q)*cell),Math.ceil(cell),Math.ceil(cell));return true
+}
+function pxUpi(amt,note){
+ const b=pxBrand();
+ return 'upi://pay?pa='+b.upi.replace(/[^\w.@-]/g,'')+'&pn='+encodeURIComponent((b.clinic||b.name||'Physiotherapist').slice(0,40))+(amt>0?'&am='+Math.round(amt):'')+'&cu=INR&tn='+encodeURIComponent((note||'Physiotherapy').slice(0,40))
+}
+function pxQRBlock(g,y,amt,title){
+ const b=pxBrand();pxBox(g,y,340);pxQR(g,pxUpi(amt),96,y+30,280);
+ pxText(g,410,y+92,title,34,{w:750,max:580});pxText(g,410,y+160,pxRs(amt),58,{w:800,c:b.col[1]});
+ pxText(g,410,y+214,'UPI ID: '+b.upi,28,{c:'#33404f',max:580});pxText(g,410,y+262,'Any UPI app › Scan › Upload from gallery',22,{c:'#5b6777',max:580});
+ return y+380
+}
+
+/* ---------- 1. Branding: plan card and digital visiting card ---------- */
+async function pxPlanCard(){
+ if(!$('#permit12')?.checked||!draft12)return toast('Tick the permission box first.');
+ const {text,ref,sig}=draft12;
+ if(!sig||!(ref===null?reviewed()&&sig===planSig():approved12(store.get()[ref])&&store.get()[ref].approved12===sig))return toast('Reopen the plan and review the latest version.');
+ const p=ref===null?plan:sess.p;if(!p)return toast('Reopen the plan first.');
+ const by=ref===null?review.by:(store.get()[ref]?.confirmedBy||''),br=pxBrand();PX.draft={text,ref};
+ const {cv,g}=pxCtx(3200);let y=await pxHead(g,'Home exercise plan',pxDate(todayKey()));
+ if(p.goalText){y=pxWrap(g,64,y+6,'Goal: '+p.goalText,32,952,44,{w:650,c:br.col[1],lines:3})+16}
+ const list=p.exercises.slice(0,10);
+ list.forEach((e,i)=>{
+  g.fillStyle=br.col[1];g.beginPath();g.arc(98,y+22,30,0,Math.PI*2);g.fill();pxText(g,98,y+34,i+1,30,{w:800,c:'#fff',a:'center'});
+  pxText(g,150,y+34,e.name,38,{w:750,max:866});
+  let yy=pxWrap(g,150,y+84,e.dose,30,866,40,{w:600,c:'#22303f',lines:2});
+  yy=pxWrap(g,150,yy,e.freq,27,866,36,{c:'#5b6777',lines:2});
+  y=yy+18;g.strokeStyle='#edf0f4';g.lineWidth=2;g.beginPath();g.moveTo(150,y);g.lineTo(1016,y);g.stroke();y+=30
+ });
+ if(p.exercises.length>10)y=pxWrap(g,64,y,'+ '+(p.exercises.length-10)+' more in the message',28,952,40,{c:'#5b6777'})+10;
+ if(p.painRule){const h=Math.min(320,96+Math.ceil(String(p.painRule).length/52)*40);pxBox(g,y,h,'#fdf0f1');pxText(g,100,y+58,'Pain rule',30,{w:800,c:'#b01e32'});pxWrap(g,100,y+106,p.painRule,28,880,40,{c:'#3b2a2d',lines:5});y+=h+30}
+ if(p.review)pxText(g,64,y+20,'Review in '+p.review,32,{w:750}),y+=60;
+ pxText(g,64,y+20,'Prescribed by '+(by||br.name||'your physiotherapist')+(br.qual?', '+br.qual:''),28,{c:'#33404f',max:952});y+=40;
+ pxWrap(g,64,y+28,'Stop and call your physiotherapist if pain is much worse. Do not change this plan without them.',24,952,34,{c:'#5b6777'});y+=60;
+ pxShow(pxFinish(cv,g,y),'exercise-plan-'+todayKey()+'.png','Plan card','<button type="button" class="btn" data-px="planBack">Back to message</button>')
+}
+async function pxVCard(back=''){
+ const b=pxBrand();if(!b.name&&!b.clinic)return toast('Add your name and practice in Profile first.');
+ const cv=document.createElement('canvas');cv.width=1080;cv.height=1350;const g=cv.getContext('2d');
+ const gr=g.createLinearGradient(0,0,1080,1350);gr.addColorStop(0,b.col[0]);gr.addColorStop(1,b.col[1]);g.fillStyle=gr;g.fillRect(0,0,1080,1350);
+ g.fillStyle='rgba(255,255,255,.06)';g.beginPath();g.arc(980,120,330,0,Math.PI*2);g.fill();
+ const logo=await pxImg(b.logo);let y=90;
+ if(logo){const s=Math.min(220/logo.width,150/logo.height),w=logo.width*s,h=logo.height*s;g.fillStyle='#fff';pxRR(g,72,y,w+40,h+40,28);g.fill();g.drawImage(logo,92,y+20,w,h);y+=h+40+80}
+ else{g.fillStyle='rgba(255,255,255,.16)';g.beginPath();g.arc(150,y+78,78,0,Math.PI*2);g.fill();pxText(g,150,y+104,pxIni(b.clinic||b.name),68,{w:800,c:'#fff',a:'center'});y+=236}
+ pxText(g,72,y,b.name||b.clinic,74,{w:800,c:'#fff',max:936});y+=62;
+ if(b.qual)pxText(g,72,y,b.qual,36,{c:'rgba(255,255,255,.9)',max:936}),y+=50;
+ if(b.reg)pxText(g,72,y,'Reg. '+b.reg,28,{c:'rgba(255,255,255,.75)'}),y+=46;
+ if(b.clinic&&b.name)pxText(g,72,y+16,b.clinic,40,{w:750,c:'#fff',max:936}),y+=70;
+ if(b.services)y=pxWrap(g,72,y+10,b.services,30,936,42,{c:'rgba(255,255,255,.88)',lines:2})+6;
+ if(b.phone)pxText(g,72,y+40,b.phone,52,{w:800,c:'#fff'});
+ const wa=waNum(b.phone);
+ g.fillStyle='#fff';pxRR(g,72,1000,936,270,30);g.fill();
+ if(wa&&pxQR(g,'https://wa.me/'+wa,100,1018,234)){pxText(g,370,1110,'Scan to chat on WhatsApp',36,{w:800,max:610});pxText(g,370,1164,'Point the camera at this code',26,{c:'#5b6777'})}
+ else{pxText(g,104,1120,'Add your phone number in Profile',34,{w:750});pxText(g,104,1170,'to show a WhatsApp QR code here.',28,{c:'#5b6777'})}
+ pxText(g,370,1232,'Made with Exercise Prescriptor',20,{c:'#8592a3'});
+ pxShow(cv,'visiting-card.png','Digital visiting card',back)
+}
+
+/* ---------- 2. Billing and packages ---------- */
+const pxBRead=key=>svDB().bill?.[key]||{fee:'',log:[]};
+function pxPkg(b){const pk=[...b.log].reverse().find(e=>e.t==='pkg');if(!pk)return null;const used=b.log.filter(e=>e.t==='visit'&&e.pk===pk.id).length;return {...pk,used,left:Math.max(0,pk.visits-used)}}
+function pxSum(b){let ch=0,pd=0,visits=0;for(const e of b.log||[]){if(e.t==='pay')pd+=+e.amt||0;else{ch+=+e.amt||0;if(e.t==='visit')visits++}}return {ch,pd,due:Math.round(ch-pd),visits,pkg:pxPkg(b)}}
+async function pxBillSave(key,fn){
+ if(!mineGate())return false;const z=svDB(),old=structuredClone(z);z.bill||={};const b=z.bill[key]||={fee:'',log:[]};
+ if(fn(b,z)===false){z.bill=old.bill;return false}return svSave(old)
+}
+function pxBill(key){
+ const r=svFind(key);if(!r)return toast('Open the patient again.');
+ const b=pxBRead(key),s=pxSum(b),fee=b.fee||pxP().fee||'',pk=s.pkg;
+ const kind=e=>e.t==='pay'?'Payment · '+(e.mode||'')+(e.no?' · R-'+String(e.no).padStart(4,'0'):''):e.t==='pkg'?'Package · '+e.name+' ('+e.visits+' visits)':'Visit'+(e.pk?' · from package':'');
+ const rows=[...b.log].reverse().slice(0,20).map(e=>'<div class="pxLog"><span>'+esc(pxDate(e.d))+'<small>'+esc(kind(e))+(e.note?' · '+esc(e.note):'')+'</small></span><b class="'+(e.t==='pay'?'pxIn':'')+'">'+(e.t==='pay'?'+ ':'')+esc(pxRs(e.amt))+'</b>'+(e.t==='pay'?pxBtn('receipt','Receipt',key,false,e.id):'')+'</div>').join('');
+ svPopup('Billing · '+pxLabel(r),
+  '<div class="pxStats">'+(s.due<0?pxStat('Advance',pxRs(-s.due),'ok'):pxStat('Due',pxRs(s.due),s.due>0?'warn':'ok'))+pxStat('Paid',pxRs(s.pd))+pxStat('Visits',s.visits)+(pk?pxStat('Package left',pk.left+' of '+pk.visits,pk.left?'':'warn'):'')+'</div>'+
+  svActions(pxBtn('visit',pk&&pk.left?'＋ Visit today · from package':'＋ Visit today'+(fee?' · '+pxRs(fee):''),key,true),pxBtn('payForm','＋ Payment',key),pxBtn('pkgForm','New package',key))+
+  svActions(pxBtn('statement','Statement',key),s.due>0?pxBtn('payCard','Payment request card',key):'',s.due>0?pxBtn('remind','Payment reminder',key,false,'payment'):'')+
+  '<div class="pxPair"><label>Visit fee for this patient (₹)<input class="field" inputmode="numeric" id="pxFee" maxlength="7" value="'+esc(fee)+'"></label>'+pxBtn('fee','Save fee',key)+'</div>'+
+  svCard('History',rows||'<p>No entries yet. Add a visit or a payment.</p>')+
+  svActions(b.log.length?pxBtn('undo','Undo last entry',key):'',pxBtn('back','Back to patient',key))+'<p class="pxNote">Saved encrypted on this device with your patient records and included in your backup.</p>')
+}
+function pxPayForm(key){
+ const s=pxSum(pxBRead(key));
+ svPopup('Record payment','<label>Amount (₹)<input class="field" inputmode="numeric" id="pxAmt" maxlength="8" value="'+(s.due>0?s.due:'')+'"></label><label>Paid by<select class="field" id="pxMode">'+['UPI','Cash','Card','Bank transfer'].map(m=>'<option>'+m+'</option>').join('')+'</select></label><label>Date<input class="field" type="date" id="pxD" value="'+todayKey()+'"></label><label>Note (optional)<input class="field" id="pxNt" maxlength="80" placeholder="For example: visits 1–4"></label>'+svActions(pxBtn('pay','Save and make receipt',key,true),pxBtn('bill','Cancel',key)))
+}
+function pxPkgForm(key){
+ svPopup('New package','<p>The package price is charged once. Each visit after that is counted against it.</p><label>Name<input class="field" id="pxPkName" maxlength="60" value="10-visit package"></label><div class="pxPair"><label>Visits<input class="field" inputmode="numeric" id="pxPkN" maxlength="3" value="10"></label><label>Price (₹)<input class="field" inputmode="numeric" id="pxPkP" maxlength="8"></label></div><label>Start date<input class="field" type="date" id="pxD" value="'+todayKey()+'"></label>'+svActions(pxBtn('pkg','Save package',key,true),pxBtn('bill','Cancel',key)))
+}
+async function pxReceipt(key,id){
+ const r=svFind(key),b=pxBRead(key),e=id?b.log.find(x=>x.id===id):[...b.log].reverse().find(x=>x.t==='pay');if(!r||!e)return toast('Record a payment first.');
+ const upto=b.log.slice(0,b.log.indexOf(e)+1),s=pxSum({log:upto}),br=pxBrand(),no='R-'+String(e.no||0).padStart(4,'0');
+ const {cv,g}=pxCtx(2200);let y=await pxHead(g,'Payment receipt',no);
+ pxText(g,64,y,'Received from',26,{c:'#5b6777'});pxText(g,1016,y,'Date',26,{c:'#5b6777',a:'right'});y+=52;
+ pxText(g,64,y,r.name||r.id,40,{w:750,max:620});pxText(g,1016,y,pxDate(e.d),36,{w:650,a:'right'});y+=56;
+ pxBox(g,y,220);pxText(g,104,y+68,'Amount received',28,{c:'#5b6777'});pxText(g,104,y+170,pxRs(e.amt),86,{w:800,c:br.col[1]});pxText(g,976,y+170,'Paid by '+(e.mode||'—'),30,{w:650,a:'right',c:'#33404f'});y+=280;
+ const lines=[];if(s.pkg)lines.push(['Package',s.pkg.name+' · '+s.pkg.left+' of '+s.pkg.visits+' visits left']);
+ lines.push(['Visits so far',String(s.visits)],['Total charged',pxRs(s.ch)],['Total paid',pxRs(s.pd)],s.due<0?['Advance (credit)',pxRs(-s.due)]:['Balance due',pxRs(s.due)]);
+ for(const [k,v] of lines){pxText(g,64,y,k,30,{c:'#5b6777'});pxText(g,1016,y,v,32,{w:700,a:'right',max:600});y+=58}
+ if(e.note)y=pxWrap(g,64,y+6,'Note: '+e.note,28,952,40,{c:'#33404f',lines:2})+4;
+ if(s.due>0&&br.upi)y=pxQRBlock(g,y+24,s.due,'Scan to pay the balance');
+ y+=50;pxText(g,1016,y,'Received by '+(br.name||'Physiotherapist'),30,{w:700,a:'right',max:900});if(br.qual){y+=40;pxText(g,1016,y,br.qual,24,{a:'right',c:'#5b6777'})}
+ pxShow(pxFinish(cv,g,y+10),'receipt-'+no+'.png','Receipt '+no,pxBtn('bill','Back to billing',key))
+}
+async function pxPayCard(key){
+ const r=svFind(key),s=pxSum(pxBRead(key)),br=pxBrand();if(!r)return;if(s.due<=0)return toast('Nothing is due.');if(!br.upi)return toast('Add your UPI ID in Profile first.');
+ const {cv,g}=pxCtx(1600);let y=await pxHead(g,'Payment request',pxDate(todayKey()));
+ pxText(g,64,y,'For physiotherapy sessions',32,{c:'#5b6777'});y+=40;
+ const lines=[['Visits',String(s.visits)],['Total charged',pxRs(s.ch)],['Paid',pxRs(s.pd)]];if(s.pkg)lines.unshift(['Package',s.pkg.name]);
+ y+=20;for(const [k,v] of lines){pxText(g,64,y,k,30,{c:'#5b6777'});pxText(g,1016,y,v,32,{w:700,a:'right',max:600});y+=56}
+ y=pxQRBlock(g,y+10,s.due,'Amount due');
+ y=pxWrap(g,64,y+16,'Thank you. Please share the payment screenshot on this chat once paid.',28,952,40,{c:'#33404f'});
+ pxShow(pxFinish(cv,g,y),'payment-request-'+todayKey()+'.png','Payment request card',pxBtn('bill','Back to billing',key))
+}
+async function pxStatement(key){
+ const r=svFind(key),b=pxBRead(key),s=pxSum(b);if(!r)return;if(!b.log.length)return toast('No entries yet.');
+ const {cv,g}=pxCtx(3400);let y=await pxHead(g,'Statement',pxDate(todayKey()));
+ pxText(g,64,y,r.name||r.id,38,{w:750,max:952});y+=60;
+ const rows=b.log.slice(-28);if(b.log.length>28)pxText(g,64,y,'Latest 28 entries',24,{c:'#5b6777'}),y+=40;
+ for(const e of rows){
+  pxText(g,64,y,pxDate(e.d),28,{c:'#5b6777'});
+  pxText(g,300,y,e.t==='pay'?'Payment · '+(e.mode||''):e.t==='pkg'?e.name:'Visit'+(e.pk?' · package':''),30,{w:600,max:470});
+  pxText(g,1016,y,(e.t==='pay'?'− ':'')+pxRs(e.amt),30,{w:700,a:'right',c:e.t==='pay'?'#137a4b':'#0e1b2b'});y+=52
+ }
+ y+=10;g.strokeStyle='#d5dbe3';g.lineWidth=2;g.beginPath();g.moveTo(64,y);g.lineTo(1016,y);g.stroke();y+=56;
+ for(const [k,v,w] of [['Total charged',pxRs(s.ch)],['Total paid',pxRs(s.pd)],s.due<0?['Advance (credit)',pxRs(-s.due),1]:['Balance due',pxRs(s.due),1]]){pxText(g,64,y,k,w?34:30,{w:w?800:500,c:w?'#0e1b2b':'#5b6777'});pxText(g,1016,y,v,w?40:32,{w:800,a:'right',c:w?pxBrand().col[1]:'#0e1b2b'});y+=58}
+ if(s.due>0&&pxBrand().upi)y=pxQRBlock(g,y+20,s.due,'Scan to pay the balance');
+ pxShow(pxFinish(cv,g,y),'statement-'+todayKey()+'.png','Statement',pxBtn('bill','Back to billing',key))
+}
+function pxBillPick(){
+ if(!mineGate())return;
+ const rows=svRows().filter(r=>!r.c.archived);
+ svPopup('Billing · choose a patient',rows.length?rows.map(r=>{const s=pxSum(pxBRead(r.key));return '<div class="quick12"><button class="svRow" data-px="bill" data-ref="'+esc(r.key)+'"><span><strong>'+esc(pxLabel(r))+'</strong><small>'+(s.due>0?'Due '+esc(pxRs(s.due)):s.visits?esc(s.visits+' visits · settled'):'No billing yet')+'</small></span><b>›</b></button></div>'}).join(''):'<p>Save a patient first. Billing is kept with each patient.</p>')
+}
+
+/* ---------- 3. Record and send (client videos are never stored) ---------- */
+function pxExNames(key){
+ const out=[],add=(n,d)=>{n=String(n||'').trim();if(n&&!out.some(x=>x.n===n))out.push({n,d:d||''})};
+ const r=key?svFind(key):null;
+ try{if(r&&!r.care&&r.raw?.f)savedPlan(r.raw).exercises.forEach(e=>add(e.name,[e.dose,e.freq].filter(Boolean).join(' · ')))}catch{}
+ if(r&&r.care)(r.raw.items||[]).forEach(i=>add(i.name));
+ if(!r&&typeof plan!=='undefined'&&plan)(plan.exercises||[]).forEach(e=>add(e.name,[e.dose,e.freq].filter(Boolean).join(' · ')));
+ return out
+}
+function pxVideo(key='',mode='client'){
+ pxCamStop();PX.key=key;PX.mode=mode;PX.names=pxExNames(key);const f0=PX.names[0]||{n:'',d:''};
+ svPopup(mode==='demo'?'Record a demo video':'Record & send video',
+  (mode==='demo'?'<p>Film yourself doing the exercise once. It stays on this device so you can send it to any client. Do not film patients here.</p>':'<p>Film your client doing the exercise. The exercise name and dose appear on the video. Nothing is kept in the app: share it or save it, and it is gone from here.</p>')+
+  '<label>Exercise<input class="field" id="pxEx" list="pxExList" maxlength="60" value="'+esc(f0.n)+'" placeholder="For example: Straight leg raise"></label><datalist id="pxExList">'+PX.names.map(x=>'<option value="'+esc(x.n)+'">').join('')+'</datalist>'+
+  '<label>Dose on screen<input class="field" id="pxDose" maxlength="80" value="'+esc(f0.d)+'" placeholder="3 sets × 10 · hold 5 s · twice a day"></label>'+
+  (mode==='client'?'<label class="svTick"><input type="checkbox" id="pxConsent"> The client (or carer) agreed to be filmed and to receive this video.</label>':'')+
+  '<label class="svTick"><input type="checkbox" id="pxSound" checked> Record sound, so your voice cues are included</label>'+
+  svActions(pxBtn('camOn','Open camera',key,true),mode==='client'?pxBtn('demos','Send my demo instead',key):'',key?pxBtn('back','Back',key):'')+
+  '<div id="pxCamBox" hidden><div class="pxCam"><video id="pxLive" playsinline muted autoplay></video><div class="pxGuide"><span>Keep the face out of the frame</span></div><div class="pxCap"><b id="pxCapT"></b><small id="pxCapD"></small></div><div class="pxRecT" id="pxRecT" hidden></div></div>'+
+  svActions('<button type="button" class="btn go pxRecBtn" data-px="rec" id="pxRecBtn">● Record (up to 30 s)</button>','<button type="button" class="btn" data-px="flip">Switch camera</button>')+'</div><div id="pxOutBox"></div>')
+}
+function pxExDose(){const n=$('#pxEx')?.value.trim(),x=PX.names.find(y=>y.n===n);if(x&&x.d&&$('#pxDose'))$('#pxDose').value=x.d}
+async function pxCamOn(){
+ if(PX.mode==='client'&&!$('#pxConsent')?.checked)return toast('Tick the consent box before opening the camera.');
+ const ex=$('#pxEx')?.value.trim();if(!ex)return toast('Name the exercise first.');
+ PX.ex=ex;PX.dose=$('#pxDose').value.trim();PX.sound=$('#pxSound').checked;
+ if(!navigator.mediaDevices?.getUserMedia||!window.MediaRecorder||!HTMLCanvasElement.prototype.captureStream)return toast('This browser cannot record video. Use Chrome or Safari on your phone.');
+ pxCamStop();
+ const ask=a=>navigator.mediaDevices.getUserMedia({video:{facingMode:{ideal:PX.facing},width:{ideal:1280},height:{ideal:720}},audio:a});
+ try{PX.cam=await ask(PX.sound)}catch{
+  try{if(!PX.sound)throw 0;PX.cam=await ask(false);PX.sound=false;toast('Recording without sound.')}catch{return toast('Camera blocked. Allow camera access for this site in your browser settings.')}
+ }
+ const v=$('#pxLive');if(!v){pxCamStop();return}
+ v.srcObject=PX.cam;await v.play().catch(()=>{});$('#pxCamBox').hidden=false;$('#pxCapT').textContent=PX.ex;$('#pxCapD').textContent=PX.dose;
+ if(PX.mode==='client'&&PX.key&&unlockedLibrary()){const z=svDB(),old=structuredClone(z),c=z.charts[PX.key]||={};c.videoConsent=[...(c.videoConsent||[]).filter(d=>d!==todayKey()),todayKey()].slice(-20);svSave(old)}
+ $('#pxCamBox').scrollIntoView({behavior:'smooth',block:'start'})
+}
+function pxOverlay(g,w,h,br){
+ const t=Math.round(h*.2),gt=g.createLinearGradient(0,0,0,t);gt.addColorStop(0,'rgba(0,0,0,.72)');gt.addColorStop(1,'rgba(0,0,0,0)');g.fillStyle=gt;g.fillRect(0,0,w,t);
+ const gb=g.createLinearGradient(0,h-t*.8,0,h);gb.addColorStop(0,'rgba(0,0,0,0)');gb.addColorStop(1,'rgba(0,0,0,.7)');g.fillStyle=gb;g.fillRect(0,h-t*.8,w,t*.8);
+ const u=Math.min(w,h)/100,pad=u*4;g.shadowColor='rgba(0,0,0,.5)';g.shadowBlur=u*.8;
+ pxText(g,pad,pad+u*6,PX.ex,u*6,{w:800,c:'#fff',max:w-pad*2});
+ if(PX.dose)pxText(g,pad,pad+u*12,PX.dose,u*3.8,{w:650,c:'#ffe3a3',max:w-pad*2});
+ pxText(g,pad,h-pad,[br.name,br.clinic].filter(Boolean).join(' · ')||'Your physiotherapist',u*3.2,{w:700,c:'#fff',max:w*.62});
+ pxText(g,w-pad,h-pad,'Exercise Prescriptor',u*2.4,{c:'rgba(255,255,255,.75)',a:'right'});g.shadowBlur=0
+}
+function pxRec(){
+ if(PX.rec&&PX.rec.state==='recording')return pxRecStop();
+ const v=$('#pxLive');if(!v||!PX.cam)return toast('Open the camera first.');
+ const w=v.videoWidth||720,h=v.videoHeight||1280,sc=Math.min(1,1280/Math.max(w,h)),cv=document.createElement('canvas');
+ cv.width=Math.round(w*sc/2)*2;cv.height=Math.round(h*sc/2)*2;const g=cv.getContext('2d'),br=pxBrand(),t0=performance.now();
+ const draw=()=>{g.drawImage(v,0,0,cv.width,cv.height);pxOverlay(g,cv.width,cv.height,br);PX.raf=requestAnimationFrame(draw)};draw();
+ const st=cv.captureStream(30);if(PX.sound)PX.cam.getAudioTracks().forEach(tr=>st.addTrack(tr));
+ const type=['video/mp4;codecs=avc1.42E01E,mp4a.40.2','video/mp4','video/webm;codecs=vp8,opus','video/webm'].find(x=>{try{return MediaRecorder.isTypeSupported(x)}catch{return false}})||'';
+ try{PX.rec=new MediaRecorder(st,type?{mimeType:type,videoBitsPerSecond:2500000}:{})}catch{cancelAnimationFrame(PX.raf);return toast('Recording is not supported in this browser.')}
+ PX.chunks=[];PX.rec.ondataavailable=e=>{if(e.data&&e.data.size)PX.chunks.push(e.data)};
+ PX.rec.onstop=()=>{cancelAnimationFrame(PX.raf);clearInterval(PX.timer);const mt=(PX.rec.mimeType||type||'video/webm').split(';')[0];pxGotVideo(new Blob(PX.chunks,{type:mt}));PX.chunks=[]};
+ PX.rec.start(500);buzz(20);
+ const T=$('#pxRecT'),B=$('#pxRecBtn');T.hidden=false;B.textContent='■ Stop';B.classList.add('on');
+ PX.timer=setInterval(()=>{const s=Math.floor((performance.now()-t0)/1000);T.textContent='● 0:'+String(Math.min(s,30)).padStart(2,'0')+' / 0:30';if(s>=30)pxRecStop()},250)
+}
+function pxRecStop(){if(PX.rec&&PX.rec.state==='recording'){PX.rec.stop();buzz(20)}const B=$('#pxRecBtn');if(B){B.textContent='● Record again';B.classList.remove('on')}const T=$('#pxRecT');if(T)T.hidden=true}
+function pxGotVideo(blob){
+ const box=$('#pxOutBox');if(!box||!blob.size)return;
+ pxRevoke();const ext=/mp4/.test(blob.type)?'mp4':'webm',slug=PX.ex.toLowerCase().replace(/[^a-z0-9]+/g,'-').replace(/^-|-$/g,'')||'exercise';
+ PX.out={blob,name:slug+'-'+todayKey()+'.'+ext,text:PX.ex+(PX.dose?' · '+PX.dose:'')};PX.url=URL.createObjectURL(blob);
+ box.innerHTML='<video class="pxOut" controls playsinline src="'+PX.url+'"></video>'+svActions(pxBtn('share','Share on WhatsApp',' ',true),pxBtn('save','Save to phone'),PX.mode==='demo'?pxBtn('demoSave','Keep as my demo'):'')+'<p class="pxNote">'+(PX.mode==='demo'?'Keep it as a demo to send it again later.':'Not stored in the app. Once you close this panel, the video is gone from here.')+(ext==='webm'?' This browser records WebM; if WhatsApp will not play it, save it and send it as a document.':'')+'</p>';
+ box.scrollIntoView({behavior:'smooth',block:'start'})
+}
+function pxCamStop(){
+ try{if(PX.rec&&PX.rec.state==='recording'){PX.rec.onstop=null;PX.rec.stop()}}catch{}
+ cancelAnimationFrame(PX.raf);clearInterval(PX.timer);PX.rec=null;
+ if(PX.cam){PX.cam.getTracks().forEach(t=>t.stop());PX.cam=null}
+}
+new MutationObserver(()=>{if(PX.cam&&(!document.getElementById('pxLive')||$('#sheet').hidden))pxCamStop()}).observe(document.getElementById('sheet'),{subtree:true,childList:true,attributes:true,attributeFilter:['hidden']});
+document.addEventListener('visibilitychange',()=>{if(document.hidden&&PX.rec&&PX.rec.state==='recording')pxRecStop()});
+/* Demo videos: the physio's own recordings, kept in IndexedDB on this device (not in encrypted backups). */
+function pxIDB(){return new Promise((res,rej)=>{const q=indexedDB.open('ep-demos',1);q.onupgradeneeded=()=>q.result.createObjectStore('demos',{keyPath:'k'});q.onsuccess=()=>res(q.result);q.onerror=()=>rej(q.error)})}
+async function pxDemoTx(mode,fn){const db=await pxIDB();return new Promise((res,rej)=>{const tx=db.transaction('demos',mode),req=fn(tx.objectStore('demos'));tx.oncomplete=()=>{db.close();res(req&&req.result)};tx.onerror=tx.onabort=()=>{db.close();rej(tx.error)}})}
+const pxDemoKey=n=>String(n).trim().toLowerCase().replace(/\s+/g,' ');
+async function pxDemoSave(){
+ if(!PX.out||PX.mode!=='demo')return;
+ try{try{await navigator.storage?.persist?.()}catch{}
+  await pxDemoTx('readwrite',s=>s.put({k:pxDemoKey(PX.ex),name:PX.ex,dose:PX.dose,type:PX.out.blob.type,blob:PX.out.blob,date:todayKey()}));toast('Saved as your demo for '+PX.ex+'.');pxDemos(PX.key)}
+ catch{toast('Could not save. Check free space on this phone.')}
+}
+async function pxDemos(key=''){
+ PX.key=key;let all=[];try{all=await pxDemoTx('readonly',s=>s.getAll())||[]}catch{}
+ all.sort((a,b)=>a.name.localeCompare(b.name));
+ svPopup('My demo videos','<p>Videos of you doing each exercise. Record once and send to any client.</p>'+
+  (all.length?all.map(d=>'<div class="pxLog"><span>'+esc(d.name)+'<small>'+esc([d.dose,'Recorded '+pxDate(d.date)].filter(Boolean).join(' · '))+'</small></span>'+pxBtn('demoSend','Share',d.k,true)+pxBtn('demoDel','Delete',d.k)+'</div>').join(''):'<p><b>No demos yet.</b> Record your first one now.</p>')+
+  svActions(pxBtn('demoNew','＋ Record a demo',key,!all.length),key?pxBtn('back','Back',key):'')+'<p class="pxNote">Stored on this device only. Not included in encrypted backups.</p>')
+}
+async function pxDemoSend(k){
+ let d;try{d=await pxDemoTx('readonly',s=>s.get(k))}catch{}if(!d)return toast('Demo not found.');
+ PX.out={blob:d.blob,name:(d.name.toLowerCase().replace(/[^a-z0-9]+/g,'-')||'demo')+(/mp4/.test(d.type)?'.mp4':'.webm'),text:d.name};pxShare()
+}
+
+/* ---------- 4. Progress card ---------- */
+const pxLowBetter=n=>/pain|nprs|vas|odi|ndi|disab|dash|spadi|womac|stiff|swell|fear|tampa|time|tug|sec|seconds/i.test(n);
+function pxProgress(key){
+ const r=svFind(key);if(!r)return;
+ const ms=svSeries(r).map((m,i)=>({...m,i})).filter(m=>m.points.length&&m.points.every(p=>isFinite(parseFloat(p.value))));
+ if(!ms.length)return toast('Add a measure in Progress first: pain, range of motion or a function score.');
+ svPopup('Progress card','<p>Choose what to show. The patient ID is not printed.</p><label>Name on the card (optional)<input class="field" id="pxName" maxlength="40" placeholder="First name"></label>'+
+  ms.map(m=>'<label class="svTick"><input type="checkbox" data-pxm="'+m.i+'" checked> '+esc(m.name)+' · '+esc(m.points[0].value)+' → '+esc(m.points.at(-1).value)+' '+esc(m.unit)+'</label>').join('')+
+  '<label>Message (optional)<input class="field" id="pxMsg" maxlength="90" placeholder="Great progress, keep going!"></label>'+svActions(pxBtn('progressMake','Make card',key,true),pxBtn('back','Back',key)))
+}
+async function pxProgressMake(key){
+ const r=svFind(key);if(!r)return;const all=svSeries(r),pick=[...document.querySelectorAll('[data-pxm]')].filter(x=>x.checked).map(x=>all[+x.dataset.pxm]).filter(Boolean).slice(0,5);
+ if(!pick.length)return toast('Choose at least one measure.');
+ const nm=$('#pxName')?.value.trim()||'',msg=$('#pxMsg')?.value.trim()||'',br=pxBrand(),u=m=>String(m.unit||'').trim(),val=(v,m)=>pxFmt(v)+(/^[\/°%]/.test(u(m))?u(m):u(m)?' '+u(m):'');
+ const {cv,g}=pxCtx(2600);let y=await pxHead(g,'Progress report',pxDate(todayKey()));
+ if(nm){pxText(g,64,y+20,nm,56,{w:800,max:952});y+=76}
+ const dates=pick.flatMap(m=>m.points.map(p=>String(p.date).slice(0,10))).sort();
+ pxText(g,64,y,[r.n>1?r.n+' treatment days':'',dates[0]?'since '+pxDate(dates[0]):''].filter(Boolean).join(' · ')||'Your recovery so far',30,{c:'#5b6777'});y+=46;
+ let better=0;
+ for(const m of pick){
+  const a=parseFloat(m.points[0].value),b=parseFloat(m.points.at(-1).value),d=b-a,low=pxLowBetter(m.name),good=low?d<0:d>0,same=Math.abs(d)<1e-9;if(good)better++;
+  const tone=same?'#5b6777':good?'#137a4b':'#a6670b',chip=same?'No change yet':good?'Improved':'Changed';
+  pxBox(g,y,236);pxText(g,100,y+62,m.name,34,{w:750,max:560});
+  pxFont(g,26,750);const cw=g.measureText(chip).width+44;g.fillStyle=same?'#e8ecf1':good?'#dff3e8':'#fbeed6';pxRR(g,976-cw,y+28,cw,48,24);g.fill();pxText(g,976-cw/2,y+61,chip,26,{w:750,c:tone,a:'center'});
+  pxText(g,100,y+124,'Start',24,{c:'#7a8799'});pxText(g,100,y+190,val(a,m),56,{w:800,c:'#7a8799',max:300});
+  pxText(g,420,y+182,'→',52,{w:800,c:'#9aa6b5'});
+  pxText(g,500,y+124,'Now',24,{c:'#7a8799'});pxText(g,500,y+192,val(b,m),66,{w:800,c:good?'#137a4b':'#0e1b2b',max:300});
+  if(!same)pxText(g,976,y+190,(d>0?'+':'')+pxFmt(d),40,{w:800,c:tone,a:'right'});
+  y+=262
+ }
+ const line=msg||(better?'Every number here is your hard work. Keep going!':'Recovery takes time. We are on it together.');
+ y=pxWrap(g,64,y+30,line,40,952,54,{w:800,c:br.col[1],lines:3});
+ pxText(g,64,y+14,'Measured by '+(br.name||'your physiotherapist')+(br.qual?', '+br.qual:''),28,{c:'#33404f',max:952});y+=40;
+ pxShow(pxFinish(cv,g,y),'progress-'+todayKey()+'.png','Progress card',pxBtn('back','Back to patient',key))
+}
+
+/* ---------- 6. Return to sport ---------- */
+const RTS_TESTS=[['single','Single hop for distance','cm',0],['triple','Triple hop for distance','cm',0],['cross','Crossover hop for distance','cm',0],['timed','6 m timed hop','s',1],['quad','Quadriceps strength','kg or Nm',0],['ham','Hamstring strength','kg or Nm',0]];
+const RTS_HOPS=['single','triple','cross','timed'];
+const RTS_CRIT=[['time','At least 9 months since ACL reconstruction (if operated)'],['rom','Full knee range of motion and no effusion'],['quad','Quadriceps strength LSI 90% or more',1],['hop','Every hop test LSI 90% or more',1],['field','Running, cutting and sport-specific drills done without symptoms'],['psych','Psychological readiness discussed (for example ACL-RSI)'],['shared','Decision agreed with the athlete, and the surgeon or coach']];
+const RTS_REFS=['Noyes FR, Barber SD, Mangine RE. Abnormal lower limb symmetry determined by function hop tests after anterior cruciate ligament rupture. Am J Sports Med 1991;19(5):513-518.','Grindem H, Snyder-Mackler L, Moksnes H, Engebretsen L, Risberg MA. Simple decision rules can reduce reinjury risk by 84% after ACL reconstruction: the Delaware-Oslo ACL cohort study. Br J Sports Med 2016;50(13):804-808.','Kyritsis P, Bahr R, Landreau P, Miladi R, Witvrouw E. Likelihood of ACL graft rupture: not meeting six clinical discharge criteria before return to sport is associated with a four times greater risk of rupture. Br J Sports Med 2016;50(15):946-951.','Webster KE, Feller JA, Lambros C. Development and preliminary validation of a scale to measure the psychological impact of returning to sport following ACL reconstruction surgery. Phys Ther Sport 2008;9(1):9-15.'];
+function pxLSI(k){const v=PX.rts.v[k]||{},t=RTS_TESTS.find(x=>x[0]===k),i=pxNum(v.i),u=pxNum(v.u);if(!t||!i||!u)return null;return Math.round((t[3]?u/i:i/u)*1000)/10}
+function pxRtsAuto(){
+ const R=PX.rts,q=pxLSI('quad'),hops=RTS_HOPS.map(pxLSI).filter(x=>x!=null);
+ R.tick.quad=q!=null&&q>=90;R.tick.hop=hops.length>=2&&hops.every(x=>x>=90);return {q,hops}
+}
+function pxRTS(key=''){
+ const R=PX.rts;if(R.key!==key){R.key=key;R.v={};R.tick={}}
+ svPopup('Return-to-sport testing','<p>Enter the best trial for each side. The limb symmetry index (LSI) updates as you type: 90% or more is the usual target.</p>'+
+  '<label>Involved side<select class="field" id="pxSide">'+['Right','Left'].map(s=>'<option'+(R.side===s?' selected':'')+'>'+s+'</option>').join('')+'</select></label>'+
+  '<div class="pxRts"><div class="pxRtsR pxRtsH"><span>Test</span><span>Involved</span><span>Other side</span><span>LSI</span></div>'+
+  RTS_TESTS.map(([k,n,u])=>'<div class="pxRtsR"><span>'+esc(n)+'<small>'+esc(u)+'</small></span><input class="field" inputmode="decimal" maxlength="6" aria-label="'+esc(n)+', involved side" data-rts="'+k+'" data-s="i" value="'+esc(R.v[k]?.i||'')+'"><input class="field" inputmode="decimal" maxlength="6" aria-label="'+esc(n)+', other side" data-rts="'+k+'" data-s="u" value="'+esc(R.v[k]?.u||'')+'"><b id="pxL_'+k+'">–</b></div>').join('')+'</div>'+
+  svCard('Readiness checklist',RTS_CRIT.map(([k,l,a])=>'<label class="svTick"><input type="checkbox" data-rtc="'+k+'"'+(R.tick[k]?' checked':'')+(a?' disabled':'')+'> '+esc(l)+(a?' <small>(from the tests)</small>':'')+'</label>').join('')+'<p class="pxSum" id="pxRtsSum"></p>')+
+  svActions(pxBtn('rtsCard','Make result card',key,true),pxBtn('rtsCopy','Copy for notes',key),key?pxBtn('rtsSave','Save to progress',key):'',key?pxBtn('back','Back',key):'')+
+  '<details class="pxRef"><summary>Evidence behind these criteria</summary><ul>'+RTS_REFS.map(x=>'<li>'+esc(x)+'</li>').join('')+'</ul></details><p class="pxNote">Decision support only. You decide with the athlete.</p>');
+ pxRtsUpdate()
+}
+function pxRtsUpdate(){
+ const R=PX.rts;pxRtsAuto();
+ for(const [k] of RTS_TESTS){const el=$('#pxL_'+k);if(!el)continue;const L=pxLSI(k);el.textContent=L==null?'–':pxFmt(L)+'%';el.className=L==null?'':L>=90?'ok':L>=80?'warn':'stop'}
+ for(const [k,,a] of RTS_CRIT)if(a){const x=document.querySelector('[data-rtc="'+k+'"]');if(x)x.checked=!!R.tick[k]}
+ const met=RTS_CRIT.filter(([k])=>R.tick[k]).length,el=$('#pxRtsSum');
+ if(el){el.textContent=met===RTS_CRIT.length?'All '+met+' criteria met. Your clinical judgement makes the final call.':met+' of '+RTS_CRIT.length+' criteria met.';el.className='pxSum '+(met===RTS_CRIT.length?'ok':met>=4?'warn':'stop')}
+}
+function pxRtsText(){
+ const R=PX.rts,L=[ 'Return-to-sport testing, '+pxDate(todayKey())+'. Involved side: '+R.side+'.'];
+ for(const [k,n,u] of RTS_TESTS){const l=pxLSI(k);if(l!=null)L.push('- '+n+': '+R.v[k].i+' vs '+R.v[k].u+' '+u.split(' ')[0]+', LSI '+pxFmt(l)+'%')}
+ const met=RTS_CRIT.filter(([k])=>R.tick[k]);L.push('Criteria met ('+met.length+' of '+RTS_CRIT.length+'): '+(met.map(x=>x[1]).join('; ')||'none yet')+'.');
+ const miss=RTS_CRIT.filter(([k])=>!R.tick[k]);if(miss.length)L.push('Not yet: '+miss.map(x=>x[1]).join('; ')+'.');
+ L.push('Criteria support the physiotherapist\'s decision; they do not decide return to sport.');return L.join('\n')
+}
+async function pxRtsSave(key){
+ const {q,hops}=pxRtsAuto();if(q==null&&!hops.length)return toast('Enter at least one test for both sides.');
+ if(!mineGate())return;const z=svDB(),old=structuredClone(z),c=z.charts[key]||={},d=todayKey();c.metrics||=[];
+ const put=(name,v)=>{let m=c.metrics.find(x=>x.name===name);if(!m){m={name,unit:'%',points:[]};c.metrics.push(m)}m.points=m.points.filter(p=>p.date!==d).concat({date:d,value:v})};
+ if(hops.length)put('Hop test LSI (lowest)',Math.min(...hops));if(q!=null)put('Quadriceps LSI',q);
+ if(await svSave(old))toast('Saved to this patient\'s progress.')
+}
+async function pxRtsCard(key){
+ const R=PX.rts,rows=RTS_TESTS.map(t=>[t,pxLSI(t[0])]).filter(x=>x[1]!=null);if(!rows.length)return toast('Enter at least one test for both sides.');
+ const br=pxBrand(),{cv,g}=pxCtx(2800);let y=await pxHead(g,'Return-to-sport testing',pxDate(todayKey()));
+ pxText(g,64,y,'Involved side: '+R.side,30,{c:'#5b6777'});y+=54;
+ const X0=64,W=952,sc=v=>Math.max(0,Math.min(v,110))/110*W;
+ for(const [[k,n,u],l] of rows){
+  pxText(g,64,y,n,32,{w:750,max:640});pxText(g,1016,y,pxFmt(l)+'%',40,{w:800,a:'right',c:l>=90?'#137a4b':l>=80?'#a6670b':'#b01e32'});y+=22;
+  g.fillStyle='#edf1f5';pxRR(g,X0,y,W,30,15);g.fill();g.fillStyle=l>=90?'#16865a':l>=80?'#d99a1e':'#d7263d';pxRR(g,X0,y,Math.max(30,sc(l)),30,15);g.fill();
+  g.strokeStyle='#0e1b2b';g.lineWidth=3;g.setLineDash([8,6]);g.beginPath();g.moveTo(X0+sc(90),y-8);g.lineTo(X0+sc(90),y+38);g.stroke();g.setLineDash([]);
+  y+=66;pxText(g,64,y,'Involved '+R.v[k].i+' · other side '+R.v[k].u+' '+u.split(' ')[0],24,{c:'#5b6777'});y+=56
+ }
+ pxText(g,X0+sc(90),y-12,'90% target',22,{c:'#33404f',a:'center'});y+=30;
+ pxText(g,64,y,'Readiness checklist',36,{w:800});y+=56;
+ for(const [k,l] of RTS_CRIT){const ok=!!R.tick[k];g.fillStyle=ok?'#16865a':'#ffffff';g.strokeStyle=ok?'#16865a':'#b8c2ce';g.lineWidth=3;g.beginPath();g.arc(86,y-10,18,0,Math.PI*2);g.fill();g.stroke();
+  if(ok){g.strokeStyle='#fff';g.lineWidth=4;g.beginPath();g.moveTo(77,y-10);g.lineTo(84,y-3);g.lineTo(96,y-18);g.stroke()}
+  y=pxWrap(g,124,y,l,28,892,38,{c:ok?'#0e1b2b':'#6b7787',lines:2})+14}
+ const met=RTS_CRIT.filter(([k])=>R.tick[k]).length;
+ y=pxWrap(g,64,y+20,met===RTS_CRIT.length?'All criteria met. Final decision: physiotherapist and athlete together.':met+' of '+RTS_CRIT.length+' criteria met. Keep building, then re-test.',36,952,48,{w:800,c:br.col[1],lines:2});
+ pxText(g,64,y+10,'Tested by '+(br.name||'your physiotherapist')+(br.qual?', '+br.qual:''),28,{c:'#33404f',max:952});y+=30;
+ pxShow(pxFinish(cv,g,y),'return-to-sport-'+todayKey()+'.png','Return-to-sport card',pxBtn('rtsBack','Back to tests',key))
+}
+
+/* ---------- 8. WhatsApp messages in six languages ---------- */
+const PX_TN=[['exercise','Exercise reminder'],['appointment','Appointment reminder'],['missed','Missed visit check-in'],['payment','Payment reminder'],['review','Google review request'],['discharge','Discharge thank-you']];
+const PX_TPL={
+en:{exercise:'Hi{n}, a quick reminder to do your exercises today. A few minutes every day makes the biggest difference to your recovery. If pain gets worse, message me before you continue.',
+ appointment:'Hi{n}, this is a reminder of your physiotherapy session on {date} at {time}. Please keep comfortable clothes ready. Reply here if you need to change the time.',
+ missed:'Hi{n}, we missed you at today\'s session. Is everything okay? Reply here and we will find a new time that suits you.',
+ payment:'Hi{n}, a gentle reminder that {amount} is pending for your physiotherapy sessions. You can pay by UPI: {pay}\nThank you!',
+ review:'Hi{n}, it has been a pleasure working with you. If our sessions helped you, could you share a short Google review? It helps other people find good care: {review}\nThank you!',
+ discharge:'Hi{n}, congratulations on completing your physiotherapy programme! Keep doing your home exercises as we agreed. If pain comes back or you have any questions, message me any time.'},
+hi:{exercise:'नमस्ते{n}, आज अपनी एक्सरसाइज़ (exercises) करना न भूलें। रोज़ कुछ मिनट आपकी रिकवरी में सबसे बड़ा फ़र्क लाते हैं। अगर दर्द बढ़े, तो आगे करने से पहले मुझे मैसेज करें।',
+ appointment:'नमस्ते{n}, आपका फ़िज़ियोथेरेपी सेशन {date}, {time} पर है। आरामदायक कपड़े तैयार रखें। समय बदलना हो तो यहीं जवाब दें।',
+ missed:'नमस्ते{n}, आज के सेशन में आप नहीं आ पाए। सब ठीक है? यहीं जवाब दें, हम आपके लिए नया समय तय कर देंगे।',
+ payment:'नमस्ते{n}, आपके फ़िज़ियोथेरेपी सेशन के {amount} बाकी हैं। आप UPI से भुगतान कर सकते हैं: {pay}\nधन्यवाद!',
+ review:'नमस्ते{n}, आपके साथ काम करके बहुत अच्छा लगा। अगर हमारे सेशन से आपको मदद मिली, तो क्या आप एक छोटा Google review लिख सकते हैं? इससे दूसरों को अच्छी देखभाल ढूँढने में मदद मिलती है: {review}\nधन्यवाद!',
+ discharge:'नमस्ते{n}, फ़िज़ियोथेरेपी प्रोग्राम पूरा करने पर बधाई! घर की एक्सरसाइज़ तय किए अनुसार करते रहें। दर्द लौटे या कोई सवाल हो, तो कभी भी मैसेज करें।'},
+kn:{exercise:'ನಮಸ್ಕಾರ{n}, ಇಂದು ನಿಮ್ಮ ವ್ಯಾಯಾಮಗಳನ್ನು (exercises) ಮಾಡಲು ಮರೆಯಬೇಡಿ. ಪ್ರತಿದಿನ ಕೆಲವು ನಿಮಿಷಗಳು ನಿಮ್ಮ ಚೇತರಿಕೆಗೆ ದೊಡ್ಡ ವ್ಯತ್ಯಾಸ ತರುತ್ತವೆ. ನೋವು ಹೆಚ್ಚಾದರೆ, ಮುಂದುವರಿಸುವ ಮೊದಲು ನನಗೆ ಮೆಸೇಜ್ ಮಾಡಿ.',
+ appointment:'ನಮಸ್ಕಾರ{n}, ನಿಮ್ಮ ಫಿಸಿಯೋಥೆರಪಿ ಸೆಷನ್ {date}, {time} ಕ್ಕೆ ಇದೆ. ಆರಾಮದಾಯಕ ಬಟ್ಟೆ ಸಿದ್ಧವಾಗಿಡಿ. ಸಮಯ ಬದಲಿಸಬೇಕಾದರೆ ಇಲ್ಲೇ ಉತ್ತರಿಸಿ.',
+ missed:'ನಮಸ್ಕಾರ{n}, ಇಂದಿನ ಸೆಷನ್‌ಗೆ ನೀವು ಬರಲಿಲ್ಲ. ಎಲ್ಲವೂ ಸರಿಯಾಗಿದೆಯೇ? ಇಲ್ಲೇ ಉತ್ತರಿಸಿ, ನಿಮಗೆ ಅನುಕೂಲವಾದ ಹೊಸ ಸಮಯ ನಿಗದಿ ಮಾಡುತ್ತೇವೆ.',
+ payment:'ನಮಸ್ಕಾರ{n}, ನಿಮ್ಮ ಫಿಸಿಯೋಥೆರಪಿ ಸೆಷನ್‌ಗಳ {amount} ಬಾಕಿ ಇದೆ. UPI ಮೂಲಕ ಪಾವತಿಸಬಹುದು: {pay}\nಧನ್ಯವಾದಗಳು!',
+ review:'ನಮಸ್ಕಾರ{n}, ನಿಮ್ಮೊಂದಿಗೆ ಕೆಲಸ ಮಾಡಿದ್ದು ಸಂತೋಷ ತಂದಿತು. ನಮ್ಮ ಸೆಷನ್‌ಗಳು ನಿಮಗೆ ಸಹಾಯ ಮಾಡಿದ್ದರೆ, ಒಂದು ಚಿಕ್ಕ Google review ಬರೆಯುತ್ತೀರಾ? ಇದು ಇತರರಿಗೆ ಒಳ್ಳೆಯ ಆರೈಕೆ ಹುಡುಕಲು ಸಹಾಯ ಮಾಡುತ್ತದೆ: {review}\nಧನ್ಯವಾದಗಳು!',
+ discharge:'ನಮಸ್ಕಾರ{n}, ಫಿಸಿಯೋಥೆರಪಿ ಕಾರ್ಯಕ್ರಮ ಪೂರ್ಣಗೊಳಿಸಿದ್ದಕ್ಕೆ ಅಭಿನಂದನೆಗಳು! ಮನೆಯ ವ್ಯಾಯಾಮಗಳನ್ನು ಒಪ್ಪಿದಂತೆ ಮುಂದುವರಿಸಿ. ನೋವು ಮರಳಿದರೆ ಅಥವಾ ಪ್ರಶ್ನೆ ಇದ್ದರೆ, ಯಾವಾಗ ಬೇಕಾದರೂ ಮೆಸೇಜ್ ಮಾಡಿ.'},
+te:{exercise:'నమస్కారం{n}, ఈరోజు మీ వ్యాయామాలు (exercises) చేయడం మర్చిపోకండి. రోజూ కొన్ని నిమిషాలు మీరు కోలుకోవడంలో పెద్ద తేడా తెస్తాయి. నొప్పి పెరిగితే, కొనసాగించే ముందు నాకు మెసేజ్ చేయండి.',
+ appointment:'నమస్కారం{n}, మీ ఫిజియోథెరపీ సెషన్ {date}, {time} కి ఉంది. సౌకర్యవంతమైన దుస్తులు సిద్ధంగా ఉంచండి. సమయం మార్చాలంటే ఇక్కడే రిప్లై ఇవ్వండి.',
+ missed:'నమస్కారం{n}, ఈరోజు సెషన్‌కి మీరు రాలేదు. అంతా బాగానే ఉందా? ఇక్కడే రిప్లై ఇవ్వండి, మీకు అనుకూలమైన కొత్త సమయం చూద్దాం.',
+ payment:'నమస్కారం{n}, మీ ఫిజియోథెరపీ సెషన్‌ల {amount} బకాయి ఉంది. UPI ద్వారా చెల్లించవచ్చు: {pay}\nధన్యవాదాలు!',
+ review:'నమస్కారం{n}, మీతో కలిసి పనిచేయడం చాలా ఆనందంగా ఉంది. మా సెషన్‌లు మీకు సహాయపడితే, ఒక చిన్న Google review రాస్తారా? ఇది ఇతరులకు మంచి చికిత్స కనుగొనడంలో సహాయపడుతుంది: {review}\nధన్యవాదాలు!',
+ discharge:'నమస్కారం{n}, ఫిజియోథెరపీ ప్రోగ్రామ్ పూర్తి చేసినందుకు అభినందనలు! ఇంటి వ్యాయామాలు మనం అనుకున్నట్లే కొనసాగించండి. నొప్పి తిరిగి వస్తే లేదా ఏవైనా సందేహాలుంటే, ఎప్పుడైనా మెసేజ్ చేయండి.'},
+ta:{exercise:'வணக்கம்{n}, இன்று உங்கள் உடற்பயிற்சிகளை (exercises) செய்ய மறக்காதீர்கள். தினமும் சில நிமிடங்கள் நீங்கள் குணமடைவதில் பெரிய மாற்றத்தைத் தரும். வலி அதிகமானால், தொடர்வதற்கு முன் எனக்கு மெசேஜ் செய்யுங்கள்.',
+ appointment:'வணக்கம்{n}, உங்கள் பிசியோதெரபி அமர்வு {date}, {time} மணிக்கு உள்ளது. வசதியான உடைகளைத் தயாராக வைத்திருங்கள். நேரத்தை மாற்ற வேண்டுமென்றால் இங்கேயே பதில் அனுப்புங்கள்.',
+ missed:'வணக்கம்{n}, இன்றைய அமர்வுக்கு நீங்கள் வரவில்லை. எல்லாம் நலமா? இங்கேயே பதில் அனுப்புங்கள், உங்களுக்கு வசதியான புதிய நேரத்தை ஏற்பாடு செய்வோம்.',
+ payment:'வணக்கம்{n}, உங்கள் பிசியோதெரபி அமர்வுகளுக்கான {amount} நிலுவையில் உள்ளது. UPI மூலம் செலுத்தலாம்: {pay}\nநன்றி!',
+ review:'வணக்கம்{n}, உங்களுடன் பணியாற்றியது மகிழ்ச்சி. எங்கள் அமர்வுகள் உங்களுக்கு உதவியிருந்தால், ஒரு சிறிய Google review எழுத முடியுமா? இது மற்றவர்கள் நல்ல சிகிச்சையைக் கண்டறிய உதவும்: {review}\nநன்றி!',
+ discharge:'வணக்கம்{n}, பிசியோதெரபி திட்டத்தை நிறைவு செய்ததற்கு வாழ்த்துகள்! வீட்டுப் பயிற்சிகளைப் பேசியபடி தொடருங்கள். வலி மீண்டும் வந்தாலோ கேள்விகள் இருந்தாலோ, எப்போது வேண்டுமானாலும் மெசேஜ் செய்யுங்கள்.'},
+ml:{exercise:'നമസ്കാരം{n}, ഇന്ന് നിങ്ങളുടെ വ്യായാമങ്ങൾ (exercises) ചെയ്യാൻ മറക്കരുത്. ദിവസവും കുറച്ച് മിനിറ്റുകൾ നിങ്ങളുടെ സുഖപ്പെടലിൽ വലിയ മാറ്റം ഉണ്ടാക്കും. വേദന കൂടിയാൽ, തുടരുന്നതിന് മുമ്പ് എനിക്ക് മെസേജ് ചെയ്യുക.',
+ appointment:'നമസ്കാരം{n}, നിങ്ങളുടെ ഫിസിയോതെറാപ്പി സെഷൻ {date}, {time} ന് ആണ്. സൗകര്യപ്രദമായ വസ്ത്രങ്ങൾ തയ്യാറാക്കി വയ്ക്കുക. സമയം മാറ്റണമെങ്കിൽ ഇവിടെ തന്നെ മറുപടി നൽകുക.',
+ missed:'നമസ്കാരം{n}, ഇന്നത്തെ സെഷനിൽ നിങ്ങൾ വന്നില്ല. എല്ലാം ശരിയാണോ? ഇവിടെ മറുപടി നൽകൂ, നിങ്ങൾക്ക് സൗകര്യപ്രദമായ പുതിയ സമയം നിശ്ചയിക്കാം.',
+ payment:'നമസ്കാരം{n}, നിങ്ങളുടെ ഫിസിയോതെറാപ്പി സെഷനുകളുടെ {amount} ബാക്കിയുണ്ട്. UPI വഴി അടയ്ക്കാം: {pay}\nനന്ദി!',
+ review:'നമസ്കാരം{n}, നിങ്ങളോടൊപ്പം പ്രവർത്തിക്കാൻ കഴിഞ്ഞതിൽ സന്തോഷം. ഞങ്ങളുടെ സെഷനുകൾ നിങ്ങളെ സഹായിച്ചെങ്കിൽ, ഒരു ചെറിയ Google review എഴുതാമോ? ഇത് മറ്റുള്ളവർക്ക് നല്ല ചികിത്സ കണ്ടെത്താൻ സഹായിക്കും: {review}\nനന്ദി!',
+ discharge:'നമസ്കാരം{n}, ഫിസിയോതെറാപ്പി പ്രോഗ്രാം പൂർത്തിയാക്കിയതിന് അഭിനന്ദനങ്ങൾ! വീട്ടിലെ വ്യായാമങ്ങൾ പറഞ്ഞതുപോലെ തുടരുക. വേദന തിരിച്ചുവന്നാലോ സംശയങ്ങളുണ്ടെങ്കിലോ, എപ്പോൾ വേണമെങ്കിലും മെസേജ് ചെയ്യുക.'}};
+function pxRemind(key='',t=''){
+ const R=PX.rem;if(t)R.t=t;R.key=key;const r=key?svFind(key):null;R.phone=r?waNum(r.id):'';
+ svPopup('WhatsApp message','<div class="pxPair"><label>Message<select class="field" id="pxTpl">'+PX_TN.map(([k,n])=>'<option value="'+k+'"'+(R.t===k?' selected':'')+'>'+n+'</option>').join('')+'</select></label><label>Language<select class="field" id="pxLang">'+LANGS.map(([k,n])=>'<option value="'+k+'"'+(R.l===k?' selected':'')+'>'+n+'</option>').join('')+'</select></label></div>'+
+  '<label>Client\'s first name (optional)<input class="field" id="pxRN" maxlength="40" value="'+esc(r?.name||'')+'"></label>'+
+  '<div class="pxPair" id="pxWhen"><label>Date<input class="field" type="date" id="pxRD" value="'+addDays(todayKey(),1)+'"></label><label>Time<input class="field" type="time" id="pxRT" value="10:00"></label></div>'+
+  (R.phone?'':'<label>WhatsApp number (optional)<input class="field" id="pxRP" inputmode="tel" maxlength="16" placeholder="98765 43210"></label>')+
+  '<label>Message, edit before sending<textarea class="field" id="pxRMsg" rows="8" maxlength="1500"></textarea></label><p class="pxWarn" id="pxRWarn"></p>'+
+  '<label class="svTick"><input type="checkbox" id="pxRok"> I checked the recipient and the wording.</label>'+
+  svActions(pxBtn('rOpen','Open WhatsApp chat',key,true),pxBtn('rCopy','Copy',key),key?pxBtn('back','Back',key):'')+
+  '<p class="pxNote">Read a translation once before you first send it. Nothing is sent until you press send in WhatsApp.</p>');
+ pxRemFill()
+}
+function pxRemFill(){
+ const R=PX.rem;R.t=$('#pxTpl')?.value||R.t;R.l=$('#pxLang')?.value||R.l;const box=$('#pxRMsg');if(!box)return;
+ $('#pxWhen').hidden=R.t!=='appointment';
+ const br=pxBrand(),nm=$('#pxRN').value.trim(),s=R.key?pxSum(pxBRead(R.key)):{due:0},l=R.l,warn=[];
+ let dt='',tm='';try{dt=new Date($('#pxRD').value+'T12:00:00').toLocaleDateString(l+'-IN',{weekday:'long',day:'numeric',month:'long'})}catch{}
+ try{const [h,m]=($('#pxRT').value||'10:00').split(':');const d=new Date();d.setHours(+h,+m,0,0);tm=d.toLocaleTimeString(l+'-IN',{hour:'numeric',minute:'2-digit'})}catch{}
+ if(R.t==='payment'){if(!br.upi)warn.push('Add your UPI ID in Profile.');if(R.key&&s.due<=0)warn.push('No balance is due for this patient.')}
+ if(R.t==='review'&&!br.review)warn.push('Add your Google review link in Profile.');
+ const sig=[br.name,br.clinic].filter(Boolean).join(', ')+(br.phone?' · '+br.phone:'');
+ const vals={n:nm?' '+nm:'',date:dt,time:tm,amount:s.due>0?pxRs(s.due):'(amount)',pay:br.upi||'(your UPI ID)',review:br.review||'(your review link)'};
+ box.value=((PX_TPL[l]||PX_TPL.en)[R.t]||'').replace(/\{(\w+)\}/g,(m,k)=>vals[k]??m)+(sig?'\n– '+sig:'');
+ $('#pxRWarn').textContent=warn.join(' ');$('#pxRok').checked=false
+}
+
+/* ---------- Practice page and patient tools ---------- */
+const PX_IC={rts:'M8 40L18 26L26 32L40 10M30 10H40V20',vid:'M6 14H30V34H6ZM30 21L42 14V34L30 27',demo:'M24 6A18 18 0 1 0 24 42A18 18 0 1 0 24 6ZM20 16L32 24L20 32Z',msg:'M8 10H40V32H20L11 40V32H8Z',card:'M6 11H42V37H6ZM13 30C14 25 22 25 23 30M18 22A3 3 0 1 0 18 16A3 3 0 1 0 18 22M28 19H37M28 26H35',bill:'M12 6H36V42L30 38L24 42L18 38L12 42ZM18 15H30M18 22H30M18 29H25'};
+function pxHome(){
+ const z=svDB(),m=todayKey().slice(0,7),t=todayKey();let month=0,today=0,visitsM=0,due=0;const dues=[];
+ for(const [k,b] of Object.entries(z.bill||{})){for(const e of b.log||[]){if(e.t==='pay'){if(e.d.startsWith(m))month+=+e.amt||0;if(e.d===t)today+=+e.amt||0}if(e.t==='visit'&&e.d.startsWith(m))visitsM++}const s=pxSum(b);if(s.due>0&&svFind(k)){due+=s.due;dues.push([k,s.due])}}
+ const tool=(k,title,sub,ic)=>'<button type="button" class="svTile pxTool" data-px="'+k+'"><svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="'+ic+'"/></svg><span>'+title+'<small>'+sub+'</small></span></button>';
+ const b=pxBrand(),missing=[!b.phone&&'phone',!b.upi&&'UPI ID',!b.review&&'review link'].filter(Boolean);
+ return '<div class="svHero pxHero"><small>Practice</small><h1>Your clinic, in your pocket</h1><p>Billing, videos, return-to-sport tests and client messages, under your own brand. Everything stays on this phone.</p></div>'+svInfo()+
+  (unlockedLibrary()?'<div class="pxStats">'+pxStat('Collected this month',pxRs(month),'ok')+pxStat('Collected today',pxRs(today))+pxStat('Pending',pxRs(due),due?'warn':'')+pxStat('Visits this month',visitsM)+'</div>':'')+
+  '<div class="svGrid">'+tool('billPick','Billing & packages','Visits, payments, UPI receipts',PX_IC.bill)+tool('rts','Return to sport','Hop tests, LSI and readiness',PX_IC.rts)+tool('video','Record & send','Exercise video with the dose on screen',PX_IC.vid)+tool('demos','My demo videos','Record once, send to every client',PX_IC.demo)+tool('remindAny','WhatsApp messages','Reminders in six languages',PX_IC.msg)+tool('card','Digital visiting card','Your brand and a WhatsApp QR',PX_IC.card)+'</div>'+
+  (dues.length?svCard('Pending payments',dues.sort((a,c)=>c[1]-a[1]).slice(0,8).map(([k,v])=>'<div class="quick12"><button class="svRow" data-px="bill" data-ref="'+esc(k)+'"><span><strong>'+esc(pxLabel(svFind(k)))+'</strong><small>Due '+esc(pxRs(v))+'</small></span><b>›</b></button></div>').join('')):'')+
+  (missing.length&&unlockedLibrary()?svCard('Finish your brand','<p>Add your '+missing.join(', ')+' in Profile so receipts, cards and messages carry them.</p>'+svLink('profile','Open Profile')):'')
+}
+function pxChartCard(key){
+ const s=pxSum(pxBRead(key));
+ return svCard('Practice tools'+(s.due>0?' · due '+pxRs(s.due):''),svActions(pxBtn('bill','Billing',key),pxBtn('progress','Progress card',key),pxBtn('remind','WhatsApp message',key),pxBtn('video','Record video',key),pxBtn('rts','Return to sport',key)))
+}
+function pxBack(key){if(key&&svFind(key))return svChart(key);closeSheet()}
+document.addEventListener('click',async e=>{
+ const b=e.target.closest('[data-px]');if(!b||role!=='physio'||Vault.locked)return;
+ const k=b.dataset.px,v=b.dataset.ref||'',x=b.dataset.x||'';buzz(8);
+ try{
+ if(k==='share')return pxShare();
+ if(k==='save')return pxDownload();
+ if(k==='plancard')return pxPlanCard();
+ if(k==='planBack'){if(PX.draft)preview12(PX.draft.text,PX.draft.ref);return}
+ if(k==='card')return pxVCard(route==='profile'?'':'<button type="button" class="btn" data-closesheet>Done</button>');
+ if(k==='back')return pxBack(v);
+ if(k==='rts')return pxRTS(v);
+ if(k==='rtsBack')return pxRTS(PX.rts.key);
+ if(k==='rtsCard')return pxRtsCard(v);
+ if(k==='rtsCopy')return copy(pxRtsText(),'Copied. Paste it into your notes.');
+ if(k==='rtsSave')return pxRtsSave(v);
+ if(k==='video')return pxVideo(v,'client');
+ if(k==='demoNew')return pxVideo(v,'demo');
+ if(k==='camOn')return pxCamOn();
+ if(k==='rec')return pxRec();
+ if(k==='flip'){PX.facing=PX.facing==='environment'?'user':'environment';if(PX.cam)return pxCamOn();return}
+ if(k==='demos')return pxDemos(v);
+ if(k==='demoSave')return pxDemoSave();
+ if(k==='demoSend')return pxDemoSend(v);
+ if(k==='demoDel'){if(!confirm('Delete this demo video from this device?'))return;try{await pxDemoTx('readwrite',s=>s.delete(v))}catch{}return pxDemos(PX.key)}
+ if(k==='remindAny')return pxRemind('');
+ if(k==='remind')return pxRemind(v,x);
+ if(k==='rCopy'||k==='rOpen'){
+  const text=$('#pxRMsg')?.value.trim();if(!text)return toast('The message is empty.');
+  if(!$('#pxRok')?.checked)return toast('Tick the box to confirm the recipient and wording.');
+  if(k==='rCopy')return copy(text,'Copied. Paste it in the client\'s chat.');
+  const n=PX.rem.phone||waNum($('#pxRP')?.value);if(!n)return toast('Add a WhatsApp number, or use Copy.');
+  window.open('https://wa.me/'+n+'?text='+encodeURIComponent(text),'_blank','noopener');return
+ }
+ if(k==='progress')return pxProgress(v);
+ if(k==='progressMake')return pxProgressMake(v);
+ if(k==='billPick')return pxBillPick();
+ if(!mineGate())return;
+ if(k==='bill')return pxBill(v);
+ if(k==='payForm')return pxPayForm(v);
+ if(k==='pkgForm')return pxPkgForm(v);
+ if(k==='receipt')return pxReceipt(v,x);
+ if(k==='statement')return pxStatement(v);
+ if(k==='payCard')return pxPayCard(v);
+ if(k==='fee'){const fee=String(pxNum($('#pxFee')?.value)||'');if(await pxBillSave(v,bb=>{bb.fee=fee}))toast('Fee saved.');return pxBill(v)}
+ if(k==='visit'){
+  const bb=pxBRead(v),pk=pxPkg(bb),fee=pxNum(bb.fee||pxP().fee);
+  if(!(pk&&pk.left)&&!fee){toast('Set the visit fee first.');$('#pxFee')?.focus();return}
+  if(bb.log.some(e=>e.t==='visit'&&e.d===todayKey())&&!confirm('A visit is already recorded today. Add another?'))return;
+  if(await pxBillSave(v,b2=>{const p2=pxPkg(b2);b2.log.push(p2&&p2.left?{id:pxId(),t:'visit',d:todayKey(),amt:0,pk:p2.id}:{id:pxId(),t:'visit',d:todayKey(),amt:fee})}))toast(pk&&pk.left?'Visit counted from the package.':'Visit added: '+pxRs(fee)+'.');
+  return pxBill(v)
+ }
+ if(k==='pay'){
+  const amt=pxNum($('#pxAmt')?.value),mode=$('#pxMode').value,d=$('#pxD').value||todayKey(),note=$('#pxNt').value.trim();
+  if(!(amt>0))return toast('Enter the amount received.');
+  let id='';if(await pxBillSave(v,(b2,z)=>{z.billSeq=(z.billSeq||0)+1;id=pxId();b2.log.push({id,t:'pay',d,amt,mode,note,no:z.billSeq})}))return pxReceipt(v,id);return
+ }
+ if(k==='pkg'){
+  const name=$('#pxPkName').value.trim()||'Package',n=Math.round(pxNum($('#pxPkN').value)),price=pxNum($('#pxPkP').value),d=$('#pxD').value||todayKey();
+  if(!(n>0))return toast('Enter the number of visits.');if(!($('#pxPkP').value.trim()))return toast('Enter the package price (0 if free).');
+  if(await pxBillSave(v,b2=>{b2.log.push({id:pxId(),t:'pkg',d,amt:price,name,visits:n})}))toast('Package saved.');return pxBill(v)
+ }
+ if(k==='undo'){if(!confirm('Remove the last billing entry?'))return;if(await pxBillSave(v,b2=>{if(!b2.log.length)return false;b2.log.pop()}))toast('Last entry removed.');return pxBill(v)}
+ }catch(err){toast('Something went wrong. Try again.')}
+});
+const pxIn=e=>{
+ const t=e.target;if(!t||!t.closest||!t.closest('#sheetBody'))return;
+ if(t.matches('[data-rts]')){const R=PX.rts,k=t.dataset.rts;R.v[k]||={};R.v[k][t.dataset.s]=t.value.trim();pxRtsUpdate();return}
+ if(t.matches('[data-rtc]')){PX.rts.tick[t.dataset.rtc]=t.checked;pxRtsUpdate();return}
+ if(t.id==='pxSide'){PX.rts.side=t.value;return}
+ if(['pxTpl','pxLang','pxRN','pxRD','pxRT'].includes(t.id))return pxRemFill();
+ if(t.id==='pxEx')return pxExDose()
+};
+document.addEventListener('input',pxIn);document.addEventListener('change',e=>{if(e.target.matches('select,[type=checkbox],[type=date],[type=time]'))pxIn(e)});
 
 const boot = d => { start(d); showRoute(); const clientView = route === 'home'; if (!clientView && !role) showRole(); else if (!clientView && role === 'physio') { if (!ackInfo()) showAck();  if (Vault.locked) showLock(); else armAutoLock(); }
   if ('serviceWorker' in navigator && location.protocol === 'https:' && window.top === window) { try { navigator.serviceWorker.register('./sw.js').catch(() => {}); } catch {} } };
