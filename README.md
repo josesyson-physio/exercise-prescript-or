@@ -29,7 +29,19 @@ The **Practice** page (Home › Practice, or `#practice`) and the **Practice too
 3. **Record and send.** The camera records up to 30 s with the exercise name and dose burned into the video and a face-out-of-frame guide. The camera opens only after the consent box is ticked; the consent date is saved to the patient record. Client videos are never stored by the app: share or save, and they are gone. **My demo videos** are the physio's own recordings (no patients), kept in this browser's IndexedDB and not in encrypted backups.
 4. **Progress card.** An image comparing first and latest values of the chosen measures (pain, range of motion, function scores), marked improved, changed or no change. The patient ID is never printed.
 5. **Return to sport.** Single, triple, crossover and 6 m timed hop tests plus quadriceps and hamstring strength, with the limb symmetry index (involved ÷ other side; timed hop inverted), colour-coded against 90%. A seven-item readiness checklist (two items ticked from the tests), copy for notes, save to progress, and a result card. References: Noyes 1991, Grindem 2016, Kyritsis 2016, Webster 2008. Decision support only.
-6. **WhatsApp messages.** Exercise and appointment reminders, missed visit check-in, payment reminder (amount and UPI ID filled in from billing), Google review request and discharge thank-you, in English, ಕನ್ನಡ, हिन्दी, తెలుగు, தமிழ் and മലയാളം. The physio edits the text, ticks the check box, then copies it or opens the client's WhatsApp chat (when the client ID is a phone number). Translations should be read once by a native speaker before first use.
+6. **WhatsApp messages.** Exercise and appointment reminders, missed visit check-in, payment reminder (amount and UPI ID filled in from billing), Google review request and discharge thank-you. The physio edits the text, ticks the check box, then copies it or opens the client's WhatsApp chat (when the client ID is a phone number). Messages are in English for now; Kannada, Hindi, Telugu, Tamil and Malayalam versions are written but hidden (`PX_LANGS_ON` in index.html) until a native speaker has checked them.
+
+## Day Counter for long-term care (Studio 13)
+
+For paediatric and other long-term cases the Day Counter works without any exercise list:
+
+- **Course & today:** length of care (number of visits, until a date, or long-term), how often (daily Mon–Sat, daily, alternate days, 3 or 2 times a week, weekly), and today's attendance: *Session done*, *Missed* or *Leave / holiday* with a reason (unwell, festival, family function, exams, travel, other). That is all a daily update needs.
+- **Short daily message:** "Aarav · Day 23 · long-term care · Session done", the date and place, and the next session. Exercises ticked and a note are added only if entered. *Detailed report* switches back to the full report.
+- **Missed and leave days** do not use up a treatment day, and remove that day's billing visit.
+- **Billing:** a done session can be added to the patient's billing (visit fee or package) when it is saved.
+- **Weekly report:** sessions done (of planned, with the days), missed, leave, sessions this month, treatment days so far, exercises practised, notes, the therapist's comment, next week's plan, and an optional polite payment request (amount due from billing, or sessions × fee, with the UPI ID). Open it from the Day Counter or the patient's Practice tools.
+- **Storage:** attendance is kept compactly per day. When a weekly report is marked sent, the physio can delete that week's daily entries; monthly session counts and the report summary are kept.
+
 
 ## Assess with your client
 

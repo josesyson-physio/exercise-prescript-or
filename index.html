@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'sha256-dtNUbHC43BybrQoRaEI3prhjUBwv9MGygUrjB3vTy4Y=' 'sha256-+lvoipRxkBR/wDjqZPePpF9tk7ntxxnToEX1f/HAapE=' 'sha256-XQrpMAKlpU53lTOMyHUtRC/35SRMHBGd+IYtctpy/QY=' 'sha256-cnF3zXkrYaRI0eg0MKsFikk2kE+N+46y3Y29oTmNY3Y=' 'sha256-i1Llb27X/A34VR+cpJX6mL1OUfU1gXCTVT28Z2X/mbQ=' 'sha256-Jky5pIL3bzk4NCTEAb2OaOK2GkWR4DAePUlYOxJMsK0=' 'sha256-vrA9wM9024E2I4YP5XvBq3zcpW/7bySKsjCPSJYhHAI=' 'sha256-jNaPpUC76Qv9Jc+3gWDzIG/YB9ppfdCbg418rb5Pnuo=' 'sha256-H1Xth+nKt20kI2Nh0dsFMZ2EtHOciEZjxbbdFFps/fU=' 'sha256-aCEt3xJQ+yRwWRl2zpfgsDvB2U2kfCS2zSnt17yA2IQ=' 'sha256-VYI+FbYVuFIQUAS3xsf0fM6DYqujJH0YgmTwiV9IjZw='; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; media-src 'self' blob:; connect-src 'self'; font-src 'self'; manifest-src 'self'; worker-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'; upgrade-insecure-requests">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'sha256-dtNUbHC43BybrQoRaEI3prhjUBwv9MGygUrjB3vTy4Y=' 'sha256-+lvoipRxkBR/wDjqZPePpF9tk7ntxxnToEX1f/HAapE=' 'sha256-XQrpMAKlpU53lTOMyHUtRC/35SRMHBGd+IYtctpy/QY=' 'sha256-cnF3zXkrYaRI0eg0MKsFikk2kE+N+46y3Y29oTmNY3Y=' 'sha256-i1Llb27X/A34VR+cpJX6mL1OUfU1gXCTVT28Z2X/mbQ=' 'sha256-Jky5pIL3bzk4NCTEAb2OaOK2GkWR4DAePUlYOxJMsK0=' 'sha256-vrA9wM9024E2I4YP5XvBq3zcpW/7bySKsjCPSJYhHAI=' 'sha256-jNaPpUC76Qv9Jc+3gWDzIG/YB9ppfdCbg418rb5Pnuo=' 'sha256-pRye04tK+eFuspcQR5ugW/N95b/yh+JAs1xpraFSt3U=' 'sha256-aCEt3xJQ+yRwWRl2zpfgsDvB2U2kfCS2zSnt17yA2IQ=' 'sha256-VYI+FbYVuFIQUAS3xsf0fM6DYqujJH0YgmTwiV9IjZw='; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; media-src 'self' blob:; connect-src 'self'; font-src 'self'; manifest-src 'self'; worker-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'; upgrade-insecure-requests">
 <meta name="referrer" content="no-referrer">
 <meta name="description" content="Exercise Prescriptor by MotionPlus Physio: a precision tool for physiotherapists treating orthopaedic and sports conditions in the client’s home. Built on 23 clinical-reasoning factors.">
 <meta name="theme-color" content="#0e1b2b">
@@ -1878,7 +1878,7 @@ body[data-route=care] .brand{pointer-events:auto}
 .pxRef li{font-size:12.5px;line-height:1.45;color:var(--muted);margin:0 0 6px}
 .svGrid>.pxWide{grid-column:1/-1}
 @media (max-width:560px){.pxPair{grid-template-columns:1fr}.pxRtsR{grid-template-columns:minmax(0,1.3fr) minmax(0,1fr) minmax(0,1fr) 52px;gap:6px}}
-</style></head>
+</style><style>.hcAttend{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin:8px 0 12px}.hcAttend label{display:block;position:relative}.hcAttend input{position:absolute;opacity:0;inset:0}.hcAttend span{display:flex;align-items:center;justify-content:center;min-height:48px;padding:8px;border-radius:14px;border:1px solid var(--edge);background:light-dark(#fff,#112438);font-weight:700;font-size:14px;text-align:center;line-height:1.2;cursor:pointer}.hcAttend input:checked+span{background:var(--aqua);color:var(--aqua-ink);border-color:var(--aqua)}.hcAttend input:focus-visible+span{outline:3px solid #6aa8ff;outline-offset:2px}</style></head>
 <body><noscript>Download the HTML file and open it in a browser with JavaScript enabled.</noscript><div id="paper"></div>
 <a class="skip" href="#main">Skip to content</a>
 <header class="topbar">
@@ -6814,7 +6814,7 @@ const careGroups={
  'Other':[]
 };
 const hcRoot=$('#careRoot'),hcPlaces=['Home visit','Clinic','Telerehab'];
-function hcBlank(){return {date:todayKey(),age:'',limit:'',goals:'',planned:'',kind:'',minutes:'',code:'',patient:'',therapy:'',number:'1',setting:hcPlaces[0],group:'General mobility',focus:'',task:'',before:'',after:'',help:'',observed:'',follow:'',items:[]}}
+function hcBlank(){return {attend:'done',leaveWhy:'',course:'',freq:'',until:'',full:false,date:todayKey(),age:'',limit:'',goals:'',planned:'',kind:'',minutes:'',code:'',patient:'',therapy:'',number:'1',setting:hcPlaces[0],group:'General mobility',focus:'',task:'',before:'',after:'',help:'',observed:'',follow:'',items:[]}}
 let hcExtras=false,hc=hcBlank(),hcStage=0,hcTab=hc.group,hcId=false,hcFound='',hcBusy=false,hcDirty=false,hcSearch='',hcNew='';
 function hcReset(){svReset();hcExtras=false;hc=hcBlank();hcStage=0;hcTab=hc.group;hcId=hcDirty=false;hcFound=hcSearch=hcNew='';hcRoot.replaceChildren()}
 
@@ -6826,7 +6826,7 @@ function hcHide(){hcId=false;hcRoot.replaceChildren()}
 function hcGroup(name){return Object.hasOwn(careGroups,name)?name:'Other'}
 function hcRecords(){return unlockedLibrary()?Vault.db.careNotes||[]:[]}
 function hcHistory(){return hcRecords().filter(x=>x.code===hcFound&&x.date<hc.date).sort((a,b)=>b.date.localeCompare(a.date)).slice(0,2)}
-function hcSaveable(){return hc.therapy.trim()||hc.items.length||hc.observed.trim()||hc.before!==''||hc.after!==''}
+function hcSaveable(){return !!hc.attend||hc.therapy.trim()||hc.items.length||hc.observed.trim()||hc.before!==''||hc.after!==''}
 function hcInput(k,title,hint='',multi=false,i=-1){
  const v=i<0?hc[k]:hc.items[i][k],a=' class="field" autocomplete="off" data-hfield="'+k+'" data-hi="'+i+'" placeholder="'+esc(hint)+'" ';
  return '<label>'+title+(multi?'<textarea rows="3" maxlength="420"'+a+'>'+esc(v)+'</textarea>':'<input '+a+' maxlength="'+(k==='code'?24:100)+'" value="'+esc(v)+'">')+'</label>'
@@ -6839,10 +6839,10 @@ function hcSetup(){
  return (codes.length?'<section class="hcCard hcResume"><div class="hcInline">'+hcSelect('recall','Continue a patient',['',...codes],hcFound)+'<button data-hc="load">Open</button></div></section>':'')+
  '<section class="hcCard"><div class="hcFlex"><h2>Patient details</h2><button class="hcSmall" data-hc="reset">＋ New patient</button></div>'+
  '<div class="hcPair">'+hcInput('code','Patient ID','e.g. MP-014')+hcInput('patient','Preferred name · optional','First name or initials')+'</div>'+
- '<div class="hcPair"><label>Treatment day<input class="field" data-hfield="number" data-hi="-1" type="number" min="1" max="9999" inputmode="numeric" value="'+esc(hc.number)+'" '+(hcFound?'readonly':'')+'></label>'+hcSelect('setting','Location',hcPlaces)+'</div><p>Already treating this patient? Set the first day number once. Saving again today keeps the same number.</p>'+
+ '<div class="hcPair"><label>Treatment day<input class="field" data-hfield="number" data-hi="-1" type="number" min="1" max="9999" inputmode="numeric" value="'+esc(hc.number)+'" '+(hcFound?'readonly':'')+'></label>'+hcSelect('setting','Location',hcPlaces)+'</div><p>Already treating this patient? Set the first day number once. Saving again today keeps the same number.</p>'+hcCourse()+
  (old.length?'<div class="hcInset"><b>Recent treatment days</b>'+old.map(r=>'<details class="hcHistory"><summary>Day '+esc(r.number)+' · '+esc(r.date)+'</summary><p>'+esc([r.therapy,...r.items.map(y=>[y.name,y.state,y.detail].filter(Boolean).join(' · ')),r.observed,r.follow].filter(Boolean).join('\n'))+'</p></details>').join('')+'</div>':'')+
  svCare()+hcInput('focus','Reason for treatment · optional','What brought the patient in?')+
- '<div class="anSummary"><label>Today’s summary<textarea class="field" data-hfield="observed" data-hi="-1" maxlength="3000" placeholder="Write naturally or use voice typing. What did you work on? How did the patient respond?">'+esc(hc.observed)+'</textarea></label><p>Each sentence or new line becomes a report point. Use plain language or your keyboard’s microphone with permission. Check dictated text before sharing.</p></div>'+
+ '<div class="anSummary"><label>Today’s note · optional<textarea class="field" data-hfield="observed" data-hi="-1" maxlength="3000" placeholder="Write naturally or use voice typing. What did you work on? How did the patient respond?">'+esc(hc.observed)+'</textarea></label><p>Each sentence or new line becomes a report point. Use plain language or your keyboard’s microphone with permission. Check dictated text before sharing.</p></div>'+
  '<div class="svActions">'+svBtn('lists','My protocols')+svBtn('undo','Undo activity')+'</div><h3 class="anTitle">Patient exercises · optional</h3><p>Tick what was performed today. Unticked names stay on the list for later.</p><div id="anRows">'+hcPicks()+'</div><div class="hcInline"><label>Preload exercises<textarea rows="2" class="field" id="hcNew" maxlength="2400" placeholder="One exercise per line">'+esc(hcNew)+'</textarea></label><button class="hcPrimary" data-hc="custom">＋ Add</button></div>'+
  hcInput('follow','Follow-up · optional','Agreed review or next visit')+
  '<p>Write for the patient or their authorised caregiver. Leave private notes out of this report.</p></section>'+
@@ -6866,7 +6866,35 @@ function hcWork(){
 
  '</section>'
 }
-function hcMessage(){
+function hcCourse(){
+ const att=[['done','Session done'],['missed','Missed'],['leave','Leave / holiday']];
+ return '<section class="hcCard"><h2>Course &amp; today</h2><div class="hcPair">'+hcSelect('course','Length of care',['','Number of visits','Until a date','Long-term (ongoing)'])+hcSelect('freq','How often',['','Daily (Mon–Sat)','Daily (all 7 days)','Alternate days','3 times a week','Twice a week','Weekly'])+'</div>'+
+ (hc.course==='Number of visits'?hcInput('planned','Planned visits','e.g. 20'):'')+
+ (hc.course==='Until a date'?'<label>Last planned day<input class="field" type="date" data-hfield="until" data-hi="-1" value="'+esc(hc.until)+'"></label>':'')+
+ '<h3 class="anTitle">Today</h3><div class="hcAttend" role="radiogroup" aria-label="Today">'+att.map(([v,l])=>'<label><input type="radio" name="hcAtt" data-hfield="attend" data-hi="-1" value="'+v+'" '+((hc.attend||'done')===v?'checked':'')+'><span>'+l+'</span></label>').join('')+'</div>'+
+ ((hc.attend||'done')!=='done'?hcSelect('leaveWhy','Reason · optional',['','Unwell','Festival','Family function','Exams','Travel','Other']):'<p>Only this is needed for a quick daily update. The note, exercises and activities below are optional.</p>')+
+ (hcFound?'<div class="svActions"><button type="button" class="btn" data-wk="open" data-ref="'+esc(hcFound)+'">Weekly report</button></div>':'')+
+ '</section>'
+}
+function hcShort(){
+ const name=hc.patient.trim(),a=hc.attend||'done',sign=svDB().profile.name||ackInfo()?.name||'Physiotherapist';
+ const day=(()=>{let t='Day '+hc.number;if(hc.course==='Number of visits'&&hc.planned)t+=' of '+hc.planned;else if(hc.course==='Long-term (ongoing)')t+=' · long-term care';else if(hc.course==='Until a date'&&hc.until)t+=' · until '+wkNice(hc.until);return t})();
+ const when=(()=>{try{return new Date(hc.date+'T12:00:00').toLocaleDateString('en-IN',{weekday:'short',day:'numeric',month:'short'})}catch{return hc.date}})()+' · '+hc.setting;
+ const L=[];
+ if(a==='done')L.push('*'+(name?name+' · ':'')+day+' · Session done*',when,'Today’s session was completed.');
+ else if(a==='missed')L.push('*'+(name?name+' · ':'')+'Session missed*',when,'Today’s session did not happen'+(hc.leaveWhy?' ('+hc.leaveWhy.toLowerCase()+')':'')+'.');
+ else L.push('*'+(name?name+' · ':'')+'No session today*',when,'Leave / holiday'+(hc.leaveWhy?': '+hc.leaveWhy:'')+'.');
+ if(hcId&&hc.code)L.push('Patient ID · '+hc.code.trim());
+ if(a==='done'){
+  const worked=hc.items.filter(x=>x.state);
+  if(worked.length)L.push('','*Exercises today*',...worked.map(x=>'• '+[(x.alias||'').trim()||x.name,x.state==='Performed'?'':x.state,x.detail].filter(Boolean).join(' · ')));
+  if(hc.task.trim()&&(hc.before||hc.after))L.push('',hc.task.trim()+' · '+[hc.before?'Before '+hc.before+'/10':'',hc.after?'After '+hc.after+'/10':''].filter(Boolean).join(' → ')+' (higher is easier)');
+  if(hc.observed.trim())L.push('','*Note*',...hcBullets(hc.observed));
+ }
+ L.push('','Next session · '+(hc.follow.trim()||(hc.freq?'as planned · '+hc.freq:'as planned')));
+ return [...L,'','– '+sign,...(svSign()?[svSign()]:[])].join('\n')
+}
+function hcMessage(){if(!hc.full)return hcShort();
  const by=ackInfo()?.name||'Physiotherapist';
  const lines=['*Daily treatment report · Day '+hc.number+'*',hc.date+' · '+hc.setting];
  if(hc.patient.trim())lines.push('Patient · '+hc.patient.trim());
@@ -6894,11 +6922,11 @@ function hcMessage(){
 }
 function hcDraft(){
  return '<section class="hcCard"><h2>Patient report</h2><p>Review the update for your patient or their authorised caregiver.</p>'+
- (hc.code.trim()?'<label class="hcTick"><input type="checkbox" id="hcID" '+(hcId?'checked':'')+'>Include patient ID in this draft</label>':'')+
+ '<label class="hcTick"><input type="checkbox" id="hcFull" '+(hc.full?'checked':'')+'>Detailed report (goals, time, activities, progress)</label>'+(hc.code.trim()?'<label class="hcTick"><input type="checkbox" id="hcID" '+(hcId?'checked':'')+'>Include patient ID in this draft</label>':'')+
  '<label>Review report<textarea rows="10" class="hcDraft" id="hcText">'+esc(svDraftText||hcMessage())+'</textarea></label><p>Copy uses the text shown here. Changing the ID option rebuilds the draft. Your saved record uses the original notes.</p>'+
  svActions(svBtn('dayPrint','Print / PDF'),svBtn('dayLarge','Large text'))+'<label class="hcTick"><input type="checkbox" id="hcPermit">I reviewed this draft and confirmed the recipient and permission to share'+(hc.group==='Paediatric'?' under the guardian’s consent':'')+'.</label><p>Copy, then paste into the correct WhatsApp chat. Nothing is sent automatically.</p></section>'+
- '<section class="hcCard"><h3>Continue tomorrow</h3><p>Save this day to advance the counter next visit. Your encrypted account on this browser keeps today and two earlier treatment logs. Copying alone does not save.</p>'+
- (hc.code.trim()?'<label class="hcTick"><input id="hcStore" type="checkbox">I have consent to store this record for '+esc(hc.code.trim())+'.</label><button data-hc="save">Save visit on this device</button>':'<button data-hc="setup">Add patient ID to save</button>')+
+ '<section class="hcCard"><h3>Continue tomorrow</h3><p>Save this day to advance the counter next visit. Missed and leave days do not use up a treatment day. Attendance is kept for weekly reports; detailed notes keep today and two earlier visits. Copying alone does not save.</p>'+
+ (hc.code.trim()?'<label class="hcTick"><input id="hcStore" type="checkbox">I have consent to store this record for '+esc(hc.code.trim())+'.</label>'+hcBillTick()+'<button data-hc="save">'+((hc.attend||'done')==='done'?'Save visit on this device':'Save '+((hc.attend==='missed')?'missed visit':'leave day'))+'</button>':'<button data-hc="setup">Add patient ID to save</button>')+
  '<button class="hcSmall" data-hc="reset">New visit</button></section>'
 }
 function hcDraw(){
@@ -6934,7 +6962,7 @@ function hcPage(n){
  const c=item>=0?hcRoot.querySelectorAll('.hcItem')[item]:hcNew.trim()?$('#hcNew'):hcRoot.querySelector('[data-hfield=task]').closest('details');
  if(c){if(c.tagName==='DETAILS')c.open=true;c.scrollIntoView({block:'center'})}
  }return}
- if(!hcBullets(hc.observed).length){hcMsg('Write today’s summary first.');hcRoot.querySelector('[data-hfield=observed]').focus();return}
+ 
 
 
  }
@@ -6951,6 +6979,7 @@ hcRoot.addEventListener('input',e=>{
  if(t.id==='hcNew'){hcNew=t.value;hcDirty=true;return}
  if(t.id==='hcSearch'){hcSearch=t.value;hcLibrary();return}
  if(t.id==='hcID'){hcId=t.checked;hcInvalidate();return}
+ if(t.id==='hcFull'){hc.full=t.checked;hcInvalidate();return}
  if(!k)return;
  const i=+t.dataset.hi;
  if(k==='library'){hcTab=t.value;hcSearch='';$('#hcSearch').value='';hcLibrary();return}
@@ -6964,7 +6993,7 @@ hcRoot.addEventListener('input',e=>{
 });
 hcRoot.addEventListener('change',e=>{
  const t=e.target;if(t.tagName==='SELECT'&&t.dataset.hfield&&t.dataset.hfield!=='recall')t.dispatchEvent(new Event('input',{bubbles:true}));
- if(['setting','group'].includes(t.dataset.hfield))hcDraw()
+ if(['setting','group','attend','course'].includes(t.dataset.hfield))hcDraw()
 });
 
 async function hcWrite(remove,preset=false){
@@ -6981,11 +7010,22 @@ async function hcWrite(remove,preset=false){
  if(hcValid()||!hcSaveable())return hcMsg(hcValid()||'Record an activity, observation or attendance first.');
  if(old.some(x=>x.code===code&&x.date===hc.date)&&!confirm('Replace the Day Counter log for '+code+' on '+hc.date+'?'))return
  }}
- const previousSV=structuredClone(svDB());svSaved(code,remove,preset);
+ const away=!remove&&!preset&&(hc.attend||'done')!=='done',oldLog=structuredClone(db.careLog||{}),oldMonth=structuredClone(db.careMonth||{}),oldWeek=structuredClone(db.careWeekly||{}),billIt=!remove&&!preset&&!away&&!!$('#hcBill')?.checked;
+ const previousSV=structuredClone(svDB());svSaved(code,remove,preset||away);
+ if(away&&hc.attend==='missed'){const ch=svDB().charts['d:'+code]||={};ch.missed=hc.date}
+ if(away){const bb=svDB().bill?.['d:'+code];if(bb)bb.log=bb.log.filter(x=>!(x.t==='visit'&&x.d===hc.date))}
+ if(remove){if(db.careLog)delete db.careLog[code];if(db.careMonth)delete db.careMonth[code];if(db.careWeekly)delete db.careWeekly[code]}
+ else if(!preset){
+  db.careLog||={};db.careMonth||={};
+  const entry={d:hc.date,a:hc.attend||'done',r:away?hc.leaveWhy:'',n:away?'':hcBullets(hc.observed).map(b=>b.replace(/^•\s*/,'')).join(' ').slice(0,160),x:away?[]:hc.items.filter(x=>x.state).map(x=>(x.alias||'').trim()||x.name).slice(0,24)};
+  db.careLog[code]=[...(db.careLog[code]||[]).filter(x=>x.d!==hc.date),entry].sort((a,b)=>a.d.localeCompare(b.d)).slice(-400);
+  const cm=db.careMonth[code]||={},ym=hc.date.slice(0,7),dd=hc.date.slice(8),set=new Set(cm[ym]||[]);away?set.delete(dd):set.add(dd);cm[ym]=[...set].sort();
+  if(billIt){const z=svDB();z.bill||={};const bb=z.bill['d:'+code]||={fee:'',log:[]};if(!bb.log.some(x=>x.t==='visit'&&x.d===hc.date)){const pk=pxPkg(bb),fee=pxNum(bb.fee||pxP().fee);if(pk&&pk.left)bb.log.push({id:pxId(),t:'visit',d:hc.date,amt:0,pk:pk.id});else if(fee)bb.log.push({id:pxId(),t:'visit',d:hc.date,amt:fee})}}
+ }
  const profiles=db.careProfiles||[],row=structuredClone({...hc,code}),others=old.filter(x=>x.code!==code);
  db.careProfiles=profiles.filter(x=>x.code!==code);
  if(!remove)db.careProfiles.push(hcTemplate(row));
- if(!preset)db.careNotes=remove?others:others.concat([...old.filter(x=>x.code===code&&x.date!==row.date),row].sort((a,b)=>b.date.localeCompare(a.date)).slice(0,3));
+ if(!preset)db.careNotes=remove?others:away?others.concat(old.filter(x=>x.code===code&&x.date!==row.date)):others.concat([...old.filter(x=>x.code===code&&x.date!==row.date),row].sort((a,b)=>b.date.localeCompare(a.date)).slice(0,3));
  hcBusy=true;
  try{
  const v=JSON.parse(LS.get('rx-vault'));
@@ -6993,8 +7033,8 @@ async function hcWrite(remove,preset=false){
  if(db!==Vault.db||Vault.locked)return;
  if(remove){hcReset();hcDraw();hcMsg('Care history deleted.')}
  else if(preset){hcFound=code;hcDraw();hcMsg('Preload saved. No treatment day counted.')}
- else{hcFound=code;hcDirty=false;hcMsg('Day '+hc.number+' saved. Copy the report to share manually.')}
- }catch{db.studio=previousSV;db.careProfiles=profiles;db.careNotes=old;hcMsg('Save failed. Check device storage.')}
+ else{hcFound=code;hcDirty=false;hcMsg(away?(hc.attend==='missed'?'Missed visit saved. The day count stays at '+(Number(hc.number)-1)+'.':'Leave day saved. The day count stays at '+(Number(hc.number)-1)+'.'):'Day '+hc.number+' saved'+(billIt?' and added to billing':'')+'. Copy the report to share manually.')}
+ }catch{db.studio=previousSV;db.careProfiles=profiles;db.careNotes=old;db.careLog=oldLog;db.careMonth=oldMonth;db.careWeekly=oldWeek;hcMsg('Save failed. Check device storage.')}
  finally{hcBusy=false}
 }
 hcRoot.addEventListener('click',async e=>{
@@ -7044,7 +7084,7 @@ hcRoot.addEventListener('click',async e=>{
 function hcChild(){const el=$('#hcChild');if(el)el.innerHTML=hc.group==='Paediatric'?'<p class="hcInset">For a child, verify the authorised guardian and consent before storing or sharing any details. Use age-appropriate language.</p>':''}
 const hcProfiles=()=>unlockedLibrary()?Vault.db.careProfiles||[]:[];
 function hcTemplate(x){
- return {age:x.age||'',limit:x.limit||'',goals:x.goals||'',planned:x.planned||'',kind:x.kind||'',code:x.code.trim(),patient:x.patient,number:x.number,focus:x.focus,setting:x.setting,group:hcGroup(x.group),task:x.task,items:x.items.map(({name,alias})=>({name:name.trim(),alias:alias||'',state:'',detail:''}))}
+ return {course:x.course||'',freq:x.freq||'',until:x.until||'',age:x.age||'',limit:x.limit||'',goals:x.goals||'',planned:x.planned||'',kind:x.kind||'',code:x.code.trim(),patient:x.patient,number:x.number,focus:x.focus,setting:x.setting,group:hcGroup(x.group),task:x.task,items:x.items.map(({name,alias})=>({name:name.trim(),alias:alias||'',state:'',detail:''}))}
 }
 function hcBullets(text){
  const seen=new Set(),out=[];
@@ -7149,7 +7189,7 @@ function svProtocols(pick){
  return svDB().protocols.map((q,i)=>svCard(esc(q.name),'<p>'+esc(q.items.join(' · '))+'</p>'+svActions(svBtn('use','Add to Day Counter',i,true),pick?'':svBtn('editList','Edit',i),pick?'':svBtn('deleteList','Delete',i)))).join('')
 }
 function svProtocolForm(q,i=''){return svField('List','List name',q.name)+svField('Items','One activity per line · no patient information',q.items?.join('\n'),'area')+svBtn('saveList','Save protocol',i,true)}
-function svCare(){return '<details class="svCare"><summary>Care details &amp; visit length</summary><div class="hcPair">'+hcInput('age','Age · optional')+hcInput('planned','Planned visits')+hcInput('kind','Therapy type')+hcInput('minutes','Minutes today · manual')+'</div>'+hcInput('limit','Initial limitations')+hcInput('goals','Treatment goals')+'</details>'+(unlockedLibrary()?'<label class="hcTick"><input id="svAuto" type="checkbox" '+(svRecover?'checked':'')+'> With permission, recover this draft on this device</label>':'')+(hcFound?svBtn('chart','Progress & reports','d:'+hcFound):'')}
+function svCare(){return '<details class="svCare"><summary>Care details &amp; visit length</summary><div class="hcPair">'+hcInput('age','Age · optional')+hcInput('kind','Therapy type')+hcInput('minutes','Minutes today · manual')+'</div>'+hcInput('limit','Initial limitations')+hcInput('goals','Treatment goals')+'</details>'+(unlockedLibrary()?'<label class="hcTick"><input id="svAuto" type="checkbox" '+(svRecover?'checked':'')+'> With permission, recover this draft on this device</label>':'')+(hcFound?svBtn('chart','Progress & reports','d:'+hcFound):'')}
 function svSaved(code,remove,preset){
  const z=svDB(),key='d:'+code;
  if(remove){delete z.charts[key]}else{
@@ -7769,6 +7809,7 @@ async function pxRtsCard(key){
 }
 
 /* ---------- 8. WhatsApp messages in six languages ---------- */
+const PX_LANGS_ON=false; /* Indian-language messages are ready but hidden while the app is being built */
 const PX_TN=[['exercise','Exercise reminder'],['appointment','Appointment reminder'],['missed','Missed visit check-in'],['payment','Payment reminder'],['review','Google review request'],['discharge','Discharge thank-you']];
 const PX_TPL={
 en:{exercise:'Hi{n}, a quick reminder to do your exercises today. A few minutes every day makes the biggest difference to your recovery. If pain gets worse, message me before you continue.',
@@ -7809,14 +7850,14 @@ ml:{exercise:'നമസ്കാരം{n}, ഇന്ന് നിങ്ങളു
  discharge:'നമസ്കാരം{n}, ഫിസിയോതെറാപ്പി പ്രോഗ്രാം പൂർത്തിയാക്കിയതിന് അഭിനന്ദനങ്ങൾ! വീട്ടിലെ വ്യായാമങ്ങൾ പറഞ്ഞതുപോലെ തുടരുക. വേദന തിരിച്ചുവന്നാലോ സംശയങ്ങളുണ്ടെങ്കിലോ, എപ്പോൾ വേണമെങ്കിലും മെസേജ് ചെയ്യുക.'}};
 function pxRemind(key='',t=''){
  const R=PX.rem;if(t)R.t=t;R.key=key;const r=key?svFind(key):null;R.phone=r?waNum(r.id):'';
- svPopup('WhatsApp message','<div class="pxPair"><label>Message<select class="field" id="pxTpl">'+PX_TN.map(([k,n])=>'<option value="'+k+'"'+(R.t===k?' selected':'')+'>'+n+'</option>').join('')+'</select></label><label>Language<select class="field" id="pxLang">'+LANGS.map(([k,n])=>'<option value="'+k+'"'+(R.l===k?' selected':'')+'>'+n+'</option>').join('')+'</select></label></div>'+
+ svPopup('WhatsApp message','<div class="pxPair"><label>Message<select class="field" id="pxTpl">'+PX_TN.map(([k,n])=>'<option value="'+k+'"'+(R.t===k?' selected':'')+'>'+n+'</option>').join('')+'</select></label>'+(PX_LANGS_ON?'<label>Language<select class="field" id="pxLang">'+LANGS.map(([k,n])=>'<option value="'+k+'"'+(R.l===k?' selected':'')+'>'+n+'</option>').join('')+'</select></label>':'')+'</div>'+
   '<label>Client\'s first name (optional)<input class="field" id="pxRN" maxlength="40" value="'+esc(r?.name||'')+'"></label>'+
   '<div class="pxPair" id="pxWhen"><label>Date<input class="field" type="date" id="pxRD" value="'+addDays(todayKey(),1)+'"></label><label>Time<input class="field" type="time" id="pxRT" value="10:00"></label></div>'+
   (R.phone?'':'<label>WhatsApp number (optional)<input class="field" id="pxRP" inputmode="tel" maxlength="16" placeholder="98765 43210"></label>')+
   '<label>Message, edit before sending<textarea class="field" id="pxRMsg" rows="8" maxlength="1500"></textarea></label><p class="pxWarn" id="pxRWarn"></p>'+
   '<label class="svTick"><input type="checkbox" id="pxRok"> I checked the recipient and the wording.</label>'+
   svActions(pxBtn('rOpen','Open WhatsApp chat',key,true),pxBtn('rCopy','Copy',key),key?pxBtn('back','Back',key):'')+
-  '<p class="pxNote">Read a translation once before you first send it. Nothing is sent until you press send in WhatsApp.</p>');
+  '<p class="pxNote">Nothing is sent until you press send in WhatsApp.</p>');
  pxRemFill()
 }
 function pxRemFill(){
@@ -7842,13 +7883,13 @@ function pxHome(){
  const b=pxBrand(),missing=[!b.phone&&'phone',!b.upi&&'UPI ID',!b.review&&'review link'].filter(Boolean);
  return '<div class="svHero pxHero"><small>Practice</small><h1>Your clinic, in your pocket</h1><p>Billing, videos, return-to-sport tests and client messages, under your own brand. Everything stays on this phone.</p></div>'+svInfo()+
   (unlockedLibrary()?'<div class="pxStats">'+pxStat('Collected this month',pxRs(month),'ok')+pxStat('Collected today',pxRs(today))+pxStat('Pending',pxRs(due),due?'warn':'')+pxStat('Visits this month',visitsM)+'</div>':'')+
-  '<div class="svGrid">'+tool('billPick','Billing & packages','Visits, payments, UPI receipts',PX_IC.bill)+tool('rts','Return to sport','Hop tests, LSI and readiness',PX_IC.rts)+tool('video','Record & send','Exercise video with the dose on screen',PX_IC.vid)+tool('demos','My demo videos','Record once, send to every client',PX_IC.demo)+tool('remindAny','WhatsApp messages','Reminders in six languages',PX_IC.msg)+tool('card','Digital visiting card','Your brand and a WhatsApp QR',PX_IC.card)+'</div>'+
+  '<div class="svGrid">'+tool('billPick','Billing & packages','Visits, payments, UPI receipts',PX_IC.bill)+tool('rts','Return to sport','Hop tests, LSI and readiness',PX_IC.rts)+tool('video','Record & send','Exercise video with the dose on screen',PX_IC.vid)+tool('demos','My demo videos','Record once, send to every client',PX_IC.demo)+tool('remindAny','WhatsApp messages','Reminders, payment and review requests',PX_IC.msg)+tool('card','Digital visiting card','Your brand and a WhatsApp QR',PX_IC.card)+'</div>'+
   (dues.length?svCard('Pending payments',dues.sort((a,c)=>c[1]-a[1]).slice(0,8).map(([k,v])=>'<div class="quick12"><button class="svRow" data-px="bill" data-ref="'+esc(k)+'"><span><strong>'+esc(pxLabel(svFind(k)))+'</strong><small>Due '+esc(pxRs(v))+'</small></span><b>›</b></button></div>').join('')):'')+
   (missing.length&&unlockedLibrary()?svCard('Finish your brand','<p>Add your '+missing.join(', ')+' in Profile so receipts, cards and messages carry them.</p>'+svLink('profile','Open Profile')):'')
 }
 function pxChartCard(key){
  const s=pxSum(pxBRead(key));
- return svCard('Practice tools'+(s.due>0?' · due '+pxRs(s.due):''),svActions(pxBtn('bill','Billing',key),pxBtn('progress','Progress card',key),pxBtn('remind','WhatsApp message',key),pxBtn('video','Record video',key),pxBtn('rts','Return to sport',key)))
+ return svCard('Practice tools'+(s.due>0?' · due '+pxRs(s.due):''),svActions(key.startsWith('d:')?'<button type="button" class="btn" data-wk="open" data-ref="'+esc(key.slice(2))+'">Weekly report</button>':'',pxBtn('bill','Billing',key),pxBtn('progress','Progress card',key),pxBtn('remind','WhatsApp message',key),pxBtn('video','Record video',key),pxBtn('rts','Return to sport',key)))
 }
 function pxBack(key){if(key&&svFind(key))return svChart(key);closeSheet()}
 document.addEventListener('click',async e=>{
@@ -7925,6 +7966,122 @@ const pxIn=e=>{
 };
 document.addEventListener('input',pxIn);document.addEventListener('change',e=>{if(e.target.matches('select,[type=checkbox],[type=date],[type=time]'))pxIn(e)});
 
+/* ===================== Day Counter: long-term courses, attendance and weekly reports =====================
+   careLog   {code: [{d, a:'done'|'missed'|'leave', r, n, x:[exercise names]}]}  compact daily attendance, can be cleared weekly
+   careMonth {code: {'YYYY-MM': ['DD', ...]}}  dates of completed sessions, kept for monthly counts
+   careWeekly {code: [{from, to, done, missed, leave, sent, cleared}]}  weekly reports marked as sent */
+const WK={code:'',from:'',to:'',edited:false};
+const wkNice=d=>{try{return new Date(d+'T12:00:00').toLocaleDateString('en-IN',{day:'numeric',month:'short',year:'numeric'})}catch{return d}};
+const wkDay=d=>{try{return new Date(d+'T12:00:00').toLocaleDateString('en-IN',{weekday:'short',day:'numeric'})}catch{return d}};
+const WK_DAILY={'Daily (Mon–Sat)':d=>new Date(d+'T12:00:00').getDay()!==0,'Daily (all 7 days)':()=>true};
+function wkCourse(p){
+ if(!p)return '';
+ const c=p.course==='Long-term (ongoing)'?'Long-term care':p.course==='Number of visits'&&p.planned?p.planned+' planned visits':p.course==='Until a date'&&p.until?'Until '+wkNice(p.until):'';
+ return [c,p.freq].filter(Boolean).join(' · ')
+}
+function wkEntries(code){
+ const m=new Map(),note=n=>hcBullets(n||'').map(b=>b.replace(/^•\s*/,'')).join(' ').slice(0,160);
+ for(const n of hcRecords().filter(x=>x.code===code))m.set(n.date,{d:n.date,a:'done',r:'',x:(n.items||[]).filter(i=>i.state).map(i=>(i.alias||'').trim()||i.name),n:note(n.observed)});
+ for(const e of (Vault.db.careLog||{})[code]||[]){const o=m.get(e.d)||{};m.set(e.d,{...o,...e,x:e.x&&e.x.length?e.x:o.x||[],n:e.n||o.n||''})}
+ const c=svDB().charts['d:'+code];if(c&&c.missed&&!m.has(c.missed))m.set(c.missed,{d:c.missed,a:'missed',r:'',x:[],n:''});
+ return [...m.values()].sort((a,b)=>a.d.localeCompare(b.d))
+}
+function wkMonth(code,ym){
+ const set=new Set(((Vault.db.careMonth||{})[code]||{})[ym]||[]);
+ for(const e of wkEntries(code))if(e.a==='done'&&e.d.startsWith(ym))set.add(e.d.slice(8));
+ return set.size
+}
+function wkSoFar(code){return Math.max(0,...hcRecords().filter(x=>x.code===code).map(x=>Number(x.number)||0))}
+function wkPay(code,done){
+ const b=pxBRead('d:'+code),s=pxSum(b),fee=pxNum($('#wkFee')?.value),br=pxBrand();
+ const upi=br.upi?'You can pay by UPI to '+br.upi+' at your convenience.':'Kindly pay at your convenience.';
+ if(b.log.length){
+  if(s.due>0)return {note:'From your billing: '+pxRs(s.due)+' due.',lines:['*Payment*',(s.pkg?s.pkg.name+' · '+s.pkg.left+' of '+s.pkg.visits+' visits left. ':'')+'Amount due: '+pxRs(s.due)+'.',upi+' Thank you for your trust.']};
+  return {note:'Billing shows nothing due.'+(s.pkg?' '+s.pkg.left+' package visits left.':''),lines:s.pkg?['*Package*',s.pkg.name+' · '+s.pkg.left+' of '+s.pkg.visits+' visits left.']:[]}
+ }
+ if(!fee)return {note:'Enter the fee per session, or use Practice › Billing to track payments.',lines:[]};
+ if(!done)return {note:'No completed sessions in this period.',lines:[]};
+ return {note:done+' sessions × '+pxRs(fee)+'.',lines:['*Payment*','Fee for these '+done+' sessions: '+done+' × '+pxRs(fee)+' = '+pxRs(done*fee)+'.',upi+' Thank you for your trust.']}
+}
+function wkText(){
+ const code=WK.code,p=hcProfiles().find(x=>x.code===code)||{},from=$('#wkFrom').value||WK.from,to=$('#wkTo').value||WK.to;
+ const e=wkEntries(code).filter(x=>x.d>=from&&x.d<=to),done=e.filter(x=>x.a==='done'),miss=e.filter(x=>x.a==='missed'),lv=e.filter(x=>x.a==='leave');
+ const plan=WK_DAILY[p.freq],days=[];for(let d=from;d<=to&&days.length<62;d=addDays(d,1))days.push(d);
+ const planned=plan?days.filter(plan).length:0,name=(p.patient||'').trim();
+ const L=['*Weekly update'+(name?' · '+name:'')+'*',wkNice(from)+' – '+wkNice(to),'','Sessions done: '+done.length+(planned?' of '+planned:'')+(done.length?' ('+done.map(x=>wkDay(x.d)).join(', ')+')':'')];
+ if(miss.length)L.push('Missed: '+miss.length+' ('+miss.map(x=>wkDay(x.d)+(x.r?' · '+x.r:'')).join(', ')+')');
+ if(lv.length)L.push('Leave / holiday: '+lv.length+' ('+lv.map(x=>wkDay(x.d)+(x.r?' · '+x.r:'')).join(', ')+')');
+ L.push('Sessions this month: '+wkMonth(code,to.slice(0,7))+(wkSoFar(code)?' · Treatment days so far: '+wkSoFar(code):''));
+ if(wkCourse(p))L.push('Plan: '+wkCourse(p));
+ const ex=new Map();for(const x of done)for(const n of x.x||[])ex.set(n,(ex.get(n)||0)+1);
+ if(ex.size)L.push('','*Exercises practised*',...[...ex].sort((a,b)=>b[1]-a[1]).slice(0,10).map(([n,c])=>'• '+n+' · '+c+(c===1?' session':' sessions')));
+ const notes=done.filter(x=>x.n).slice(-7);
+ if(notes.length)L.push('','*Notes*',...notes.map(x=>'• '+wkDay(x.d)+': '+x.n));
+ const com=$('#wkCom').value.trim(),nx=$('#wkNext').value.trim();
+ if(com)L.push('','*Therapist’s comment*',com);
+ if(nx)L.push('','*Plan for next week*',nx);
+ const pay=$('#wkPayOn').checked?wkPay(code,done.length):{note:'',lines:[]};
+ $('#wkPayNote').textContent=$('#wkPayOn').checked?pay.note:'';
+ if(pay.lines.length)L.push('',...pay.lines);
+ L.push('','– '+(svDB().profile.name||ackInfo()?.name||'Physiotherapist'),...(svSign()?[svSign()]:[]));
+ return {text:L.join('\n'),done:done.length,missed:miss.length,leave:lv.length,from,to,dates:e.map(x=>x.d)}
+}
+function wkFill(){if(!$('#wkMsg'))return;$('#wkMsg').value=wkText().text;$('#wkOk').checked=false;WK.edited=false}
+function wkOpen(code){
+ if(!mineGate())return;
+ const p=hcProfiles().find(x=>x.code===code);if(!p&&!hcRecords().some(x=>x.code===code))return toast('Save this patient in Day Counter first.');
+ const sent=((Vault.db.careWeekly||{})[code]||[]).at(-1);
+ WK.code=code;WK.to=todayKey();WK.from=sent?addDays(sent.to,1):addDays(WK.to,-6);if(WK.from>WK.to)WK.from=WK.to;
+ const b=pxBRead('d:'+code),fee=b.fee||pxP().fee||'';
+ svPopup('Weekly report'+(p&&p.patient?' · '+p.patient:''),'<p>'+(sent?'Last weekly report: '+esc(wkNice(sent.to))+'.':'First weekly report for '+esc(code)+'.')+' Check the message, copy it, and paste it in the family’s WhatsApp chat.</p>'+
+  '<div class="pxPair"><label>From<input class="field" type="date" id="wkFrom" value="'+WK.from+'"></label><label>To<input class="field" type="date" id="wkTo" value="'+WK.to+'"></label></div>'+
+  '<label>Therapist’s comment · optional<textarea class="field" id="wkCom" rows="3" maxlength="600" placeholder="How the week went, in plain words"></textarea></label>'+
+  '<label>Plan for next week · optional<textarea class="field" id="wkNext" rows="2" maxlength="400" placeholder="For example: same plan, daily sessions"></textarea></label>'+
+  '<label class="svTick"><input type="checkbox" id="wkPayOn" checked> Add a polite payment request</label>'+
+  '<div class="pxPair" id="wkFeeRow"><label>Fee per session (₹)<input class="field" id="wkFee" inputmode="numeric" maxlength="7" value="'+esc(fee)+'"></label><p class="pxNote" id="wkPayNote"></p></div>'+
+  '<label>Message · changing the options above rebuilds it<textarea class="field" id="wkMsg" rows="14" maxlength="6000"></textarea></label>'+
+  '<label class="svTick"><input type="checkbox" id="wkOk"> I checked the message and the recipient.</label>'+
+  svActions('<button type="button" class="btn go" data-wk="copy">Copy for WhatsApp</button>','<button type="button" class="btn" data-wk="sent">Mark as sent</button>')+
+  '<label class="svTick"><input type="checkbox" id="wkDel"> When I mark it sent, delete these daily entries to save space. Session counts are kept.</label>'+
+  '<p class="pxNote">Nothing is sent automatically.</p>');
+ wkFill()
+}
+async function wkSent(){
+ const code=WK.code,r=wkText(),del=$('#wkDel').checked,db=Vault.db;
+ if(!mineGate())return;
+ const oldW=structuredClone(db.careWeekly||{}),oldL=structuredClone(db.careLog||{}),oldM=structuredClone(db.careMonth||{});
+ db.careWeekly||={};db.careMonth||={};db.careLog||={};
+ const cm=db.careMonth[code]||={};
+ for(const e of wkEntries(code))if(e.a==='done'&&e.d>=r.from&&e.d<=r.to){const ym=e.d.slice(0,7);cm[ym]=[...new Set([...(cm[ym]||[]),e.d.slice(8)])].sort()}
+ db.careWeekly[code]=[...(db.careWeekly[code]||[]),{from:r.from,to:r.to,done:r.done,missed:r.missed,leave:r.leave,sent:todayKey(),cleared:del}].slice(-104);
+ if(del)db.careLog[code]=(db.careLog[code]||[]).filter(x=>x.d<r.from||x.d>r.to);
+ try{const v=JSON.parse(LS.get('rx-vault'));if(!await Vault.writeVault(v.salt?unb64(v.salt):null))throw Error();toast(del?'Marked as sent. Daily entries for this period deleted.':'Marked as sent.');closeSheet()}
+ catch{db.careWeekly=oldW;db.careLog=oldL;db.careMonth=oldM;toast('Could not save. Check device storage.')}
+}
+document.addEventListener('click',async e=>{
+ const b=e.target.closest('[data-wk]');if(!b||Vault.locked||role!=='physio')return;
+ const k=b.dataset.wk;buzz(8);
+ if(k==='open')return wkOpen(b.dataset.ref);
+ if(k==='copy'){
+  if(!$('#wkOk').checked)return toast('Tick the box to confirm the message and recipient.');
+  const t=$('#wkMsg').value.trim();if(!t)return toast('The message is empty.');
+  return copy(t,'Copied. Paste it in the family’s chat.')
+ }
+ if(k==='sent')return wkSent()
+});
+document.addEventListener('input',e=>{
+ const id=e.target.id;
+ if(['wkFrom','wkTo','wkCom','wkNext','wkPayOn','wkFee'].includes(id)){if(id==='wkPayOn')$('#wkFeeRow').hidden=!e.target.checked;wkFill()}
+ if(id==='wkMsg'){WK.edited=true;$('#wkOk').checked=false}
+});
+
+function hcBillTick(){
+ if((hc.attend||'done')!=='done')return '';
+ const code=hc.code.trim(),b=pxBRead('d:'+code),pk=pxPkg(b),fee=pxNum(b.fee||pxP().fee);
+ if(pk&&pk.left)return '<label class="hcTick"><input id="hcBill" type="checkbox" checked>Count this visit in billing (from '+esc(pk.name)+', '+pk.left+' left)</label>';
+ if(fee)return '<label class="hcTick"><input id="hcBill" type="checkbox" checked>Add this visit to billing ('+esc(pxRs(fee))+')</label>';
+ return '<p>To count visits in billing automatically, set a visit fee in Profile or in Practice › Billing.</p>'
+}
 const boot = d => { start(d); showRoute(); const clientView = route === 'home'; if (!clientView && !role) showRole(); else if (!clientView && role === 'physio') { if (!ackInfo()) showAck();  if (Vault.locked) showLock(); else armAutoLock(); }
   if ('serviceWorker' in navigator && location.protocol === 'https:' && window.top === window) { try { navigator.serviceWorker.register('./sw.js').catch(() => {}); } catch {} } };
 const kickMetrics = () => setTimeout(metricsBanner, 2500);
