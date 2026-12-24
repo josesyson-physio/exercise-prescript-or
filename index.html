@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'sha256-dtNUbHC43BybrQoRaEI3prhjUBwv9MGygUrjB3vTy4Y=' 'sha256-+lvoipRxkBR/wDjqZPePpF9tk7ntxxnToEX1f/HAapE=' 'sha256-XQrpMAKlpU53lTOMyHUtRC/35SRMHBGd+IYtctpy/QY=' 'sha256-cnF3zXkrYaRI0eg0MKsFikk2kE+N+46y3Y29oTmNY3Y=' 'sha256-i1Llb27X/A34VR+cpJX6mL1OUfU1gXCTVT28Z2X/mbQ=' 'sha256-Jky5pIL3bzk4NCTEAb2OaOK2GkWR4DAePUlYOxJMsK0=' 'sha256-vrA9wM9024E2I4YP5XvBq3zcpW/7bySKsjCPSJYhHAI=' 'sha256-jNaPpUC76Qv9Jc+3gWDzIG/YB9ppfdCbg418rb5Pnuo=' 'sha256-WMzjmOBXCaazFJ6ImFBTVmiwXSodT8rYVqClFR13lj8=' 'sha256-aCEt3xJQ+yRwWRl2zpfgsDvB2U2kfCS2zSnt17yA2IQ=' 'sha256-VYI+FbYVuFIQUAS3xsf0fM6DYqujJH0YgmTwiV9IjZw='; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; media-src 'self' blob:; connect-src 'self'; font-src 'self'; manifest-src 'self'; worker-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'; upgrade-insecure-requests">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'sha256-dtNUbHC43BybrQoRaEI3prhjUBwv9MGygUrjB3vTy4Y=' 'sha256-+lvoipRxkBR/wDjqZPePpF9tk7ntxxnToEX1f/HAapE=' 'sha256-XQrpMAKlpU53lTOMyHUtRC/35SRMHBGd+IYtctpy/QY=' 'sha256-cnF3zXkrYaRI0eg0MKsFikk2kE+N+46y3Y29oTmNY3Y=' 'sha256-i1Llb27X/A34VR+cpJX6mL1OUfU1gXCTVT28Z2X/mbQ=' 'sha256-Jky5pIL3bzk4NCTEAb2OaOK2GkWR4DAePUlYOxJMsK0=' 'sha256-vrA9wM9024E2I4YP5XvBq3zcpW/7bySKsjCPSJYhHAI=' 'sha256-jNaPpUC76Qv9Jc+3gWDzIG/YB9ppfdCbg418rb5Pnuo=' 'sha256-//xMZsQxuSevQTy/zTp2XUWfBYFZP+dVDumstajTujI=' 'sha256-aCEt3xJQ+yRwWRl2zpfgsDvB2U2kfCS2zSnt17yA2IQ=' 'sha256-VYI+FbYVuFIQUAS3xsf0fM6DYqujJH0YgmTwiV9IjZw='; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; media-src 'self' blob:; connect-src 'self'; font-src 'self'; manifest-src 'self'; worker-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'; upgrade-insecure-requests">
 <meta name="referrer" content="no-referrer">
 <meta name="description" content="Exercise Prescriptor by MotionPlus Physio: a precision tool for physiotherapists treating orthopaedic and sports conditions in the client’s home. Built on 23 clinical-reasoning factors.">
 <meta name="theme-color" content="#0e1b2b">
@@ -7180,7 +7180,7 @@ function svRender(){
  svTempLogo=p.logo||'';pxTempQr=p.qr||'';
  el.innerHTML='<h1>Profile</h1>'+svCard('Appearance','<div class="svActions">'+THEMES.map(([k,n])=>'<button class="btn" data-theme-pick="'+k+'" aria-pressed="'+((LS.get('rx-theme')||'auto')===k)+'">'+n+'</button>').join('')+'</div>')+
  svCard('Professional details',svInfo()||(svLogo()+svField('name','Display name',p.name||ackInfo()?.name)+svField('qualification','Qualification',p.qualification)+svField('reg','Registration number',p.reg)+svField('clinic','Practice',p.clinic)+svField('signature','Typed sign-off for reports',p.signature)+svField('phone','Phone / WhatsApp',p.phone,'tel')+svField('services','One line about your services, for example Home physiotherapy · Sports injuries',p.services)+svField('upi','UPI ID for payments',p.upi)+svField('review','Google review link',p.review,'url')+svField('fee','Default visit fee (₹)',p.fee)+'<label>Brand colour<select class="field" id="svcolor">'+Object.entries(PX_COL).map(([k,c])=>'<option value="'+k+'"'+((p.color||'navy')===k?' selected':'')+'>'+c[2]+'</option>').join('')+'</select></label>'+'<label>Practice logo<input class="field" type="file" id="svLogo" accept="image/png,image/jpeg,image/webp"></label><div id="svPreview"></div><label>Payment QR code · optional<input class="field" type="file" id="svQr" accept="image/*"></label><div id="pxQrPrev">'+(/^data:image\//.test(p.qr||'')?'<img width="140" alt="Payment QR" src="'+esc(p.qr)+'">':'')+'</div><p class="pxNote">Upload a screenshot or photo of your PhonePe, Google Pay or Paytm QR. It goes on payment requests and receipts.</p><label>On payment cards, show<select class="field" id="svqrMode"><option value="amount"'+(p.qrMode!=='mine'?' selected':'')+'>A QR with the amount filled in (uses your UPI ID)</option><option value="mine"'+(p.qrMode==='mine'?' selected':'')+'>My uploaded QR</option></select></label>'+pxBtn('noQr','Remove QR')+svActions(svBtn('profile','Save profile','',true),svBtn('noLogo','Remove logo'),pxBtn('card','Preview visiting card'))))+
- svCard('This device','<p>Local account only. Use the same browser to return. Keep your backup and recovery key separately.</p>'+svActions(svLink('security','Security & restore'),svBtn('backup','Encrypted backup'),svLink('privacy','Privacy'),'<button class="btn" data-more>More tools</button>'))+svActions('<button class="btn" data-search>Search tools</button>',svLink('assess','Assessment'),svLink('handbook','Handbook'),svLink('ethics','Ethics'),svLink('about','About'))+'<p class="pxNote" id="appVersion">App version: Studio 13.1 · updated 25 Dec 2026. If another phone shows an older version, open rx.motionplusphysio.in there and refresh.</p>'
+ svCard('This device','<p>Local account only. Use the same browser to return. Keep your backup and recovery key separately.</p>'+svActions(svLink('security','Security & restore'),svBtn('backup','Encrypted backup'),svLink('privacy','Privacy'),'<button class="btn" data-more>More tools</button>'))+svActions('<button class="btn" data-search>Search tools</button>',svLink('assess','Assessment'),svLink('handbook','Handbook'),svLink('ethics','Ethics'),svLink('about','About'))+'<p class="pxNote" id="appVersion">App version: Studio 13.2 · updated 25 Dec 2026. If another phone shows an older version, open rx.motionplusphysio.in there and refresh.</p>'
  }
  if(route==='protocols')el.innerHTML='<h1>My protocols</h1><p>Personal activity lists for Day Counter. Add only what you have selected. Prescription templates stay in Exercise Prescription.</p>'+svInfo()+svProtocols(false)+svCard('Create a list',svProtocolForm({}))+svLink('prescribe','Prescription workspace');
  return true
@@ -7562,7 +7562,7 @@ function pxBill(key){
 }
 function pxPayForm(key){
  const s=pxSum(pxBRead(key));
- svPopup('Record payment','<label>Amount (₹)<input class="field" inputmode="numeric" id="pxAmt" maxlength="8" value="'+(s.due>0?s.due:'')+'"></label><label>Paid by<select class="field" id="pxMode">'+['UPI','Cash','Card','Bank transfer'].map(m=>'<option>'+m+'</option>').join('')+'</select></label><label>Date<input class="field" type="date" id="pxD" value="'+todayKey()+'"></label><label>Note (optional)<input class="field" id="pxNt" maxlength="80" placeholder="For example: visits 1–4"></label>'+svActions(pxBtn('pay','Save and make receipt',key,true),pxBtn('bill','Cancel',key)))
+ svPopup('Record payment','<label>Amount (₹)<input class="field" inputmode="numeric" id="pxAmt" maxlength="8" value="'+(s.due>0?s.due:'')+'"></label><label>Paid by<select class="field" id="pxMode">'+['UPI','Cash','Card','Bank transfer'].map(m=>'<option>'+m+'</option>').join('')+'</select></label><label>Date<input class="field" type="date" id="pxD" value="'+todayKey()+'"></label><label>Note (optional)<input class="field" id="pxNt" maxlength="80" placeholder="For example: visits 1–4"></label>'+svActions(pxBtn('pay','Save payment',key,true),pxBtn('bill','Cancel',key)))
 }
 function pxPkgForm(key){
  svPopup('New package','<p>The package price is charged once. Each visit after that is counted against it.</p><label>Name<input class="field" id="pxPkName" maxlength="60" value="10-visit package"></label><div class="pxPair"><label>Visits<input class="field" inputmode="numeric" id="pxPkN" maxlength="3" value="10"></label><label>Price (₹)<input class="field" inputmode="numeric" id="pxPkP" maxlength="8"></label></div><label>Start date<input class="field" type="date" id="pxD" value="'+todayKey()+'"></label>'+svActions(pxBtn('pkg','Save package',key,true),pxBtn('bill','Cancel',key)))
@@ -7609,7 +7609,7 @@ function pxPayText(key){
  const r=svFind(key),br=pxBrand(),{rows,due}=pxPayRows(key),first=(String(r.name||'').trim().split(/\s+/)[0])||'',kid=!!(r.care&&r.raw&&r.raw.group==='Paediatric'&&first);
  const L=[kid?'Dear parent of '+first+',':'Dear '+(first||'Sir/Madam')+',','','Thank you for choosing '+(br.clinic||'us')+' for '+(kid?first+'’s':'your')+' physiotherapy. Here is your payment summary.',''];
  for(const [k,v] of rows)L.push(k+': '+v);
- L.push('*Amount due: '+pxRs(due)+'*','',pxPayLine(br,true),'Once paid, kindly share the payment screenshot here and we will send your receipt.','','Thank you,',[br.name,br.qual].filter(Boolean).join(', ')||'Your physiotherapist');
+ L.push('*Amount due: '+pxRs(due)+'*','',pxPayLine(br,true),'Once paid, kindly share the payment screenshot here.','','Thank you,',[br.name,br.qual].filter(Boolean).join(', ')||'Your physiotherapist');
  const tail=[br.clinic,br.phone].filter(Boolean).join(' · ');if(tail)L.push(tail);
  return L.join('\n')
 }
@@ -7619,7 +7619,7 @@ async function pxPayCanvas({who,period,rows,amount}){
  if(period){pxText(g,64,y,period,28,{c:'#5b6777',max:952});y+=48}
  y+=10;for(const [k,v] of rows){pxText(g,64,y,k,30,{c:'#5b6777',max:520});pxText(g,1016,y,v,31,{w:700,a:'right',max:470});y+=56}
  y=await pxQRBlock(g,y+14,amount,'Amount due');
- y=pxWrap(g,64,y+16,'After paying, please share the payment screenshot in this chat. Your receipt will follow.',28,952,40,{c:'#33404f'});
+ y=pxWrap(g,64,y+16,'After paying, please share the payment screenshot in this chat. Thank you.',28,952,40,{c:'#33404f'});
  return pxFinish(cv,g,y)
 }
 async function pxPayPrepare(card,text,name){
@@ -7891,7 +7891,7 @@ const PX_TPL={
 en:{exercise:'Hi{n}, a quick reminder to do your exercises today. A few minutes every day makes the biggest difference to your recovery. If pain gets worse, message me before you continue.',
  appointment:'Hi{n}, this is a reminder of your physiotherapy session on {date} at {time}. Please keep comfortable clothes ready. Reply here if you need to change the time.',
  missed:'Hi{n}, we missed you at today\'s session. Is everything okay? Reply here and we will find a new time that suits you.',
- payment:'Hi{n}, this is a gentle reminder that {amount} is due for your physiotherapy sessions. You can pay by UPI to {pay}. Once paid, kindly share the payment screenshot here and we will send your receipt.\nThank you!',
+ payment:'Hi{n}, this is a gentle reminder that {amount} is due for your physiotherapy sessions. You can pay by UPI to {pay}. Once paid, kindly share the payment screenshot here.\nThank you!',
  review:'Hi{n}, it has been a pleasure working with you. If our sessions helped you, could you share a short Google review? It helps other people find good care: {review}\nThank you!',
  discharge:'Hi{n}, congratulations on completing your physiotherapy programme! Keep doing your home exercises as we agreed. If pain comes back or you have any questions, message me any time.'},
 hi:{exercise:'नमस्ते{n}, आज अपनी एक्सरसाइज़ (exercises) करना न भूलें। रोज़ कुछ मिनट आपकी रिकवरी में सबसे बड़ा फ़र्क लाते हैं। अगर दर्द बढ़े, तो आगे करने से पहले मुझे मैसेज करें।',
@@ -8025,7 +8025,7 @@ document.addEventListener('click',async e=>{
  if(k==='pay'){
   const amt=pxNum($('#pxAmt')?.value),mode=$('#pxMode').value,d=$('#pxD').value||todayKey(),note=$('#pxNt').value.trim();
   if(!(amt>0))return toast('Enter the amount received.');
-  let id='';if(await pxBillSave(v,(b2,z)=>{z.billSeq=(z.billSeq||0)+1;id=pxId();b2.log.push({id,t:'pay',d,amt,mode,note,no:z.billSeq})}))return pxReceipt(v,id);return
+  let id='';if(await pxBillSave(v,(b2,z)=>{z.billSeq=(z.billSeq||0)+1;id=pxId();b2.log.push({id,t:'pay',d,amt,mode,note,no:z.billSeq})})){toast('Payment of '+pxRs(amt)+' saved.');return pxBill(v)}return
  }
  if(k==='pkg'){
   const name=$('#pxPkName').value.trim()||'Package',n=Math.round(pxNum($('#pxPkN').value)),price=pxNum($('#pxPkP').value),d=$('#pxD').value||todayKey();
@@ -8073,7 +8073,7 @@ function wkMonth(code,ym){
 function wkSoFar(code){return Math.max(0,...hcRecords().filter(x=>x.code===code).map(x=>Number(x.number)||0))}
 function wkPay(code,done){
  const b=pxBRead('d:'+code),s=pxSum(b),fee=pxNum($('#wkFee')?.value),br=pxBrand();
- const tail=['Once paid, kindly share the payment screenshot here and we will send your receipt.','Thank you for your trust.'];
+ const tail=['Once paid, kindly share the payment screenshot here.','Thank you for your trust.'];
  if(b.log.length){
   if(s.due>0)return {amount:s.due,note:'From your billing: '+pxRs(s.due)+' due.',lines:['*Payment*',...(s.pkg?[s.pkg.name+' · '+s.pkg.left+' of '+s.pkg.visits+' visits left']:[]),'Amount due: '+pxRs(s.due),pxPayLine(br,false),...tail]};
   return {amount:0,note:'Billing shows nothing due.'+(s.pkg?' '+s.pkg.left+' package visits left.':''),lines:s.pkg?['*Package*',s.pkg.name+' · '+s.pkg.left+' of '+s.pkg.visits+' visits left.']:[]}
