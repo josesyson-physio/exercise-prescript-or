@@ -44,6 +44,20 @@ For paediatric and other long-term cases the Day Counter works without any exerc
 - **Storage:** attendance is kept compactly per day. When a weekly report is marked sent, the physio can delete that week's daily entries; monthly session counts and the report summary are kept.
 
 
+## My patients list and one-tap daily update (Studio 13.3)
+
+- Day Counter opens with **My patients**: every saved patient with their next treatment day, plan, last session and "Due today" / "Done today".
+- **✓ Session done** saves today's session, moves the day count on, adds the visit to billing (if billing is set up for that patient) and shows the short WhatsApp message ready to copy. **Undo this save** is shown right after.
+- Consent to store is confirmed once per patient and remembered (patients saved earlier are asked once on their next one-tap save).
+- **Open** loads the patient for a detailed entry, a missed visit or leave. **Weekly report** is on every card. Search appears when there are more than six patients.
+- If the passcode account is not set up, Day Counter says plainly that patients are not being saved and offers **Set up passcode**.
+
+### Long-term reliability fixes
+- Saving broke once a physio's saved data grew past about 125 KB on Android (about 64 KB on iPhone): the data encoder passed every byte as a separate argument. It now works in chunks. A logo plus an uploaded payment QR could reach that size on day one.
+- Saved data is compressed before it is encrypted. A test year of heavy use (40 patients, 400 daily entries each, 300 billed visits each, logo and QR) is 3.1 MB of data and stores in 0.4 MB of the browser's ~5 MB. Save about 0.1 s, unlock about 0.2 s, one-tap save about 0.2 s.
+- Saves now run one after another, so an older copy can never overwrite a newer one.
+- Profile shows storage used; a warning appears at 80% full, and a full-storage save failure says what to do (backup, archive finished patients).
+
 ## Assess with your client
 
 The Assess screen makes the phone a visible clinical instrument during the session: a posture photo with tap-to-place landmarks (head position, plumb line, shoulder and pelvic level), the phone as an inclinometer goniometer for seven movements (with manual entry as fallback), a 30-second sit-to-stand counter, single-leg balance timer, and a 0–10 pain scale the client taps themselves. Measurements can suggest examination findings (the physio confirms), appear in the plan and notes, compare with the last visit, and can be shown to the client on a clean results screen. Photos are never stored.
