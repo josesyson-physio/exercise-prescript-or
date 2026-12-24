@@ -1,4 +1,4 @@
-const version='ep-main-studio-13d';
+const version='ep-main-studio-13e';
 const files=['./','index.html','studio/atlas.webp','studio/ep.png','studio/motionplus.png','manifest.webmanifest','ep-192.png','ep-512.png'];
 const targets=new Set(files.map(s=>new URL(s,self.registration.scope).href));
 self.addEventListener('install',e=>e.waitUntil(caches.open(version).then(c=>c.addAll(files)).then(()=>self.skipWaiting())));

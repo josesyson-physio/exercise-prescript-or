@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'sha256-dtNUbHC43BybrQoRaEI3prhjUBwv9MGygUrjB3vTy4Y=' 'sha256-+lvoipRxkBR/wDjqZPePpF9tk7ntxxnToEX1f/HAapE=' 'sha256-XQrpMAKlpU53lTOMyHUtRC/35SRMHBGd+IYtctpy/QY=' 'sha256-cnF3zXkrYaRI0eg0MKsFikk2kE+N+46y3Y29oTmNY3Y=' 'sha256-i1Llb27X/A34VR+cpJX6mL1OUfU1gXCTVT28Z2X/mbQ=' 'sha256-Jky5pIL3bzk4NCTEAb2OaOK2GkWR4DAePUlYOxJMsK0=' 'sha256-vrA9wM9024E2I4YP5XvBq3zcpW/7bySKsjCPSJYhHAI=' 'sha256-jNaPpUC76Qv9Jc+3gWDzIG/YB9ppfdCbg418rb5Pnuo=' 'sha256-sjf2UQO/7uPP6F9agjLrywbPqAR2l3+xH4jLKSerOGE=' 'sha256-aCEt3xJQ+yRwWRl2zpfgsDvB2U2kfCS2zSnt17yA2IQ=' 'sha256-VYI+FbYVuFIQUAS3xsf0fM6DYqujJH0YgmTwiV9IjZw='; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; media-src 'self' blob:; connect-src 'self'; font-src 'self'; manifest-src 'self'; worker-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'; upgrade-insecure-requests">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'sha256-dtNUbHC43BybrQoRaEI3prhjUBwv9MGygUrjB3vTy4Y=' 'sha256-+lvoipRxkBR/wDjqZPePpF9tk7ntxxnToEX1f/HAapE=' 'sha256-XQrpMAKlpU53lTOMyHUtRC/35SRMHBGd+IYtctpy/QY=' 'sha256-cnF3zXkrYaRI0eg0MKsFikk2kE+N+46y3Y29oTmNY3Y=' 'sha256-i1Llb27X/A34VR+cpJX6mL1OUfU1gXCTVT28Z2X/mbQ=' 'sha256-Jky5pIL3bzk4NCTEAb2OaOK2GkWR4DAePUlYOxJMsK0=' 'sha256-vrA9wM9024E2I4YP5XvBq3zcpW/7bySKsjCPSJYhHAI=' 'sha256-jNaPpUC76Qv9Jc+3gWDzIG/YB9ppfdCbg418rb5Pnuo=' 'sha256-WMzjmOBXCaazFJ6ImFBTVmiwXSodT8rYVqClFR13lj8=' 'sha256-aCEt3xJQ+yRwWRl2zpfgsDvB2U2kfCS2zSnt17yA2IQ=' 'sha256-VYI+FbYVuFIQUAS3xsf0fM6DYqujJH0YgmTwiV9IjZw='; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; media-src 'self' blob:; connect-src 'self'; font-src 'self'; manifest-src 'self'; worker-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'; upgrade-insecure-requests">
 <meta name="referrer" content="no-referrer">
 <meta name="description" content="Exercise Prescriptor by MotionPlus Physio: a precision tool for physiotherapists treating orthopaedic and sports conditions in the client’s home. Built on 23 clinical-reasoning factors.">
 <meta name="theme-color" content="#0e1b2b">
@@ -7177,10 +7177,10 @@ function svRender(){
  if(route==='practice')el.innerHTML=pxHome();
  if(route==='patients')el.innerHTML='<h1>Patients</h1>'+svActions(svBtn('new','＋ New patient','',true),svLink('clients','Prescription records'))+svInfo()+svCard('Find a patient',svField('Search','Search by ID, name or specialty','', 'search')+'<label class="svTick"><input id="svArchive" type="checkbox"> Show archived only</label><div id="svResults">'+svList(svRows().filter(r=>!r.c.archived))+'</div>')+'<p>Recent notes are limited to the latest visit and two earlier entries. Keep your required clinical records separately.</p>';
  if(route==='profile'){
- svTempLogo=p.logo||'';
+ svTempLogo=p.logo||'';pxTempQr=p.qr||'';
  el.innerHTML='<h1>Profile</h1>'+svCard('Appearance','<div class="svActions">'+THEMES.map(([k,n])=>'<button class="btn" data-theme-pick="'+k+'" aria-pressed="'+((LS.get('rx-theme')||'auto')===k)+'">'+n+'</button>').join('')+'</div>')+
- svCard('Professional details',svInfo()||(svLogo()+svField('name','Display name',p.name||ackInfo()?.name)+svField('qualification','Qualification',p.qualification)+svField('reg','Registration number',p.reg)+svField('clinic','Practice',p.clinic)+svField('signature','Typed sign-off for reports',p.signature)+svField('phone','Phone / WhatsApp',p.phone,'tel')+svField('services','One line about your services, for example Home physiotherapy · Sports injuries',p.services)+svField('upi','UPI ID for payments',p.upi)+svField('review','Google review link',p.review,'url')+svField('fee','Default visit fee (₹)',p.fee)+'<label>Brand colour<select class="field" id="svcolor">'+Object.entries(PX_COL).map(([k,c])=>'<option value="'+k+'"'+((p.color||'navy')===k?' selected':'')+'>'+c[2]+'</option>').join('')+'</select></label>'+'<label>Practice logo<input class="field" type="file" id="svLogo" accept="image/png,image/jpeg,image/webp"></label><div id="svPreview"></div>'+svActions(svBtn('profile','Save profile','',true),svBtn('noLogo','Remove logo'),pxBtn('card','Preview visiting card'))))+
- svCard('This device','<p>Local account only. Use the same browser to return. Keep your backup and recovery key separately.</p>'+svActions(svLink('security','Security & restore'),svBtn('backup','Encrypted backup'),svLink('privacy','Privacy'),'<button class="btn" data-more>More tools</button>'))+svActions('<button class="btn" data-search>Search tools</button>',svLink('assess','Assessment'),svLink('handbook','Handbook'),svLink('ethics','Ethics'),svLink('about','About'))+'<p class="pxNote" id="appVersion">App version: Studio 13 · updated 25 Dec 2026. If another phone shows an older version, open rx.motionplusphysio.in there and refresh.</p>'
+ svCard('Professional details',svInfo()||(svLogo()+svField('name','Display name',p.name||ackInfo()?.name)+svField('qualification','Qualification',p.qualification)+svField('reg','Registration number',p.reg)+svField('clinic','Practice',p.clinic)+svField('signature','Typed sign-off for reports',p.signature)+svField('phone','Phone / WhatsApp',p.phone,'tel')+svField('services','One line about your services, for example Home physiotherapy · Sports injuries',p.services)+svField('upi','UPI ID for payments',p.upi)+svField('review','Google review link',p.review,'url')+svField('fee','Default visit fee (₹)',p.fee)+'<label>Brand colour<select class="field" id="svcolor">'+Object.entries(PX_COL).map(([k,c])=>'<option value="'+k+'"'+((p.color||'navy')===k?' selected':'')+'>'+c[2]+'</option>').join('')+'</select></label>'+'<label>Practice logo<input class="field" type="file" id="svLogo" accept="image/png,image/jpeg,image/webp"></label><div id="svPreview"></div><label>Payment QR code · optional<input class="field" type="file" id="svQr" accept="image/*"></label><div id="pxQrPrev">'+(/^data:image\//.test(p.qr||'')?'<img width="140" alt="Payment QR" src="'+esc(p.qr)+'">':'')+'</div><p class="pxNote">Upload a screenshot or photo of your PhonePe, Google Pay or Paytm QR. It goes on payment requests and receipts.</p><label>On payment cards, show<select class="field" id="svqrMode"><option value="amount"'+(p.qrMode!=='mine'?' selected':'')+'>A QR with the amount filled in (uses your UPI ID)</option><option value="mine"'+(p.qrMode==='mine'?' selected':'')+'>My uploaded QR</option></select></label>'+pxBtn('noQr','Remove QR')+svActions(svBtn('profile','Save profile','',true),svBtn('noLogo','Remove logo'),pxBtn('card','Preview visiting card'))))+
+ svCard('This device','<p>Local account only. Use the same browser to return. Keep your backup and recovery key separately.</p>'+svActions(svLink('security','Security & restore'),svBtn('backup','Encrypted backup'),svLink('privacy','Privacy'),'<button class="btn" data-more>More tools</button>'))+svActions('<button class="btn" data-search>Search tools</button>',svLink('assess','Assessment'),svLink('handbook','Handbook'),svLink('ethics','Ethics'),svLink('about','About'))+'<p class="pxNote" id="appVersion">App version: Studio 13.1 · updated 25 Dec 2026. If another phone shows an older version, open rx.motionplusphysio.in there and refresh.</p>'
  }
  if(route==='protocols')el.innerHTML='<h1>My protocols</h1><p>Personal activity lists for Day Counter. Add only what you have selected. Prescription templates stay in Exercise Prescription.</p>'+svInfo()+svProtocols(false)+svCard('Create a list',svProtocolForm({}))+svLink('prescribe','Prescription workspace');
  return true
@@ -7292,7 +7292,7 @@ document.addEventListener('click',async e=>{
  if(k==='noLogo'){svTempLogo='';$('#svPreview').textContent='Save to remove the logo.';return}
  if(k==='chart')return svChart(v);
  const old=structuredClone(z);
- if(k==='profile'){z.profile={logo:svTempLogo};for(const t of ['name','qualification','reg','clinic','signature','phone','services','upi','review','fee','color'])z.profile[t]=svVal(t);if(z.profile.upi&&!/^[\w.\-]{2,256}@[A-Za-z][A-Za-z0-9.]{1,63}$/.test(z.profile.upi)){z.profile=old.profile;toast('Check the UPI ID, for example yourname@okhdfcbank.');return}if(z.profile.review&&!/^https:\/\/\S+$/.test(z.profile.review)){z.profile=old.profile;toast('The review link must start with https://');return}if(await svSave(old)){svRender();toast('Profile saved.')}return}
+ if(k==='profile'){z.profile={logo:svTempLogo,qr:pxTempQr};for(const t of ['name','qualification','reg','clinic','signature','phone','services','upi','review','fee','color','qrMode'])z.profile[t]=svVal(t);if(z.profile.upi&&!/^[\w.\-]{2,256}@[A-Za-z][A-Za-z0-9.]{1,63}$/.test(z.profile.upi)){z.profile=old.profile;toast('Check the UPI ID, for example yourname@okhdfcbank.');return}if(z.profile.review&&!/^https:\/\/\S+$/.test(z.profile.review)){z.profile=old.profile;toast('The review link must start with https://');return}if(await svSave(old)){svRender();toast('Profile saved.')}return}
  if(k==='recover'){
  if(hcDirty&&!confirm('Replace the current unsaved entry?'))return;
  const d=z.draft;hcReset();hc=structuredClone(d.data);hcNew=d.pending;hcFound=d.found;hcTab=hcGroup(hc.group);hcDirty=svRecover=true;svDraftText=d.text||'';if(svDraftText)hcStage=2;location.hash='day-counter';return}
@@ -7418,7 +7418,7 @@ const pxStat=(l,v,tone='')=>'<div class="pxStat '+tone+'"><small>'+esc(l)+'</sma
 function pxBrand(){
  const p=pxP(),a=ackInfo()||{};
  return {name:p.name||a.name||'',qual:p.qualification||'',reg:p.reg||'',clinic:p.clinic||'',phone:p.phone||'',upi:String(p.upi||'').trim(),
-  review:p.review||'',services:p.services||'',logo:/^data:image\/(png|jpeg|webp);base64,/.test(p.logo||'')?p.logo:'',col:PX_COL[p.color]||PX_COL.navy}
+  review:p.review||'',services:p.services||'',qr:/^data:image\//.test(p.qr||'')?p.qr:'',qrMode:p.qrMode||'',logo:/^data:image\/(png|jpeg|webp);base64,/.test(p.logo||'')?p.logo:'',col:PX_COL[p.color]||PX_COL.navy}
 }
 
 /* ---------- Image cards (1080 px wide, drawn on this device) ---------- */
@@ -7483,10 +7483,13 @@ function pxUpi(amt,note){
  const b=pxBrand();
  return 'upi://pay?pa='+b.upi.replace(/[^\w.@-]/g,'')+'&pn='+encodeURIComponent((b.clinic||b.name||'Physiotherapist').slice(0,40))+(amt>0?'&am='+Math.round(amt):'')+'&cu=INR&tn='+encodeURIComponent((note||'Physiotherapy').slice(0,40))
 }
-function pxQRBlock(g,y,amt,title){
- const b=pxBrand();pxBox(g,y,340);pxQR(g,pxUpi(amt),96,y+30,280);
+async function pxQRBlock(g,y,amt,title){
+ const b=pxBrand();pxBox(g,y,340);const img=b.qr&&(b.qrMode==='mine'||!b.upi)?await pxImg(b.qr):null;
+ if(img){const k=Math.min(280/img.width,280/img.height),w=img.width*k,h=img.height*k;g.fillStyle='#fff';g.fillRect(96,y+30,280,280);g.drawImage(img,96+(280-w)/2,y+30+(280-h)/2,w,h)}
+ else pxQR(g,pxUpi(amt),96,y+30,280);
  pxText(g,410,y+92,title,34,{w:750,max:580});pxText(g,410,y+160,pxRs(amt),58,{w:800,c:b.col[1]});
- pxText(g,410,y+214,'UPI ID: '+b.upi,28,{c:'#33404f',max:580});pxText(g,410,y+262,'Any UPI app › Scan › Upload from gallery',22,{c:'#5b6777',max:580});
+ if(b.upi)pxText(g,410,y+214,'UPI ID: '+b.upi,28,{c:'#33404f',max:580});
+ pxText(g,410,y+262,'Scan with any UPI app to pay',22,{c:'#5b6777',max:580});
  return y+380
 }
 
@@ -7552,7 +7555,7 @@ function pxBill(key){
  svPopup('Billing · '+pxLabel(r),
   '<div class="pxStats">'+(s.due<0?pxStat('Advance',pxRs(-s.due),'ok'):pxStat('Due',pxRs(s.due),s.due>0?'warn':'ok'))+pxStat('Paid',pxRs(s.pd))+pxStat('Visits',s.visits)+(pk?pxStat('Package left',pk.left+' of '+pk.visits,pk.left?'':'warn'):'')+'</div>'+
   svActions(pxBtn('visit',pk&&pk.left?'＋ Visit today · from package':'＋ Visit today'+(fee?' · '+pxRs(fee):''),key,true),pxBtn('payForm','＋ Payment',key),pxBtn('pkgForm','New package',key))+
-  svActions(pxBtn('statement','Statement',key),s.due>0?pxBtn('payCard','Payment request card',key):'',s.due>0?pxBtn('remind','Payment reminder',key,false,'payment'):'')+
+  svActions(pxBtn('statement','Statement',key),s.due>0?pxBtn('payCard','Payment request with QR',key,true):'',s.due>0?pxBtn('remind','Payment reminder',key,false,'payment'):'')+
   '<div class="pxPair"><label>Visit fee for this patient (₹)<input class="field" inputmode="numeric" id="pxFee" maxlength="7" value="'+esc(fee)+'"></label>'+pxBtn('fee','Save fee',key)+'</div>'+
   svCard('History',rows||'<p>No entries yet. Add a visit or a payment.</p>')+
   svActions(b.log.length?pxBtn('undo','Undo last entry',key):'',pxBtn('back','Back to patient',key))+'<p class="pxNote">Saved encrypted on this device with your patient records and included in your backup.</p>')
@@ -7575,20 +7578,93 @@ async function pxReceipt(key,id){
  lines.push(['Visits so far',String(s.visits)],['Total charged',pxRs(s.ch)],['Total paid',pxRs(s.pd)],s.due<0?['Advance (credit)',pxRs(-s.due)]:['Balance due',pxRs(s.due)]);
  for(const [k,v] of lines){pxText(g,64,y,k,30,{c:'#5b6777'});pxText(g,1016,y,v,32,{w:700,a:'right',max:600});y+=58}
  if(e.note)y=pxWrap(g,64,y+6,'Note: '+e.note,28,952,40,{c:'#33404f',lines:2})+4;
- if(s.due>0&&br.upi)y=pxQRBlock(g,y+24,s.due,'Scan to pay the balance');
+ if(s.due>0&&(br.upi||br.qr))y=await pxQRBlock(g,y+24,s.due,'Scan to pay the balance');
  y+=50;pxText(g,1016,y,'Received by '+(br.name||'Physiotherapist'),30,{w:700,a:'right',max:900});if(br.qual){y+=40;pxText(g,1016,y,br.qual,24,{a:'right',c:'#5b6777'})}
  pxShow(pxFinish(cv,g,y+10),'receipt-'+no+'.png','Receipt '+no,pxBtn('bill','Back to billing',key))
 }
-async function pxPayCard(key){
- const r=svFind(key),s=pxSum(pxBRead(key)),br=pxBrand();if(!r)return;if(s.due<=0)return toast('Nothing is due.');if(!br.upi)return toast('Add your UPI ID in Profile first.');
- const {cv,g}=pxCtx(1600);let y=await pxHead(g,'Payment request',pxDate(todayKey()));
- pxText(g,64,y,'For physiotherapy sessions',32,{c:'#5b6777'});y+=40;
- const lines=[['Visits',String(s.visits)],['Total charged',pxRs(s.ch)],['Paid',pxRs(s.pd)]];if(s.pkg)lines.unshift(['Package',s.pkg.name]);
- y+=20;for(const [k,v] of lines){pxText(g,64,y,k,30,{c:'#5b6777'});pxText(g,1016,y,v,32,{w:700,a:'right',max:600});y+=56}
- y=pxQRBlock(g,y+10,s.due,'Amount due');
- y=pxWrap(g,64,y+16,'Thank you. Please share the payment screenshot on this chat once paid.',28,952,40,{c:'#33404f'});
- pxShow(pxFinish(cv,g,y),'payment-request-'+todayKey()+'.png','Payment request card',pxBtn('bill','Back to billing',key))
+/* Payment request: a professional message plus a card with the physio's QR, shared together. */
+function pxPaySummary(key){
+ const b=pxBRead(key),s=pxSum(b);let last=-1;b.log.forEach((e,i)=>{if(e.t==='pay')last=i});
+ const since=b.log.slice(last+1),visits=since.filter(e=>e.t==='visit'),pkgs=since.filter(e=>e.t==='pkg'),charged=visits.filter(v=>v.amt>0);
+ const newCharges=since.reduce((t,e)=>t+(e.t==='pay'?0:+e.amt||0),0);
+ return {s,visits,pkgs,charged,prev:Math.max(0,s.due-newCharges),from:visits[0]?.d,to:visits.at(-1)?.d}
 }
+function pxPayRows(key){
+ const {s,visits,pkgs,charged,prev,from,to}=pxPaySummary(key),rows=[];
+ if(visits.length)rows.push(['Sessions',visits.length+(from?' · '+pxDate(from)+(to&&to!==from?' – '+pxDate(to):''):'')]);
+ const rates=[...new Set(charged.map(v=>+v.amt))];
+ if(charged.length)rows.push(['Session fee',rates.length===1?charged.length+' × '+pxRs(rates[0])+' = '+pxRs(charged.length*rates[0]):pxRs(charged.reduce((t,v)=>t+v.amt,0))]);
+ const inPkg=visits.length-charged.length;if(inPkg)rows.push(['From your package',inPkg+(inPkg===1?' session':' sessions')]);
+ for(const p of pkgs)rows.push(['Package · '+p.name,pxRs(p.amt)]);
+ if(prev>0)rows.push(['Previous balance',pxRs(prev)]);
+ if(s.pkg)rows.push(['Package visits left',s.pkg.left+' of '+s.pkg.visits]);
+ return {rows,due:s.due,from,to,count:visits.length}
+}
+function pxPayLine(br,withQR){
+ if(br.upi)return 'Please pay by UPI to '+br.upi+(withQR?' (QR code attached)':'')+'.';
+ if(br.qr)return withQR?'Please pay by scanning the attached UPI QR code.':'Please pay by UPI using our QR code.';
+ return 'Please pay at your next session.'
+}
+function pxPayText(key){
+ const r=svFind(key),br=pxBrand(),{rows,due}=pxPayRows(key),first=(String(r.name||'').trim().split(/\s+/)[0])||'',kid=!!(r.care&&r.raw&&r.raw.group==='Paediatric'&&first);
+ const L=[kid?'Dear parent of '+first+',':'Dear '+(first||'Sir/Madam')+',','','Thank you for choosing '+(br.clinic||'us')+' for '+(kid?first+'’s':'your')+' physiotherapy. Here is your payment summary.',''];
+ for(const [k,v] of rows)L.push(k+': '+v);
+ L.push('*Amount due: '+pxRs(due)+'*','',pxPayLine(br,true),'Once paid, kindly share the payment screenshot here and we will send your receipt.','','Thank you,',[br.name,br.qual].filter(Boolean).join(', ')||'Your physiotherapist');
+ const tail=[br.clinic,br.phone].filter(Boolean).join(' · ');if(tail)L.push(tail);
+ return L.join('\n')
+}
+async function pxPayCanvas({who,period,rows,amount}){
+ const {cv,g}=pxCtx(2000);let y=await pxHead(g,'Payment request',pxDate(todayKey()));
+ if(who){pxText(g,64,y,'For',26,{c:'#5b6777'});pxText(g,64,y+48,who,40,{w:750,max:952});y+=92}
+ if(period){pxText(g,64,y,period,28,{c:'#5b6777',max:952});y+=48}
+ y+=10;for(const [k,v] of rows){pxText(g,64,y,k,30,{c:'#5b6777',max:520});pxText(g,1016,y,v,31,{w:700,a:'right',max:470});y+=56}
+ y=await pxQRBlock(g,y+14,amount,'Amount due');
+ y=pxWrap(g,64,y+16,'After paying, please share the payment screenshot in this chat. Your receipt will follow.',28,952,40,{c:'#33404f'});
+ return pxFinish(cv,g,y)
+}
+async function pxPayPrepare(card,text,name){
+ const blob=await new Promise(r=>card.toBlob(r,'image/png'));if(!blob)return false;
+ pxRevoke();PX.out={blob,name,text};PX.url=URL.createObjectURL(blob);return true
+}
+async function pxPayShare(text){
+ const o=PX.out;if(!o)return;
+ if(!/QR/i.test(text))text=text.replace(/(Please pay by UPI to [^\n]+?)\./,'$1 (QR code attached).');
+ try{await navigator.clipboard.writeText(text)}catch{}
+ const file=new File([o.blob],o.name,{type:'image/png'});
+ try{if(navigator.canShare&&navigator.canShare({files:[file],text})){await navigator.share({files:[file],text});return}}catch(e){if(e&&e.name==='AbortError')return}
+ pxDownload();toast('Message copied and QR card saved. In WhatsApp, attach the QR image and paste the message.')
+}
+async function pxPayRequest(key){
+ const r=svFind(key),br=pxBrand();if(!r)return;const {rows,due,from,to}=pxPayRows(key);
+ if(due<=0)return toast('Nothing is due for this patient.');
+ if(!br.upi&&!br.qr)return toast('Add your UPI ID or payment QR in Profile first.');
+ const text=pxPayText(key),card=await pxPayCanvas({who:r.name||'',period:'',rows,amount:due});
+ if(!await pxPayPrepare(card,text,'payment-request-'+todayKey()+'.png'))return toast('Could not make the QR card.');
+ svPopup('Payment request · '+pxLabel(r),'<img class="pxPreview" alt="Payment request card with QR code" src="'+PX.url+'">'+
+  '<label>Message · edit if you like<textarea class="field" id="payMsg" rows="14" maxlength="3000">'+esc(text)+'</textarea></label>'+
+  svActions(pxBtn('payShare','Share message + QR',key,true),pxBtn('payCopy','Copy message',key),pxBtn('save','Save QR card'),pxBtn('bill','Back to billing',key))+
+  '<p class="pxNote">On a phone, Share opens WhatsApp with the QR image and this message as its caption. The message is also copied, in case your phone attaches only the image.</p>')
+}
+let pxTempQr='';
+async function pxReadQr(file){
+ if(file.size>8e6||!/^image\//.test(file.type))throw Error('type');
+ const bmp=await createImageBitmap(file);let sx=0,sy=0,sw=bmp.width,sh=bmp.height,upi='',found=false,isUpi=false;
+ if('BarcodeDetector' in window){try{const det=new BarcodeDetector({formats:['qr_code']}),codes=await det.detect(bmp),c=codes.find(x=>/^upi:/i.test(x.rawValue))||codes[0];
+  if(c){found=true;isUpi=/^upi:/i.test(c.rawValue);if(isUpi){try{upi=new URL(c.rawValue.replace(/^upi:\/*/i,'https://u/')).searchParams.get('pa')||''}catch{}}
+   const bb=c.boundingBox,m=Math.max(bb.width,bb.height)*.14;sx=Math.max(0,bb.x-m);sy=Math.max(0,bb.y-m);sw=Math.min(bmp.width-sx,bb.width+2*m);sh=Math.min(bmp.height-sy,bb.height+2*m)}}catch{}}
+ const k=Math.min(1,640/Math.max(sw,sh)),cv=document.createElement('canvas');cv.width=Math.round(sw*k);cv.height=Math.round(sh*k);
+ const g=cv.getContext('2d');g.fillStyle='#fff';g.fillRect(0,0,cv.width,cv.height);g.drawImage(bmp,sx,sy,sw,sh,0,0,cv.width,cv.height);bmp.close();
+ return {url:found?cv.toDataURL('image/png'):cv.toDataURL('image/jpeg',.9),upi,found,isUpi}
+}
+document.addEventListener('change',async e=>{
+ if(e.target.id!=='svQr')return;const file=e.target.files[0];if(!file)return;
+ try{const q=await pxReadQr(file);if(!e.target.isConnected||Vault.locked)return;
+  pxTempQr=q.url;$('#pxQrPrev').innerHTML='<img width="140" alt="Payment QR" src="'+q.url+'">';
+  const box=$('#svupi');if(q.upi&&box&&!box.value.trim())box.value=q.upi;
+  toast(q.found?(q.isUpi?(q.upi?'UPI QR read: '+q.upi+'. Tap Save profile.':'UPI QR added. Tap Save profile.'):'This QR is not a UPI payment code. Check the image.'):'QR added. Tap Save profile. Use a clear photo of just the QR code.')
+ }catch{toast('Choose a clear photo or screenshot of your QR code.')}
+});
+
 async function pxStatement(key){
  const r=svFind(key),b=pxBRead(key),s=pxSum(b);if(!r)return;if(!b.log.length)return toast('No entries yet.');
  const {cv,g}=pxCtx(3400);let y=await pxHead(g,'Statement',pxDate(todayKey()));
@@ -7601,7 +7677,7 @@ async function pxStatement(key){
  }
  y+=10;g.strokeStyle='#d5dbe3';g.lineWidth=2;g.beginPath();g.moveTo(64,y);g.lineTo(1016,y);g.stroke();y+=56;
  for(const [k,v,w] of [['Total charged',pxRs(s.ch)],['Total paid',pxRs(s.pd)],s.due<0?['Advance (credit)',pxRs(-s.due),1]:['Balance due',pxRs(s.due),1]]){pxText(g,64,y,k,w?34:30,{w:w?800:500,c:w?'#0e1b2b':'#5b6777'});pxText(g,1016,y,v,w?40:32,{w:800,a:'right',c:w?pxBrand().col[1]:'#0e1b2b'});y+=58}
- if(s.due>0&&pxBrand().upi)y=pxQRBlock(g,y+20,s.due,'Scan to pay the balance');
+ if(s.due>0&&(pxBrand().upi||pxBrand().qr))y=await pxQRBlock(g,y+20,s.due,'Scan to pay the balance');
  pxShow(pxFinish(cv,g,y),'statement-'+todayKey()+'.png','Statement',pxBtn('bill','Back to billing',key))
 }
 function pxBillPick(){
@@ -7815,7 +7891,7 @@ const PX_TPL={
 en:{exercise:'Hi{n}, a quick reminder to do your exercises today. A few minutes every day makes the biggest difference to your recovery. If pain gets worse, message me before you continue.',
  appointment:'Hi{n}, this is a reminder of your physiotherapy session on {date} at {time}. Please keep comfortable clothes ready. Reply here if you need to change the time.',
  missed:'Hi{n}, we missed you at today\'s session. Is everything okay? Reply here and we will find a new time that suits you.',
- payment:'Hi{n}, a gentle reminder that {amount} is pending for your physiotherapy sessions. You can pay by UPI: {pay}\nThank you!',
+ payment:'Hi{n}, this is a gentle reminder that {amount} is due for your physiotherapy sessions. You can pay by UPI to {pay}. Once paid, kindly share the payment screenshot here and we will send your receipt.\nThank you!',
  review:'Hi{n}, it has been a pleasure working with you. If our sessions helped you, could you share a short Google review? It helps other people find good care: {review}\nThank you!',
  discharge:'Hi{n}, congratulations on completing your physiotherapy programme! Keep doing your home exercises as we agreed. If pain comes back or you have any questions, message me any time.'},
 hi:{exercise:'नमस्ते{n}, आज अपनी एक्सरसाइज़ (exercises) करना न भूलें। रोज़ कुछ मिनट आपकी रिकवरी में सबसे बड़ा फ़र्क लाते हैं। अगर दर्द बढ़े, तो आगे करने से पहले मुझे मैसेज करें।',
@@ -7897,6 +7973,7 @@ document.addEventListener('click',async e=>{
  const k=b.dataset.px,v=b.dataset.ref||'',x=b.dataset.x||'';buzz(8);
  try{
  if(k==='share')return pxShare();
+ if(k==='noQr'){pxTempQr='';const pv=$('#pxQrPrev');if(pv)pv.textContent='Save the profile to remove the QR.';return}
  if(k==='save')return pxDownload();
  if(k==='plancard')return pxPlanCard();
  if(k==='planBack'){if(PX.draft)preview12(PX.draft.text,PX.draft.ref);return}
@@ -7934,7 +8011,9 @@ document.addEventListener('click',async e=>{
  if(k==='pkgForm')return pxPkgForm(v);
  if(k==='receipt')return pxReceipt(v,x);
  if(k==='statement')return pxStatement(v);
- if(k==='payCard')return pxPayCard(v);
+ if(k==='payCard')return pxPayRequest(v);
+ if(k==='payShare')return pxPayShare($('#payMsg').value);
+ if(k==='payCopy')return copy($('#payMsg').value,'Message copied.');
  if(k==='fee'){const fee=String(pxNum($('#pxFee')?.value)||'');if(await pxBillSave(v,bb=>{bb.fee=fee}))toast('Fee saved.');return pxBill(v)}
  if(k==='visit'){
   const bb=pxBRead(v),pk=pxPkg(bb),fee=pxNum(bb.fee||pxP().fee);
@@ -7994,14 +8073,14 @@ function wkMonth(code,ym){
 function wkSoFar(code){return Math.max(0,...hcRecords().filter(x=>x.code===code).map(x=>Number(x.number)||0))}
 function wkPay(code,done){
  const b=pxBRead('d:'+code),s=pxSum(b),fee=pxNum($('#wkFee')?.value),br=pxBrand();
- const upi=br.upi?'You can pay by UPI to '+br.upi+' at your convenience.':'Kindly pay at your convenience.';
+ const tail=['Once paid, kindly share the payment screenshot here and we will send your receipt.','Thank you for your trust.'];
  if(b.log.length){
-  if(s.due>0)return {note:'From your billing: '+pxRs(s.due)+' due.',lines:['*Payment*',(s.pkg?s.pkg.name+' · '+s.pkg.left+' of '+s.pkg.visits+' visits left. ':'')+'Amount due: '+pxRs(s.due)+'.',upi+' Thank you for your trust.']};
-  return {note:'Billing shows nothing due.'+(s.pkg?' '+s.pkg.left+' package visits left.':''),lines:s.pkg?['*Package*',s.pkg.name+' · '+s.pkg.left+' of '+s.pkg.visits+' visits left.']:[]}
+  if(s.due>0)return {amount:s.due,note:'From your billing: '+pxRs(s.due)+' due.',lines:['*Payment*',...(s.pkg?[s.pkg.name+' · '+s.pkg.left+' of '+s.pkg.visits+' visits left']:[]),'Amount due: '+pxRs(s.due),pxPayLine(br,false),...tail]};
+  return {amount:0,note:'Billing shows nothing due.'+(s.pkg?' '+s.pkg.left+' package visits left.':''),lines:s.pkg?['*Package*',s.pkg.name+' · '+s.pkg.left+' of '+s.pkg.visits+' visits left.']:[]}
  }
- if(!fee)return {note:'Enter the fee per session, or use Practice › Billing to track payments.',lines:[]};
- if(!done)return {note:'No completed sessions in this period.',lines:[]};
- return {note:done+' sessions × '+pxRs(fee)+'.',lines:['*Payment*','Fee for these '+done+' sessions: '+done+' × '+pxRs(fee)+' = '+pxRs(done*fee)+'.',upi+' Thank you for your trust.']}
+ if(!fee)return {amount:0,note:'Enter the fee per session, or use Practice › Billing to track payments.',lines:[]};
+ if(!done)return {amount:0,note:'No completed sessions in this period.',lines:[]};
+ return {amount:done*fee,note:done+' sessions × '+pxRs(fee)+'.',lines:['*Payment*','Sessions: '+done+' × '+pxRs(fee)+' = '+pxRs(done*fee),'Amount due: '+pxRs(done*fee),pxPayLine(br,false),...tail]}
 }
 function wkText(){
  const code=WK.code,p=hcProfiles().find(x=>x.code===code)||{},from=$('#wkFrom').value||WK.from,to=$('#wkTo').value||WK.to;
@@ -8020,13 +8099,13 @@ function wkText(){
  const com=$('#wkCom').value.trim(),nx=$('#wkNext').value.trim();
  if(com)L.push('','*Therapist’s comment*',com);
  if(nx)L.push('','*Plan for next week*',nx);
- const pay=$('#wkPayOn').checked?wkPay(code,done.length):{note:'',lines:[]};
+ const pay=$('#wkPayOn').checked?wkPay(code,done.length):{amount:0,note:'',lines:[]};
  $('#wkPayNote').textContent=$('#wkPayOn').checked?pay.note:'';
  if(pay.lines.length)L.push('',...pay.lines);
  L.push('','– '+(svDB().profile.name||ackInfo()?.name||'Physiotherapist'),...(svSign()?[svSign()]:[]));
- return {text:L.join('\n'),done:done.length,missed:miss.length,leave:lv.length,from,to,dates:e.map(x=>x.d)}
+ return {amount:pay.amount||0,text:L.join('\n'),done:done.length,missed:miss.length,leave:lv.length,from,to,dates:e.map(x=>x.d)}
 }
-function wkFill(){if(!$('#wkMsg'))return;$('#wkMsg').value=wkText().text;$('#wkOk').checked=false;WK.edited=false}
+function wkFill(){if(!$('#wkMsg'))return;const r=wkText();$('#wkMsg').value=r.text;$('#wkOk').checked=false;WK.edited=false;WK.amount=r.amount;const sb=$('#wkShare');if(sb)sb.hidden=!(r.amount>0&&(pxBrand().upi||pxBrand().qr))}
 function wkOpen(code){
  if(!mineGate())return;
  const p=hcProfiles().find(x=>x.code===code);if(!p&&!hcRecords().some(x=>x.code===code))return toast('Save this patient in Day Counter first.');
@@ -8041,7 +8120,7 @@ function wkOpen(code){
   '<div class="pxPair" id="wkFeeRow"><label>Fee per session (₹)<input class="field" id="wkFee" inputmode="numeric" maxlength="7" value="'+esc(fee)+'"></label><p class="pxNote" id="wkPayNote"></p></div>'+
   '<label>Message · changing the options above rebuilds it<textarea class="field" id="wkMsg" rows="14" maxlength="6000"></textarea></label>'+
   '<label class="svTick"><input type="checkbox" id="wkOk"> I checked the message and the recipient.</label>'+
-  svActions('<button type="button" class="btn go" data-wk="copy">Copy for WhatsApp</button>','<button type="button" class="btn" data-wk="sent">Mark as sent</button>')+
+  svActions('<button type="button" class="btn go" data-wk="copy">Copy for WhatsApp</button>','<button type="button" class="btn" data-wk="share" id="wkShare">Share with payment QR</button>','<button type="button" class="btn" data-wk="sent">Mark as sent</button>')+
   '<label class="svTick"><input type="checkbox" id="wkDel"> When I mark it sent, delete these daily entries to save space. Session counts are kept.</label>'+
   '<p class="pxNote">Nothing is sent automatically.</p>');
  wkFill()
@@ -8066,6 +8145,14 @@ document.addEventListener('click',async e=>{
   if(!$('#wkOk').checked)return toast('Tick the box to confirm the message and recipient.');
   const t=$('#wkMsg').value.trim();if(!t)return toast('The message is empty.');
   return copy(t,'Copied. Paste it in the family’s chat.')
+ }
+ if(k==='share'){
+  if(!$('#wkOk').checked)return toast('Tick the box to confirm the message and recipient.');
+  const r=wkText(),p=hcProfiles().find(x=>x.code===WK.code)||{};if(!(r.amount>0))return toast('No payment is due in this report.');
+  const rows=[['Sessions done',String(r.done)+' · '+wkNice(r.from)+' – '+wkNice(r.to)]];const fee=pxNum($('#wkFee').value),b=pxBRead('d:'+WK.code);if(!b.log.length&&fee)rows.push(['Session fee',r.done+' × '+pxRs(fee)]);
+  const card=await pxPayCanvas({who:(p.patient||'').trim(),period:'Weekly update',rows,amount:r.amount});
+  if(!await pxPayPrepare(card,$('#wkMsg').value,'payment-request-'+todayKey()+'.png'))return toast('Could not make the QR card.');
+  return pxPayShare($('#wkMsg').value)
  }
  if(k==='sent')return wkSent()
 });
