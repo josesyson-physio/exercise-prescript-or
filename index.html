@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'sha256-dtNUbHC43BybrQoRaEI3prhjUBwv9MGygUrjB3vTy4Y=' 'sha256-+lvoipRxkBR/wDjqZPePpF9tk7ntxxnToEX1f/HAapE=' 'sha256-XQrpMAKlpU53lTOMyHUtRC/35SRMHBGd+IYtctpy/QY=' 'sha256-cnF3zXkrYaRI0eg0MKsFikk2kE+N+46y3Y29oTmNY3Y=' 'sha256-i1Llb27X/A34VR+cpJX6mL1OUfU1gXCTVT28Z2X/mbQ=' 'sha256-Jky5pIL3bzk4NCTEAb2OaOK2GkWR4DAePUlYOxJMsK0=' 'sha256-vrA9wM9024E2I4YP5XvBq3zcpW/7bySKsjCPSJYhHAI=' 'sha256-jNaPpUC76Qv9Jc+3gWDzIG/YB9ppfdCbg418rb5Pnuo=' 'sha256-ICY0IVdzAdG0Tr+ChUKn/3kr2oeG1w+XsIYXfBTuBDs=' 'sha256-aCEt3xJQ+yRwWRl2zpfgsDvB2U2kfCS2zSnt17yA2IQ=' 'sha256-VYI+FbYVuFIQUAS3xsf0fM6DYqujJH0YgmTwiV9IjZw='; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; media-src 'self' blob:; connect-src 'self'; font-src 'self'; manifest-src 'self'; worker-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'; upgrade-insecure-requests">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'sha256-dtNUbHC43BybrQoRaEI3prhjUBwv9MGygUrjB3vTy4Y=' 'sha256-+lvoipRxkBR/wDjqZPePpF9tk7ntxxnToEX1f/HAapE=' 'sha256-XQrpMAKlpU53lTOMyHUtRC/35SRMHBGd+IYtctpy/QY=' 'sha256-cnF3zXkrYaRI0eg0MKsFikk2kE+N+46y3Y29oTmNY3Y=' 'sha256-i1Llb27X/A34VR+cpJX6mL1OUfU1gXCTVT28Z2X/mbQ=' 'sha256-Jky5pIL3bzk4NCTEAb2OaOK2GkWR4DAePUlYOxJMsK0=' 'sha256-vrA9wM9024E2I4YP5XvBq3zcpW/7bySKsjCPSJYhHAI=' 'sha256-jNaPpUC76Qv9Jc+3gWDzIG/YB9ppfdCbg418rb5Pnuo=' 'sha256-QPSYz/KarkKrOyz1j8g+fLMdcEOt/+YbIbifBnUjyN4=' 'sha256-aCEt3xJQ+yRwWRl2zpfgsDvB2U2kfCS2zSnt17yA2IQ=' 'sha256-VYI+FbYVuFIQUAS3xsf0fM6DYqujJH0YgmTwiV9IjZw='; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; media-src 'self' blob:; connect-src 'self'; font-src 'self'; manifest-src 'self'; worker-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'; upgrade-insecure-requests">
 <meta name="referrer" content="no-referrer">
 <meta name="description" content="Exercise Prescriptor by MotionPlus Physio: a precision tool for physiotherapists treating orthopaedic and sports conditions in the client’s home. Built on 23 clinical-reasoning factors.">
 <meta name="theme-color" content="#0e1b2b">
@@ -7648,7 +7648,7 @@ function pxPayLine(br,withQR){
  return 'Please pay at your next session.'
 }
 function pxPayText(key){
- const r=svFind(key),br=pxBrand(),{rows,due}=pxPayRows(key),first=(String(r.name||'').trim().split(/\s+/)[0])||'',kid=!!(r.care&&r.raw&&r.raw.group==='Paediatric'&&first);
+ const r=svFind(key),br=pxBrand(),{rows,due}=pxPayRows(key),first=((w=>/^(mr|mrs|ms|miss|dr|shri|sri|smt|kumari|master|baby)\.?$/i.test(w[0]||'')&&w[1]?w[0].replace(/\.$/,'')+' '+w[1]:w[0])(String(r.name||'').trim().split(/\s+/)))||'',kid=!!(r.care&&r.raw&&r.raw.group==='Paediatric'&&first);
  const L=[kid?'Dear parent of '+first+',':'Dear '+(first||'Sir/Madam')+',','','Thank you for choosing '+(br.clinic||'us')+' for '+(kid?first+'’s':'your')+' physiotherapy. Here is your payment summary.',''];
  for(const [k,v] of rows)L.push(k+': '+v);
  L.push('*Amount due: '+pxRs(due)+'*','',pxPayLine(br,true),'Once paid, kindly share the payment screenshot here.','','Thank you,',[br.name,br.qual].filter(Boolean).join(', ')||'Your physiotherapist');

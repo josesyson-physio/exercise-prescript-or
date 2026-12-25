@@ -1,4 +1,4 @@
-const cacheName='ep-studio-13g';
+const cacheName='ep-studio-13h';
 self.addEventListener('install',e=>e.waitUntil(caches.open(cacheName).then(c=>c.addAll(['./','index.html','motionplus.png','atlas.webp','ep.png'])).then(()=>self.skipWaiting())));
 self.addEventListener('activate',e=>e.waitUntil(caches.keys().then(ks=>Promise.all(ks.filter(k=>k!==cacheName&&/^ep-studio-/.test(k)).map(k=>caches.delete(k)))).then(()=>self.clients.claim())));
 self.addEventListener('fetch',e=>{
