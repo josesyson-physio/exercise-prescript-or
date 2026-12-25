@@ -44,6 +44,15 @@ For paediatric and other long-term cases the Day Counter works without any exerc
 - **Storage:** attendance is kept compactly per day. When a weekly report is marked sent, the physio can delete that week's daily entries; monthly session counts and the report summary are kept.
 
 
+## Trial and licence (Studio 13.4)
+
+- Anyone with the link can try every tool. Saving (patients, plans, billing) asks for a licence code.
+- Codes come from the Licence maker. The link `https://rx.motionplusphysio.in/#unlock=<code>` activates the licence on that phone; the code can also be pasted in the "Trial version" sheet or in Profile.
+- Profile shows "Licensed to <name> · <plan> · EP-0001".
+- Phones that already had a passcode account before this version keep saving ("early access").
+- To cancel a licence, add its number to `revoked.json`, e.g. `{"cancelled":["EP-0007"]}`. Saving pauses on that phone the next time it opens online; its data and backups stay.
+- Codes are checked on the phone with the Licence maker's public key. This stops casual sharing of the link; it is not unbreakable copy protection.
+
 ## My patients list and one-tap daily update (Studio 13.3)
 
 - Day Counter opens with **My patients**: every saved patient with their next treatment day, plan, last session and "Due today" / "Done today".

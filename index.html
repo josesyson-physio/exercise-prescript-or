@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'sha256-dtNUbHC43BybrQoRaEI3prhjUBwv9MGygUrjB3vTy4Y=' 'sha256-+lvoipRxkBR/wDjqZPePpF9tk7ntxxnToEX1f/HAapE=' 'sha256-XQrpMAKlpU53lTOMyHUtRC/35SRMHBGd+IYtctpy/QY=' 'sha256-cnF3zXkrYaRI0eg0MKsFikk2kE+N+46y3Y29oTmNY3Y=' 'sha256-i1Llb27X/A34VR+cpJX6mL1OUfU1gXCTVT28Z2X/mbQ=' 'sha256-Jky5pIL3bzk4NCTEAb2OaOK2GkWR4DAePUlYOxJMsK0=' 'sha256-vrA9wM9024E2I4YP5XvBq3zcpW/7bySKsjCPSJYhHAI=' 'sha256-jNaPpUC76Qv9Jc+3gWDzIG/YB9ppfdCbg418rb5Pnuo=' 'sha256-QPSYz/KarkKrOyz1j8g+fLMdcEOt/+YbIbifBnUjyN4=' 'sha256-aCEt3xJQ+yRwWRl2zpfgsDvB2U2kfCS2zSnt17yA2IQ=' 'sha256-VYI+FbYVuFIQUAS3xsf0fM6DYqujJH0YgmTwiV9IjZw='; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; media-src 'self' blob:; connect-src 'self'; font-src 'self'; manifest-src 'self'; worker-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'; upgrade-insecure-requests">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'sha256-dtNUbHC43BybrQoRaEI3prhjUBwv9MGygUrjB3vTy4Y=' 'sha256-+lvoipRxkBR/wDjqZPePpF9tk7ntxxnToEX1f/HAapE=' 'sha256-XQrpMAKlpU53lTOMyHUtRC/35SRMHBGd+IYtctpy/QY=' 'sha256-cnF3zXkrYaRI0eg0MKsFikk2kE+N+46y3Y29oTmNY3Y=' 'sha256-i1Llb27X/A34VR+cpJX6mL1OUfU1gXCTVT28Z2X/mbQ=' 'sha256-Jky5pIL3bzk4NCTEAb2OaOK2GkWR4DAePUlYOxJMsK0=' 'sha256-vrA9wM9024E2I4YP5XvBq3zcpW/7bySKsjCPSJYhHAI=' 'sha256-jNaPpUC76Qv9Jc+3gWDzIG/YB9ppfdCbg418rb5Pnuo=' 'sha256-JA6pi1eHqP1KqJcSFxNRfF23WZRCrWXcfjUhoSCZu1c=' 'sha256-aCEt3xJQ+yRwWRl2zpfgsDvB2U2kfCS2zSnt17yA2IQ=' 'sha256-VYI+FbYVuFIQUAS3xsf0fM6DYqujJH0YgmTwiV9IjZw='; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; media-src 'self' blob:; connect-src 'self'; font-src 'self'; manifest-src 'self'; worker-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'; upgrade-insecure-requests">
 <meta name="referrer" content="no-referrer">
 <meta name="description" content="Exercise Prescriptor by MotionPlus Physio: a precision tool for physiotherapists treating orthopaedic and sports conditions in the client’s home. Built on 23 clinical-reasoning factors.">
 <meta name="theme-color" content="#0e1b2b">
@@ -1912,6 +1912,11 @@ body[data-route=care] .brand{pointer-events:auto}
 #sheetBody .hqUndo button{background:none;border:0;box-shadow:none;color:light-dark(#00695e,#67ebd0);font-weight:600;font-size:14.5px;padding:8px 0;min-height:40px;text-decoration:underline;text-underline-offset:3px}
 #sheetBody .hcTick{display:flex;gap:10px;align-items:flex-start;line-height:1.5;font-weight:500;margin:6px 0 16px}
 #sheetBody .hcTick input{width:22px;height:22px;flex:none;margin:1px 0;accent-color:#087a6d}
+</style>
+<style id="liccss">.licSteps{margin:10px 0 16px;padding-left:22px;line-height:1.6}
+.licSteps li{margin:2px 0}
+#licIn{font-family:ui-monospace,Menlo,monospace;font-size:13px;word-break:break-all}
+.licLink{background:none;border:0;padding:4px 0;color:light-dark(#00695e,#67ebd0);font-weight:650;text-decoration:underline;text-underline-offset:3px;cursor:pointer;font-size:inherit}
 </style>
 </head>
 <body><noscript>Download the HTML file and open it in a browser with JavaScript enabled.</noscript><div id="paper"></div>
@@ -4167,6 +4172,7 @@ function unlockedLibrary(){
 function mineGate(){
  if(role!=='physio')return false;
  if(!ackInfo()){showAck();return false}
+ if(LIC?.cancelled){licSheet();return false}
  if(!Vault.enabled()){if(!$('#sheet').hidden)closeSheet();showAcct('create',{later:true});return false}
  if(!unlockedLibrary()){showLock();return false}
  return true
@@ -6076,6 +6082,7 @@ document.addEventListener('click', e => {
 const account = () => { try { return JSON.parse(LS.get('rx-account') || 'null'); } catch { return null; } };
 let lockMode = 'p';
 function showAcct(step = 'create', extra = {}) {
+  if (step === 'create' && !licOk()) { licSheet(); return; }
   const d = $('#acct'), body = $('#acctBody'), ack = ackInfo() || {};
   if (step === 'create') body.innerHTML = `<img class="logo big" src="data:image/webp;base64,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" alt="" width="64" height="64"><h2 id="acctTitle">Create your account</h2>
     <p class="mini">Your account protects client records on this device with encryption. There is no server: your data never leaves this device unless you export it.</p>
@@ -7222,7 +7229,7 @@ function svRender(){
  svTempLogo=p.logo||'';pxTempQr=p.qr||'';
  el.innerHTML='<h1>Profile</h1>'+svCard('Appearance','<div class="svActions">'+THEMES.map(([k,n])=>'<button class="btn" data-theme-pick="'+k+'" aria-pressed="'+((LS.get('rx-theme')||'auto')===k)+'">'+n+'</button>').join('')+'</div>')+
  svCard('Professional details',svInfo()||(svLogo()+svField('name','Display name',p.name||ackInfo()?.name)+svField('qualification','Qualification',p.qualification)+svField('reg','Registration number',p.reg)+svField('clinic','Practice',p.clinic)+svField('signature','Typed sign-off for reports',p.signature)+svField('phone','Phone / WhatsApp',p.phone,'tel')+svField('services','One line about your services, for example Home physiotherapy · Sports injuries',p.services)+svField('upi','UPI ID for payments',p.upi)+svField('review','Google review link',p.review,'url')+svField('fee','Default visit fee (₹)',p.fee)+'<label>Brand colour<select class="field" id="svcolor">'+Object.entries(PX_COL).map(([k,c])=>'<option value="'+k+'"'+((p.color||'navy')===k?' selected':'')+'>'+c[2]+'</option>').join('')+'</select></label>'+'<label>Practice logo<input class="field" type="file" id="svLogo" accept="image/png,image/jpeg,image/webp"></label><div id="svPreview"></div><label>Payment QR code · optional<input class="field" type="file" id="svQr" accept="image/*"></label><div id="pxQrPrev">'+(/^data:image\//.test(p.qr||'')?'<img width="140" alt="Payment QR" src="'+esc(p.qr)+'">':'')+'</div><p class="pxNote">Upload a screenshot or photo of your PhonePe, Google Pay or Paytm QR. It goes on payment requests and receipts.</p><label>On payment cards, show<select class="field" id="svqrMode"><option value="amount"'+(p.qrMode!=='mine'?' selected':'')+'>A QR with the amount filled in (uses your UPI ID)</option><option value="mine"'+(p.qrMode==='mine'?' selected':'')+'>My uploaded QR</option></select></label>'+pxBtn('noQr','Remove QR')+svActions(svBtn('profile','Save profile','',true),svBtn('noLogo','Remove logo'),pxBtn('card','Preview visiting card'))))+
- svCard('This device','<p>Local account only. Use the same browser to return. Keep your backup and recovery key separately.</p>'+svActions(svLink('security','Security & restore'),svBtn('backup','Encrypted backup'),svLink('privacy','Privacy'),'<button class="btn" data-more>More tools</button>'))+svActions('<button class="btn" data-search>Search tools</button>',svLink('assess','Assessment'),svLink('handbook','Handbook'),svLink('ethics','Ethics'),svLink('about','About'))+'<p class="pxNote" id="appVersion">App version: Studio 13.3 · updated 25 Dec 2026. If another phone shows an older version, open rx.motionplusphysio.in there and refresh.</p><p class="pxNote" id="appStore">'+esc(hqStoreLine())+'</p>'
+ svCard('This device','<p>Local account only. Use the same browser to return. Keep your backup and recovery key separately.</p>'+svActions(svLink('security','Security & restore'),svBtn('backup','Encrypted backup'),svLink('privacy','Privacy'),'<button class="btn" data-more>More tools</button>'))+svActions('<button class="btn" data-search>Search tools</button>',svLink('assess','Assessment'),svLink('handbook','Handbook'),svLink('ethics','Ethics'),svLink('about','About'))+'<p class="pxNote" id="appVersion">App version: Studio 13.4 · updated 25 Dec 2026. If another phone shows an older version, open rx.motionplusphysio.in there and refresh.</p><p class="pxNote" id="appStore">'+esc(hqStoreLine())+'</p><p class="pxNote" id="appLicence">'+licHtml()+'</p>'
  }
  if(route==='protocols')el.innerHTML='<h1>My protocols</h1><p>Personal activity lists for Day Counter. Add only what you have selected. Prescription templates stay in Exercise Prescription.</p>'+svInfo()+svProtocols(false)+svCard('Create a list',svProtocolForm({}))+svLink('prescribe','Prescription workspace');
  return true
@@ -8251,6 +8258,7 @@ function hqCard(x){
 }
 function hqBlock(){
  if(role!=='physio')return '';
+ if(!Vault.enabled()&&!licOk())return '<section class="hcCard hqWarn"><h2>Trial version: patients are not saved</h2><p>Try everything here. To keep your patients in a list and count their days automatically, add your licence code. Send your ₹1,000 payment screenshot to us on Instagram and we will send your code.</p><button type="button" class="hcPrimary" data-lic="open">Enter licence code</button></section>';
  if(!Vault.enabled())return '<section class="hcCard hqWarn"><h2>Your patients are not being saved yet</h2><p>Set up your passcode once. After that, every patient you save stays in a list here on this phone. At the next visit, tap <b>Session done</b> and the day count moves on by itself. No PDFs to keep and nothing to type again.</p><button type="button" class="hcPrimary" data-hq="setup">Set up passcode</button></section>';
  if(!unlockedLibrary())return '';
  if(hcFound)return '<section class="hcCard hqBar"><p><b>'+esc(hc.patient.trim()||hcFound)+'</b><span>Day '+esc(hc.number)+'</span></p><button type="button" class="btn" data-hq="all">All patients</button></section>';
@@ -8336,6 +8344,72 @@ document.addEventListener('input',e=>{
  hqQ=e.target.value.trim().toLowerCase();
  document.querySelectorAll('.hqPt').forEach(a=>a.hidden=!!hqQ&&!a.dataset.q.includes(hqQ))
 });
+
+/* ---------- Licence: trial until a personal code is added (Studio 13.4) ---------- */
+/* Public keys from the Licence maker. Safe to publish: they can only check codes, never make them. */
+const LIC_KEYS=[{kid:159,pub:'BIM2h50sTrw_QH3PcHVBWon6wrvcwfKOtcXXcA0cYacrqGLXNFeASPAvogYmu4nJxc4sKKlnloDSVwcJTff5PZA'}];
+const LIC_PLANS={1:'Physio licence',2:'Founding physio',3:'Clinic seat',4:'Complimentary'};
+const licBytes=s=>{s=String(s).replace(/-/g,'+').replace(/_/g,'/');while(s.length%4)s+='=';return Uint8Array.from(atob(s),c=>c.charCodeAt(0))};
+let LIC=(()=>{try{return JSON.parse(LS.get('ep-licence')||'null')}catch{return null}})();
+const licOk=()=>!!LIC&&!LIC.cancelled;
+async function licRead(text){
+ const m=String(text||'').replace(/\s+/g,'').match(/(?:unlock=)?([A-Za-z0-9_-]{100,})/);if(!m)return null;
+ let a;try{a=licBytes(m[1])}catch{return null}
+ if(a.length<79||a[0]!==1)return null;const n=a[14];if(a.length!==15+n+64)return null;
+ const k=LIC_KEYS.find(x=>x.kid===a[1]);if(!k)return null;
+ const body=a.slice(0,15+n),sig=a.slice(15+n),dv=new DataView(body.buffer);
+ try{const key=await crypto.subtle.importKey('raw',licBytes(k.pub),{name:'ECDSA',namedCurve:'P-256'},false,['verify']);if(!await crypto.subtle.verify({name:'ECDSA',hash:'SHA-256'},key,sig,body))return null}catch{return null}
+ const serial=dv.getUint32(5),d=new Date(Date.UTC(2026,0,1)+dv.getUint16(3)*864e5);
+ return {code:m[1],type:body[2],plan:LIC_PLANS[body[2]]||'Licence',serial,no:'EP-'+String(serial).padStart(4,'0'),name:new TextDecoder().decode(body.slice(15)),issued:d.toISOString().slice(0,10)}
+}
+async function licRevoked(no){
+ try{const base=location.pathname.replace(/studio\/[^/]*$/,'').replace(/[^/]*$/,'');const r=await fetch(base+'revoked.json',{cache:'no-store'});if(!r.ok)return false;const j=await r.json();return (j.cancelled||[]).includes(no)}catch{return false}
+}
+async function licActivate(text,quiet=false){
+ const r=await licRead(text);
+ if(!r){if(!quiet)toast('This code did not work. Copy the whole code from our message and try again.');return false}
+ if(await licRevoked(r.no)){if(!quiet)toast('This licence was cancelled. Message us on Instagram if you think this is a mistake.');return false}
+ LIC={...r,added:todayKey()};LS.set('ep-licence',JSON.stringify(LIC));
+ return true
+}
+async function licCheck(){
+ if(!LIC)return;
+ const r=await licRead(LIC.code);
+ if(!r){LIC=null;LS.del('ep-licence');licDraw();return}
+ if(await licRevoked(r.no)){LIC={...LIC,cancelled:true};LS.set('ep-licence',JSON.stringify(LIC));licDraw()}
+ else if(LIC.cancelled){LIC={...r,added:LIC.added};LS.set('ep-licence',JSON.stringify(LIC));licDraw()}
+}
+function licLine(){
+ if(licOk())return 'Licensed to '+LIC.name+' · '+LIC.plan+' · '+LIC.no+'.';
+ if(LIC?.cancelled)return 'Licence '+LIC.no+' was cancelled. Saving is paused. Your saved data stays on this phone and you can still make a backup.';
+ if(Vault.enabled())return 'Early access: saving works on this phone. Add your licence code when you get it.';
+ return 'Trial version: try every tool. Saving needs your licence code.'
+}
+function licHtml(){return esc(licLine())+(licOk()?'':' <button type="button" class="licLink" data-lic="open">Enter licence code</button>')}
+function licDraw(){const el=$('#appLicence');if(el)el.innerHTML=licHtml();if(route==='care')hcDraw()}
+function licSheet(){
+ if(!$('#sheet').hidden)closeSheet();
+ svPopup(LIC?.cancelled?'Licence cancelled':'Trial version',(LIC?.cancelled?'<p>Licence '+esc(LIC.no)+' was cancelled, so saving is paused. Your saved data stays on this phone, and you can still make a backup from Profile.</p>':
+ '<p>You can try every tool. Saving patients, plans and billing needs your licence.</p><ol class="licSteps"><li>Pay ₹1,000, one time.</li><li>Send the payment screenshot to us on Instagram.</li><li>We send your personal code. Open our link, or paste the code here.</li></ol>')+
+ '<label>Licence code<textarea class="field" id="licIn" rows="3" autocomplete="off" spellcheck="false" placeholder="Paste your licence code"></textarea></label>'+
+ svActions('<button type="button" class="btn go" data-lic="go">Activate licence</button>')+'<p class="pxNote">One-time payment, not refundable.</p>')
+}
+/* the link we send: rx.motionplusphysio.in/#unlock=CODE */
+const licHash=location.hash.startsWith('#unlock=')?location.hash.slice(8):'';
+if(licHash)history.replaceState(null,'',location.pathname+location.search);
+document.addEventListener('click',async e=>{
+ const b=e.target.closest('[data-lic]');if(!b||b.disabled)return;
+ if(b.dataset.lic==='open')return licSheet();
+ if(b.dataset.lic==='go'){
+  b.disabled=true;const ok=await licActivate($('#licIn')?.value||'');b.disabled=false;if(!ok)return;
+  closeSheet();licDraw();buzz([12,40,24]);toast('Licence active for '+LIC.name+'. Thank you!');
+  if(!Vault.enabled()&&role==='physio')setTimeout(()=>showAcct('create',{later:true}),500)
+ }
+});
+setTimeout(async()=>{
+ if(licHash){if(await licActivate(licHash)){licDraw();toast('Licence active for '+LIC.name+'. Thank you!')}}
+ else licCheck()
+},900);
 
 const boot = d => { start(d); showRoute(); const clientView = route === 'home'; if (!clientView && !role) showRole(); else if (!clientView && role === 'physio') { if (!ackInfo()) showAck();  if (Vault.locked) showLock(); else armAutoLock(); }
   if ('serviceWorker' in navigator && location.protocol === 'https:' && window.top === window) { try { navigator.serviceWorker.register('./sw.js').catch(() => {}); } catch {} } };
